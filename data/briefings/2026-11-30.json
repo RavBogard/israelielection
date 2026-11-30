@@ -1,0 +1,252 @@
+{
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T18:33:30.383Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 3,
+    "discardedClaims": 1,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-11-30T18:33:30.383Z",
+    "claims": [
+      {
+        "id": "claim-2",
+        "contentHash": "86756a977d6628dac369ac9c624be5f354014fb59cdd69e7996956a44021128a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "008547de25468ae17434c813710ce1a4522b77eec58d4e4832c29e62c4d788f3",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "9ddc8c43b7b42f5e879a3be1aad9a8ed94acdd669b6ac4c78667e798ccd998a6",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA, Dennis Ross stated that Gadi Eisenkot's directness and honesty recalled former Israeli Prime Minister Yitzhak Rabin.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, דניס רוס ציין כי ישירותו ויושרתו של גדי איזנקוט הזכירו את ראש ממשלת ישראל לשעבר יצחק רבין.",
+          "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقًا لـ JTA، صرح Dennis Ross بأن صراحة واستقامة Gadi Eisenkot تذكر برئيس الوزراء الإسرائيلي الأسبق Yitzhak Rabin.",
+          "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، دنیس راس اظهار داشت که صراحت و صداقت گادی آیزنکوت، اسحاق رابین نخست‌وزیر پیشین اسرائیل را به یاد می‌آورد.",
+          "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA erklärte Dennis Ross, dass Gadi Eisenkots Direktheit und Ehrlichkeit an den ehemaligen israelischen Premierminister Yitzhak Rabin erinnerten.",
+          "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, Dennis Ross a déclaré que la franchise et l'honnêteté de Gadi Eisenkot rappelaient l'ancien Premier ministre israélien Yitzhak Rabin.",
+          "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，Dennis Ross 表示，Gadi Eisenkot 的直率和诚实让人想起了以色列前总理 Yitzhak Rabin。",
+          "sourceHash": "1eb5d4ceb7aca5cf3aee0b1dfa6e21fd54216ab0604be10b38c669d9430d699c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "When Gadi Eisenkot came to Washington",
+          "url": "https://www.jta.org/2026/11/30/israel/when-gadi-eisenkot-came-to-washington",
+          "published": "2026-11-30T16:51:19Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/11/30/israel/when-gadi-eisenkot-came-to-washington",
+          "bodyHash": "f8f8175b946b1473ca52414a3ce6be1fe47bee00c0c4ac1ab7f89afefb4a6662",
+          "capturedAt": "2026-11-30T18:32:20.391Z",
+          "quoteHash": "f74ae629d75da668f0ef55bd564667d62a445ef981701d4c018723dd5cdcd477",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, דניס רוס ציין כי ישירותו ויושרתו של גדי איזנקוט הזכירו את ראש ממשלת ישראל לשעבר יצחק רבין."
+    },
+    {
+      "text": "According to JTA, David Makovsky stated that Gadi Eisenkot's national security perspective mirrored David Ben-Gurion's early doctrine updated for modern non-state proxies.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, דייוויד מקובסקי ציין כי השקפתו של גדי איזנקוט לגבי ביטחון לאומי שיקפה את הדוקטרינה המוקדמת של דוד בן-גוריון כשהיא מעודכנת עבור שלוחים מודרניים שאינם מדינתיים.",
+          "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقًا لـ JTA، صرح David Makovsky بأن منظور الأمن القومي لـ Gadi Eisenkot يعكس عقيدة David Ben-Gurion الأولى بعد تحديثها لتلائم الوكلاء المعاصرين من غير الدول.",
+          "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، دیوید ماکوفسکی بیان کرد که دیدگاه امنیت ملی گادی آیزنکوت، دکترین اولیه دیوید بن گوریون را که برای نیروهای نیابتی غیردولتی مدرن به‌روز شده بود، منعکس می‌کرد.",
+          "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA erklärte David Makovsky, dass Gadi Eisenkots Perspektive zur nationalen Sicherheit David Ben-Gurions frühe Doktrin widerspiegelte, aktualisiert für moderne nichtstaatliche Stellvertreter.",
+          "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, David Makovsky a déclaré que la perspective de sécurité nationale de Gadi Eisenkot reflétait la doctrine initiale de David Ben-Gourion actualisée pour les mandataires non étatiques modernes.",
+          "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，David Makovsky 表示，Gadi Eisenkot 的国家安全视角反映了 David Ben-Gurion 针对现代非国家代理人进行更新后的早期学说。",
+          "sourceHash": "a90eecc2437bfacaba83548ebd6d4a9523007ec8db2e81301df760b94f4708e7",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "When Gadi Eisenkot came to Washington",
+          "url": "https://www.jta.org/2026/11/30/israel/when-gadi-eisenkot-came-to-washington",
+          "published": "2026-11-30T16:51:19Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/11/30/israel/when-gadi-eisenkot-came-to-washington",
+          "bodyHash": "f8f8175b946b1473ca52414a3ce6be1fe47bee00c0c4ac1ab7f89afefb4a6662",
+          "capturedAt": "2026-11-30T18:32:20.391Z",
+          "quoteHash": "c2b92942f83e4f6d7d9d6a209b6f6a0b3520a51e0f3d025c31a99d4cff5275bf",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, דייוויד מקובסקי ציין כי השקפתו של גדי איזנקוט לגבי ביטחון לאומי שיקפה את הדוקטרינה המוקדמת של דוד בן-גוריון כשהיא מעודכנת עבור שלוחים מודרניים שאינם מדינתיים."
+    },
+    {
+      "text": "According to JTA, David Makovsky stated that campaign criticism regarding Gadi Eisenkot's English language skills was unfair given his performance leading institute discussions.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, דייוויד מקובסקי ציין כי ביקורת קמפיין בנוגע לכישורי השפה האנגלית של גדי איזנקוט הייתה לא הוגנת בהתחשב בביצועיו בהובלת דיונים במכון.",
+          "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقًا لـ JTA، صرح David Makovsky بأن انتقادات الحملة الانتخابية بشأن مهارات Gadi Eisenkot في اللغة الإنجليزية كانت غير منصفة بالنظر إلى أدائه في قيادة نقاشات المعهد.",
+          "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، دیوید ماکوفسکی اظهار داشت که با توجه به عملکرد گادی آیزنکوت در هدایت گفتگوهای مؤسسه، انتقادات کارزار انتخاباتی در خصوص مهارت‌های زبان انگلیسی او غیرمنصفانه بود.",
+          "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA erklärte David Makovsky, dass Wahlkampf-Kritik bezüglich Gadi Eisenkots Englischkenntnissen angesichts seiner Leistung bei der Leitung von Institutsdiskussionen unfair war.",
+          "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, David Makovsky a déclaré que les critiques de campagne concernant les compétences en anglais de Gadi Eisenkot étaient injustes compte tenu de sa performance à la direction des discussions de l'institut.",
+          "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，David Makovsky 表示，鉴于 Gadi Eisenkot 主持研究所讨论时的表现，竞选中针对其英语能力的批评是不公平的。",
+          "sourceHash": "aaf310d4e2a17d7482c17d2479ffb8cb6f8c4c2287723c397edda98f43cb7207",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "When Gadi Eisenkot came to Washington",
+          "url": "https://www.jta.org/2026/11/30/israel/when-gadi-eisenkot-came-to-washington",
+          "published": "2026-11-30T16:51:19Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/11/30/israel/when-gadi-eisenkot-came-to-washington",
+          "bodyHash": "f8f8175b946b1473ca52414a3ce6be1fe47bee00c0c4ac1ab7f89afefb4a6662",
+          "capturedAt": "2026-11-30T18:32:20.391Z",
+          "quoteHash": "0723f7550f71ac0285096591e2998801f60e1b38a65d41e5cca5f445bbe8dc25",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, דייוויד מקובסקי ציין כי ביקורת קמפיין בנוגע לכישורי השפה האנגלית של גדי איזנקוט הייתה לא הוגנת בהתחשב בביצועיו בהובלת דיונים במכון."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "a2369e77f82d012ef085a5e8eae2745a0e8933b2d0863dcb4dd89158afb2a482",
+    "privateStored": true
+  }
+}
