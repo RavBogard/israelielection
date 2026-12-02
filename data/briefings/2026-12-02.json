@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T01:25:17.984Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 3,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-02T01:25:17.984Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "ffc3005d3b63453da1b7cc49cb27945c5186106e7293725ec485c363da6ecc41",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "a0b5564a2b31052b04cf9f34a8077fa219f936655c7ddbf377bdc4ba7e53481a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "1938f9e8cc370d1197c13c84bc5f2be01bffd6d75f76ea25c4260fe2d82f261c",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA reporting, a coalition bloc led by rival Gadi Eisenkot announced that it had secured enough seats to oust Prime Minister Benjamin Netanyahu following recent elections.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+      "translations": {
+        "he": {
+          "text": "על פי דיווח של JTA, גוש קואליציוני בהובלת היריב גדי איזנקוט הודיע כי השיג מספיק מושבים כדי להדיח את ראש הממשלה בנימין נתניהו בעקבות הבחירות האחרונות.",
+          "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لتقارير JTA، أعلنت كتلة ائتلافية بقيادة المنافس Gadi Eisenkot أنها أمنت مقاعد كافية للإطاحة برئيس الوزراء Benjamin Netanyahu في أعقاب الانتخابات الأخيرة.",
+          "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "طبق گزارش JTA، یک بلوک ائتلافی به رهبری رقیب، گادی آیزنکوت (Gadi Eisenkot)، اعلام کرد که پس از انتخابات اخیر کرسی‌های کافی برای برکناری نخست‌وزیر بنیامین نتانیاهو را به دست آورده است.",
+          "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Einem Bericht von JTA zufolge gab ein von Rivale Gadi Eisenkot angeführter Koalitionsblock bekannt, dass er sich nach den jüngsten Wahlen genügend Sitze gesichert habe, um Premierminister Benjamin Netanjahu zu verdrängen.",
+          "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon les informations de JTA, un bloc de coalition dirigé par son rival Gadi Eisenkot a annoncé avoir obtenu suffisamment de sièges pour évincer le Premier ministre Benjamin Netanyahu à la suite des récentes élections.",
+          "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，由竞争对手 Gadi Eisenkot 领导的联盟阵营宣布，在近期选举之后，该阵营已获得足够的席位来罢免总理 Benjamin Netanyahu。",
+          "sourceHash": "7b3799693678ca1cbaac774d9e2585f24ede07a25b8684c7c90df40654016bd4",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "AIPAC, Orthodox Union issue rare condemnations of settler violence following West Bank church attacks",
+          "url": "https://www.jta.org/2026/12/01/israel/aipac-orthodox-union-issue-rare-condemnations-of-settler-violence-following-west-bank-church-attacks",
+          "published": "2026-12-01T23:14:53Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/01/israel/aipac-orthodox-union-issue-rare-condemnations-of-settler-violence-following-west-bank-church-attacks",
+          "bodyHash": "5293e8fc107584b98106dcff327de29158e710204e6c2a7e5ea69fc7ce311179",
+          "capturedAt": "2026-12-02T01:24:32.587Z",
+          "quoteHash": "2cc741ae45d18060b0cacba9b6bf2519936fecd92e4a946b787cecacafdbb866",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Andrew Lapin"
+          }
+        }
+      ],
+      "textHe": "על פי דיווח של JTA, גוש קואליציוני בהובלת היריב גדי איזנקוט הודיע כי השיג מספיק מושבים כדי להדיח את ראש הממשלה בנימין נתניהו בעקבות הבחירות האחרונות."
+    },
+    {
+      "text": "According to JTA, Prime Minister Benjamin Netanyahu condemned the attacks targeting churches in the West Bank, stating they did not reflect the law-abiding settler community.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+      "translations": {
+        "he": {
+          "text": "על פי JTA, ראש הממשלה בנימין נתניהו גינה את המתקפות שכוונו נגד כנסיות בגדה המערבית, וציין כי הן אינן משקפות את קהילת המתנחלים שומרת החוק.",
+          "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، أدان رئيس الوزراء Benjamin Netanyahu الهجمات التي استهدفت الكنائس في الضفة الغربية، مصرحاً بأنها لا تعكس مجتمع المستوطنين الملتزم بالقانون.",
+          "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، نخست‌وزیر بنیامین نتانیاهو حملات هدف‌گیرنده کلیساها در کرانه باختری را محکوم کرد و اظهار داشت که این حملات بازتاب‌دهنده جامعه شهرک‌نشین قانون‌مدار نیستند.",
+          "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA verurteilte Premierminister Benjamin Netanjahu die Angriffe auf Kirchen im Westjordanland und erklärte, sie spiegelten nicht die gesetzestreue Siedlergemeinschaft wider.",
+          "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, le Premier ministre Benjamin Netanyahu a condamné les attaques visant des églises en Cisjordanie, déclarant qu'elles ne reflétaient pas la communauté de colons respectueuse de la loi.",
+          "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，总理 Benjamin Netanyahu 谴责了针对约旦河西岸教堂的袭击，并声明这些袭击并不代表守法的定居者群体。",
+          "sourceHash": "5a310e57fb468e2aebe2bacf001dc7f56df6718733fb72c78831015bf8c6bf63",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "AIPAC, Orthodox Union issue rare condemnations of settler violence following West Bank church attacks",
+          "url": "https://www.jta.org/2026/12/01/israel/aipac-orthodox-union-issue-rare-condemnations-of-settler-violence-following-west-bank-church-attacks",
+          "published": "2026-12-01T23:14:53Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/01/israel/aipac-orthodox-union-issue-rare-condemnations-of-settler-violence-following-west-bank-church-attacks",
+          "bodyHash": "5293e8fc107584b98106dcff327de29158e710204e6c2a7e5ea69fc7ce311179",
+          "capturedAt": "2026-12-02T01:24:32.587Z",
+          "quoteHash": "a9d7b7aa99e448c3f608fb5df2a376928f26edd4a25ca69db038a67d13a57928",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Andrew Lapin"
+          }
+        }
+      ],
+      "textHe": "על פי JTA, ראש הממשלה בנימין נתניהו גינה את המתקפות שכוונו נגד כנסיות בגדה המערבית, וציין כי הן אינן משקפות את קהילת המתנחלים שומרת החוק."
+    },
+    {
+      "text": "According to JTA, Israeli minister Bezalel Smotrich condemned the attacks on churches as disgraceful and reprehensible.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+      "translations": {
+        "he": {
+          "text": "על פי JTA, השר הישראלי בצלאל סמוטריץ' גינה את המתקפות על כנסיות כמבישות וראויות לגינוי.",
+          "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، أدان الوزير الإسرائيلي Bezalel Smotrich الهجمات على الكنائس واصفاً إياها بأنها مشينة ومستنكرة.",
+          "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، بزالل اسموتریچ (Bezalel Smotrich)، وزیر اسرائیلی، حملات به کلیساها را به عنوان اقداماتی شرم‌آور و سزاوار سرزنش محکوم کرد.",
+          "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA verurteilte der israelische Minister Bezalel Smotrich die Angriffe auf Kirchen als schändlich und verwerflich.",
+          "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, le ministre israélien Bezalel Smotrich a condamné les attaques contre des églises, les qualifiant de honteuses et répréhensibles.",
+          "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，以色列部长 Bezalel Smotrich 谴责对教堂的袭击是可耻且应受谴责的。",
+          "sourceHash": "1112bf91ae7162152c15630541eef8fc28cd26c2b87b6d020686b797e1f18ebe",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "AIPAC, Orthodox Union issue rare condemnations of settler violence following West Bank church attacks",
+          "url": "https://www.jta.org/2026/12/01/israel/aipac-orthodox-union-issue-rare-condemnations-of-settler-violence-following-west-bank-church-attacks",
+          "published": "2026-12-01T23:14:53Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/01/israel/aipac-orthodox-union-issue-rare-condemnations-of-settler-violence-following-west-bank-church-attacks",
+          "bodyHash": "5293e8fc107584b98106dcff327de29158e710204e6c2a7e5ea69fc7ce311179",
+          "capturedAt": "2026-12-02T01:24:32.587Z",
+          "quoteHash": "2cea052124f68136efed17c1a17a95e3e0648d605b6736ebfe68da7d21f3502a",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Andrew Lapin"
+          }
+        }
+      ],
+      "textHe": "על פי JTA, השר הישראלי בצלאל סמוטריץ' גינה את המתקפות על כנסיות כמבישות וראויות לגינוי."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "c683e5af3c08ef2df8de0ead8b5796144b798fc134698422822e4fc42ab84d6e",
+    "privateStored": true
+  }
+}
