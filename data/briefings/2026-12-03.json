@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T06:24:40.037Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 3,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-03T06:24:40.037Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "09d3f1eb35569955fef8159b731fa3f26e3c44433b78ce2e68e68537ee3fc620",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "5b1d79c77bb0af30655ada32b04fa4f835898110ad277e09bc557dc3d238b46c",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "5534101f571fd626904df26fc1005a6519c156a8ce4969cb801da84eb2f2713b",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "JTA reported that Israel’s National Security Council issued a warning regarding terrorism threats targeting Jews and Israelis at Hanukkah events abroad.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+      "translations": {
+        "he": {
+          "text": "JTA דיווח כי המטה לביטחון לאומי של ישראל פרסם אזהרה בנוגע לאיומי טרור המכוונים נגד יהודים וישראלים באירועי חנוכה בחו\"ל.",
+          "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "أفادت JTA أن مجلس الأمن القومي الإسرائيلي أصدر تحذيراً بشأن تهديدات إرهابية تستهدف اليهود والإسرائيليين في فعاليات عيد حانوكا في الخارج.",
+          "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA گزارش داد که شورای امنیت ملی اسرائیل هشداری در رابطه با تهدیدات تروریستی که یهودیان و اسرائیلی‌ها را در رویدادهای حنوکا در خارج از کشور هدف قرار می‌دهند صادر کرد.",
+          "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA berichtete, dass der Nationale Sicherheitsrat Israels eine Warnung bezüglich terroristischer Bedrohungen herausgegeben hat, die sich gegen Juden und Israelis bei Chanukka-Veranstaltungen im Ausland richten.",
+          "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "JTA a rapporté que le Conseil de sécurité nationale d'Israël a émis un avertissement concernant des menaces terroristes ciblant les Juifs et les Israéliens lors des événements de Hanoucca à l'étranger.",
+          "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA报道称，以色列国家安全委员会就海外光明节活动中针对犹太人和以色列人的恐怖主义威胁发出了警告。",
+          "sourceHash": "7aa60542fad7526dd5e7f1e7aa5d6583290b8b79b772125ab0c03804239e64a2",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israeli government urges ‘heightened vigilance’ for Jews amid Hanukkah terrorism fears",
+          "url": "https://www.jta.org/2026/12/02/israel/israeli-government-urges-heightened-vigilance-for-jews-amid-hanukkah-terrorism-fears",
+          "published": "2026-12-02T18:11:24Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/02/israel/israeli-government-urges-heightened-vigilance-for-jews-amid-hanukkah-terrorism-fears",
+          "bodyHash": "4140e996c5e3ec608c975f4c078266e53786930a8f4be914b2b1e553bfe95d80",
+          "capturedAt": "2026-12-03T06:24:15.218Z",
+          "quoteHash": "0ced91bb23a2dc5efb1bf9784a7d92a90c04889b748ea719e91374c2d5384832",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Micah Arenstein"
+          }
+        }
+      ],
+      "textHe": "JTA דיווח כי המטה לביטחון לאומי של ישראל פרסם אזהרה בנוגע לאיומי טרור המכוונים נגד יהודים וישראלים באירועי חנוכה בחו\"ל."
+    },
+    {
+      "text": "JTA reported that the National Security Council urged Israelis abroad to exercise caution and avoid outwardly displaying Israeli or Jewish symbols, citing tensions with Iran and its proxies.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+      "translations": {
+        "he": {
+          "text": "JTA דיווח כי המטה לביטחון לאומי הפציר בישראלים בחו\"ל לנקוט זהירות ולהימנע מהצגת סמלים ישראליים או יהודיים כלפי חוץ, תוך ציון המתיחות עם איראן ושלוחיה.",
+          "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "أفادت JTA أن مجلس الأمن القومي حث الإسرائيليين في الخارج على توخي الحذر وتجنب إظهار الرموز الإسرائيلية أو اليهودية علناً، مشيراً إلى التوترات مع إيران ووكلائها.",
+          "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA گزارش داد که شورای امنیت ملی با اشاره به تنش‌ها با ایران و نیروهای نیابتی‌اش، از اسرائیلی‌های خارج از کشور خواست احتیاط کنند و از نمایش علنی نمادهای اسرائیلی یا یهودی خودداری نمایند.",
+          "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA berichtete, dass der Nationale Sicherheitsrat Israelis im Ausland dazu aufforderte, Vorsicht walten zu lassen und das offene Zeigen israelischer oder jüdischer Symbole zu vermeiden, wobei Spannungen mit dem Iran und seinen Stellvertretern angeführt wurden.",
+          "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "JTA a rapporté que le Conseil de sécurité nationale a exhorté les Israéliens à l'étranger à faire preuve de prudence et à éviter d'arborer ostensiblement des symboles israéliens ou juifs, citant des tensions avec l'Iran et ses mandataires.",
+          "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA报道称，国家安全委员会敦促海外以色列人保持谨慎，并避免公开展示以色列或犹太标志，理由是与伊朗及其代理人的紧张局势。",
+          "sourceHash": "99878bbe58c4a964383025fa39f5e650453b5e876a004d753b0bb6643f2736e6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israeli government urges ‘heightened vigilance’ for Jews amid Hanukkah terrorism fears",
+          "url": "https://www.jta.org/2026/12/02/israel/israeli-government-urges-heightened-vigilance-for-jews-amid-hanukkah-terrorism-fears",
+          "published": "2026-12-02T18:11:24Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/02/israel/israeli-government-urges-heightened-vigilance-for-jews-amid-hanukkah-terrorism-fears",
+          "bodyHash": "4140e996c5e3ec608c975f4c078266e53786930a8f4be914b2b1e553bfe95d80",
+          "capturedAt": "2026-12-03T06:24:15.218Z",
+          "quoteHash": "1951bb8410a0b3315b34369fced2e7d1031b074d3b17813ff7098451a1eeca26",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Micah Arenstein"
+          }
+        }
+      ],
+      "textHe": "JTA דיווח כי המטה לביטחון לאומי הפציר בישראלים בחו\"ל לנקוט זהירות ולהימנע מהצגת סמלים ישראליים או יהודיים כלפי חוץ, תוך ציון המתיחות עם איראן ושלוחיה."
+    },
+    {
+      "text": "JTA reported that the National Security Council advised Israelis to avoid speaking Hebrew in public as much as possible in countries under a Level 3 travel warning.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+      "translations": {
+        "he": {
+          "text": "JTA דיווח כי המטה לביטחון לאומי יעץ לישראלים להימנע ככל האפשר מדיבור בעברית בפומבי במדינות שנמצאות תחת אזהרת מסע ברמה 3.",
+          "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "أفادت JTA أن مجلس الأمن القومي نصح الإسرائيليين بتجنب التحدث باللغة العبرية في الأماكن العامة قدر الإمكان في البلدان الخاضعة لتحذير سفر من المستوى 3.",
+          "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA گزارش داد که شورای امنیت ملی به اسرائیلی‌ها توصیه کرد در کشورهای تحت هشدار سفر سطح 3 تا حد امکان از صحبت کردن به زبان عبری در مکان‌های عمومی خودداری کنند.",
+          "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA berichtete, dass der Nationale Sicherheitsrat Israelis dazu riet, in Ländern mit einer Reisewarnung der Stufe 3 in der Öffentlichkeit so weit wie möglich zu vermeiden, Hebräisch zu sprechen.",
+          "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "JTA a rapporté que le Conseil de sécurité nationale a conseillé aux Israéliens d'éviter autant que possible de parler hébreu en public dans les pays faisant l'objet d'un avertissement aux voyageurs de niveau 3.",
+          "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA报道称，国家安全委员会建议以色列人在处于3级旅行警告的国家尽可能避免在公共场合说希伯来语。",
+          "sourceHash": "26948ee9c06df6cde47b1365ec0862a00d3c36be09e11bfa0d9ece759f1a832e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israeli government urges ‘heightened vigilance’ for Jews amid Hanukkah terrorism fears",
+          "url": "https://www.jta.org/2026/12/02/israel/israeli-government-urges-heightened-vigilance-for-jews-amid-hanukkah-terrorism-fears",
+          "published": "2026-12-02T18:11:24Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/02/israel/israeli-government-urges-heightened-vigilance-for-jews-amid-hanukkah-terrorism-fears",
+          "bodyHash": "4140e996c5e3ec608c975f4c078266e53786930a8f4be914b2b1e553bfe95d80",
+          "capturedAt": "2026-12-03T06:24:15.218Z",
+          "quoteHash": "bb117dc9977b909327e163a9b95a5097fd06ac2776cac6828c81317c49b4fa27",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Micah Arenstein"
+          }
+        }
+      ],
+      "textHe": "JTA דיווח כי המטה לביטחון לאומי יעץ לישראלים להימנע ככל האפשר מדיבור בעברית בפומבי במדינות שנמצאות תחת אזהרת מסע ברמה 3."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "421fb9a5add93cceb4f2281587012c141a858f2ec93a8c79da8d741258c84b07",
+    "privateStored": true
+  }
+}
