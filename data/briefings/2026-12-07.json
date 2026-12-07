@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T18:38:08.102Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 4,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-07T18:38:08.102Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "c18aa8663cae0b0f54e280a6e3121ba6919f4d5f22f6fd8fd5ef466b02a94e27",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "19644b8de144dc996b4d455defa99d66461302569147eee4844268e85ca78e0a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "549a6605ec5cd34b104b25140e7d8b5b43aaa8dbde4cdbc2e4370dc3fbefbbae",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "52eb475cb0934dcb54e471f473b611c6d2fcc19a531b5c899dcd33408eb2bf08",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "Yashar party leader Gadi Eisenkot stated that an emergency government must be formed first before continuing negotiations to broaden the coalition from a position of stability and strength.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "65ba4574c65acf945a5f750b109095331678c62c75ce7ab01b7aa0c6861ca79e",
+      "translations": {
+        "he": {
+          "text": "מנהיג מפלגת ישר גדי איזנקוט הצהיר כי יש להקים תחילה ממשלת חירום לפני המשך המשא ומתן להרחבת הקואליציה מתוך עמדה של יציבות ועוצמה.",
+          "sourceHash": "65ba4574c65acf945a5f750b109095331678c62c75ce7ab01b7aa0c6861ca79e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Der Parteivorsitzende von Yashar, Gadi Eisenkot, erklärte, dass zuerst eine Notstandsregierung gebildet werden müsse, bevor die Verhandlungen zur Erweiterung der Koalition aus einer Position der Stabilität und Stärke fortgesetzt werden. ",
+          "sourceHash": "65ba4574c65acf945a5f750b109095331678c62c75ce7ab01b7aa0c6861ca79e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le chef du parti Yashar, Gadi Eisenkot, a déclaré qu'un gouvernement d'urgence devait d'abord être formé avant de poursuivre les négociations visant à élargir la coalition à partir d'une position de stabilité et de force.",
+          "sourceHash": "65ba4574c65acf945a5f750b109095331678c62c75ce7ab01b7aa0c6861ca79e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot says he has a government, but is it a done deal? What happens now",
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "published": "2026-12-07T17:40:28Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "bodyHash": "addfe3e887be86d60c301bdb816f44bb904620793b245c5374d47d8e44a3921e",
+          "capturedAt": "2026-12-07T18:37:40.363Z",
+          "quoteHash": "4ccafb99c7d114a7390ab4aced6aa15eec173cb1ecd0bd5d3be8caa9f1d64ef2",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "מנהיג מפלגת ישר גדי איזנקוט הצהיר כי יש להקים תחילה ממשלת חירום לפני המשך המשא ומתן להרחבת הקואליציה מתוך עמדה של יציבות ועוצמה."
+    },
+    {
+      "text": "Netanyahu's Likud party stated that it and the right-wing bloc will do everything in their power to bring down the emerging government.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "04b1187564e3df604a3559d7875d263a8c8de584df244016ddc3775c6a0861bf",
+      "translations": {
+        "he": {
+          "text": "מפלגת הליכוד של נתניהו הצהירה כי היא וגוש הימין יעשו כל שביכולתם כדי להפיל את הממשלה המסתמנת.",
+          "sourceHash": "04b1187564e3df604a3559d7875d263a8c8de584df244016ddc3775c6a0861bf",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Netanjahus Likud-Partei erklärte, dass sie und der rechte Block alles in ihrer Macht Stehende tun werden, um die entstehende Regierung zu Fall zu bringen.",
+          "sourceHash": "04b1187564e3df604a3559d7875d263a8c8de584df244016ddc3775c6a0861bf",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le parti Likoud de Netanyahu a déclaré que lui-même et le bloc de droite feraient tout ce qui est en leur pouvoir pour faire tomber le gouvernement émergent.",
+          "sourceHash": "04b1187564e3df604a3559d7875d263a8c8de584df244016ddc3775c6a0861bf",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot says he has a government, but is it a done deal? What happens now",
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "published": "2026-12-07T17:40:28Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "bodyHash": "addfe3e887be86d60c301bdb816f44bb904620793b245c5374d47d8e44a3921e",
+          "capturedAt": "2026-12-07T18:37:40.363Z",
+          "quoteHash": "6fcebe95576ac607e2e819569ad108b6c72dea6be7540b4e15d8ab84a7481254",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "מפלגת הליכוד של נתניהו הצהירה כי היא וגוש הימין יעשו כל שביכולתם כדי להפיל את הממשלה המסתמנת."
+    },
+    {
+      "text": "A statement from Knesset Speaker Matan Kahana indicated that the Knesset will convene for a plenary sitting to establish the new government within seven days of notification, pursuant to Israel's Basic Law.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "483a2489b7d835789c42d03158460c0d0901b81fdacf19ea5e7aea46e81e706e",
+      "translations": {
+        "he": {
+          "text": "הודעה מטעם יושב ראש הכנסת מתן כהנא ציינה כי הכנסת תתכנס לישיבת מליאה כדי לכונן את הממשלה החדשה בתוך שבעה ימים ממתן ההודעה, בהתאם לחוק יסוד של ישראל.",
+          "sourceHash": "483a2489b7d835789c42d03158460c0d0901b81fdacf19ea5e7aea46e81e706e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Eine Erklärung des Knesset-Sprechers Matan Kahana gab an, dass die Knesset gemäß dem israelischen Grundgesetz innerhalb von sieben Tagen nach der Benachrichtigung zu einer Plenarsitzung zusammentreten wird, um die neue Regierung einzusetzen.",
+          "sourceHash": "483a2489b7d835789c42d03158460c0d0901b81fdacf19ea5e7aea46e81e706e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Une déclaration du président de la Knesset, Matan Kahana, a indiqué que la Knesset se réunirait pour une séance plénière afin d'établir le nouveau gouvernement dans les sept jours suivant la notification, conformément à la Loi fondamentale d'Israël.",
+          "sourceHash": "483a2489b7d835789c42d03158460c0d0901b81fdacf19ea5e7aea46e81e706e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot says he has a government, but is it a done deal? What happens now",
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "published": "2026-12-07T17:40:28Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "bodyHash": "addfe3e887be86d60c301bdb816f44bb904620793b245c5374d47d8e44a3921e",
+          "capturedAt": "2026-12-07T18:37:40.363Z",
+          "quoteHash": "ce48e9e6e08619870831d0fd10597e6f81eac8d969b01db3353fdccc5e987789",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "הודעה מטעם יושב ראש הכנסת מתן כהנא ציינה כי הכנסת תתכנס לישיבת מליאה כדי לכונן את הממשלה החדשה בתוך שבעה ימים ממתן ההודעה, בהתאם לחוק יסוד של ישראל."
+    },
+    {
+      "text": "Ofer Kenig of the Israel Democracy Institute stated that the new government will not take office until the Knesset supports it in a formal investiture vote.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "86a11170427121fa53a93de3800a443a4d09041be717f9ef8c63c1811fb78a12",
+      "translations": {
+        "he": {
+          "text": "עופר קניג מהמכון הישראלי לדמוקרטיה הצהיר כי הממשלה החדשה לא תיכנס לתפקידה עד שהכנסת תתמוך בה בהצבעת אמון רשמית.",
+          "sourceHash": "86a11170427121fa53a93de3800a443a4d09041be717f9ef8c63c1811fb78a12",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Ofer Kenig vom Israel Democracy Institute erklärte, dass die neue Regierung ihr Amt erst antreten wird, wenn die Knesset sie in einer formellen Vertrauensabstimmung unterstützt.",
+          "sourceHash": "86a11170427121fa53a93de3800a443a4d09041be717f9ef8c63c1811fb78a12",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Ofer Kenig de l'Israel Democracy Institute a déclaré que le nouveau gouvernement n'entrerait pas en fonction tant que la Knesset ne le soutiendrait pas lors d'un vote formel d'investiture.",
+          "sourceHash": "86a11170427121fa53a93de3800a443a4d09041be717f9ef8c63c1811fb78a12",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot says he has a government, but is it a done deal? What happens now",
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "published": "2026-12-07T17:40:28Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/07/israel/eisenkot-says-he-has-a-government-but-is-it-a-done-deal-what-happens-now",
+          "bodyHash": "addfe3e887be86d60c301bdb816f44bb904620793b245c5374d47d8e44a3921e",
+          "capturedAt": "2026-12-07T18:37:40.363Z",
+          "quoteHash": "72355ece1651a8b39a77408d296b7730ed3c12d79d61080949ba9aa213cf0210",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "עופר קניג מהמכון הישראלי לדמוקרטיה הצהיר כי הממשלה החדשה לא תיכנס לתפקידה עד שהכנסת תתמוך בה בהצבעת אמון רשמית."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "0994348b7b56b5986a3917aea756abf0313d87145a62bc949fec29d790f0b8a5",
+    "privateStored": true
+  }
+}
