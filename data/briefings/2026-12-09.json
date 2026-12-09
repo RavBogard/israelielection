@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T20:05:10.806Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 4,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-09T20:05:10.806Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "92be85bb3bbda0f66adf3a6509e165870ccf8d0dbd664e28f72005883c3f1d9a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "f0ad93c7b49e0d43dcc7eadd8b52e0c50984d92490b7a1637423981a4a3ae0d4",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "bf4898a61f7f4cb17030b1ad493459d6d7e3f1b90f08acd55575ddf2ae187462",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "db4f980ebdb08a51c1aaaee10dd085413df239e1f16b34c3fe285fd354f73e21",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to Yashar in a statement reported by JTA, a coalition agreement was signed between Yashar and United Torah Judaism.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+      "translations": {
+        "he": {
+          "text": "על פי ישר בהצהרה שדווחה על ידי JTA, נחתם הסכם קואליציוני בין ישר לבין יהדות התורה.",
+          "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ Yashar في بيان أوردته JTA، تم توقيع اتفاق ائتلافي بين Yashar و United Torah Judaism.",
+          "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گفته Yashar در بیانیه‌ای که توسط JTA گزارش شده است، یک توافقنامه ائتلافی بین Yashar و United Torah Judaism امضا شد.",
+          "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut Yashar in einer von JTA berichteten Erklärung wurde ein Koalitionsabkommen zwischen Yashar und United Torah Judaism unterzeichnet.",
+          "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon Yashar dans une déclaration rapportée par JTA, un accord de coalition a été signé entre Yashar et United Torah Judaism.",
+          "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "根据 JTA 报道的 Yashar 的一份声明，Yashar 与 United Torah Judaism 之间签署了一份联盟协议。",
+          "sourceHash": "c83254ae990e20baae0e9aa56c62a7daf0a81a576254fec4fd708bef6927b07e",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot likely to be sworn in as Prime Minister Thursday following deal with UTJ",
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "published": "2026-12-09T13:11:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "bodyHash": "0e6b948d9bd2da45aa03b19cc21a7a48077fd9b9c4ca0abed47c5df5ee084105",
+          "capturedAt": "2026-12-09T20:04:42.679Z",
+          "quoteHash": "076e4062f7cf7a0834898c39a3658c2a16f452bc18a060d7fc12503fbfaa697b",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Tomer Almagor"
+          }
+        }
+      ],
+      "textHe": "על פי ישר בהצהרה שדווחה על ידי JTA, נחתם הסכם קואליציוני בין ישר לבין יהדות התורה."
+    },
+    {
+      "text": "According to United Torah Judaism as reported by JTA, its agreement with Yashar safeguards the status of yeshiva students and scholars, haredi education independence, and the religion-and-state status quo.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+      "translations": {
+        "he": {
+          "text": "על פי יהדות התורה כפי שדווח על ידי JTA, ההסכם שלה עם ישר מגן על מעמדם של תלמידי הישיבות והאברכים, על עצמאות החינוך החרדי ועל הסטטוס קוו בענייני דת ומדינה.",
+          "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ United Torah Judaism كما أوردت JTA، فإن اتفاقها مع Yashar يحمي مكانة طلاب اليشيفا وعلمائها، واستقلالية تعليم الحريديم، والوضع الراهن للعلاقة بين الدين والدولة.",
+          "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گفته United Torah Judaism همان‌طور که توسط JTA گزارش شده است، توافق آن با Yashar وضعیت دانشجویان و پژوهشگران یشیووا، استقلال آموزش حریدی، و وضعیت موجود دین و دولت را حفظ می‌کند.",
+          "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut United Torah Judaism, wie von JTA berichtet, sichert ihre Vereinbarung mit Yashar den Status von Jeschiwa-Studenten und -Gelehrten, die Unabhängigkeit der charedischen Bildung sowie den Status quo von Religion und Staat.",
+          "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon United Torah Judaism, tel que rapporté par JTA, son accord avec Yashar préserve le statut des étudiants et des érudits de yeshiva, l'indépendance de l'éducation haredi et le statu quo entre religion et État.",
+          "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，根据 United Torah Judaism 的说法，其与 Yashar 达成的协议维护了犹太经学院学生和学者的地位、哈雷迪（haredi）教育的独立性以及政教关系的现状。",
+          "sourceHash": "1e6e74c66e349469050b9a7f7319052028e15a097e9984fb225831f520eff891",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot likely to be sworn in as Prime Minister Thursday following deal with UTJ",
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "published": "2026-12-09T13:11:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "bodyHash": "0e6b948d9bd2da45aa03b19cc21a7a48077fd9b9c4ca0abed47c5df5ee084105",
+          "capturedAt": "2026-12-09T20:04:42.679Z",
+          "quoteHash": "5526572e0518244d6c14de59601844628403897630e7e9ea4f106d96fdf9f39a",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Tomer Almagor"
+          }
+        }
+      ],
+      "textHe": "על פי יהדות התורה כפי שדווח על ידי JTA, ההסכם שלה עם ישר מגן על מעמדם של תלמידי הישיבות והאברכים, על עצמאות החינוך החרדי ועל הסטטוס קוו בענייני דת ומדינה."
+    },
+    {
+      "text": "According to military reservist organizations as reported by JTA, they stated to the Yashar chairman that those who serve will not be the sacrificial lamb in the agreement between Yashar and United Torah Judaism.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+      "translations": {
+        "he": {
+          "text": "על פי ארגוני אנשי מילואים צבאיים כפי שדווח על ידי JTA, הם הצהירו בפני יו\"ר ישר כי המשרתים לא יהיו השה לעולה בהסכם שבין ישר לבין יהדות התורה.",
+          "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لمنظمات جنود الاحتياط العسكريين كما أوردت JTA، فقد صرحت لرئيس Yashar بأن أولئك الذين يخدمون لن يكونوا كبش الفداء في الاتفاق المبرم بين Yashar و United Torah Judaism.",
+          "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گفته سازمان‌های نظامیان ذخیره همان‌طور که توسط JTA گزارش شده است، آن‌ها به رئیس Yashar اعلام کردند کسانی که خدمت می‌کنند در توافق بین Yashar و United Torah Judaism قربانی نخواهند شد.",
+          "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut Organisationen von Militärreservisten, wie von JTA berichtet, erklärten diese gegenüber dem Yashar-Vorsitzenden, dass diejenigen, die dienen, im Abkommen zwischen Yashar und United Torah Judaism nicht das Opferlamm sein werden.",
+          "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon des organisations de réservistes militaires, tel que rapporté par JTA, elles ont déclaré au président de Yashar que ceux qui servent ne seront pas l'agneau sacrificiel dans l'accord entre Yashar et United Torah Judaism.",
+          "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，预备役军人组织向 Yashar 主席表示，服役人员不会成为 Yashar 与 United Torah Judaism 之间协议的牺牲品。",
+          "sourceHash": "afb8cc299d78a312555fe03ae4bfc1fed41a354819d6c85f1005aa7123b0f3ef",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot likely to be sworn in as Prime Minister Thursday following deal with UTJ",
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "published": "2026-12-09T13:11:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "bodyHash": "0e6b948d9bd2da45aa03b19cc21a7a48077fd9b9c4ca0abed47c5df5ee084105",
+          "capturedAt": "2026-12-09T20:04:42.679Z",
+          "quoteHash": "30e670d3fe35df9cad71baaa0cb74fe2d141626dbbe0666c52bef016f610b7dd",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Tomer Almagor"
+          }
+        }
+      ],
+      "textHe": "על פי ארגוני אנשי מילואים צבאיים כפי שדווח על ידי JTA, הם הצהירו בפני יו\"ר ישר כי המשרתים לא יהיו השה לעולה בהסכם שבין ישר לבין יהדות התורה."
+    },
+    {
+      "text": "According to JTA reporting, Yashar lawmaker Chili Tropper resigned from the Knesset on Tuesday to avoid either voting for the government or defying Gadi Eisenkot.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+      "translations": {
+        "he": {
+          "text": "על פי דיווח של JTA, חבר הכנסת מטעם ישר חילי טרופר התפטר מהכנסת ביום שלישי כדי להימנע הן מהצבעה בעד הממשלה והן מהמריית פיו של גדי איזנקוט.",
+          "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لما أوردته تقارير JTA، استقال عضو الكنيست عن Yashar، Chili Tropper، من الكنيست يوم الثلاثاء لتجنب إما التصويت لصالح الحكومة أو تحدي Gadi Eisenkot.",
+          "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "طبق گزارش JTA، قانون‌گذار Yashar، یعنی Chili Tropper، روز سه‌شنبه از کنست استعفا داد تا از رای دادن به دولت یا سرپیچی از Gadi Eisenkot خودداری کند.",
+          "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA-Berichten trat der Yashar-Abgeordnete Chili Tropper am Dienstag aus der Knesset zurück, um zu vermeiden, entweder für die Regierung zu stimmen oder sich Gadi Eisenkot zu widersetzen.",
+          "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon les informations de JTA, le député de Yashar Chili Tropper a démissionné de la Knesset mardi pour éviter soit de voter pour le gouvernement, soit de défier Gadi Eisenkot.",
+          "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "根据 JTA 的报道，Yashar 议员 Chili Tropper 于周二辞去以色列议会（Knesset）议员职务，以避免投票支持政府或违抗 Gadi Eisenkot。",
+          "sourceHash": "a3f51119d8ef86a4f3f5fc3768accfeff88a3c58dbfab252e1a4e25d6696e086",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot likely to be sworn in as Prime Minister Thursday following deal with UTJ",
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "published": "2026-12-09T13:11:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/09/israel/eisenkot-likely-to-be-sworn-in-as-prime-minister-thursday-following-deal-with-utj",
+          "bodyHash": "0e6b948d9bd2da45aa03b19cc21a7a48077fd9b9c4ca0abed47c5df5ee084105",
+          "capturedAt": "2026-12-09T20:04:42.679Z",
+          "quoteHash": "4d458128ccd4547a18d0e1d489d7bd950de09e572a5aa186c3dc4288971deb9a",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Tomer Almagor"
+          }
+        }
+      ],
+      "textHe": "על פי דיווח של JTA, חבר הכנסת מטעם ישר חילי טרופר התפטר מהכנסת ביום שלישי כדי להימנע הן מהצבעה בעד הממשלה והן מהמריית פיו של גדי איזנקוט."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "e677170ab4a20179974c9c3284d372cad49827b0f4d280270f37798a5e06c70c",
+    "privateStored": true
+  }
+}
