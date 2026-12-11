@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T22:57:15.222Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 2,
+    "discardedClaims": 1,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-11T22:57:15.222Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "edeb7345e12dd07b1f91374fe79c231bd230e254010c451ebf7f1164fe4dedaf",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "faaff56734c2e4eb0039a163bc1aed34b8972bfe20e3d8abe58c0f71151a12dd",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA reporting, Defense Minister Avigdor Liberman restored administrative detention for violent settlers.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+      "translations": {
+        "he": {
+          "text": "על פי דיווח של JTA, שר הביטחון אביגדור ליברמן החזיר את המעצר המנהלי עבור מתנחלים אלימים.",
+          "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لتقارير JTA، أعاد وزير الدفاع أفيغدور ليبرمان الاعتقال الإداري للمستوطنين العنيفين.",
+          "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس گزارش JTA، وزیر دفاع آویگدور لیبرمن بازداشت اداری را برای شهرک‌نشینان خشن مجدداً برقرار کرد.",
+          "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Einem Bericht von JTA zufolge stellte Verteidigungsminister Avigdor Liberman die Administrativhaft für gewalttätige Siedler wieder her.",
+          "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon les informations de JTA, le ministre de la Défense Avigdor Liberman a rétabli la détention administrative pour les colons violents.",
+          "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，国防部长 Avigdor Liberman 恢复了针对暴力定居者的行政拘留。",
+          "sourceHash": "ad04cc4c0104be4371d7d110c4a8d9c090007a12ab7c5ae9daec492b5b7f03ac",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "What will Eisenkot do? Coalition deals reveal policies on Palestinians, Iran, the draft and more",
+          "url": "https://www.jta.org/2026/12/11/israel/what-will-eisenkot-do-key-provisions-of-the-coalition-agreements",
+          "published": "2026-12-11T17:19:42Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/11/israel/what-will-eisenkot-do-key-provisions-of-the-coalition-agreements",
+          "bodyHash": "6d107fcaa5742559c0a06f1317d572421547688bb36bf29c066a8aab66beb761",
+          "capturedAt": "2026-12-11T22:56:56.622Z",
+          "quoteHash": "bc78f133bef9ff5a2c2555b13117c225d0ba9a44636be85b51ef898483ed8ad1",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Tomer Almagor"
+          }
+        }
+      ],
+      "textHe": "על פי דיווח של JTA, שר הביטחון אביגדור ליברמן החזיר את המעצר המנהלי עבור מתנחלים אלימים."
+    },
+    {
+      "text": "Deputy Foreign Minister Deborah Sharifian Bachar stated in an interview with Channel 12 that she did not share Benjamin Netanyahu's goal of regime change in Iran.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+      "translations": {
+        "he": {
+          "text": "סגנית שר החוץ דבורה שריפיאן בכר הצהירה בריאיון לערוץ 12 כי היא לא הייתה שותפה למטרתו של בנימין נתניהו להחלפת משטר באיראן.",
+          "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "صرحت نائبة وزير الخارجية Deborah Sharifian Bachar في مقابلة مع القناة 12 بأنها لم تكن تشارك بنيامين نتنياهو هدفه في تغيير النظام في إيران.",
+          "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "معاون وزیر امور خارجه دبورا شریفیان باچار در مصاحبه‌ای با Channel 12 اظهار داشت که با هدف بنیامین نتانیاهو برای تغییر رژیم در ایران هم‌نظر نبود.",
+          "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Die stellvertretende Außenministerin Deborah Sharifian Bachar erklärte in einem Interview mit Channel 12, dass sie Benjamin Netanyahus Ziel eines Regimewechsels im Iran nicht teile.",
+          "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "La vice-ministre des Affaires étrangères Deborah Sharifian Bachar a déclaré dans une interview accordée à Channel 12 qu'elle ne partageait pas l'objectif de Benjamin Netanyahu d'un changement de régime en Iran.",
+          "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "外交部副部长 Deborah Sharifian Bachar 在接受 Channel 12 采访时表示，她并不认同 Benjamin Netanyahu 在伊朗推行政权更迭的目标。",
+          "sourceHash": "26601d5e36fbc88add49ad1be6e6dbc65eccf2b71b241539ae7f9324583cd5fc",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "What will Eisenkot do? Coalition deals reveal policies on Palestinians, Iran, the draft and more",
+          "url": "https://www.jta.org/2026/12/11/israel/what-will-eisenkot-do-key-provisions-of-the-coalition-agreements",
+          "published": "2026-12-11T17:19:42Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/11/israel/what-will-eisenkot-do-key-provisions-of-the-coalition-agreements",
+          "bodyHash": "6d107fcaa5742559c0a06f1317d572421547688bb36bf29c066a8aab66beb761",
+          "capturedAt": "2026-12-11T22:56:56.622Z",
+          "quoteHash": "9b08f403188c12d69fc2c202b07faa80246c2fe85aaa33bb223d18705eb4504f",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Tomer Almagor"
+          }
+        }
+      ],
+      "textHe": "סגנית שר החוץ דבורה שריפיאן בכר הצהירה בריאיון לערוץ 12 כי היא לא הייתה שותפה למטרתו של בנימין נתניהו להחלפת משטר באיראן."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "2d37faaca5a51583c7b5d57e48e72085eed5fe98521bb53a7c1b88f9f8122960",
+    "privateStored": true
+  }
+}
