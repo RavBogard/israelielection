@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T21:41:05.548Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 3,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-12T21:41:05.548Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "583d2213c52e23a7a07d0ca1f2041146dd6493195ddb7ea634e45b0fe5554e6a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "591cb54fa4ef7694c167cbf4551c2e672e88110ca2e388992b593733db6ca0f0",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "0ddcf3ee7b0b01b7bde6e0b7180604ba40de90df666720b2d8e87c844e57ce1e",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "Haaretz reported that Hikmat Qot was shot to death by an Israel Defense Forces soldier from point-blank range before his family after already being wounded.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+      "translations": {
+        "he": {
+          "text": "הארץ דיווח כי חיכמת קוט נורה למוות על ידי חייל צבא ההגנה לישראל מטווח אפס לעיני משפחתו לאחר שכבר נפצע.",
+          "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "ذكرت صحيفة Haaretz أن حكمت قط قُتل بالرصاص على يد جندي من جيش الدفاع الإسرائيلي من مسافة الصفر أمام عائلته بعد أن كان قد أصيب بالفعل.",
+          "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "هاآرتص گزارش داد که حکمت قوط پس از آنکه پیش‌تر زخمی شده بود، از فاصله بسیار نزدیک و در برابر خانواده‌اش توسط یک سرباز نیروهای دفاعی اسرائیل با شلیک گلوله کشته شد.",
+          "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Haaretz berichtete, dass Hikmat Qot von einem Soldaten der israelischen Streitkräfte aus nächster Nähe vor seiner Familie erschossen wurde, nachdem er bereits verwundet worden war.",
+          "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Haaretz a rapporté que Hikmat Qot a été tué par balle à bout portant par un soldat des Forces de défense d'Israël devant sa famille après avoir déjà été blessé.",
+          "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "Haaretz 报道称，Hikmat Qot 在已经受伤后，当着其家人的面被一名以色列国防军（Israel Defense Forces）士兵近距离射杀。",
+          "sourceHash": "6f56fa2b394cb29e561cadc749d470b39fb1e58ce1108c8fbe17535805ab2d89",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "Haaretz",
+          "title": "His family says it witnessed his execution. The IDF called it 'neutralizing a terrorist'",
+          "url": "https://www.haaretz.com/israel-news/twilight-zone/2026-12-12/ty-article-magazine/.highlight/his-family-witnessed-his-execution-the-idf-called-it-neutralizing-a-terrorist/000001a2-6aca-d54c-aff7-efdae15b0000",
+          "published": "2026-12-12T18:03:00+0200"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.haaretz.com/israel-news/twilight-zone/2026-12-12/ty-article-magazine/.highlight/his-family-witnessed-his-execution-the-idf-called-it-neutralizing-a-terrorist/000001a2-6aca-d54c-aff7-efdae15b0000",
+          "bodyHash": "10e3d1f84be6f79fa00cc5e1d44f38478d7d50b256c98dc710d6bb7943e53f9c",
+          "capturedAt": "2026-12-12T21:40:49.453Z",
+          "quoteHash": "aad6cf7ec924bb05462b6ade1b6297972e179175e7bbd10f4ceb8d42d8df6b7d",
+          "origin": {
+            "id": "newsroom:haaretz.com",
+            "kind": "newsroom",
+            "byline": "Gideon Levy, Alex Levac"
+          }
+        }
+      ],
+      "textHe": "הארץ דיווח כי חיכמת קוט נורה למוות על ידי חייל צבא ההגנה לישראל מטווח אפס לעיני משפחתו לאחר שכבר נפצע."
+    },
+    {
+      "text": "Haaretz reported that the IDF described Hikmat Qot as a \"terrorist.\"",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+      "translations": {
+        "he": {
+          "text": "הארץ דיווח כי צה\"ל תיאר את חיכמת קוט כ\"מחבל\".",
+          "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "ذكرت صحيفة Haaretz أن جيش الدفاع الإسرائيلي وصف حكمت قط بأنه \"إرهابي\".",
+          "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "هاآرتص گزارش داد که IDF حکمت قوط را یک «تروریست» توصیف کرد.",
+          "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Haaretz berichtete, dass die IDF Hikmat Qot als einen \"Terroristen\" bezeichnete.",
+          "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Haaretz a rapporté que l'IDF a décrit Hikmat Qot comme un \"terroriste\".",
+          "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "Haaretz 报道称，IDF 将 Hikmat Qot 描述为“恐怖分子”。",
+          "sourceHash": "c4a6e8d21ab785a955c2648ebb4b08331e2e13841801450593fe22843f49fea6",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "Haaretz",
+          "title": "His family says it witnessed his execution. The IDF called it 'neutralizing a terrorist'",
+          "url": "https://www.haaretz.com/israel-news/twilight-zone/2026-12-12/ty-article-magazine/.highlight/his-family-witnessed-his-execution-the-idf-called-it-neutralizing-a-terrorist/000001a2-6aca-d54c-aff7-efdae15b0000",
+          "published": "2026-12-12T18:03:00+0200"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.haaretz.com/israel-news/twilight-zone/2026-12-12/ty-article-magazine/.highlight/his-family-witnessed-his-execution-the-idf-called-it-neutralizing-a-terrorist/000001a2-6aca-d54c-aff7-efdae15b0000",
+          "bodyHash": "10e3d1f84be6f79fa00cc5e1d44f38478d7d50b256c98dc710d6bb7943e53f9c",
+          "capturedAt": "2026-12-12T21:40:49.453Z",
+          "quoteHash": "915999e95314c39dd1508d9291e47d068be90de7a97212378562062e811df685",
+          "origin": {
+            "id": "newsroom:haaretz.com",
+            "kind": "newsroom",
+            "byline": "Gideon Levy, Alex Levac"
+          }
+        }
+      ],
+      "textHe": "הארץ דיווח כי צה\"ל תיאר את חיכמת קוט כ\"מחבל\"."
+    },
+    {
+      "text": "Haaretz reported that the Israeli army claimed Qot threw stones at forces, though the outlet questioned whether or where that could have occurred.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+      "translations": {
+        "he": {
+          "text": "הארץ דיווח כי צבא ישראל טען שקוט יידה אבנים לעבר כוחות, אם כי כלי התקשורת הטיל ספק האם או היכן הדבר יכול היה להתרחש.",
+          "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "ذكرت صحيفة Haaretz أن الجيش الإسرائيلي زعم أن قط ألقى حجارة على القوات، على الرغم من أن الوسيلة الإعلامية شككت فيما إذا كان ذلك قد حدث أو أين كان يمكن أن يحدث.",
+          "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "هاآرتص گزارش داد که ارتش اسرائیل ادعا کرد قوط به سمت نیروها سنگ پرتاب کرده بود، هرچند این رسانه درباره اینکه آیا یا کجا ممکن بود چنین اتفاقی رخ داده باشد، ابراز تردید کرد.",
+          "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Haaretz berichtete, dass die israelische Armee behauptete, Qot habe Steine auf Einsatzkräfte geworfen, obwohl das Medium hinterfragte, ob oder wo dies hätte geschehen können.",
+          "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Haaretz a rapporté que l'armée israélienne a affirmé que Qot avait jeté des pierres sur les forces, bien que le média se soit demandé si ou où cela avait pu se produire.",
+          "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "Haaretz 报道称，以色列军队声称 Qot 向部队投掷了石块，尽管该媒体对这种情况是否发生过或可能发生在哪里提出了质疑。",
+          "sourceHash": "c936507d07bc48bda42f2a14f6f0763c557935c7c595ce6acc7ca2a781b8d712",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "Haaretz",
+          "title": "His family says it witnessed his execution. The IDF called it 'neutralizing a terrorist'",
+          "url": "https://www.haaretz.com/israel-news/twilight-zone/2026-12-12/ty-article-magazine/.highlight/his-family-witnessed-his-execution-the-idf-called-it-neutralizing-a-terrorist/000001a2-6aca-d54c-aff7-efdae15b0000",
+          "published": "2026-12-12T18:03:00+0200"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.haaretz.com/israel-news/twilight-zone/2026-12-12/ty-article-magazine/.highlight/his-family-witnessed-his-execution-the-idf-called-it-neutralizing-a-terrorist/000001a2-6aca-d54c-aff7-efdae15b0000",
+          "bodyHash": "10e3d1f84be6f79fa00cc5e1d44f38478d7d50b256c98dc710d6bb7943e53f9c",
+          "capturedAt": "2026-12-12T21:40:49.453Z",
+          "quoteHash": "89ad42daca5731b11585e8ed8928efc0ebee404dd67b303b4ac1f5bb9ef91210",
+          "origin": {
+            "id": "newsroom:haaretz.com",
+            "kind": "newsroom",
+            "byline": "Gideon Levy, Alex Levac"
+          }
+        }
+      ],
+      "textHe": "הארץ דיווח כי צבא ישראל טען שקוט יידה אבנים לעבר כוחות, אם כי כלי התקשורת הטיל ספק האם או היכן הדבר יכול היה להתרחש."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "e1c33b5b2b3175c33e17e8a869786f087de0dfec3552e8538615a6e4247188c6",
+    "privateStored": true
+  }
+}
