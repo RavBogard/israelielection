@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T20:59:12.534Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 2,
+    "discardedClaims": 1,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-13T20:59:12.534Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "749ebe2aad5fa029b8131b78e79afdbd0a1454a80c1b14ad6ac2929cd3e48b14",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "bccb1a3d68f171fa52090f99bdb36c0384817054fc96d49e1a3c6a4729aa03f0",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to a source familiar with the situation reported by the Jewish Telegraphic Agency, Israeli Prime Minister Gadi Eisenkot could visit U.S. President Donald Trump in Florida as early as next week.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+      "translations": {
+        "he": {
+          "text": "על פי מקור המעורה בפרטים כפי שדווח על ידי Jewish Telegraphic Agency, ראש ממשלת ישראל גדי איזנקוט עשוי לבקר את נשיא ארצות הברית דונלד טראמפ בפלורידה כבר בשבוע הבא.",
+          "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لمصدر مطلع على الوضع أوردته وكالة Jewish Telegraphic Agency، يمكن لرئيس الوزراء الإسرائيلي Gadi Eisenkot أن يزور الرئيس الأمريكي Donald Trump في فلوريدا في وقت مبكر قد يكون الأسبوع المقبل.",
+          "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گفته یک منبع مطلع از وضعیت که توسط Jewish Telegraphic Agency گزارش شده است، گادی آیزنکوت، نخست‌وزیر اسرائیل، می‌تواند حتی هفته آینده در فلوریدا با دونالد ترامپ، رئیس‌جمهور ایالات متحده، دیدار کند.",
+          "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut einer mit der Situation vertrauten Quelle, über die die Jewish Telegraphic Agency berichtete, könnte der israelische Premierminister Gadi Eisenkot US-Präsident Donald Trump bereits nächste Woche in Florida besuchen.",
+          "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon une source proche de la situation rapportée par la Jewish Telegraphic Agency, le Premier ministre israélien Gadi Eisenkot pourrait rendre visite au président américain Donald Trump en Floride dès la semaine prochaine.",
+          "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 Jewish Telegraphic Agency 报道的一位知情人士透露，以色列总理 Gadi Eisenkot 最早可能于下周在佛罗里达州访问美国总统 Donald Trump。",
+          "sourceHash": "f9c7b9e7611169c8e777988c14915d6f94336abc50dad9c1a7ecbb330b5ed682",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot could meet Trump in Florida next week",
+          "url": "https://www.jta.org/2026/12/13/israel/eisenkot-could-meet-trump-in-florida-next-week",
+          "published": "2026-12-13T19:11:20Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/13/israel/eisenkot-could-meet-trump-in-florida-next-week",
+          "bodyHash": "a22720abe6af802aafeb8f9a751f3ad354e7341abc80e89ba18e81c6ff26092a",
+          "capturedAt": "2026-12-13T20:58:42.566Z",
+          "quoteHash": "3cd99e4ca3fa1272b740843d735c8c5b437910138ba0bb43aec5dd21f2cb4059",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "על פי מקור המעורה בפרטים כפי שדווח על ידי Jewish Telegraphic Agency, ראש ממשלת ישראל גדי איזנקוט עשוי לבקר את נשיא ארצות הברית דונלד טראמפ בפלורידה כבר בשבוע הבא."
+    },
+    {
+      "text": "According to the Jewish Telegraphic Agency, Donald Trump and Gadi Eisenkot discussed the strategic alliance between the two countries and its role in pursuing shared interests.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+      "translations": {
+        "he": {
+          "text": "לפי Jewish Telegraphic Agency, דונלד טראמפ וגדי איזנקוט שוחחו על הברית האסטרטגית בין שתי המדינות ועל תפקידה בקידום אינטרסים משותפים.",
+          "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لوكالة Jewish Telegraphic Agency، ناقش Donald Trump وGadi Eisenkot التحالف الاستراتيجي بين البلدين ودوره في السعي لتحقيق المصالح المشتركة.",
+          "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش Jewish Telegraphic Agency، دونالد ترامپ و گادی آیزنکوت در مورد اتحاد استراتژیک میان دو کشور و نقش آن در پیگیری منافع مشترک گفتگو کردند.",
+          "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut der Jewish Telegraphic Agency erörterten Donald Trump und Gadi Eisenkot das strategische Bündnis zwischen den beiden Ländern und dessen Rolle bei der Verfolgung gemeinsamer Interessen.",
+          "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon la Jewish Telegraphic Agency, Donald Trump et Gadi Eisenkot ont discuté de l'alliance stratégique entre les deux pays et de son rôle dans la poursuite d'intérêts communs.",
+          "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 Jewish Telegraphic Agency 报道，Donald Trump 与 Gadi Eisenkot 讨论了两国之间的战略同盟及其在追求共同利益方面的作用。",
+          "sourceHash": "380aa5264fb06c25689081b70d0e5897336c382b536a825f1b1189eca4619944",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot could meet Trump in Florida next week",
+          "url": "https://www.jta.org/2026/12/13/israel/eisenkot-could-meet-trump-in-florida-next-week",
+          "published": "2026-12-13T19:11:20Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/13/israel/eisenkot-could-meet-trump-in-florida-next-week",
+          "bodyHash": "a22720abe6af802aafeb8f9a751f3ad354e7341abc80e89ba18e81c6ff26092a",
+          "capturedAt": "2026-12-13T20:58:42.566Z",
+          "quoteHash": "adb0c98f6a5aa408a2fff6b56c9d7a10e63eceabcf6bccd0a4946c8f12820c77",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "לפי Jewish Telegraphic Agency, דונלד טראמפ וגדי איזנקוט שוחחו על הברית האסטרטגית בין שתי המדינות ועל תפקידה בקידום אינטרסים משותפים."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "c013ebe583229e8f20092990992b55b45a9a7ab07e4c30eb03a3a0ba7bd26dff",
+    "privateStored": true
+  }
+}
