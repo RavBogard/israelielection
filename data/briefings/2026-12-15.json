@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T00:46:04.231Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 5,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 2
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-15T00:46:04.231Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "7b56337a68edf6bdae2c23839a8440b22e656f345011ebf1a521437ba3da89de",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "be238336012fa4a1e59ae708796bd1d8de414fac83942c2ff7f8a24c071be862",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "b346e7a65069e7d9562838db413219ad2f8cf61fb7a9439cff8d29f4ea5948f7",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "c91b3b7218c1b80a1b7c5abd9bd99620a1fe7847d0f924cd371551a812a4a325",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-5",
+        "contentHash": "c4954d0b8866611c9825a0db24884d0c1d6b2fbbcfcfd135854f5584cd4ead9b",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA reporting, Morocco appointed Zineb Bentahila as its first ever ambassador to Israel shortly after Gadi Eisenkot became prime minister.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+      "translations": {
+        "he": {
+          "text": "על פי דיווח של JTA, מרוקו מינתה את Zineb Bentahila לשגרירה הראשונה אי פעם שלה בישראל זמן קצר לאחר שגדי איזנקוט הפך לראש הממשלה.",
+          "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لتقارير JTA، عيّن المغرب Zineb Bentahila كأول سفيرة له على الإطلاق لدى إسرائيل بعد وقت قصير من تولي Gadi Eisenkot منصب رئيس الوزراء.",
+          "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس گزارش JTA، مراکش اندکی پس از نخست‌وزیر شدن Gadi Eisenkot، Zineb Bentahila را به عنوان نخستین سفیر خود در اسرائیل منصوب کرد.",
+          "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut einem Bericht von JTA ernannte Marokko Zineb Bentahila kurz nachdem Gadi Eisenkot Premierminister wurde zu seiner allerersten Botschafterin in Israel.",
+          "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon les informations de JTA, le Maroc a nommé Zineb Bentahila en tant que sa toute première ambassadrice en Israël peu après que Gadi Eisenkot soit devenu Premier ministre.",
+          "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，在 Gadi Eisenkot 就任总理后不久，摩洛哥任命 Zineb Bentahila 为其有史以来首位驻以色列大使。",
+          "sourceHash": "eb6e1919f75d026ec9e6e8ce02ec5e522a9eb536d612514a512f9e018cac0d14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Morocco appoints first ambassador to Israel days after Eisenkot becomes prime minister",
+          "url": "https://www.jta.org/2026/12/14/israel/morocco-appoints-first-ambassador-to-israel-days-after-eisenkot-becomes-prime-minister",
+          "published": "2026-12-14T22:56:01Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/14/israel/morocco-appoints-first-ambassador-to-israel-days-after-eisenkot-becomes-prime-minister",
+          "bodyHash": "0a403200dc38df27706a0cff6eee3230b1cd495360ad7a3b0cc550fcea1729fd",
+          "capturedAt": "2026-12-15T00:44:55.009Z",
+          "quoteHash": "5c33754b8a13d4e48dd9c9da42efdbb71d30eb77359806d540c083b333506c7c",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "על פי דיווח של JTA, מרוקו מינתה את Zineb Bentahila לשגרירה הראשונה אי פעם שלה בישראל זמן קצר לאחר שגדי איזנקוט הפך לראש הממשלה."
+    },
+    {
+      "text": "Israeli Prime Minister Gadi Eisenkot stated on X that the appointment of Morocco's ambassador provides an opportunity to write a new chapter in bilateral relations, according to JTA.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+      "translations": {
+        "he": {
+          "text": "ראש ממשלת ישראל גדי איזנקוט הצהיר ב-X כי מינויו של שגריר מרוקו מספק הזדמנות לכתוב פרק חדש ביחסים הבילטרליים, על פי JTA.",
+          "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "صرح رئيس الوزراء الإسرائيلي Gadi Eisenkot على منصة X بأن تعيين سفير المغرب يتيح فرصة لكتابة فصل جديد في العلاقات الثنائية، وفقاً لـ JTA.",
+          "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، نخست‌وزیر اسرائیل Gadi Eisenkot در X اظهار داشت که انتصاب سفیر مراکش فرصتی را برای نوشتن فصلی جدید در روابط دوجانبه فراهم می‌کند.",
+          "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA erklärte der israelische Premierminister Gadi Eisenkot auf X, dass die Ernennung des marokkanischen Botschafters eine Gelegenheit biete, ein neues Kapitel in den bilateralen Beziehungen zu schreiben.",
+          "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le Premier ministre israélien Gadi Eisenkot a déclaré sur X que la nomination de l'ambassadrice du Maroc offre l'opportunité d'écrire un nouveau chapitre dans les relations bilatérales, selon JTA.",
+          "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，以色列总理 Gadi Eisenkot 在 X 上表示，摩洛哥大使的任命为书写双边关系新篇章提供了机会。",
+          "sourceHash": "bdc27c41533600742b17a0ae64391f9706a20853f931e3e8b8b98c0caa56eb03",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Morocco appoints first ambassador to Israel days after Eisenkot becomes prime minister",
+          "url": "https://www.jta.org/2026/12/14/israel/morocco-appoints-first-ambassador-to-israel-days-after-eisenkot-becomes-prime-minister",
+          "published": "2026-12-14T22:56:01Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/14/israel/morocco-appoints-first-ambassador-to-israel-days-after-eisenkot-becomes-prime-minister",
+          "bodyHash": "0a403200dc38df27706a0cff6eee3230b1cd495360ad7a3b0cc550fcea1729fd",
+          "capturedAt": "2026-12-15T00:44:55.009Z",
+          "quoteHash": "5a94c8a58aa9a6a755902d51095a2be6d73434dda14879f995c4893d73d3cea8",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "ראש ממשלת ישראל גדי איזנקוט הצהיר ב-X כי מינויו של שגריר מרוקו מספק הזדמנות לכתוב פרק חדש ביחסים הבילטרליים, על פי JTA."
+    },
+    {
+      "text": "According to JTA, Gadi Eisenkot was sworn in with a minority government and pledged to improve Israel's domestic affairs and international relationships.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+      "translations": {
+        "he": {
+          "text": "על פי JTA, גדי איזנקוט הושבע עם ממשלת מיעוט והתחייב לשפר את ענייני הפנים של ישראל ואת יחסיה הבינלאומיים.",
+          "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، أدى Gadi Eisenkot اليمين الدستورية مع حكومة أقلية وتعهد بتحسين الشؤون الداخلية لإسرائيل وعلاقاتها الدولية.",
+          "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "طبق گزارش JTA، Gadi Eisenkot با یک دولت اقلیت سوگند یاد کرد و متعهد شد امور داخلی و روابط بین‌المللی اسرائیل را بهبود بخشد.",
+          "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA wurde Gadi Eisenkot mit einer Minderheitsregierung vereidigt und gelobte, Israels innere Angelegenheiten und internationale Beziehungen zu verbessern.",
+          "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, Gadi Eisenkot a prêté serment avec un gouvernement minoritaire et s'est engagé à améliorer les affaires intérieures et les relations internationales d'Israël.",
+          "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，Gadi Eisenkot 领导少数派政府宣誓就职，并承诺改善以色列的内部事务和国际关系。",
+          "sourceHash": "9a1c8631762e65bb5bdeb0d3314ff5a6d436c337e572625d60352f942831d71f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot wants to improve Israel’s standing with the US. It will be a challenge.",
+          "url": "https://www.jta.org/2026/12/14/united-states/eisenkot-wants-to-improve-israels-standing-with-the-us-it-will-be-a-challenge",
+          "published": "2026-12-14T21:14:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/14/united-states/eisenkot-wants-to-improve-israels-standing-with-the-us-it-will-be-a-challenge",
+          "bodyHash": "856daf7273b3af53e375f52e2031a5eb7476ba00246efad20afceca5c5bfd49c",
+          "capturedAt": "2026-12-15T00:44:55.228Z",
+          "quoteHash": "b88ab35af9357f414ef70d7fa21d829db0eba152b6c25852bda4bfa744bce79e",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sharon Udasin"
+          }
+        }
+      ],
+      "textHe": "על פי JTA, גדי איזנקוט הושבע עם ממשלת מיעוט והתחייב לשפר את ענייני הפנים של ישראל ואת יחסיה הבינלאומיים."
+    },
+    {
+      "text": "U.S. President Donald Trump told Axios that it was time for Benjamin Netanyahu's exit and remarked that Eisenkot will be much better with the outside world, JTA reported.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+      "translations": {
+        "he": {
+          "text": "נשיא ארצות הברית דונלד טראמפ אמר ל-Axios שהגיע הזמן ליציאתו של בנימין נתניהו והעיר כי איזנקוט יהיה טוב בהרבה עם העולם החיצון, כך דיווח JTA.",
+          "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "ذكرت JTA أن الرئيس الأمريكي Donald Trump قال لموقع Axios إن الوقت قد حان لرحيل Benjamin Netanyahu، وأشار إلى أن Eisenkot سيكون أفضل بكثير مع العالم الخارجي.",
+          "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، دونالد ترامپ، رئیس‌جمهور ایالات متحده، به Axios گفت که زمان خروج بنیامین نتانیاهو فرا رسیده است و اظهار داشت که Eisenkot با جهان خارج بسیار بهتر خواهد بود.",
+          "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "US-Präsident Donald Trump sagte Axios, dass es Zeit für den Abgang von Benjamin Netanjahu sei, und bemerkte, dass Eisenkot mit der Außenwelt viel besser sein werde, berichtete JTA.",
+          "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le président américain Donald Trump a déclaré à Axios qu'il était temps pour Benjamin Netanyahu de partir et a fait remarquer qu'Eisenkot sera bien meilleur avec le monde extérieur, a rapporté JTA.",
+          "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，美国总统 Donald Trump 告诉 Axios，到了 Benjamin Netanyahu 下台的时候了，并评论说 Eisenkot 在处理与外界关系方面会好得多。",
+          "sourceHash": "221fa77da4aac769d4b75ba147c1f7f2b88b2753da6ff4411712c901ad923a83",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot wants to improve Israel’s standing with the US. It will be a challenge.",
+          "url": "https://www.jta.org/2026/12/14/united-states/eisenkot-wants-to-improve-israels-standing-with-the-us-it-will-be-a-challenge",
+          "published": "2026-12-14T21:14:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/14/united-states/eisenkot-wants-to-improve-israels-standing-with-the-us-it-will-be-a-challenge",
+          "bodyHash": "856daf7273b3af53e375f52e2031a5eb7476ba00246efad20afceca5c5bfd49c",
+          "capturedAt": "2026-12-15T00:44:55.228Z",
+          "quoteHash": "92dd7527f81324917e22422b6d24b55c70f2537b7adc4066f5883b3d7e1de332",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sharon Udasin"
+          }
+        }
+      ],
+      "textHe": "נשיא ארצות הברית דונלד טראמפ אמר ל-Axios שהגיע הזמן ליציאתו של בנימין נתניהו והעיר כי איזנקוט יהיה טוב בהרבה עם העולם החיצון, כך דיווח JTA."
+    },
+    {
+      "text": "Former U.S. Ambassador Dan Shapiro told JTA that there are real possibilities for an improved set of circumstances on the ground under the new Israeli government.",
+      "claimId": "claim-5",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+      "translations": {
+        "he": {
+          "text": "שגריר ארצות הברית לשעבר דן שפירו אמר ל-JTA כי ישנן אפשרויות אמיתיות למערכת נסיבות משופרת בשטח תחת ממשלת ישראל החדשה.",
+          "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "قال السفير الأمريكي السابق Dan Shapiro لـ JTA إن هناك إمكانيات حقيقية لتحسن مجموعة الظروف على أرض الواقع في ظل الحكومة الإسرائيلية الجديدة.",
+          "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "Dan Shapiro، سفیر پیشین ایالات متحده، به JTA گفت که تحت دولت جدید اسرائیل، احتمالات واقعی برای ایجاد مجموعه‌ای بهبودیافته از شرایط در عمل وجود دارد.",
+          "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Der ehemalige US-Botschafter Dan Shapiro sagte gegenüber JTA, dass es unter der neuen israelischen Regierung echte Möglichkeiten für eine verbesserte Lage vor Ort gebe.",
+          "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "L'ancien ambassadeur américain Dan Shapiro a déclaré à JTA qu'il existe de réelles possibilités d'amélioration des circonstances sur le terrain sous le nouveau gouvernement israélien.",
+          "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "前美国大使 Dan Shapiro 告诉 JTA，在新的以色列政府执政下，当地情况存在切实得到改善的可能性。",
+          "sourceHash": "577b7ec281c95e4cf07db3e5ecfc694d6e436d96019538ceca96537b36fb682a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot wants to improve Israel’s standing with the US. It will be a challenge.",
+          "url": "https://www.jta.org/2026/12/14/united-states/eisenkot-wants-to-improve-israels-standing-with-the-us-it-will-be-a-challenge",
+          "published": "2026-12-14T21:14:48Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/14/united-states/eisenkot-wants-to-improve-israels-standing-with-the-us-it-will-be-a-challenge",
+          "bodyHash": "856daf7273b3af53e375f52e2031a5eb7476ba00246efad20afceca5c5bfd49c",
+          "capturedAt": "2026-12-15T00:44:55.228Z",
+          "quoteHash": "8ead3e26f3e1dfbc74d0cf87b1e4553b277ac7dd9febfbdd5785c40315ac93ea",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sharon Udasin"
+          }
+        }
+      ],
+      "textHe": "שגריר ארצות הברית לשעבר דן שפירו אמר ל-JTA כי ישנן אפשרויות אמיתיות למערכת נסיבות משופרת בשטח תחת ממשלת ישראל החדשה."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "efb946330aa9365463901bd6cfe83d769baf58041d61f505c2633be7270671b7",
+    "privateStored": true
+  }
+}
