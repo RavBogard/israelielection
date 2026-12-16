@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-07",
+  "updated": "2026-12-16",
   "provenance": "CRC party registers 11a–11d (docs/class-11*.md), compiled Oct 4, 2026; ported from Coalition Builder v2 / Party Map v2.",
   "bioSource": "Each bio names its sources in parentheses.",
   "blocs": [
@@ -362,6 +362,10 @@
         {
           "text": "Ruled out joining an opposition bloc government without Likud.",
           "source": "Jerusalem Post, Oct 30, 2026"
+        },
+        {
+          "text": "Spiritual leader Rabbi Yitzhak Yosef insisted Shas must not join the Eisenkot government, calling it “reliant on Reform people and terror supporters, haters of Israel.”",
+          "source": "Haaretz, Dec 15, 2026; Times of Israel, Dec 15, 2026"
         }
       ],
       "surplusPartner": {
