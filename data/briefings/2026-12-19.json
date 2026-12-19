@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T11:35:33.783Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 3,
+    "discardedClaims": 1,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-19T11:35:33.783Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "678eb2f6d5644d3ab277c7608eda4d19e99d09d3d9e0a30fad40810e7d42d13a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "9e6acd424dc09ef760042a99b74e2bcfb37490de51f5ef61699bf50166f024a9",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "5490efc3bbe0b172d786790512400031a392c7354a8f53c38e441386ff7abef1",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "Union for Reform Judaism president Rabbi Rick Jacobs stated that the URJ Biennial widened the spectrum of discourse more than any other major American Jewish organization.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+      "translations": {
+        "he": {
+          "text": "נשיא Union for Reform Judaism, הרב ריק ג'ייקובס, הצהיר כי ה-URJ Biennial הרחיב את קשת השיח יותר מכל ארגון יהודי אמריקאי מרכזי אחר.",
+          "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "صرح رئيس الاتحاد من أجل اليهودية الإصلاحية الحاخام ريك جاكوبس بأن مؤتمر URJ الذي يُعقد كل سنتين قد وسّع نطاق الخطاب أكثر من أي منظمة يهودية أمريكية كبرى أخرى.",
+          "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "رئیس Union for Reform Judaism، خاخام Rick Jacobs، اظهار داشت که URJ Biennial طیف گفتمان را بیش از هر سازمان یهودی بزرگ آمریکایی دیگری گسترش داده است.",
+          "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Der Präsident der Union for Reform Judaism, Rabbi Rick Jacobs, erklärte, dass die URJ Biennial das Spektrum des Diskurses weiter gefasst habe als jede andere große amerikanisch-jüdische Organisation.",
+          "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le président de l'Union for Reform Judaism, le rabbin Rick Jacobs, a déclaré que la Biennial de l'URJ avait élargi le spectre du discours plus que toute autre grande organisation juive américaine.",
+          "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "Union for Reform Judaism 主席拉比 Rick Jacobs 表示，URJ Biennial 比任何其他主要的美国犹太组织都更拓宽了讨论光谱。",
+          "sourceHash": "e3ec531ae275c8cd5c90b97e5376624a84ebdb4177f7033815f17c58412dfd93",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Reform Judaism is grappling with wider viewpoints on Israel. Some members say it’s not enough.",
+          "url": "https://www.jta.org/2026/12/18/united-states/reform-judaism-is-grappling-with-wider-viewpoints-on-israel-some-members-say-its-not-enough",
+          "published": "2026-12-18T20:35:09Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/18/united-states/reform-judaism-is-grappling-with-wider-viewpoints-on-israel-some-members-say-its-not-enough",
+          "bodyHash": "8a79bc5ba7db2b0469e420c9b83996db704dbb732aaf17d07b3006ee75b9a788",
+          "capturedAt": "2026-12-19T11:34:54.830Z",
+          "quoteHash": "f2020bfa61297211ace811411b486c7a6c41f020fc2c1f3e014a5af59b18c892",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Micah Arenstein"
+          }
+        }
+      ],
+      "textHe": "נשיא Union for Reform Judaism, הרב ריק ג'ייקובס, הצהיר כי ה-URJ Biennial הרחיב את קשת השיח יותר מכל ארגון יהודי אמריקאי מרכזי אחר."
+    },
+    {
+      "text": "J Street president Jeremy Ben-Ami questioned during a panel why an anti-Zionist or non-Zionist Reform Jew was not included on the stage.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+      "translations": {
+        "he": {
+          "text": "נשיא J Street, ג'רמי בן-עמי, שאל במהלך פאנל מדוע יהודי רפורמי אנטי-ציוני או לא-ציוני לא נכלל על הבמה.",
+          "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "تساءل رئيس منظمة J Street جيريمي بن عامي خلال جلسة نقاشية عن سبب عدم إشراك يهودي إصلاحي مناهض للصهيونية أو غير صهيوني على المنصة.",
+          "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "رئیس J Street، Jeremy Ben-Ami، در طول یک پنل این پرسش را مطرح کرد که چرا یک یهودی اصلاح‌گرای ضدصهیونیست یا غیرصهیونیست روی صحنه حضور نداشت.",
+          "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Jeremy Ben-Ami, Präsident von J Street, hinterfragte während einer Podiumsdiskussion, warum kein antizionistischer oder nichtzionistischer Reformjude auf der Bühne vertreten war.",
+          "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le président de J Street, Jeremy Ben-Ami, a demandé lors d'un panel pourquoi un juif réformé antisioniste ou non-sioniste n'avait pas été inclus sur scène.",
+          "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "J Street 主席 Jeremy Ben-Ami 在一次小组讨论中质问，为什么舞台上没有包括反犹太复国主义或非犹太复国主义的改革派犹太人。",
+          "sourceHash": "c898538be6bb8e2a56092cc49a79f92b2126229b2e4212ffc01b288997f4117f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Reform Judaism is grappling with wider viewpoints on Israel. Some members say it’s not enough.",
+          "url": "https://www.jta.org/2026/12/18/united-states/reform-judaism-is-grappling-with-wider-viewpoints-on-israel-some-members-say-its-not-enough",
+          "published": "2026-12-18T20:35:09Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/18/united-states/reform-judaism-is-grappling-with-wider-viewpoints-on-israel-some-members-say-its-not-enough",
+          "bodyHash": "8a79bc5ba7db2b0469e420c9b83996db704dbb732aaf17d07b3006ee75b9a788",
+          "capturedAt": "2026-12-19T11:34:54.830Z",
+          "quoteHash": "339ed6800c2fcff661be4b3b340464bca1dc64b5eb0939fa8f1a17c964d8a45d",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Micah Arenstein"
+          }
+        }
+      ],
+      "textHe": "נשיא J Street, ג'רמי בן-עמי, שאל במהלך פאנל מדוע יהודי רפורמי אנטי-ציוני או לא-ציוני לא נכלל על הבמה."
+    },
+    {
+      "text": "Biennial co-chair Jay Gellman stated that the conference was fair in reflecting diverse views and discussions regarding Zionism.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+      "translations": {
+        "he": {
+          "text": "יושב ראש משותף של ה-Biennial, ג'יי גלמן, הצהיר כי הוועידה הייתה הוגנת בשיקוף דעות ודיונים מגוונים בנוגע לציונות.",
+          "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "صرح الرئيس المشارك للمؤتمر الذي يُعقد كل سنتين جاي جيلمان بأن المؤتمر كان عادلاً في عكس وجهات النظر والمناقشات المتنوعة فيما يتعلق بالصهيونية.",
+          "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "هم‌رئیس Biennial، Jay Gellman، اظهار داشت که این کنفرانس در بازتاب دیدگاه‌ها و بحث‌های متنوع پیرامون صهیونیسم منصفانه عمل کرده است.",
+          "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Der Co-Vorsitzende der Biennial, Jay Gellman, erklärte, dass die Konferenz fair darin gewesen sei, unterschiedliche Ansichten und Diskussionen in Bezug auf den Zionismus widerzuspiegeln.",
+          "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Le coprésident de la Biennial, Jay Gellman, a déclaré que la conférence avait été équitable en reflétant des points de vue et des discussions variés concernant le sionisme.",
+          "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "Biennial 联合主席 Jay Gellman 表示，该会议在反映有关犹太复国主义的多元观点和讨论方面是公平的。",
+          "sourceHash": "6039b67913f3e9ccb87a7cda03b3009bc5cabf9717f5cbdcd1c736de8d5b1197",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Reform Judaism is grappling with wider viewpoints on Israel. Some members say it’s not enough.",
+          "url": "https://www.jta.org/2026/12/18/united-states/reform-judaism-is-grappling-with-wider-viewpoints-on-israel-some-members-say-its-not-enough",
+          "published": "2026-12-18T20:35:09Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/18/united-states/reform-judaism-is-grappling-with-wider-viewpoints-on-israel-some-members-say-its-not-enough",
+          "bodyHash": "8a79bc5ba7db2b0469e420c9b83996db704dbb732aaf17d07b3006ee75b9a788",
+          "capturedAt": "2026-12-19T11:34:54.830Z",
+          "quoteHash": "71323341d8775796f432404c8c025847b1cd56563fb560278d5c5b06306020bb",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Micah Arenstein"
+          }
+        }
+      ],
+      "textHe": "יושב ראש משותף של ה-Biennial, ג'יי גלמן, הצהיר כי הוועידה הייתה הוגנת בשיקוף דעות ודיונים מגוונים בנוגע לציונות."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "6112766cf5639b803b51a91d98158399dc268c8a0046a2178712bf6671ff8efc",
+    "privateStored": true
+  }
+}
