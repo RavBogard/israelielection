@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T13:36:11.823Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 5,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-22T13:36:11.823Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "3413691c8b347c39034608cf9badef5d60c33fa983996cac55719fff7b0b980a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "3e1f6c465805b209195093cab5d5b36d27c3092fbb1be4eb81124a205d5aeacc",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "e801ef9703318bf31e7c5beaedd299451dcca61eef9ee55c391039a4f27420eb",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "b13ad4d192febbd7ff62c0e726984a58ef46031983197e30f1240866ab245d8a",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-5",
+        "contentHash": "216d41f01b3c9c6705a49e9b5e56afa42d81025ca59faaa81c65fcd0cfcbee37",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA reporting, Israeli Prime Minister Gadi Eisenkot stated that preventing Iran from acquiring nuclear or other unconventional arms was the primary objective of his agenda for his meeting with U.S. President Donald Trump.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+      "translations": {
+        "he": {
+          "text": "על פי דיווח של JTA, ראש ממשלת ישראל גדי איזנקוט הצהיר כי מניעת איראן מהשגת נשק גרעיני או נשק בלתי קונבנציונלי אחר הייתה המטרה העיקרית בסדר היום שלו לפגישתו עם נשיא ארה\"ב דונלד טראמפ.",
+          "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لتقرير JTA، صرح رئيس الوزراء الإسرائيلي غادي آيزنكوت بأن منع إيران من الحصول على أسلحة نووية أو أسلحة غير تقليدية أخرى كان الهدف الأساسي لجدول أعمال اجتماعه مع الرئيس الأمريكي دونالد ترامب.",
+          "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس گزارش JTA، گادی آیزنکوت، نخست‌وزیر اسرائیل، اظهار داشت که جلوگیری از دستیابی ایران به سلاح‌های هسته‌ای یا سایر تسلیحات غیرمتعارف، هدف اصلی دستور کار او برای دیدارش با دونالد ترامپ، رئیس‌جمهور ایالات متحده، بوده است.",
+          "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Einem Bericht der JTA zufolge erklärte der israelische Premierminister Gadi Eisenkot, dass die Verhinderung des Erwerbs von nuklearen oder anderen unkonventionellen Waffen durch den Iran das Hauptziel seiner Agenda für sein Treffen mit US-Präsident Donald Trump war.",
+          "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon les informations de JTA, le Premier ministre israélien Gadi Eisenkot a déclaré qu'empêcher l'Iran d'acquérir des armes nucléaires ou d'autres armes non conventionnelles était l'objectif principal de son ordre du jour pour sa rencontre avec le président américain Donald Trump.",
+          "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "根据JTA的报道，以色列总理Gadi Eisenkot表示，阻止伊朗获得核武器或其他非常规武器是他与美国总统Donald Trump会晤议程的首要目标。",
+          "sourceHash": "c7f30b109a4c9df13099c3a6cba59079d05166e93f5cedb8384811bf8ae5cc96",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot lauds Trump ahead of Mar-a-Lago visit",
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "published": "2026-12-22T12:51:04Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "bodyHash": "61a86cf4c0aee2bffd5f9b3f67a7da06453461318c64beeda04e91edca00b26c",
+          "capturedAt": "2026-12-22T13:35:40.269Z",
+          "quoteHash": "82f593cf8854d8c6442398429fee6f3c1c71467db3e6b4d99af55ebb5ed4542b",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "על פי דיווח של JTA, ראש ממשלת ישראל גדי איזנקוט הצהיר כי מניעת איראן מהשגת נשק גרעיני או נשק בלתי קונבנציונלי אחר הייתה המטרה העיקרית בסדר היום שלו לפגישתו עם נשיא ארה\"ב דונלד טראמפ."
+    },
+    {
+      "text": "According to a statement from the Prime Minister's Office cited by JTA, Defense Minister Avigdor Liberman was designated as acting prime minister while Gadi Eisenkot traveled abroad.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+      "translations": {
+        "he": {
+          "text": "על פי הודעה מלשכת ראש הממשלה שצוטטה על ידי JTA, שר הביטחון אביגדור ליברמן מונה לממלא מקום ראש הממשלה בזמן שגדי איזנקוט נסע לחו\"ל.",
+          "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لبيان صادر عن مكتب رئيس الوزراء نقلته JTA، تم تعيين وزير الدفاع أفيغدور ليبرمان قائماً بأعمال رئيس الوزراء أثناء سفر غادي آيزنكوت إلى الخارج.",
+          "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس بیانیه‌ای از دفتر نخست‌وزیری که توسط JTA نقل شده است، آویگدور لیبرمن، وزیر دفاع، به عنوان سرپرست نخست‌وزیری در زمان سفر خارجی گادی آیزنکوت تعیین شد.",
+          "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut einer von der JTA zitierten Erklärung des Büros des Premierministers wurde Verteidigungsminister Avigdor Liberman zum amtierenden Premierminister bestimmt, während Gadi Eisenkot ins Ausland reiste.",
+          "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon une déclaration du bureau du Premier ministre citée par JTA, le ministre de la Défense Avigdor Liberman a été désigné Premier ministre par intérim pendant que Gadi Eisenkot voyageait à l'étranger.",
+          "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "根据JTA引用的总理办公室声明，在Gadi Eisenkot出访国外期间，国防部长Avigdor Liberman被指定为代理总理。",
+          "sourceHash": "9fe6c4fb6307bc10498ad6804c1b6f91a85bac4c50f9b5f21c58e115597f31b5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot lauds Trump ahead of Mar-a-Lago visit",
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "published": "2026-12-22T12:51:04Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "bodyHash": "61a86cf4c0aee2bffd5f9b3f67a7da06453461318c64beeda04e91edca00b26c",
+          "capturedAt": "2026-12-22T13:35:40.269Z",
+          "quoteHash": "4bd88c28551c0b92b59cef92bbb02bc2454277d3f2b531328c03fcf41277432e",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "על פי הודעה מלשכת ראש הממשלה שצוטטה על ידי JTA, שר הביטחון אביגדור ליברמן מונה לממלא מקום ראש הממשלה בזמן שגדי איזנקוט נסע לחו\"ל."
+    },
+    {
+      "text": "According to JTA, former Prime Minister Benjamin Netanyahu claimed that on the day before he left office, he ordered the military to prepare for a major strike on Iran, accusing Gadi Eisenkot and Avigdor Liberman of stopping those preparations.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+      "translations": {
+        "he": {
+          "text": "על פי JTA, ראש הממשלה לשעבר בנימין נתניהו טען כי יום לפני שעזב את תפקידו, הוא הורה לצבא להיערך לתקיפה גדולה באיראן, והאשים את גדי איזנקוט ואביגדור ליברמן בעצירת ההכנות הללו.",
+          "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، زعم رئيس الوزراء السابق بنيامين نتنياهو أنه في اليوم الذي سبق مغادرته لمنصبه، أمر الجيش بالاستعداد لشن ضربة كبرى على إيران، متهماً غادي آيزنكوت وأفيغدور ليبرمان بوقف تلك الاستعدادات.",
+          "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس گزارش JTA، بنیامین نتانیاهو، نخست‌وزیر سابق، ادعا کرد که یک روز پیش از ترک منصب خود، به ارتش دستور داده بود تا برای یک حمله بزرگ به ایران آماده شود، و گادی آیزنکوت و آویگدور لیبرمن را متهم کرد که آن آماده‌سازی‌ها را متوقف کرده‌اند.",
+          "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA behauptete der ehemalige Premierminister Benjamin Netanjahu, er habe das Militär am Tag vor seinem Ausscheiden aus dem Amt angewiesen, sich auf einen größeren Schlag gegen den Iran vorzubereiten, und beschuldigte Gadi Eisenkot und Avigdor Liberman, diese Vorbereitungen gestoppt zu haben.",
+          "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, l'ancien Premier ministre Benjamin Netanyahu a affirmé que la veille de son départ de ses fonctions, il avait ordonné à l'armée de se préparer à une frappe majeure contre l'Iran, accusant Gadi Eisenkot et Avigdor Liberman d'avoir interrompu ces préparatifs.",
+          "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，前总理Benjamin Netanyahu声称，在他离任的前一天，他命令军方准备对伊朗发动重大打击，并指责Gadi Eisenkot和Avigdor Liberman阻止了这些准备工作。",
+          "sourceHash": "bac62a95875de4e5b073942eb85f3392c83fce33b11f11eb3503d3760c25a63d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot lauds Trump ahead of Mar-a-Lago visit",
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "published": "2026-12-22T12:51:04Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "bodyHash": "61a86cf4c0aee2bffd5f9b3f67a7da06453461318c64beeda04e91edca00b26c",
+          "capturedAt": "2026-12-22T13:35:40.269Z",
+          "quoteHash": "462ddc96e2e0991159595a7d3a58525c2dfb229bb2ee2220a11e8f7fdb9f3c34",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "על פי JTA, ראש הממשלה לשעבר בנימין נתניהו טען כי יום לפני שעזב את תפקידו, הוא הורה לצבא להיערך לתקיפה גדולה באיראן, והאשים את גדי איזנקוט ואביגדור ליברמן בעצירת ההכנות הללו."
+    },
+    {
+      "text": "According to a statement from the Yashar party reported by JTA, the party rejected Benjamin Netanyahu's claims, stating defense establishment leaders would confirm that no operational strike preparations or attacks were called off by Prime Minister Gadi Eisenkot.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+      "translations": {
+        "he": {
+          "text": "על פי הודעה ממפלגת ישר שדווחה על ידי JTA, המפלגה דחתה את טענותיו של בנימין נתניהו, וציינה כי ראשי מערכת הביטחון יאשרו ששום הכנות מבצעיות לתקיפה או תקיפות לא בוטלו על ידי ראש הממשלה גדי איזנקוט.",
+          "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لبيان صادر عن حزب يشار نقلته JTA، رفض الحزب مزاعم بنيامين نتنياهو، مشيراً إلى أن قادة المؤسسة الأمنية سيؤكدون أنه لم يتم إلغاء أي استعدادات لضربات عملياتية أو هجمات من قبل رئيس الوزراء غادي آيزنكوت.",
+          "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس بیانیه‌ای از حزب Yashar که توسط JTA گزارش شده است، این حزب ادعاهای بنیامین نتانیاهو را رد کرد و اظهار داشت که رهبران نهادهای دفاعی تأیید خواهند کرد که هیچ آماده‌سازی عملیاتی برای حمله یا هیچ تهاجمی توسط نخست‌وزیر گادی آیزنکوت لغو نشده است.",
+          "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut einer von der JTA gemeldeten Erklärung der Yashar-Partei wies die Partei die Behauptungen von Benjamin Netanjahu zurück und erklärte, dass die Führung des Verteidigungsapparats bestätigen würde, dass keine operativen Angriffsvorbereitungen oder Angriffe von Premierminister Gadi Eisenkot abgesagt wurden.",
+          "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon une déclaration du parti Yashar rapportée par JTA, le parti a rejeté les affirmations de Benjamin Netanyahu, déclarant que les dirigeants de l'appareil de défense confirment qu'aucun préparatif opérationnel de frappe ni aucune attaque n'ont été annulés par le Premier ministre Gadi Eisenkot.",
+          "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "根据JTA报道的Yashar党的一份声明，该党驳斥了Benjamin Netanyahu的主张，表示国防机构领导人将证实总理Gadi Eisenkot并未取消任何作战打击准备或袭击。",
+          "sourceHash": "d6bf180770ad6f692eaaaf9c2a4339e8ed54ca6b44b1dd06bb890e6f8d5c30c5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot lauds Trump ahead of Mar-a-Lago visit",
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "published": "2026-12-22T12:51:04Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "bodyHash": "61a86cf4c0aee2bffd5f9b3f67a7da06453461318c64beeda04e91edca00b26c",
+          "capturedAt": "2026-12-22T13:35:40.269Z",
+          "quoteHash": "f0a97a8c485273aa8d1c8ae0ae2a0470209e289861335c54afaa54af9b1f2e43",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "על פי הודעה ממפלגת ישר שדווחה על ידי JTA, המפלגה דחתה את טענותיו של בנימין נתניהו, וציינה כי ראשי מערכת הביטחון יאשרו ששום הכנות מבצעיות לתקיפה או תקיפות לא בוטלו על ידי ראש הממשלה גדי איזנקוט."
+    },
+    {
+      "text": "According to JTA, Defense Minister Avigdor Liberman alleged that Benjamin Netanyahu issued an illegal strike order contrary to the IDF's position in an attempt to block the formation of a government of change.",
+      "claimId": "claim-5",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+      "translations": {
+        "he": {
+          "text": "על פי JTA, שר הביטחון אביגדור ליברמן טען כי בנימין נתניהו הוציא פקודת תקיפה בלתי חוקית בניגוד לעמדת צה\"ל בניסיון לחסום את הקמתה של ממשלת שינוי.",
+          "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، زعم وزير الدفاع أفيغدور ليبرمان أن بنيامين نتنياهو أصدر أمراً غير قانوني بشن ضربة خلافاً لموقف الجيش الإسرائيلي في محاولة لمنع تشكيل حكومة تغيير.",
+          "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "بر اساس گزارش JTA، آویگدور لیبرمن، وزیر دفاع، ادعا کرد که بنیامین نتانیاهو در تلاشی برای جلوگیری از تشکیل دولت تغییر، یک دستور حمله غیرقانونی برخلاف موضع IDF صادر کرده بود.",
+          "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA behauptete Verteidigungsminister Avigdor Liberman, Benjamin Netanjahu habe entgegen der Haltung der IDF einen illegalen Angriffsbefehl erteilt, um die Bildung einer Regierung des Wandels zu blockieren.",
+          "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, le ministre de la Défense Avigdor Liberman a prétendu que Benjamin Netanyahu avait émis un ordre de frappe illégal contraire à la position de Tsahal dans une tentative de bloquer la formation d'un gouvernement du changement.",
+          "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，国防部长Avigdor Liberman指控Benjamin Netanyahu违背IDF的立场下达了非法的打击命令，企图阻止变革政府的组建。",
+          "sourceHash": "f2a59f3daabff3c289d87357d290215549e6b600d36aa4ddeb75731496da9d20",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot lauds Trump ahead of Mar-a-Lago visit",
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "published": "2026-12-22T12:51:04Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago",
+          "bodyHash": "61a86cf4c0aee2bffd5f9b3f67a7da06453461318c64beeda04e91edca00b26c",
+          "capturedAt": "2026-12-22T13:35:40.269Z",
+          "quoteHash": "a4adce380cc7f5a3421386125612807c3c82bd56ddc82ef126c914b2c9c4f59c",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "על פי JTA, שר הביטחון אביגדור ליברמן טען כי בנימין נתניהו הוציא פקודת תקיפה בלתי חוקית בניגוד לעמדת צה\"ל בניסיון לחסום את הקמתה של ממשלת שינוי."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "b7854f9fc89752b236404088594d76a47aded3f921038e0cd3a9a90725b0f218",
+    "privateStored": true
+  }
+}
