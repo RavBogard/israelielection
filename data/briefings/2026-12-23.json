@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T13:13:19.242Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 5,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 2
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-23T13:13:19.242Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "f75cde5dbc6d87574c107154ccdc587199850b4edfd281a51ed6bff8bb7694c2",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "d9f9baeb5f6831591aa06fce48b9db7971318b374614d8b888bbf59197d75ad0",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "c8410e04969e94e6a0c49c40ae07691fad0dc5eea45f2ec988ea3543ea75a791",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "3bb3618ea4c8f53c5b99246ca993cbd5cb593c9fcb18626d403b363b3a2b6661",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-5",
+        "contentHash": "356157a1cb098bb952972dc04a291c223d017c5db49461b62811ec069ad6327b",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA commentators Itamar Yaar and Jonatan Shimshoni, Gadi Eisenkot assembled a minority coalition supported externally by Mansour Abbas' Ra'am party.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+      "translations": {
+        "he": {
+          "text": "לפי פרשני JTA איתמר יער ויונתן שמשוני, גדי איזנקוט הרכיב קואליציית מיעוט שנתמכה מבחוץ על ידי מפלגת רע\"ם של מנצור עבאס.",
+          "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لمعلّقَي JTA إيتامار ياعار ويوناتان شمشوني، جمع غادي آيزنكوت ائتلاف أقلية مدعوماً من الخارج من قبل حزب رعام بزعامة منصور عباس.",
+          "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گفته مفسران JTA، ایتامار یعار و جاناتان شیمشونی، گادی آیزنکوت یک ائتلاف اقلیت تشکیل داد که از خارج توسط حزب رعد منصور عباس حمایت می‌شد.",
+          "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut den JTA-Kommentatoren Itamar Yaar und Jonatan Shimshoni stellte Gadi Eisenkot eine Minderheitskoalition zusammen, die von außen von Mansour Abbas' Ra'am-Partei unterstützt wurde.",
+          "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon les commentateurs de la JTA Itamar Yaar et Jonatan Shimshoni, Gadi Eisenkot a constitué une coalition minoritaire soutenue de l'extérieur par le parti Ra'am de Mansour Abbas.",
+          "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 评论员 Itamar Yaar 和 Jonatan Shimshoni 称，Gadi Eisenkot 组建了一个由 Mansour Abbas 的 Ra'am 党提供外部支持的少数派联盟。",
+          "sourceHash": "684024011b921f5519c3cdcc98c4e3d86b5b6844971432f8aff31306d132c627",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Why these former IDF officers want the Arab parties in Eisenkot’s coalition",
+          "url": "https://www.jta.org/2026/12/23/ideas/why-these-former-idf-officers-want-the-arab-parties-in-eisenkots-coalition",
+          "published": "2026-12-23T12:18:21Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/23/ideas/why-these-former-idf-officers-want-the-arab-parties-in-eisenkots-coalition",
+          "bodyHash": "05d29ca9f503adb0c73e176854bf6071aac9db97760aaf45a97956c05a7b321f",
+          "capturedAt": "2026-12-23T13:12:40.120Z",
+          "quoteHash": "17cd53299ca30a89f8ad63a34c77dd477c53de7582be916c76728db33ec55d36",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Itamar Yaar, Jonatan Shimshoni"
+          }
+        }
+      ],
+      "textHe": "לפי פרשני JTA איתמר יער ויונתן שמשוני, גדי איזנקוט הרכיב קואליציית מיעוט שנתמכה מבחוץ על ידי מפלגת רע\"ם של מנצור עבאס."
+    },
+    {
+      "text": "JTA contributors Itamar Yaar and Jonatan Shimshoni reported that Mansour Abbas had reportedly threatened to pull support if Ra'am was not included in the governing coalition.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+      "translations": {
+        "he": {
+          "text": "כותבי JTA איתמר יער ויונתן שמשוני דיווחו כי מנצור עבאס איים לכאורה למשוך את התמיכה אם רע\"ם לא תיכלל בקואליציה השלטת.",
+          "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "أفاد المساهمان في JTA إيتامار ياعار ويوناتان شمشوني بأن منصور عباس هدد، بحسب ما ورد، بسحب الدعم إذا لم يتم تضمين رعام في الائتلاف الحاكم.",
+          "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "نویسندگان همکار JTA، ایتامار یعار و جاناتان شیمشونی گزارش دادند که بنا بر گزارش‌ها منصور عباس تهدید کرده بود در صورتی که رعد در ائتلاف حاکم گنجانده نشود، حمایت خود را قطع خواهد کرد.",
+          "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Die JTA-Autoren Itamar Yaar und Jonatan Shimshoni berichteten, dass Mansour Abbas Berichten zufolge gedroht hatte, die Unterstützung zu entziehen, wenn Ra'am nicht in die Regierungskoalition aufgenommen würde.",
+          "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Les contributeurs de la JTA Itamar Yaar et Jonatan Shimshoni ont rapporté que Mansour Abbas aurait menacé de retirer son soutien si Ra'am n'était pas inclus dans la coalition gouvernementale.",
+          "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA 撰稿人 Itamar Yaar 和 Jonatan Shimshoni 报道称，据报道，如果 Ra'am 未被纳入执政联盟，Mansour Abbas 曾威胁要撤回支持。",
+          "sourceHash": "9ba7168160171405d6b265142b757cbae15569d2e6863a4ea82355ecf27c2101",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Why these former IDF officers want the Arab parties in Eisenkot’s coalition",
+          "url": "https://www.jta.org/2026/12/23/ideas/why-these-former-idf-officers-want-the-arab-parties-in-eisenkots-coalition",
+          "published": "2026-12-23T12:18:21Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/23/ideas/why-these-former-idf-officers-want-the-arab-parties-in-eisenkots-coalition",
+          "bodyHash": "05d29ca9f503adb0c73e176854bf6071aac9db97760aaf45a97956c05a7b321f",
+          "capturedAt": "2026-12-23T13:12:40.120Z",
+          "quoteHash": "1da84374e950060476c5a50660c981de0b281d638d3d21ed02a9bdfb987d51b4",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Itamar Yaar, Jonatan Shimshoni"
+          }
+        }
+      ],
+      "textHe": "כותבי JTA איתמר יער ויונתן שמשוני דיווחו כי מנצור עבאס איים לכאורה למשוך את התמיכה אם רע\"ם לא תיכלל בקואליציה השלטת."
+    },
+    {
+      "text": "According to JTA, Prime Minister Gadi Eisenkot stated that he and Donald Trump agreed to establish a joint strategic forum on Iran led on the Israeli side by National Security Council head Nitzan Alon.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, ראש הממשלה גדי איזנקוט הצהיר כי הוא ודונלד טראמפ הסכימו להקים פורום אסטרטגי משותף בנושא איראן בהובלת ראש המועצה לביטחון לאומי ניצן אלון מהצד הישראלי.",
+          "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، صرح رئيس الوزراء غادي آيزنكوت بأنه اتفق مع دونالد ترامب على إنشاء منتدى استراتيجي مشترك بشأن إيران برئاسة رئيس مجلس الأمن القومي نيتسان ألون من الجانب الإسرائيلي.",
+          "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، نخست‌وزیر گادی آیزنکوت بیان کرد که او و دونالد ترامپ توافق کردند یک مجمع راهبردی مشترک در مورد ایران تشکیل دهند که از طرف اسرائیل توسط نیتزان آلون، رئیس شورای امنیت ملی هدایت شود.",
+          "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA erklärte Premierminister Gadi Eisenkot, dass er und Donald Trump vereinbart hätten, ein gemeinsames strategisches Forum zum Iran einzurichten, das auf israelischer Seite vom Leiter des Nationalen Sicherheitsrats Nitzan Alon geleitet wird.",
+          "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon la JTA, le Premier ministre Gadi Eisenkot a déclaré que Donald Trump et lui avaient convenu d'établir un forum stratégique conjoint sur l'Iran dirigé du côté israélien par le chef du Conseil de sécurité nationale, Nitzan Alon.",
+          "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，总理 Gadi Eisenkot 表示，他与 Donald Trump 一致同意建立一个关于伊朗的联合战略论坛，以色列方面由国家安全委员会负责人 Nitzan Alon 牵头。",
+          "sourceHash": "0be373cdd56d75d15b21a74296ad9344ffad77598082c5def9679f279177e49a",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot wins Trump’s public backing, but faces a tougher test back home",
+          "url": "https://www.jta.org/2026/12/23/israel/eisenkot-wins-trumps-public-backing-but-faces-a-tougher-test-back-home",
+          "published": "2026-12-23T12:02:44Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/23/israel/eisenkot-wins-trumps-public-backing-but-faces-a-tougher-test-back-home",
+          "bodyHash": "4eb76976bf40400c24eb87494fc82aa56b21815c51df1e652811057225834f4c",
+          "capturedAt": "2026-12-23T13:12:40.173Z",
+          "quoteHash": "a49ca536895bd5f38ab238988960326ef1eb40d50c6ac1ef23882c98913a33bd",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, ראש הממשלה גדי איזנקוט הצהיר כי הוא ודונלד טראמפ הסכימו להקים פורום אסטרטגי משותף בנושא איראן בהובלת ראש המועצה לביטחון לאומי ניצן אלון מהצד הישראלי."
+    },
+    {
+      "text": "According to JTA, Donald Trump stated that dealing with Hamas would be up to Prime Minister Eisenkot and indicated support for Israel taking action if the group did not disarm.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, דונלד טראמפ הצהיר כי ההתמודדות עם חמאס תהיה תלויה בראש הממשלה איזנקוט והביע תמיכה בכך שישראל תנקוט פעולה אם הארגון לא יתפרק מנשקו.",
+          "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، صرح دونالد ترامب بأن التعامل مع حماس سيكون متروكاً لرئيس الوزراء آيزنكوت وأعرب عن دعمه لاتخاذ إسرائيل إجراءات إذا لم تنزع الجماعة سلاحها.",
+          "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، دونالد ترامپ اظهار داشت که برخورد با حماس بر عهده نخست‌وزیر آیزنکوت خواهد بود و از اقدام اسرائیل در صورتی که این گروه خلع سلاح نشود، ابراز حمایت کرد.",
+          "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA erklärte Donald Trump, dass der Umgang mit der Hamas Premierminister Eisenkot obliegen würde, und signalisierte Unterstützung dafür, dass Israel Maßnahmen ergreift, falls die Gruppe sich nicht entwaffnet.",
+          "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon la JTA, Donald Trump a déclaré que la gestion du Hamas relèverait du Premier ministre Eisenkot et a manifesté son soutien à une action d'Israël si le groupe ne désarmait pas.",
+          "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据 JTA 报道，Donald Trump 表示应对哈马斯的事宜将由 Eisenkot 总理决定，并表示如果该组织不解除武装，他支持以色列采取行动。",
+          "sourceHash": "e06e4bb8135645c2836ac75881956ae7efa86d84029bd5b3ab429163a97fed8f",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot wins Trump’s public backing, but faces a tougher test back home",
+          "url": "https://www.jta.org/2026/12/23/israel/eisenkot-wins-trumps-public-backing-but-faces-a-tougher-test-back-home",
+          "published": "2026-12-23T12:02:44Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/23/israel/eisenkot-wins-trumps-public-backing-but-faces-a-tougher-test-back-home",
+          "bodyHash": "4eb76976bf40400c24eb87494fc82aa56b21815c51df1e652811057225834f4c",
+          "capturedAt": "2026-12-23T13:12:40.173Z",
+          "quoteHash": "832bbe819004927c28386fd5b21a3a12e9cd63f602dfcfac62f5abbde2310f89",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, דונלד טראמפ הצהיר כי ההתמודדות עם חמאס תהיה תלויה בראש הממשלה איזנקוט והביע תמיכה בכך שישראל תנקוט פעולה אם הארגון לא יתפרק מנשקו."
+    },
+    {
+      "text": "JTA reported that Benjamin Netanyahu claimed in a television interview that Gadi Eisenkot canceled a strike on Iran.",
+      "claimId": "claim-5",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+      "translations": {
+        "he": {
+          "text": "JTA דיווח כי בנימין נתניהו טען בריאיון טלוויזיוני שגדי איזנקוט ביטל תקיפה באיראן.",
+          "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "ذكرت JTA أن بنيامين نتنياهو ادعى في مقابلة تلفزيونية أن غادي آيزنكوت ألغى ضربة على إيران.",
+          "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA گزارش داد که بنیامین نتانیاهو در یک مصاحبه تلویزیونی ادعا کرد که گادی آیزنکوت حمله به ایران را لغو کرد.",
+          "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA berichtete, dass Benjamin Netanjahu in einem Fernsehinterview behauptete, dass Gadi Eisenkot einen Schlag gegen den Iran abgesagt habe.",
+          "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "La JTA a rapporté que Benjamin Netanyahu a affirmé lors d'une interview télévisée que Gadi Eisenkot avait annulé une frappe contre l'Iran.",
+          "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA 报道称，Benjamin Netanyahu 在一次电视采访中声称 Gadi Eisenkot 取消了针对伊朗的打击行动。",
+          "sourceHash": "f72caacb78a10e38177869848f5b5f09fe1fc2c9a5e666968e89fa6da800ef16",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Eisenkot wins Trump’s public backing, but faces a tougher test back home",
+          "url": "https://www.jta.org/2026/12/23/israel/eisenkot-wins-trumps-public-backing-but-faces-a-tougher-test-back-home",
+          "published": "2026-12-23T12:02:44Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/23/israel/eisenkot-wins-trumps-public-backing-but-faces-a-tougher-test-back-home",
+          "bodyHash": "4eb76976bf40400c24eb87494fc82aa56b21815c51df1e652811057225834f4c",
+          "capturedAt": "2026-12-23T13:12:40.173Z",
+          "quoteHash": "4ac973d79b0a8b100027798197f9be69d074698d18dd1c164a65e985867efffe",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Ruth Eglash"
+          }
+        }
+      ],
+      "textHe": "JTA דיווח כי בנימין נתניהו טען בריאיון טלוויזיוני שגדי איזנקוט ביטל תקיפה באיראן."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "6249971bd8f1861d9f467f50acd033d8dd03427e82df4232283471052494d728",
+    "privateStored": true
+  }
+}
