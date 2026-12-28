@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T15:43:52.672Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 4,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-28T15:43:52.672Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "b3561a3eaf2516526747c0595f29b28c8eb456566ce7113353c4eeff4785f6d0",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "9c8f5d23139ed2378e96aa94129216986b7eca173254c50753979379167f59fe",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "228234b653348183fd21ea7d927791d38ea93aaa350c4ed8bec082eb64acf741",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "3cdf9aef5564339380a4b4182246e20056cc634163a12e734c37f320a2f95511",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "JTA characterized 2026 as the year Israelis said goodbye to Prime Minister Benjamin Netanyahu, even if he had not quite said goodbye to them.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "4f7d1fbe5b1485967835161deb5f31e1eea9275d0f670badf5a5b57d1f8d4d9d",
+      "translations": {
+        "he": {
+          "text": "JTA אפיין את 2026 כשנה שבה ישראלים נפרדו מראש הממשלה בנימין נתניהו, גם אם הוא לא ממש נפרד מהם.",
+          "sourceHash": "4f7d1fbe5b1485967835161deb5f31e1eea9275d0f670badf5a5b57d1f8d4d9d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA سال 2026 را به عنوان سالی توصیف کرد که اسرائیلی‌ها با بنیامین نتانیاهو، نخست‌وزیر، خداحافظی کردند، حتی اگر او کاملاً با آن‌ها خداحافظی نکرده بود.",
+          "sourceHash": "4f7d1fbe5b1485967835161deb5f31e1eea9275d0f670badf5a5b57d1f8d4d9d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA bezeichnete 2026 als das Jahr, in dem sich die Israelis von Premierminister Benjamin Netanjahu verabschiedeten, auch wenn er sich noch nicht ganz von ihnen verabschiedet hatte.",
+          "sourceHash": "4f7d1fbe5b1485967835161deb5f31e1eea9275d0f670badf5a5b57d1f8d4d9d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "JTA a qualifié 2026 d'année où les Israéliens ont dit au revoir au Premier ministre Benjamin Netanyahu, même si celui-ci ne leur avait pas tout à fait dit au revoir.",
+          "sourceHash": "4f7d1fbe5b1485967835161deb5f31e1eea9275d0f670badf5a5b57d1f8d4d9d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA将2026年描述为以色列人向总理Benjamin Netanyahu告别的一年，即使他尚未完全向他们告别。",
+          "sourceHash": "4f7d1fbe5b1485967835161deb5f31e1eea9275d0f670badf5a5b57d1f8d4d9d",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "From politics to culture to sports, these Jewish stories defined 2026",
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "published": "2026-12-28T10:00:00Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "bodyHash": "887459bfe9b0d5fc67ff514cd957cde0bae0030dce6bf9de1412087d4df6d275",
+          "capturedAt": "2026-12-28T15:43:14.768Z",
+          "quoteHash": "78c060da5aed14d4f9386808fd0724d63b13985d4af49650379b30f41f27d411",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "JTA אפיין את 2026 כשנה שבה ישראלים נפרדו מראש הממשלה בנימין נתניהו, גם אם הוא לא ממש נפרד מהם."
+    },
+    {
+      "text": "JTA reported that former Israeli Prime Minister Benjamin Netanyahu threatened to revoke the citizenship of the makers of the documentary film NAZA.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "2ffeb6f67480fa56e7a61878261977fe652a59fc67a9fb3e1e558b9ecc109f39",
+      "translations": {
+        "he": {
+          "text": "JTA דיווח כי ראש ממשלת ישראל לשעבר בנימין נתניהו איים לשלול את אזרחותם של יוצרי הסרט התיעודי NAZA.",
+          "sourceHash": "2ffeb6f67480fa56e7a61878261977fe652a59fc67a9fb3e1e558b9ecc109f39",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA گزارش داد که بنیامین نتانیاهو، نخست‌وزیر پیشین اسرائیل، سازندگان فیلم مستند NAZA را به ابطال شهروندی تهدید کرده است.",
+          "sourceHash": "2ffeb6f67480fa56e7a61878261977fe652a59fc67a9fb3e1e558b9ecc109f39",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA berichtete, dass der ehemalige israelische Premierminister Benjamin Netanjahu damit drohte, den Machern des Dokumentarfilms NAZA die Staatsbürgerschaft zu entziehen.",
+          "sourceHash": "2ffeb6f67480fa56e7a61878261977fe652a59fc67a9fb3e1e558b9ecc109f39",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "JTA a rapporté que l'ancien Premier ministre israélien Benjamin Netanyahu a menacé de révoquer la citoyenneté des auteurs du film documentaire NAZA.",
+          "sourceHash": "2ffeb6f67480fa56e7a61878261977fe652a59fc67a9fb3e1e558b9ecc109f39",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA报道称，以色列前总理Benjamin Netanyahu威胁要剥夺纪录片《NAZA》制作者的国籍。",
+          "sourceHash": "2ffeb6f67480fa56e7a61878261977fe652a59fc67a9fb3e1e558b9ecc109f39",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "From politics to culture to sports, these Jewish stories defined 2026",
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "published": "2026-12-28T10:00:00Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "bodyHash": "887459bfe9b0d5fc67ff514cd957cde0bae0030dce6bf9de1412087d4df6d275",
+          "capturedAt": "2026-12-28T15:43:14.768Z",
+          "quoteHash": "55c3a806b9e477e652ab92f8c9cbbd0155024a35622f86cc23e52619646a2d0e",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "JTA דיווח כי ראש ממשלת ישראל לשעבר בנימין נתניהו איים לשלול את אזרחותם של יוצרי הסרט התיעודי NAZA."
+    },
+    {
+      "text": "According to JTA, Pennsylvania Governor Josh Shapiro criticized Donald Trump and former President Joe Biden for failing to place sufficient guardrails on former Israeli Prime Minister Benjamin Netanyahu.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "758bef4ead81f61cb05febd1aedd11d87f4a8101f2ce526e2536aec63747ff25",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, מושל פנסילבניה ג'וש שפירו מתח ביקורת על דונלד טראמפ ועל הנשיא לשעבר ג'ו ביידן על כך שלא הציבו מעקות בטיחות מספקים בפני ראש ממשלת ישראל לשעבר בנימין נתניהו.",
+          "sourceHash": "758bef4ead81f61cb05febd1aedd11d87f4a8101f2ce526e2536aec63747ff25",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، جاش شاپیرو، فرماندار پنسیلوانیا، از دونالد ترامپ و جو بایدن، رئیس‌جمهور پیشین، به دلیل کوتاهی در قرار دادن موانع و محدودیت‌های کافی برای بنیامین نتانیاهو، نخست‌وزیر پیشین اسرائیل، انتقاد کرد.",
+          "sourceHash": "758bef4ead81f61cb05febd1aedd11d87f4a8101f2ce526e2536aec63747ff25",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "Laut JTA kritisierte der Gouverneur von Pennsylvania, Josh Shapiro, Donald Trump und den ehemaligen Präsidenten Joe Biden dafür, dass sie dem ehemaligen israelischen Premierminister Benjamin Netanjahu keine ausreichenden Leitplanken gesetzt hätten.",
+          "sourceHash": "758bef4ead81f61cb05febd1aedd11d87f4a8101f2ce526e2536aec63747ff25",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, le gouverneur de Pennsylvanie Josh Shapiro a critiqué Donald Trump et l'ancien président Joe Biden pour ne pas avoir imposé de garde-fous suffisants à l'ancien Premier ministre israélien Benjamin Netanyahu.",
+          "sourceHash": "758bef4ead81f61cb05febd1aedd11d87f4a8101f2ce526e2536aec63747ff25",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，宾夕法尼亚州州长Josh Shapiro批评Donald Trump和前总统Joe Biden未能对以色列前总理Benjamin Netanyahu设置足够的限制措施。",
+          "sourceHash": "758bef4ead81f61cb05febd1aedd11d87f4a8101f2ce526e2536aec63747ff25",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "From politics to culture to sports, these Jewish stories defined 2026",
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "published": "2026-12-28T10:00:00Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "bodyHash": "887459bfe9b0d5fc67ff514cd957cde0bae0030dce6bf9de1412087d4df6d275",
+          "capturedAt": "2026-12-28T15:43:14.768Z",
+          "quoteHash": "85434b3cb939081936204bf5dec247290d53e294c514d8b9ac69008e77f51447",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, מושל פנסילבניה ג'וש שפירו מתח ביקורת על דונלד טראמפ ועל הנשיא לשעבר ג'ו ביידן על כך שלא הציבו מעקות בטיחות מספקים בפני ראש ממשלת ישראל לשעבר בנימין נתניהו."
+    },
+    {
+      "text": "JTA reported that former Obama administration official and Chicago Mayor Rahm Emanuel voiced support at Tel Aviv University for United States sanctions against Israelis who attack Palestinian civilians.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "e76e491a6ad0b19e73aadab060d966aaf94a1384ec8b9cfca0d110791b680b14",
+      "translations": {
+        "he": {
+          "text": "JTA דיווח כי בכיר ממשל אובמה וראש עיריית שיקגו לשעבר רם עמנואל הביע באוניברסיטת תל אביב תמיכה בסנקציות של ארצות הברית נגד ישראלים שתוקפים אזרחים פלסטינים.",
+          "sourceHash": "e76e491a6ad0b19e73aadab060d966aaf94a1384ec8b9cfca0d110791b680b14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "JTA گزارش داد که رام امانوئل، مقام پیشین دولت اوباما و شهردار شیکاگو، در دانشگاه تل‌آویو از تحریم‌های ایالات متحده علیه اسرائیلی‌هایی که به غیرنظامیان فلسطینی حمله می‌کنند، ابراز حمایت کرد.",
+          "sourceHash": "e76e491a6ad0b19e73aadab060d966aaf94a1384ec8b9cfca0d110791b680b14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "de": {
+          "text": "JTA berichtete, dass der ehemalige Regierungsvertreter der Obama-Administration und Bürgermeister von Chicago, Rahm Emanuel, an der Universität Tel Aviv seine Unterstützung für Sanktionen der Vereinigten Staaten gegen Israelis zum Ausdruck brachte, die palästinensische Zivilisten angreifen.",
+          "sourceHash": "e76e491a6ad0b19e73aadab060d966aaf94a1384ec8b9cfca0d110791b680b14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "JTA a rapporté que l'ancien responsable de l'administration Obama et maire de Chicago Rahm Emanuel a exprimé à l'Université de Tel Aviv son soutien aux sanctions des États-Unis contre les Israéliens qui attaquent des civils palestiniens.",
+          "sourceHash": "e76e491a6ad0b19e73aadab060d966aaf94a1384ec8b9cfca0d110791b680b14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "JTA报道称，前奥巴马政府官员兼芝加哥市长Rahm Emanuel在特拉维夫大学表示支持美国对袭击巴勒斯坦平民的以色列人实施制裁。",
+          "sourceHash": "e76e491a6ad0b19e73aadab060d966aaf94a1384ec8b9cfca0d110791b680b14",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "From politics to culture to sports, these Jewish stories defined 2026",
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "published": "2026-12-28T10:00:00Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/28/united-states/defining-jewish-stories-2026",
+          "bodyHash": "887459bfe9b0d5fc67ff514cd957cde0bae0030dce6bf9de1412087d4df6d275",
+          "capturedAt": "2026-12-28T15:43:14.768Z",
+          "quoteHash": "e918467ac51b2c33bc6992f3d66476e4da625bc7a717fdef9b56c230c0da49b4",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "JTA Staff"
+          }
+        }
+      ],
+      "textHe": "JTA דיווח כי בכיר ממשל אובמה וראש עיריית שיקגו לשעבר רם עמנואל הביע באוניברסיטת תל אביב תמיכה בסנקציות של ארצות הברית נגד ישראלים שתוקפים אזרחים פלסטינים."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "78a200a6567f024078e2b575923b194851f4a1ef6f59d029eded6f68c3ebe957",
+    "privateStored": true
+  }
+}
