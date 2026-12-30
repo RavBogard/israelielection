@@ -25,6 +25,16 @@ colors:
   bloc-mid-ink: "#0b1a18"
   bloc-arab: "#8d4fae"
   bloc-arab-ink: "#ffffff"
+  side-a: "#2c62b5"
+  side-b: "#c2521c"
+  role-coalition: "#c2521c"
+  role-coalition-ink: "#ffffff"
+  role-support: "#259b74"
+  role-support-ink: "#000000"
+  role-abstained: "#852b80"
+  role-abstained-ink: "#ffffff"
+  role-opposition: "#2c62b5"
+  role-opposition-ink: "#ffffff"
   stance-pomegranate: "#8a1c3c"
   stance-coral: "#e2694f"
   stance-sand: "#f4cf7e"
@@ -51,6 +61,16 @@ colors:
   dark-info-ink: "#cfc8b8"
   dark-info-line: "#45433d"
   dark-bloc-net: "#5072c9"
+  dark-side-a: "#5d8fe0"
+  dark-side-b: "#e2763f"
+  dark-role-coalition: "#e2763f"
+  dark-role-coalition-ink: "#000000"
+  dark-role-support: "#35b38c"
+  dark-role-support-ink: "#000000"
+  dark-role-abstained: "#b04a9a"
+  dark-role-abstained-ink: "#ffffff"
+  dark-role-opposition: "#5d8fe0"
+  dark-role-opposition-ink: "#000000"
 typography:
   display-hero:
     fontFamily: "Frank Ruhl Libre, Georgia, Times New Roman, serif"
@@ -211,7 +231,7 @@ Density is a reference work's: figures sit beside the sentences they illustrate,
 - Party cards are ballot slips: square sheet, hairline edge, colour bar on top, Hebrew letters in Frank Ruhl 900.
 - Frank Ruhl Libre carries display, numbers and reading prose; Public Sans carries labels, controls, tables and captions.
 - Square, flat paper; 4px only on controls; one drawer shadow in the whole system.
-- Colour appears only where it encodes data; government figures are ink, because a coalition is not a bloc.
+- Colour appears only where it encodes data; government figures use party colours and the side pair, never the bloc colours, because a coalition is not a bloc.
 - One number per fact: current surfaces share the same seat-context revision and basis. Campaign averages may use decimals; exit estimates and official allocations use their actual precision. Unknown or unavailable is never rendered as zero or "below" without evidence.
 - Every page opens with its graphic, then the words.
 
@@ -239,6 +259,10 @@ Paper and two inks, with colour reserved for data.
 - **Party fallback** (party-fallback, `PARTY_FALLBACK`): the one grey for a list with no editorial colour (unlisted Builder segments, the home mosaic).
 - **Party strokes**: lines and dots in a list's colour use `partyStroke` (lib/party-colors.ts), the party colour moved toward black on light paper or toward white on dark paper just far enough to reach 3:1, applied through `strokeVars` and the `.pstroke` class (components/party-stroke.css), which switches to the dark stroke under the dark theme and back to the light one in print. Area fills (slips, bars, map cells, swatches) keep `partyColor`.
 
+- **Side pair** (side-a blue, side-b orange; `--side-a`, `--side-b`, lighter in dark mode): the two answers to a dispute inside the government, allowed against blocked, and law against agreement. Chosen on Daniel's ruling that government figures carry colour (2026-12-30). Blue and orange stay apart in the common forms of colour blindness and both reach 3:1 on their paper; a fill, an outline or hatching always repeats the difference. The pair is keyed in words in every figure and names no party or bloc.
+
+- **Role colours** (`--role-coalition` orange, `--role-support` green, `--role-abstained` plum, `--role-opposition` blue, each with an `-ink`): what a party does for the government, only where one colour must stand for a whole role, such as a map. Where parties are shown, use party colours and the role's fill instead. The coalition is orange and the opposition blue so that neither reverses the campaign's navy and amber. Checked for colour blindness as a set of four in both modes; still key them in words.
+
 ### Neutral
 - **Cool Paper** (paper): page ground; also the drawer ground.
 - **Sheet White** (sheet): slips, panels, tiles, segmented controls.
@@ -250,12 +274,12 @@ Paper and two inks, with colour reserved for data.
 - Overlay: scrim `rgb(0 0 0 / .45)` light, `/ .6` dark; drawer shadow colour `rgb(0 0 0 / .22)` light, `/ .6` dark.
 
 ### Dark mode
-Follows `prefers-color-scheme` unless `data-theme` pins it. Swaps every neutral to its `dark-` token and the navy to dark-bloc-net; the other bloc colours, party fills, the stance ramp and the tint base stay fixed so a figure reads the same in both modes. Three things answer the dark page instead: the ramp edge turns on, party strokes lighten to their dark value, and the map low ends darken. Print forces paper, black ink and the light navy, and keeps grid, swatch and slip colours with `print-color-adjust: exact`.
+Follows `prefers-color-scheme` unless `data-theme` pins it. Swaps every neutral to its `dark-` token, the navy to dark-bloc-net and the side pair to its lighter steps; the other bloc colours, party fills, the stance ramp and the tint base stay fixed so a figure reads the same in both modes. Three things answer the dark page instead: the ramp edge turns on, party strokes lighten to their dark value, and the map low ends darken. Print forces paper, black ink and the light navy, and keeps grid, swatch and slip colours with `print-color-adjust: exact`.
 
 ### Named Rules
-**The Colour Is Data Rule.** A colour appears only where it encodes a bloc, a list or a stance position. Chrome, headings, links and buttons are ink.
+**The Colour Is Data Rule.** A colour appears only where it encodes a bloc, a list, a stance position, a side or a role. Chrome, headings, links and buttons are ink.
 
-**The Bloc Data Only Rule.** Bloc colours appear only on bloc data (the masthead seat meter, the polls bloc race, bar and strips, the Compare group bars). Figures about the government itself, the coalition's seats and the formation clock, are drawn in ink and greys.
+**The Bloc Data Only Rule.** Bloc colours appear only on bloc data (the masthead seat meter, the polls bloc race, bar and strips, the Compare group bars). Figures about the government never use them: this coalition crosses the campaign's blocs, so a bloc colour would say something false. They use party colours for parties and the side pair for sides.
 
 **The Fixed Endpoints Rule.** The stance scale and party tints use fixed stops (the five stance stops, tint-base), not theme variables, so a shade means one thing in light, dark and print; one `shade()` serves every surface, so one answer has one shade wherever it appears. Two named exceptions follow the theme on purpose: the map low ends (the profile locality map dims to map-low-dark; the vote map's low end and land fill switch per theme) so weak places never outshine strongholds, and article heat tables, which blend the theme's ink into its page ground.
 
@@ -378,12 +402,12 @@ The Knesset as one bar (components/SeatBar.tsx, components/seatbar.css): segment
 - Selected: full fill colour with its paired ink. Out: transparent, dashed edge, top bar at 40% fill, ink-3 text. Hover: edge goes ink.
 
 ### Government figures (components/gov-graphics)
-Four figures about the sworn-in government, all read from data/government-in-office.json (sides in the disputes from data/tension-map.json), worded in every edition by lib/i18n/gov-graphics.ts. Ink and greys only. Each has a Frank Ruhl 700 22px heading on a 1px ink rule, a note and a dated source line; `heading={false}` drops the heading where the page already says it. Pass `lang` always, and `today` (the Israeli date the page was rendered on) to the dated two.
-- **Roles, one set of fills everywhere:** in the coalition ink, outside support ink-3, abstained line-2, opposition an outlined empty square (sheet, ink-2 edge). Always keyed in words.
-- **SeatsByRole:** the 120-seat grid filled by role, factions listed under their role beside it. The heading is computed: a majority alone, one only with outside support, or neither. **RoleBar** is the same on one SeatBar, for cards and page heads.
-- **TensionMap:** a table of disputes by party. A filled 26px square is one side, an open one the other, a dash no clear position; members who broke ranks are counted. Under 760px each dispute sits above its six marks and party names turn vertical. `only` draws one dispute.
-- **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched (cannot), allowed votes ink. UTJ's release from backing the budget is an outline until the slider passes its day, because it happens only if the law is still missing. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
-- **KeyDates:** days left as bars on one scale. The fill says who set the date: law ink, coalition agreement ink-3, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
+Four figures about the sworn-in government, all read from data/government-in-office.json (sides in the disputes from data/tension-map.json), worded in every edition by lib/i18n/gov-graphics.ts. Party colours name parties, the side pair marks sides, and grey is context. Each has a Frank Ruhl 700 22px heading on a 1px ink rule, a note and a dated source line; `heading={false}` drops the heading where the page already says it. Pass `lang` always, and `today` (the Israeli date the page was rendered on) to the dated two.
+- **Roles, one set of fills everywhere:** colour says which party, fullness says its role. In the coalition a full square, outside support half full on the diagonal, abstained a 32% tint with an edge, opposition empty with an edge. The key shows the same four in ink, with words. `paint(faction)` and the classes `pstroke gg-<role>` (components/gov-graphics/paint.ts, gov-graphics.css) apply it anywhere. Edges use the party stroke.
+- **SeatsByRole:** the 120-seat grid in party colours filled by role, each party's seats printed in its first square, factions listed under their role beside it. Drawing order keeps similar party colours apart. The heading is computed: a majority alone, one only with outside support, or neither. **RoleBar** is the same on one SeatBar, for cards and page heads.
+- **TensionMap:** a table of disputes by party. A filled side-a square is one side, an open side-b square the other (26px), a dash no clear position; members who broke ranks are counted. Under 760px each dispute sits above its six marks and party names turn vertical. `only` draws one dispute.
+- **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched in side-b (cannot), allowed votes solid side-a, drafting work grey. UTJ's release from backing the budget is in its party stroke, an outline until the slider passes its day, because it happens only if the law is still missing. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
+- **KeyDates:** days left as bars on one scale. The fill says who set the date: law side-a, coalition agreement side-b, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
 
 ### Members and votes (components/knesset, /parliament)
 - **VoteBars:** one pair of bars per contested vote, for over against on one scale. For is split by role with the government figures' fills; Bennett's single vote is hatched. The heading counts the votes the coalition's own members would not have carried.
