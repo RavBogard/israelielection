@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T13:45:52.952Z",
+  "model": "gemini-3.8-flash",
+  "evidenceVersion": 2,
+  "coverage": {
+    "state": "limited",
+    "publishedClaims": 4,
+    "discardedClaims": 0,
+    "sourceAttempts": 16,
+    "capturedSources": 1
+  },
+  "verification": {
+    "model": "gemini-3.8-flash",
+    "reviewedAt": "2026-12-30T13:45:52.952Z",
+    "claims": [
+      {
+        "id": "claim-1",
+        "contentHash": "7e746ce4c3a32d4c255bfd1cbfe8d04c02500f4307d13cbb376ef78901d2247e",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-2",
+        "contentHash": "36e21d7f8625485d6c70ae9b37163ab0815ce28c4bdf5505024a8c917e4f5e09",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-3",
+        "contentHash": "7a6500096fad15fe47687341cf26330bcd44fd7a60d4ba3e8fa592beb7bf8c89",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      },
+      {
+        "id": "claim-4",
+        "contentHash": "efa9a070543996e9fbff5ff1c343fa291ef83987eb71c676604738f772428b9f",
+        "supported": true,
+        "atomic": true,
+        "attributionPreserved": true,
+        "noAddedInference": true
+      }
+    ]
+  },
+  "sentences": [
+    {
+      "text": "According to JTA, Attorney General Gali Baharav-Miara stated that chants such as 'Death to Arabs' constitute dangerous and forbidden incitement.",
+      "claimId": "claim-1",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "4ddd936e2750e27b7f6a8f6f289b8c5a3cdad7af284b7a60434ddc81de391ea5",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, היועצת המשפטית לממשלה גלי בהרב-מיארה הצהירה שקריאות כמו 'מוות לערבים' מהוות הסתה מסוכנת ואסורה.",
+          "sourceHash": "4ddd936e2750e27b7f6a8f6f289b8c5a3cdad7af284b7a60434ddc81de391ea5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، صرّحت المدعية العامة Gali Baharav-Miara بأن الهتافات مثل \"الموت للعرب\" تشكل تحريضاً خطيراً ومحظوراً.",
+          "sourceHash": "4ddd936e2750e27b7f6a8f6f289b8c5a3cdad7af284b7a60434ddc81de391ea5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، دادستان کل گالی باهاراو-میارا (Gali Baharav-Miara) اظهار داشت که شعارهایی مانند «مرگ بر عرب‌ها» مصداق تحریک خطرناک و ممنوع است.",
+          "sourceHash": "4ddd936e2750e27b7f6a8f6f289b8c5a3cdad7af284b7a60434ddc81de391ea5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, la procureure générale Gali Baharav-Miara a déclaré que des chants tels que « Mort aux Arabes » constituent une incitation dangereuse et interdite.",
+          "sourceHash": "4ddd936e2750e27b7f6a8f6f289b8c5a3cdad7af284b7a60434ddc81de391ea5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，总检察长Gali Baharav-Miara表示，诸如“阿拉伯人去死”之类的口号构成了危险且被禁止的煽动。",
+          "sourceHash": "4ddd936e2750e27b7f6a8f6f289b8c5a3cdad7af284b7a60434ddc81de391ea5",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israel’s attorney general says chanting ‘death to Arabs’ violates law",
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "published": "2026-12-30T12:08:50Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "bodyHash": "841fef6cf83e6daea4ab10aa9bc74a2c39f421e7dd9b614bcb31cbce7b447e49",
+          "capturedAt": "2026-12-30T13:45:22.955Z",
+          "quoteHash": "13f954a99dc8f0e3132adc6376495b0aa09b64f14ad0b89fc7b52413f6083adb",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, היועצת המשפטית לממשלה גלי בהרב-מיארה הצהירה שקריאות כמו 'מוות לערבים' מהוות הסתה מסוכנת ואסורה."
+    },
+    {
+      "text": "According to JTA, opposition leader Benjamin Netanyahu repeatedly characterized the Arab parties backing Prime Minister Gadi Eisenkot's minority government as 'terror supporters' who threaten the existence of Israel.",
+      "claimId": "claim-2",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "af610f83763ca7b753607776a41c10b43aaaff76540923dcb2454d987483a731",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, ראש האופוזיציה בנימין נתניהו אפיין שוב ושוב את המפלגות הערביות התומכות בממשלת המיעוט של ראש הממשלה גדי איזנקוט כ'תומכות טרור' המאיימות על קיומה של ישראל.",
+          "sourceHash": "af610f83763ca7b753607776a41c10b43aaaff76540923dcb2454d987483a731",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، وصف زعيم المعارضة Benjamin Netanyahu مراراً وتكراراً الأحزاب العربية الداعمة لحكومة الأقلية التابعة لرئيس الوزراء Gadi Eisenkot بأنهم \"داعمو إرهاب\" يهددون وجود إسرائيل.",
+          "sourceHash": "af610f83763ca7b753607776a41c10b43aaaff76540923dcb2454d987483a731",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، بنیامین نتانیاهو، رهبر اپوزیسیون، مکرراً احزاب عرب حامی دولت اقلیت نخست‌وزیر گادی آیزنکوت (Gadi Eisenkot) را «حامیان تروریسم» توصیف کرد که وجود اسرائیل را تهدید می‌کنند.",
+          "sourceHash": "af610f83763ca7b753607776a41c10b43aaaff76540923dcb2454d987483a731",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, le chef de l'opposition Benjamin Netanyahu a qualifié à plusieurs reprises les partis arabes soutenant le gouvernement minoritaire du Premier ministre Gadi Eisenkot de « partisans du terrorisme » qui menacent l'existence d'Israël.",
+          "sourceHash": "af610f83763ca7b753607776a41c10b43aaaff76540923dcb2454d987483a731",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，反对党领袖Benjamin Netanyahu多次将支持总理Gadi Eisenkot少数派政府的阿拉伯政党描述为威胁以色列生存的“恐怖支持者”。",
+          "sourceHash": "af610f83763ca7b753607776a41c10b43aaaff76540923dcb2454d987483a731",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israel’s attorney general says chanting ‘death to Arabs’ violates law",
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "published": "2026-12-30T12:08:50Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "bodyHash": "841fef6cf83e6daea4ab10aa9bc74a2c39f421e7dd9b614bcb31cbce7b447e49",
+          "capturedAt": "2026-12-30T13:45:22.955Z",
+          "quoteHash": "2fe1f8827b2d62d9aebd4fbacfc6852a56b0fc67946e8405bffd059ab47e1682",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, ראש האופוזיציה בנימין נתניהו אפיין שוב ושוב את המפלגות הערביות התומכות בממשלת המיעוט של ראש הממשלה גדי איזנקוט כ'תומכות טרור' המאיימות על קיומה של ישראל."
+    },
+    {
+      "text": "According to JTA, Minister of Public Security Yair Golan labeled the demonstrations the 'Netanyahu intifada' and blamed Netanyahu for severe violence, wild incitement, racism, and mob attacks.",
+      "claimId": "claim-3",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "414caa14cf9ee7d0326f62dff2c21b605d08e436d0ed06381d6aab8fe122238c",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, השר לביטחון פנים יאיר גולן כינה את ההפגנות 'אינתיפאדת נתניהו' והאשים את נתניהו באלימות קשה, הסתה פרועה, גזענות והתקפות המון.",
+          "sourceHash": "414caa14cf9ee7d0326f62dff2c21b605d08e436d0ed06381d6aab8fe122238c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، وصف وزير الأمن الداخلي Yair Golan التظاهرات بأنها \"انتفاضة نتنياهو\" وحمّل Netanyahu مسؤولية العنف الشديد والتحريض الجامح والعنصرية وهجمات الغوغاء.",
+          "sourceHash": "414caa14cf9ee7d0326f62dff2c21b605d08e436d0ed06381d6aab8fe122238c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، یائیر گولان (Yair Golan)، وزیر امنیت عمومی، تظاهرات را «انتفاضه نتانیاهو» نامید و نتانیاهو را مسئول خشونت‌های شدید، تحریکات لجام‌گسیخته، نژادپرستی و حملات اوباش دانست.",
+          "sourceHash": "414caa14cf9ee7d0326f62dff2c21b605d08e436d0ed06381d6aab8fe122238c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, le ministre de la Sécurité publique Yair Golan a qualifié les manifestations d'« intifada de Netanyahu » et a accusé Netanyahu de violences graves, d'incitation effrénée, de racisme et d'attaques de foules.",
+          "sourceHash": "414caa14cf9ee7d0326f62dff2c21b605d08e436d0ed06381d6aab8fe122238c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，公共安全部长Yair Golan将这些示威活动称为“Netanyahu起义”，并指责Netanyahu应对严重暴力、肆意煽动、种族主义和暴民袭击负责。",
+          "sourceHash": "414caa14cf9ee7d0326f62dff2c21b605d08e436d0ed06381d6aab8fe122238c",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israel’s attorney general says chanting ‘death to Arabs’ violates law",
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "published": "2026-12-30T12:08:50Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "bodyHash": "841fef6cf83e6daea4ab10aa9bc74a2c39f421e7dd9b614bcb31cbce7b447e49",
+          "capturedAt": "2026-12-30T13:45:22.955Z",
+          "quoteHash": "7759e4194a4622fede00c9f275125a0a4183f2a5637ffa822d8d9cd8a69a0d6e",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, השר לביטחון פנים יאיר גולן כינה את ההפגנות 'אינתיפאדת נתניהו' והאשים את נתניהו באלימות קשה, הסתה פרועה, גזענות והתקפות המון."
+    },
+    {
+      "text": "According to JTA, Benjamin Netanyahu called for demonstrations to continue while insisting that no acts of violence by protesters are justified.",
+      "claimId": "claim-4",
+      "kind": "attributed_perspective",
+      "evidenceClass": "attributed_perspective",
+      "sourceHash": "1c2b0ae36a5276a3e8796f917be66979d00e63d4595ecb673f01346e5fecaf54",
+      "translations": {
+        "he": {
+          "text": "לפי JTA, בנימין נתניהו קרא להמשך ההפגנות תוך שהוא מתעקש ששום מעשי אלימות מצד מפגינים אינם מוצדקים.",
+          "sourceHash": "1c2b0ae36a5276a3e8796f917be66979d00e63d4595ecb673f01346e5fecaf54",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "ar": {
+          "text": "وفقاً لـ JTA، دعا Benjamin Netanyahu إلى استمرار التظاهرات مع إصراره على أنه لا يوجد أي مبرر لأعمال العنف من جانب المتظاهرين.",
+          "sourceHash": "1c2b0ae36a5276a3e8796f917be66979d00e63d4595ecb673f01346e5fecaf54",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fa": {
+          "text": "به گزارش JTA، بنیامین نتانیاهو ضمن تأکید بر اینکه هیچ اقدام خشونتی از سوی معترضان توجیه‌پذیر نیست، خواستار ادامه تظاهرات شد.",
+          "sourceHash": "1c2b0ae36a5276a3e8796f917be66979d00e63d4595ecb673f01346e5fecaf54",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "fr": {
+          "text": "Selon JTA, Benjamin Netanyahu a appelé à la poursuite des manifestations tout en insistant sur le fait qu'aucun acte de violence de la part des manifestants n'est justifié.",
+          "sourceHash": "1c2b0ae36a5276a3e8796f917be66979d00e63d4595ecb673f01346e5fecaf54",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        },
+        "zh": {
+          "text": "据JTA报道，Benjamin Netanyahu呼吁示威活动继续进行，同时坚持认为抗议者的任何暴力行为都是毫无道理的。",
+          "sourceHash": "1c2b0ae36a5276a3e8796f917be66979d00e63d4595ecb673f01346e5fecaf54",
+          "model": "gemini-3.8-flash",
+          "reviewed": true
+        }
+      },
+      "sources": [
+        {
+          "outlet": "JTA",
+          "title": "Israel’s attorney general says chanting ‘death to Arabs’ violates law",
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "published": "2026-12-30T12:08:50Z"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jta.org/2026/12/30/israel/israels-attorney-general-says-chanting-death-to-arabs-violates-law",
+          "bodyHash": "841fef6cf83e6daea4ab10aa9bc74a2c39f421e7dd9b614bcb31cbce7b447e49",
+          "capturedAt": "2026-12-30T13:45:22.955Z",
+          "quoteHash": "4ffd210a218c87145ca3deba92a779fa68bc17deddb9c94152fe459819ae73de",
+          "origin": {
+            "id": "newsroom:jta.org",
+            "kind": "newsroom",
+            "byline": "Sam Sokol"
+          }
+        }
+      ],
+      "textHe": "לפי JTA, בנימין נתניהו קרא להמשך ההפגנות תוך שהוא מתעקש ששום מעשי אלימות מצד מפגינים אינם מוצדקים."
+    }
+  ],
+  "dropped": [],
+  "capture": {
+    "state": "archived",
+    "captureHash": "9ca39e6402afb70c06413b74bc22b0d090134066e13936b61f4fdbe5c3bcb348",
+    "privateStored": true
+  }
+}

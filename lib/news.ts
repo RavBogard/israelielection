@@ -31,7 +31,7 @@ export const FEEDS: Feed[] = [
   { outlet: "Times of Israel", url: "https://www.timesofisrael.com/israel-inside/feed/", index: { q: "site:timesofisrael.com", host: "timesofisrael.com" } },
   { outlet: "Times of Israel", url: "https://www.timesofisrael.com/topic/israeli-elections/feed/" },
   { outlet: "Haaretz", url: "https://www.haaretz.com/srv/israel-news-rss" },
-  { outlet: "Jerusalem Post", url: "https://www.jpost.com/rss/rssfeedisraelelection2026", israelClockAsGmt: true },
+  { outlet: "Jerusalem Post", url: "https://www.jpost.com/rss/rssfeedsisraelnews.aspx", israelClockAsGmt: true },
   { outlet: "+972 Magazine", url: "https://www.972mag.com/feed/", index: { q: '"+972 Magazine"', host: "972mag.com" } },
   { outlet: "JTA", url: "https://www.jta.org/category/israel/feed" },
   { outlet: "Jewish Insider", url: "https://jewishinsider.com/feed/", filter: true },

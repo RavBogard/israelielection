@@ -157,3 +157,48 @@ export async function captureArticle(
     return null;
   }
 }
+
+/** Orders reading only. A headline is never evidence, and an article that does not match can still be read later. */
+const POLITICS =
+  /\b(Knesset|coalition|opposition|government|cabinet|minister|prime minister|election|elections|poll|budget|bill|lawmaker|lawmakers|MKs?|no-confidence|Eisenkot|Netanyahu|Bennett|Lapid|Liberman|Golan|Ben[- ]Gvir|Smotrich|Deri|Abbas|Herzog|High Court|Supreme Court|attorney general|Haredi|draft)\b/i;
+const MAX_ATTEMPTS = 40,
+  MAX_CAPTURES = 8,
+  MAX_REFUSALS = 3;
+export type OutletReading = { outlet: string; attempted: number; captured: number };
+/**
+ * Reads across outlets instead of down one newest-first list, where outlets that refuse automated readers could use up
+ * every attempt. Each round takes the next article from each outlet, political headlines first; an outlet that gives no
+ * readable text MAX_REFUSALS times in a row is left alone for the day. What counts as a readable article is unchanged.
+ */
+export async function captureAcrossOutlets(
+  items: NewsItem[],
+  capture: (item: NewsItem) => Promise<CapturedArticle | null> = captureArticle,
+) {
+  const queues = new Map<string, NewsItem[]>();
+  const political = (i: NewsItem) => (POLITICS.test(`${i.title} ${i.summary}`) ? 0 : 1);
+  for (const item of items.toSorted(
+    (a, b) => political(a) - political(b) || b.published.localeCompare(a.published),
+  ))
+    queues.set(item.outlet, [...(queues.get(item.outlet) ?? []), item]);
+  const articles: CapturedArticle[] = [],
+    refusals = new Map<string, number>(),
+    outlets = new Map<string, OutletReading>();
+  let attempted = 0;
+  while (queues.size && attempted < MAX_ATTEMPTS && articles.length < MAX_CAPTURES)
+    for (const [outlet, queue] of [...queues]) {
+      if (attempted >= MAX_ATTEMPTS || articles.length >= MAX_CAPTURES) break;
+      const row = outlets.get(outlet) ?? { outlet, attempted: 0, captured: 0 };
+      outlets.set(outlet, row);
+      const item = queue.shift()!;
+      attempted++;
+      row.attempted++;
+      const article = await capture(item);
+      if (article) {
+        articles.push(article);
+        row.captured++;
+      }
+      refusals.set(outlet, article ? 0 : (refusals.get(outlet) ?? 0) + 1);
+      if (!queue.length || refusals.get(outlet)! >= MAX_REFUSALS) queues.delete(outlet);
+    }
+  return { articles, attempted, outlets: [...outlets.values()] };
+}
