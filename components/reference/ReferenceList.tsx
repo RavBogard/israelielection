@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { editionPath, enPath, type Lang } from "@/lib/i18n";
-import { HE_NAV_GROUPS } from "@/lib/i18n/chrome";
+import { HE_NAV_GROUPS, HE_NAV_UTILITIES } from "@/lib/i18n/chrome";
 import { referenceText } from "@/lib/i18n/reference";
 import { ui } from "@/lib/i18n/ui";
 import { referenceDocuments, translatedReference } from "@/lib/reference/catalog";
@@ -9,7 +9,7 @@ import "@/lib/i18n/overlays";
 
 /** A section's menu name in this edition ("/issues" is "Issues"). */
 export function sectionTitle(path: string, lang: Lang): string {
-  if (lang === "he") return HE_NAV_GROUPS.flatMap((g) => g.items).find((n) => enPath(n.href) === path)?.label ?? path;
+  if (lang === "he") return [...HE_NAV_GROUPS.flatMap((g) => g.items), ...HE_NAV_UTILITIES].find((n) => enPath(n.href) === path)?.label ?? path;
   return ui(lang, NAV.find((n) => n.href === path)?.label ?? path);
 }
 

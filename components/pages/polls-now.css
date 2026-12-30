@@ -1,0 +1,46 @@
+/* /polls-now: seat polls since the election. Bars by role in ink and greys (DESIGN.md, the Bloc Data Only Rule), then one table. */
+.pn { margin-bottom: 56px; }
+.pn > section { max-width: 960px; }
+.pn-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pn-bars, .pn-polls { list-style: none; margin: 18px 0 0; padding: 0; }
+.pn-bars li { padding: 12px 0; }
+.pn-bars li:first-child { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.pn .pn-name { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+.pn-name span { color: var(--ink-2); font-size: 14px; }
+.pn-bars .sb-seg b { font: 700 17px/1 var(--display); }
+.pn-bars .pn-coalition, .pn-bars .pn-support { color: var(--bg); }
+.pn-bars .pn-abstained, .pn-bars .pn-bennett, .pn-bars .pn-opposition, .pn-bars .pn-joint, .pn-bars .pn-outside { color: var(--ink); }
+.pn-sw { display: inline-block; flex: none; inline-size: 12px; block-size: 12px; box-sizing: border-box; }
+.pn-sw.pn-coalition { background: var(--ink); }
+.pn-sw.pn-support { background: var(--ink-3); }
+.pn-sw.pn-abstained { background: var(--line-2); }
+.pn-sw.pn-bennett, .pn-sw.pn-outside { background: var(--cell); }
+.pn .pn-opposition { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.pn-sw.pn-opposition { background: var(--sheet); }
+/* Two hatches: dense for seats held jointly, open for seats no list holds. Backgrounds win over SeatBar's inline fill. */
+.pn .pn-joint { background: repeating-linear-gradient(135deg, var(--line-2) 0 3px, var(--sheet) 3px 7px) !important; }
+.pn .pn-spare { background: repeating-linear-gradient(45deg, var(--ink-2) 0 1px, transparent 1px 5px) !important; }
+.pn-bars .pn-joint b { background: var(--sheet); padding: 2px 4px; }
+.pn-bars .pn-spare b { display: none; }
+
+.pn-scroll { overflow-x: auto; margin-top: 14px; }
+.pn table { inline-size: 100%; border-collapse: collapse; font-size: 15px; }
+.pn th, .pn td { padding: 8px 10px 8px 0; border-top: 1px solid var(--line); text-align: end; vertical-align: baseline; font-variant-numeric: tabular-nums; font-weight: 400; }
+.pn th:first-child { text-align: start; }
+.pn thead th { border-top: 0; font-weight: 600; font-size: 13.5px; vertical-align: bottom; }
+.pn thead a { color: var(--ink); }
+.pn th small, .pn td small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-2); min-block-size: 1.3em; }
+.pn td b { font: 700 19px/1.1 var(--display); }
+.pn td.none { color: var(--ink-3); }
+.pn .pn-group th { border-top: 1px solid var(--ink); padding-top: 14px; font: 700 17px/1.2 var(--display); }
+.pn .pn-total th, .pn .pn-total td { font-weight: 700; }
+
+.pn-polls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 26px 36px; }
+.pn-polls li { scroll-margin-top: 90px; }
+.pn-polls p { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
+.pn-polls .pn-meta { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 600px) {
+  .pn th, .pn td { padding-inline-end: 6px; }
+  .pn table { font-size: 14px; }
+  .pn thead th { font-size: 12px; }
+}

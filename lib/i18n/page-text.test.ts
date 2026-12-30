@@ -40,7 +40,7 @@ const BY_STATE = [
   "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote.", "Since 1977",
 ];
 /** Sources named by their publication, which stays as published. Every other source name describes a document and is translated. */
-const OUTLETS = new Set(["Times of Israel", "Jerusalem Post", "Jerusalem Post, via Yahoo News", "Israel National News", "JTA", "Israel.com", "Ynet", "Yeshiva World News", "VINnews", "Israel Hayom", "JNS", "International Business Times UK", "N12", "JDN", "Kikar HaShabbat", "Kipa", "i24NEWS", "Walla", "Netunim", "Matzav", "Haaretz", "elections26.app (unofficial)"]);
+const OUTLETS = new Set(["Times of Israel", "Jerusalem Post", "Jerusalem Post, via Yahoo News", "Israel National News", "JTA", "Israel.com", "Ynet", "Yeshiva World News", "VINnews", "Israel Hayom", "JNS", "Davar", "International Business Times UK", "N12", "JDN", "Kikar HaShabbat", "Kipa", "i24NEWS", "Walla", "Netunim", "Matzav", "Haaretz", "elections26.app (unofficial)"]);
 
 const now = Date.parse("2026-12-30T12:00:00Z");
 function render(lang: Lang) {

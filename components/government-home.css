@@ -1,0 +1,57 @@
+/* The home page while a government is in office (components/GovernmentHome.tsx): five questions, each with its answer,
+   its graphic and its links. The question and answer sit beside the graphic on wide screens and above it on phones. */
+.gov-home { padding-block: 28px 12px; }
+.gov-home h1 { font: 700 clamp(38px, 4.8vw, 64px)/1 var(--display); letter-spacing: -.02em; margin: 0; max-width: 18ch; text-wrap: balance; }
+.gov-home:lang(he) h1, .gov-home:lang(ar) h1, .gov-home:lang(fa) h1 { letter-spacing: 0; line-height: 1.1; }
+.gov-home .gh-answer { margin: 12px 0 0; font: 400 clamp(18px, 1.5vw, 21px)/1.45 var(--display); color: var(--ink); max-width: 60ch; text-wrap: pretty; }
+.gov-home .gh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; align-items: baseline; margin-top: 14px; }
+.gov-home .gh-foot p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.gov-home .gh-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.gov-home .gh-links a { display: inline-block; font-weight: 600; padding-block: 4px; }
+.gov-home .gh-links small { font-size: 13px; color: var(--ink-2); }
+
+.gov-home .gh-part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 20px 56px; margin-top: 56px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.gov-home .gh-part h2, .gov-home .gh-more h2 { font: 700 clamp(26px, 2.4vw, 32px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+.gov-home .gh-part > .gg, .gov-home .gh-routes { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.gov-home .gh-part > .gh-text { grid-column: 1; }
+.gov-home .gh-wide { grid-template-columns: minmax(0, 1fr); }
+.gov-home .gh-wide > .gg { grid-column: 1; grid-row: auto; }
+
+.gov-home .gh-reasons { margin: 0 0 12px; display: grid; gap: 14px; }
+.gov-home .gh-reasons dt { font-weight: 700; color: var(--ink); }
+.gov-home .gh-reasons dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--text); max-width: 60ch; }
+.gov-home .gh-ways { margin: 22px 0 0; gap: 0; }
+.gov-home .gh-ways > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--line); }
+.gov-home .gh-ways dt { font: 700 18px/1.25 var(--display); }
+
+.gov-home .gh-loss figcaption { font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.gov-home .gh-loss li { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.6fr) 2.4em; gap: 4px 16px; align-items: center; padding: 7px 0; }
+.gov-home .gh-lab { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.gov-home .gh-loss li > b { font: 700 24px/1 var(--display); text-align: end; }
+.gov-home .gh-track { position: relative; display: flex; block-size: 26px; }
+.gov-home .gh-left { background: var(--ink-3); }
+.gov-home .gh-gone { box-sizing: border-box; border: 1.5px solid var(--psx, var(--pc)); background: repeating-linear-gradient(135deg, var(--pc) 0 2px, transparent 2px 6px); }
+.gov-home .gh-track i { position: absolute; inset-block: -7px; inline-size: 0; border-inline-start: 2px solid var(--ink); }
+
+.gov-home .gh-meter-ends { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.gov-home .gh-bar { display: flex; block-size: 44px; border-inline-end: 3px solid var(--ink); }
+.gov-home .gh-have { display: grid; place-items: center; background: var(--pc); color: var(--pc-ink); font: 700 16px/1 var(--display); border-inline-end: 1px solid var(--sheet); box-sizing: border-box; }
+.gov-home .gh-miss { box-sizing: border-box; border: 1.5px dashed var(--ink-2); border-inline-end: 0; }
+.gov-home .gh-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.gov-home .gh-key i { display: inline-block; inline-size: 11px; block-size: 11px; background: var(--pc); margin-inline-end: 6px; }
+.gov-home .gh-key b { color: var(--ink); }
+
+.gov-home .gh-news { margin-top: 24px; }
+.gov-home .gh-more { margin-top: 56px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.gov-home .gh-more ul { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .gov-home { padding-top: 20px; }
+  .gov-home .gh-part { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; margin-top: 40px; gap: 18px; }
+  .gov-home .gh-part > .gg, .gov-home .gh-routes, .gov-home .gh-part > .gh-text { grid-column: 1; grid-row: auto; }
+  .gov-home .gh-loss li { grid-template-columns: minmax(0, 1fr) auto; }
+  .gov-home .gh-track { grid-column: 1 / -1; grid-row: 2; block-size: 18px; }
+  .gov-home .gh-track i { inset-block: -4px; }
+  .gov-home .gh-ways > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .gov-home * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

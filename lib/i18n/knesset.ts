@@ -14,6 +14,8 @@ export type KnessetText = {
     title: string; lead: string; /** Shown while coalitionSitsOutNoConfidence holds. */ blanks: string; search: string; party: string; all: string; onlyBroke: string; member: string; count: (n: string) => string; empty: string;
     recorded: (n: string, of: string) => string; joined: (d: string) => string; left: string; cast: Record<Cast | "none" | "notYet", string>; brokeKey: string; list: string;
   };
+  /** How votes are counted: which ones, what a party's line is, and what a blank means. `votes` is how many the page holds. */
+  counted: { title: string; items: (votes: string, since: string) => [string, string, string] };
   gaps: { title: string; items: (detail: string, since: string) => string[] };
   official: string; source: string; checked: (d: string) => string; untitled: string;
   votes: Record<number, string>;
@@ -45,6 +47,14 @@ const en: KnessetText = {
     cast: { for: "For", against: "Against", abstained: "Abstained", present: "Present, did not vote", none: "No vote recorded", notYet: "Not a member yet" },
     brokeKey: "Against their own party", list: "The votes",
   },
+  counted: {
+    title: "How votes are counted",
+    items: (n, d) => [
+      `Every vote on a whole bill or motion since ${d} counts, ${n} so far. Votes on single clauses do not.`,
+      "A party's line is the side most of its voting members took, for or against. The Knesset does not publish party positions. A tie, or a single voter, sets no line.",
+      `A missing vote is shown as missing, never as an abstention or a vote against the party. Nobody gets a loyalty score, because ${n} votes are too few to judge anyone by.`,
+    ],
+  },
   gaps: {
     title: "What this record leaves out",
     items: (n, d) => [
@@ -52,7 +62,6 @@ const en: KnessetText = {
       "Reasons. The Knesset publishes who voted and how, not why someone was missing. Ministers and the prime minister are often away.",
       "Votes by show of hands, where no names are taken.",
       `Votes before ${d}, when the parties were still negotiating.`,
-      "Party positions. The Knesset does not publish them, so a party's line here is how most of its members voted. Parties with one member have no line.",
     ],
   },
   official: "The Knesset's own list still puts Yesh Atid, Naftali Bennett and the six members who joined Yashar! under B'Yachad. This page seats them where they sit now, following press reports.",
@@ -90,6 +99,14 @@ const he: KnessetText = {
     cast: { for: "בעד", against: "נגד", abstained: "נמנע", present: "נוכח ולא הצביע", none: "אין הצבעה רשומה", notYet: "עוד לא כיהן" },
     brokeKey: "נגד הסיעה", list: "ההצבעות",
   },
+  counted: {
+    title: "איך סופרים כאן",
+    items: (n, d) => [
+      `נספרת כל הצבעה על הצעה שלמה מאז ${d}, ועד כה ${n}. הצבעות על סעיפים בודדים אינן נספרות.`,
+      "קו הסיעה הוא מה שהצביעו רוב חבריה שהצביעו בעד או נגד. הכנסת אינה מפרסמת עמדות של סיעות. בתיקו, או כשהצביע רק חבר אחד, אין קו.",
+      `הצבעה חסרה מוצגת כחסרה, ולעולם לא כהימנעות או כהצבעה נגד הסיעה. אין כאן ציוני נאמנות, כי ${n} הצבעות הן מעט מכדי לשפוט לפיהן מישהו.`,
+    ],
+  },
   gaps: {
     title: "מה חסר כאן",
     items: (n, d) => [
@@ -97,7 +114,6 @@ const he: KnessetText = {
       "סיבות. הכנסת מפרסמת מי הצביע ומה, לא מדוע מישהו חסר. שרים וראש הממשלה נעדרים לעיתים קרובות.",
       "הצבעות בהרמת יד, שבהן לא נרשמים שמות.",
       `הצבעות שהתקיימו לפני ${d}, כשהמשא ומתן הקואליציוני עוד נמשך.`,
-      "עמדות הסיעות. הכנסת אינה מפרסמת אותן, ולכן קו הסיעה כאן הוא מה שהצביעו רוב חבריה. לסיעה של חבר אחד אין קו.",
     ],
   },
   official: "ברשימות הכנסת עצמה, יש עתיד, נפתלי בנט וששת חברי הכנסת שהצטרפו לישר! עדיין רשומים בסיעת ביחד. כאן הם מופיעים במקום שבו הם יושבים היום, לפי הדיווחים בתקשורת.",
@@ -135,6 +151,14 @@ const ar: KnessetText = {
     cast: { for: "مع", against: "ضد", abstained: "امتنع", present: "حاضر ولم يصوّت", none: "لا صوت مسجّل", notYet: "لم يكن عضوًا بعد" },
     brokeKey: "ضد حزبه", list: "التصويتات",
   },
+  counted: {
+    title: "كيف تُحسب التصويتات",
+    items: (n, d) => [
+      `يُحسب كل تصويت على مشروع أو اقتراح كامل منذ ${d}، وعددها حتى الآن ${n}. ولا تُحسب التصويتات على بنود منفردة.`,
+      "خط الحزب هو ما صوّت له معظم أعضائه الذين صوّتوا مع أو ضد. لا تنشر الكنيست مواقف الأحزاب. وعند التعادل، أو إذا صوّت عضو واحد فقط، لا يوجد خط.",
+      `يظهر الصوت الغائب على أنه غائب، لا امتناعًا ولا تصويتًا ضد الحزب. ولا نمنح أحدًا درجة ولاء، لأن عدد التصويتات (${n}) أقل من أن يُحكم به على أحد.`,
+    ],
+  },
   gaps: {
     title: "ما لا يشمله هذا السجل",
     items: (n, d) => [
@@ -142,7 +166,6 @@ const ar: KnessetText = {
       "الأسباب. تنشر الكنيست من صوّت وكيف، لا سبب غياب أحدهم. وكثيرًا ما يغيب الوزراء ورئيس الحكومة.",
       "التصويت برفع الأيدي، حيث لا تُسجل الأسماء.",
       `التصويتات قبل ${d}، حين كانت الأحزاب لا تزال تتفاوض.`,
-      "مواقف الأحزاب. لا تنشرها الكنيست، لذلك فإن خط الحزب هنا هو ما صوّت له معظم أعضائه. ولا خط لحزب من عضو واحد.",
     ],
   },
   official: "لا تزال قائمة الكنيست نفسها تضع يش عتيد ونفتالي بينيت والأعضاء الستة الذين انضموا إلى يشار ضمن كتلة بياحد. تضعهم هذه الصفحة حيث يجلسون الآن، وفق التقارير الصحفية.",
@@ -180,6 +203,14 @@ const fa: KnessetText = {
     cast: { for: "موافق", against: "مخالف", abstained: "ممتنع", present: "حاضر، بدون رأی", none: "رأیی ثبت نشده", notYet: "هنوز عضو نبود" },
     brokeKey: "خلاف حزب خود", list: "رأی‌گیری‌ها",
   },
+  counted: {
+    title: "رأی‌ها چگونه شمرده می‌شوند",
+    items: (n, d) => [
+      `هر رأی‌گیری دربارهٔ یک طرح یا پیشنهاد کامل از ${d} به بعد شمرده می‌شود که تاکنون ${n} مورد است. رأی‌گیری دربارهٔ بندهای جداگانه شمرده نمی‌شود.`,
+      "خط حزب همان رأی بیشترِ اعضایی است که موافق یا مخالف رأی داده‌اند. کنست موضع احزاب را منتشر نمی‌کند. در صورت تساوی، یا اگر فقط یک عضو رأی داده باشد، خطی وجود ندارد.",
+      `رأی ثبت‌نشده همان‌طور نشان داده می‌شود و هرگز ممتنع یا رأی علیه حزب به شمار نمی‌آید. به کسی نمرهٔ وفاداری نمی‌دهیم، چون ${n} رأی‌گیری برای قضاوت دربارهٔ افراد کم است.`,
+    ],
+  },
   gaps: {
     title: "آنچه در این سوابق نیست",
     items: (n, d) => [
@@ -187,7 +218,6 @@ const fa: KnessetText = {
       "دلایل. کنست منتشر می‌کند چه کسی چه رأیی داده، نه اینکه چرا کسی غایب بوده است. وزیران و نخست‌وزیر اغلب غایب‌اند.",
       "رأی‌گیری با بلند کردن دست، که در آن نام‌ها ثبت نمی‌شود.",
       `رأی‌گیری‌های پیش از ${d}، زمانی که احزاب هنوز مذاکره می‌کردند.`,
-      "موضع احزاب. کنست آن را منتشر نمی‌کند، پس خط حزب در اینجا همان رأی بیشتر اعضای آن است. حزب تک‌عضوی خطی ندارد.",
     ],
   },
   official: "فهرست خود کنست هنوز یش آتید، نفتالی بنت و شش عضوی را که به یاشار پیوستند زیر نام بیاحد می‌آورد. این صفحه بر پایهٔ گزارش رسانه‌ها آن‌ها را در جایگاه کنونی‌شان نشان می‌دهد.",
@@ -225,6 +255,14 @@ const de: KnessetText = {
     cast: { for: "Dafür", against: "Dagegen", abstained: "Enthalten", present: "Anwesend, nicht abgestimmt", none: "Keine Stimme erfasst", notYet: "Noch kein Mitglied" },
     brokeKey: "Gegen die eigene Partei", list: "Die Abstimmungen",
   },
+  counted: {
+    title: "Wie gezählt wird",
+    items: (n, d) => [
+      `Gezählt wird jede Abstimmung über ein ganzes Gesetz oder einen ganzen Antrag seit dem ${d}, bisher ${n}. Abstimmungen über einzelne Paragrafen zählen nicht.`,
+      "Als Linie einer Partei gilt, wie die meisten ihrer Mitglieder gestimmt haben, die mit Ja oder Nein stimmten. Die Knesset veröffentlicht keine Parteilinien. Bei Gleichstand oder nur einer Stimme gibt es keine Linie.",
+      `Eine fehlende Stimme wird als fehlend gezeigt, nie als Enthaltung oder als Stimme gegen die Partei. Niemand bekommt eine Loyalitätsnote, denn ${n} Abstimmungen sind zu wenige, um jemanden danach zu beurteilen.`,
+    ],
+  },
   gaps: {
     title: "Was hier fehlt",
     items: (n, d) => [
@@ -232,7 +270,6 @@ const de: KnessetText = {
       "Gründe. Die Knesset veröffentlicht, wer wie gestimmt hat, nicht warum jemand fehlte. Minister und der Ministerpräsident fehlen oft.",
       "Abstimmungen per Handzeichen, bei denen keine Namen erfasst werden.",
       `Abstimmungen vor dem ${d}, als die Parteien noch verhandelten.`,
-      "Parteilinien. Die Knesset veröffentlicht sie nicht. Als Linie gilt hier, wie die meisten einer Partei gestimmt haben. Parteien mit einem Mitglied haben keine.",
     ],
   },
   official: "Die Knesset führt Yesh Atid, Naftali Bennett und die sechs zu Yashar! gewechselten Abgeordneten noch unter B'Yachad. Diese Seite ordnet sie nach Presseberichten dort ein, wo sie heute sitzen.",
@@ -270,6 +307,14 @@ const fr: KnessetText = {
     cast: { for: "Pour", against: "Contre", abstained: "Abstention", present: "Présent, n'a pas voté", none: "Aucun vote enregistré", notYet: "Pas encore député" },
     brokeKey: "Contre son propre parti", list: "Les votes",
   },
+  counted: {
+    title: "Comment les votes sont comptés",
+    items: (n, d) => [
+      `Chaque vote sur un texte ou une motion dans son ensemble depuis le ${d} compte, soit ${n} à ce jour. Les votes sur des articles isolés ne comptent pas.`,
+      "La ligne d'un parti est le vote de la plupart de ses élus qui ont voté pour ou contre. La Knesset ne publie pas les consignes de parti. En cas d'égalité, ou si un seul élu a voté, il n'y a pas de ligne.",
+      `Un vote manquant est indiqué comme tel, jamais comme une abstention ni comme un vote contre le parti. Personne ne reçoit de note de loyauté : ${n} votes, c'est trop peu pour juger quelqu'un.`,
+    ],
+  },
   gaps: {
     title: "Ce que ce relevé ne contient pas",
     items: (n, d) => [
@@ -277,7 +322,6 @@ const fr: KnessetText = {
       "Les raisons. La Knesset publie qui a voté et comment, pas pourquoi quelqu'un manquait. Les ministres et le premier ministre sont souvent absents.",
       "Les votes à main levée, où aucun nom n'est relevé.",
       `Les votes d'avant le ${d}, quand les partis négociaient encore.`,
-      "Les consignes de parti. La Knesset ne les publie pas : la ligne d'un parti est ici le vote de la plupart de ses élus. Un parti d'un seul élu n'en a pas.",
     ],
   },
   official: "La liste de la Knesset range encore Yesh Atid, Naftali Bennett et les six députés passés à Yashar! sous B'Yachad. Cette page les place là où ils siègent aujourd'hui, d'après la presse.",
@@ -315,6 +359,14 @@ const zh: KnessetText = {
     cast: { for: "赞成", against: "反对", abstained: "弃权", present: "在场未投票", none: "无投票记录", notYet: "尚未就任" },
     brokeKey: "反对本党", list: "各次表决",
   },
+  counted: {
+    title: "如何统计表决",
+    items: (n, d) => [
+      `自${d}以来，针对完整法案或动议的每次表决都计入，目前共${n}次。针对单项条款的表决不计入。`,
+      "政党立场指该党投赞成或反对票的议员中多数人的投票。议会不公布政党立场。票数相等或只有一人投票时，不设立场。",
+      `没有投票记录就如实标明，绝不算作弃权或违背本党。这里不给任何人打忠诚分，因为${n}次表决太少，不足以评判个人。`,
+    ],
+  },
   gaps: {
     title: "这份记录没有包括什么",
     items: (n, d) => [
@@ -322,7 +374,6 @@ const zh: KnessetText = {
       "原因。议会公布谁投了什么票，但不公布缺席原因。部长和总理经常缺席。",
       "举手表决，因为不记录姓名。",
       `${d}之前的表决，当时各党仍在谈判。`,
-      "政党立场。议会不公布政党立场，因此这里以多数党员的投票作为该党立场。只有一名议员的政党没有立场可比。",
     ],
   },
   official: "议会自己的名单仍把Yesh Atid、纳夫塔利·贝内特和六名加入Yashar!的议员列在B'Yachad名下。本页依据媒体报道，按他们目前的位置排列。",

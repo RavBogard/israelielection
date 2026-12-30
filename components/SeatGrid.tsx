@@ -13,6 +13,10 @@ export type Segment = {
   href?: string;
   /** Added to the segment's cells, where a fill alone does not tell it apart (an outlined role). */
   className?: string;
+  /** Custom properties for the segment's cells, read by the className's CSS (a party's fill and stroke). */
+  style?: React.CSSProperties;
+  /** Printed in the segment's first cell, so it is found without its colour. */
+  mark?: string;
 };
 
 export const COLS = 12, ROWS = 10, TOTAL = 120, MAJORITY = 61;
@@ -49,6 +53,7 @@ export default function SeatGrid({
   className,
   rtl = false,
   lang = "en",
+  defs,
 }: {
   segments: Segment[];
   variant?: "hero" | "meter";
@@ -61,6 +66,8 @@ export default function SeatGrid({
   /** Fill from the top right (Hebrew reading order). */
   rtl?: boolean;
   lang?: Lang;
+  /** SVG defs the segments' fills point at. */
+  defs?: React.ReactNode;
 }) {
   const t = chrome[lang].grid;
   const counts = allocate(segments);
@@ -81,11 +88,12 @@ export default function SeatGrid({
           width={C}
           height={C}
           fill={s.color}
-          style={animate ? { animationDelay: `${i * 6}ms` } : undefined}
+          style={animate ? { ...s.style, animationDelay: `${i * 6}ms` } : s.style}
         >
           <title>{s.href ? t.shown(s.label, Math.round(s.seats * 10) / 10, i + 1) : t.seat(s.label, i + 1)}</title>
         </rect>
       );
+      if (n === 0 && s.mark) segmentCells.push(<text key={`m${i}`} className={`cm ${s.className ?? ""}`} style={s.style} x={cx(i) + C / 2} y={Math.floor(i / COLS) * U + 1 + C / 2} aria-hidden="true">{s.mark}</text>);
     }
     if (s.href && segmentCells.length) {
       const name = t.explore(s.label, Math.round(s.seats * 10) / 10);
@@ -106,6 +114,7 @@ export default function SeatGrid({
       role={segments.some((s) => s.href) ? "group" : "img"}
       aria-label={label}
     >
+      {defs && <defs>{defs}</defs>}
       {cells}
       {rtl ? (
         <line className="rule" x1={extra - (labelRule ? 3 : 0)} x2={extra + W} y1={ruleY} y2={ruleY} />

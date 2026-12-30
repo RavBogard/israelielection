@@ -58,6 +58,8 @@ export default function SiteNav({facts={},pollsClose,closedAtRender=false,groups
   return()=>{document.removeEventListener("pointerdown",outside);window.removeEventListener("popstate",historyClose);window.removeEventListener("hashchange",historyClose);media.removeEventListener("change",resize);};
  // eslint-disable-next-line react-hooks/exhaustive-deps -- the groups are fixed for the page's edition
  },[]);
+ // "Suggested reading" is gone, and with it the control that erased its history: erase any this browser still holds.
+ useEffect(()=>{try{localStorage.removeItem("israel-votes-reading-v1");}catch{}},[]);
  const link=(n:NavItem)=><Link href={n.href} hrefLang={n.hrefLang} aria-current={currentNavPage(n.href,path)?"page":undefined} onClick={follow}><Label n={n} text={navLabel(n)} lang={lang}/></Link>;
  const displayUtilities=[...utilities.filter(n=>!n.href.includes("/subscriptions")),{href:editionPath("/subscriptions",lang)!,label:subscriptionText(lang).title,description:subscriptionText(lang).intro}];
  const more=displayUtilities.filter(n=>!bar.includes(n.href));

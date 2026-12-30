@@ -4,7 +4,6 @@ import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { referenceText } from "@/lib/i18n/reference";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
 import { FORMATION } from "@/lib/i18n/formation-live";
-import { readingTitles } from "@/lib/reference/catalog";
 import {
   referenceReadModel,
   editionEvidence,
@@ -12,7 +11,6 @@ import {
 import CurrentParliament from "../seat-context/CurrentParliament";
 import SeatBasis from "../seat-context/SeatBasis";
 import { forecastPresentation } from "../live-forecast/LiveForecast";
-import SuggestedReading from "./SuggestedReading";
 import QualifiedRecords from "./QualifiedRecords";
 import PolicyRecords from "./PolicyRecords";
 import ReferenceList, { sectionTitle } from "./ReferenceList";
@@ -175,7 +173,6 @@ export default async function ReferenceHub({
           <ReferenceList lang={lang} prefix={id} />
         </>
       )}
-      <SuggestedReading lang={lang} titles={readingTitles(lang)} />
     </div>
   );
 }

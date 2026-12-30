@@ -2,16 +2,15 @@ import SeatBar from "@/components/SeatBar";
 import SeatGrid from "@/components/SeatGrid";
 import { MAJORITY } from "@/lib/coalition";
 import { houseState } from "@/lib/gov-graphics";
-import { governmentInOffice as g, ROLES, seatsOf, type Role } from "@/lib/government-in-office";
+import { governmentInOffice as g, ROLES, seatsOf } from "@/lib/government-in-office";
 import { isRtl, locale, type Lang } from "@/lib/i18n";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
+import { partyColor } from "@/lib/party-colors";
+import "@/components/party-stroke.css";
 import { factionName } from "./names";
+import { factionsByRole as factions, listOf, paint } from "./paint";
 import Src from "./Src";
 import "./gov-graphics.css";
-
-/** Fills by role: ink and greys, because a coalition is not a bloc. The opposition is an outlined empty square. */
-const FILL: Record<Role, string> = { coalition: "var(--ink)", support: "var(--ink-3)", abstained: "var(--line-2)", opposition: "var(--sheet)" };
-const factions = (r: Role) => g.factions.filter((f) => f.role === r).sort((a, b) => b.seats - a.seats);
 
 /** The 120 seats by what each faction does for the government, with the factions listed under their role. */
 export default function SeatsByRole({ lang = "en", heading = true }: { lang?: Lang; /** Off where the page's own heading says it. */ heading?: boolean }) {
@@ -23,12 +22,15 @@ export default function SeatsByRole({ lang = "en", heading = true }: { lang?: La
       <div className="gg-seats-body">
         <SeatGrid lang={lang} rtl={isRtl(lang)} labelRule className="gg-grid"
           title={ROLES.map((r) => `${t.roles[r]}: ${n(seatsOf(r))}`).join("; ")}
-          segments={ROLES.flatMap((r) => factions(r).map((f) => ({ id: f.id, seats: f.seats, color: FILL[r], label: `${factionName(f.id, lang)}, ${t.roles[r]}`, className: `gg-${r}` })))} />
+          defs={factions("support").map((f) => (
+            <linearGradient key={f.id} id={`gg-half-${f.id}`} x1="0" y1="0" x2="1" y2="1"><stop offset=".5" stopColor={partyColor(listOf(f))} /><stop offset=".5" stopColor="var(--sheet)" /></linearGradient>
+          ))}
+          segments={ROLES.flatMap((r) => factions(r).map((f) => ({ id: f.id, seats: f.seats, color: r === "support" ? `url(#gg-half-${f.id})` : "var(--pc)", label: `${factionName(f.id, lang)}, ${t.roles[r]}`, className: `pstroke gg-${r}`, style: paint(f), mark: n(f.seats) })))} />
         <ul className="gg-roles">
           {ROLES.filter((r) => seatsOf(r) > 0).map((r) => (
             <li key={r}>
               <p className="gg-role"><span className={`gg-sw gg-${r}`} aria-hidden="true" /><b>{n(seatsOf(r))}</b> {t.roles[r]}</p>
-              <ul className="gg-factions">{factions(r).map((f) => <li key={f.id}><span>{factionName(f.id, lang)}</span> <b>{n(f.seats)}</b></li>)}</ul>
+              <ul className="gg-factions">{factions(r).map((f) => <li key={f.id}><i className={`gg-sw pstroke gg-${r}`} style={paint(f)} aria-hidden="true" /><span>{factionName(f.id, lang)}</span> <b>{n(f.seats)}</b></li>)}</ul>
             </li>
           ))}
         </ul>
@@ -45,7 +47,7 @@ export function RoleBar({ lang = "en", size = "m", legend = true }: { lang?: Lan
   return (
     <div className="gg gg-rolebar">
       <SeatBar size={size} label={ROLES.map((r) => `${t.roles[r]}: ${n(seatsOf(r))}`).join("; ")}
-        segments={ROLES.map((r) => ({ key: r, seats: seatsOf(r), color: FILL[r], className: `gg-${r}`, title: t.roles[r] }))} />
+        segments={ROLES.flatMap((r) => factions(r).map((f, i) => ({ key: f.id, seats: f.seats, color: "transparent", className: `pstroke gg-${r}${i ? "" : " gg-first"}`, style: paint(f), title: `${factionName(f.id, lang)}, ${t.roles[r]}` })))} />
       {legend && <ul className="fig-key">{ROLES.map((r) => <li key={r}><span className={`gg-sw gg-${r}`} aria-hidden="true" />{t.roles[r]} <b>{n(seatsOf(r))}</b></li>)}</ul>}
     </div>
   );

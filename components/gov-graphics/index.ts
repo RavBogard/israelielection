@@ -3,3 +3,4 @@ export { default as SeatsByRole, RoleBar } from "./SeatsByRole";
 export { default as TensionMap } from "./TensionMap";
 export { default as BudgetLink } from "./BudgetLink";
 export { default as KeyDates } from "./KeyDates";
+export { factionsByRole, paint } from "./paint";
