@@ -80,10 +80,10 @@ describe("lasting reference surfaces", () => {
       ReferenceHub({ kind: "edition", lang: "en", id: "il-knesset-999" }),
     ).rejects.toThrow("not_found");
   });
-  it("marks pending reference translations noindex without announcing them as ready alternates", () => {
+  // Pending translations are covered in lib/reference/pending-edition.test.ts.
+  it("lets search engines index a checked reference translation and announces every edition", () => {
     const metadata = referenceMetadata("/issues/courts", "fa");
-    expect(metadata.robots).toEqual({ index: false, follow: true });
-    // The Hebrew is checked and published; the Persian is still being redone.
-    expect(Object.keys(metadata.alternates?.languages ?? {}).sort()).toEqual(["en", "he", "x-default"]);
+    expect(metadata.robots).toBeUndefined();
+    expect(Object.keys(metadata.alternates?.languages ?? {}).sort()).toEqual(["ar", "de", "en", "fa", "fr", "he", "x-default", "zh"]);
   });
 });
