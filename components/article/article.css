@@ -84,6 +84,10 @@
 .sindex h2 a { color: var(--ink); text-decoration: none; }
 .sindex h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .sindex .items > li > p, .sindex .extra p { font-family: var(--display); font-size: 17px; line-height: 1.5; color: var(--text); margin: 6px 0 0; }
+.sindex .ix-agreed { margin: 12px 0 2px; font-size: 15px; line-height: 1.45; }
+.sindex .ix-agreed h3 { font: 700 15px/1.4 var(--body); color: var(--ink); margin: 0; }
+.sindex .ix-agreed ul { margin: 2px 0 0; padding-inline-start: 1.1em; }
+.sindex .ix-agreed li { margin: 3px 0; }
 .sindex .extra { margin-top: 32px; padding: 18px 20px; background: var(--sheet); border: 1px solid var(--line-2); }
 .sindex .extra .lbl { margin-bottom: 6px; }
 /* A section page's own opening chart, shown under its title in the index. */

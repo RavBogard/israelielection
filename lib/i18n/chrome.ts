@@ -125,7 +125,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     id: "voters",
     label: "סוגיות ובוחרים",
     items: [
-      { href: "/he/issues", label: "סוגיות", description: "שאלות המדיניות שעיצבו את הבחירות." },
+      { href: "/he/issues", label: "סוגיות", description: "שבע שאלות שמפצלות את ישראל, ועמדות המפלגות בהן." },
       { href: "/he/results/voters", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב-2026." },
       { href: "/he/communities", label: "קהילות", description: "קהילות הבוחרים, תולדותיהן ומה חשוב להן." },
       { href: "/he/vote-map", label: "מפת ההצבעה", description: "איך הצביע כל יישוב בחמש מערכות הבחירות, 2019 עד 2022." },

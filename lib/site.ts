@@ -32,7 +32,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/party-history",label:"Party family tree",description:"Origins, splits, mergers and alliances over time."},
  ]},
  {id:"voters",label:"Issues and voters",items:[
-  {href:"/issues",label:"Issues",aliases:["Policies"],description:"The policy questions shaping the election."},
+  {href:"/issues",label:"Issues",aliases:["Policies"],description:"Seven questions that divide Israel, and where parties stand."},
   {href:"/results/voters",label:"How Israel voted",description:"Turnout, party gains and losses, and how towns voted in 2026."},
   {href:"/communities",label:"Communities",aliases:["Voter communities"],description:"Voter communities, their histories and political concerns."},
   {href:"/vote-map",label:"Vote map",aliases:["Historical vote map"],description:"Verified locality results and historical election comparisons."},

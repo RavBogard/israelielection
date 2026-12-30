@@ -21,7 +21,7 @@ const charts = allCharts();
 const positions = allPositions();
 const partyIds = new Set(parties.map((p) => p.id));
 const ROUTES = new Set([
-  "/", "/parties", "/polls", "/news", "/results", "/issues", "/communities", "/american-lens", "/vote-map", "/how-it-works", "/timeline", "/glossary", "/coalition-builder", "/compare", "/government",
+  "/", "/parties", "/polls", "/news", "/results", "/issues", "/communities", "/american-lens", "/vote-map", "/how-it-works", "/timeline", "/glossary", "/coalition-builder", "/compare", "/government", "/government/agreements", "/government/how-it-could-end", "/results/voters",
   ...parties.map((p) => `/parties/${p.id}`),
   ...ISSUES.map((s) => `/issues/${s}`),
   ...COMMUNITIES.map((s) => `/communities/${s}`),

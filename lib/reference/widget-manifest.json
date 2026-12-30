@@ -8880,7 +8880,7 @@
       "id": "charts:seats",
       "path": "/reference",
       "file": "data/charts/seats.json",
-      "revision": "205b9664dfe5280089f35e24e94b8d43b694e8ad4476f9d0df839fec61ff99fe",
+      "revision": "822a34ce799f654ff2e4b0a40997bbdb11516d9dbd394c5c307f34b60b02d694",
       "title": "Chart labels: seats",
       "checked": "Source dates are retained in the original chart data.",
       "blocks": [
@@ -9488,20 +9488,11 @@
           "id": "chart-label-0d4587ddc49420c8",
           "kind": "text",
           "field": "agreements-2026.note",
-          "text": "Each row has its own source. Agreements can be filed until 11 days before the election, October 16 (AIJAC, September 14, 2026, https://aijac.org.au/australia-israel-review/a-game-of-margins/).",
-          "numbers": [
-            "10",
-            "11",
-            "14",
-            "16",
-            "2026",
-            "9"
-          ],
-          "links": [
-            "https://aijac.org.au/australia-israel-review/a-game-of-margins/"
-          ],
+          "text": "The last column is computed by this site from the certified votes. Otzma Yehudit had no agreement. A sixth pair, of lists that won no seats, is left out.",
+          "numbers": [],
+          "links": [],
           "names": [],
-          "negated": false
+          "negated": true
         },
         {
           "id": "chart-label-ef9bea92f1fa0312",
@@ -9527,7 +9518,7 @@
           "id": "chart-label-b07174a26f077249",
           "kind": "text",
           "field": "agreements-2026.columns.2",
-          "text": "Reported",
+          "text": "Extra seat went to",
           "numbers": [],
           "links": [],
           "names": [],
@@ -9557,11 +9548,8 @@
           "id": "chart-label-32ac0c2aa14bcf61",
           "kind": "text",
           "field": "agreements-2026.rows.0.cells.1",
-          "text": "Signed September 10",
-          "numbers": [
-            "10",
-            "9"
-          ],
+          "text": "Yashar!",
+          "numbers": [],
           "links": [],
           "names": [],
           "negated": false
@@ -9590,11 +9578,8 @@
           "id": "chart-label-d719cbe7aa2e040b",
           "kind": "text",
           "field": "agreements-2026.rows.1.cells.1",
-          "text": "Signed September 10",
-          "numbers": [
-            "10",
-            "9"
-          ],
+          "text": "B'Yachad",
+          "numbers": [],
           "links": [],
           "names": [],
           "negated": false
@@ -9623,11 +9608,8 @@
           "id": "chart-label-f315780cfbf0314c",
           "kind": "text",
           "field": "agreements-2026.rows.2.cells.1",
-          "text": "Signed Friday, September 11",
-          "numbers": [
-            "11",
-            "9"
-          ],
+          "text": "Ra'am",
+          "numbers": [],
           "links": [],
           "names": [],
           "negated": false
@@ -9646,24 +9628,18 @@
           "id": "chart-label-0a0e1037946fd832",
           "kind": "text",
           "field": "agreements-2026.rows.3.cells.0",
-          "text": "Agreed; not yet signed as of September 15",
-          "numbers": [
-            "15",
-            "9"
-          ],
+          "text": "Signed",
+          "numbers": [],
           "links": [],
           "names": [],
-          "negated": true
+          "negated": false
         },
         {
           "id": "chart-label-b3ae1d9cbcf061c4",
           "kind": "text",
           "field": "agreements-2026.rows.3.cells.1",
-          "text": "Agreed September 8; still unsigned a week later",
-          "numbers": [
-            "8",
-            "9"
-          ],
+          "text": "Likud",
+          "numbers": [],
           "links": [],
           "names": [],
           "negated": false
@@ -9682,7 +9658,7 @@
           "id": "chart-label-8cff0e58d0a6bff1",
           "kind": "text",
           "field": "agreements-2026.rows.4.cells.0",
-          "text": "Expected",
+          "text": "Signed",
           "numbers": [],
           "links": [],
           "names": [],
@@ -9692,7 +9668,7 @@
           "id": "chart-label-7b3c267f6037cf63",
           "kind": "text",
           "field": "agreements-2026.rows.4.cells.1",
-          "text": "\"Reportedly expected\" to sign",
+          "text": "United Torah Judaism",
           "numbers": [],
           "links": [],
           "names": [],
@@ -9700,7 +9676,6 @@
         }
       ],
       "links": [
-        "https://aijac.org.au/australia-israel-review/a-game-of-margins/",
         "https://en.idi.org.il/articles/5225",
         "https://en.idi.org.il/articles/63750",
         "https://fruitsandvotes.wordpress.com/2026/09/08/israels-bader-ofer-method-of-allocating-seats-step-by-step/"
@@ -9714,18 +9689,10 @@
         "1",
         "1%",
         "1.5%",
-        "10",
-        "10",
-        "10",
-        "11",
-        "11",
         "113",
         "120",
         "120",
-        "14",
-        "15",
         "154855",
-        "16",
         "16",
         "16238",
         "1949",
@@ -9742,7 +9709,6 @@
         "2022",
         "2022",
         "2022",
-        "2026",
         "2026",
         "2026",
         "2026",
@@ -9771,13 +9737,6 @@
         "5225",
         "63750",
         "8",
-        "8",
-        "9",
-        "9",
-        "9",
-        "9",
-        "9",
-        "9",
         "9"
       ]
     },
