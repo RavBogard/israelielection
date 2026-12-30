@@ -28,14 +28,15 @@ const LABELLED = TICKS.filter((d) => d !== W1);
  * then a new election). Bars are numbered as the list of steps below them. Once the results are
  * published the axis carries dates and a marker for today.
  */
-export default function FormationClock({ steps, published, today, numbered = true }: { steps: Milestone[]; published: string | null; today: string; /** Off where no numbered list of steps follows (the forming-a-government guide). */ numbered?: boolean }) {
+export default function FormationClock({ steps, published, today, numbered = true, actual }: { steps: Milestone[]; published: string | null; today: string; /** Off where no numbered list of steps follows (the forming-a-government guide). */ numbered?: boolean; /** What really happened, once a government took office: drawn as the first row, on the same axis. */ actual?: { title: string; tasked: string; formed: string; sworn: string } }) {
   const pos = (d: number) => `${(d / END) * 100}%`;
   const num = (id: string) => steps.findIndex((m) => m.id === id) + 1;
+  const since = (d: string) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${published}T00:00:00Z`)) / 86_400_000);
   const day = published ? Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${published}T00:00:00Z`)) / 86_400_000) : null;
   return (
     <figure className="gov-fig gov-clock">
       <figcaption className="gov-fig-h">
-        The longest path the law allows, in days from the official results{published ? `, published ${shortDate(published)}` : ""}
+        {actual && published ? `${actual.title}, day ${since(actual.sworn)} of the ${W8} the law allows` : <>The longest path the law allows, in days from the official results{published ? `, published ${shortDate(published)}` : ""}</>}
       </figcaption>
       <div className="gc-axis" aria-hidden="true">
         <span className="gc-lab" />
@@ -48,6 +49,18 @@ export default function FormationClock({ steps, published, today, numbered = tru
         </span>
       </div>
       <ol className="gc-rows">
+        {actual && published && (
+          <li className="gc-row happened">
+            <span className="gc-lab"><span>What happened</span></span>
+            <span className="gc-track">
+              {TICKS.map((d) => <i key={d} className="gc-grid" style={{ left: pos(d) }} aria-hidden="true" />)}
+              <span className="gc-bar" style={{ left: 0, width: `calc(${pos(since(actual.tasked))} - 2px)` }}><span className="sr-only">{`${shortDate(actual.tasked)}: the president picks a nominee, day ${since(actual.tasked)}`}</span></span>
+              <span className="gc-bar mandate" style={{ left: pos(since(actual.tasked)), width: `calc(${pos(since(actual.formed) - since(actual.tasked))} - 2px)` }}><span className="sr-only">{`${shortDate(actual.formed)}: the nominee reports a government, day ${since(actual.formed)}`}</span><span className="gc-len" aria-hidden="true">{since(actual.formed) - since(actual.tasked)} days</span></span>
+              <i className="gc-now" style={{ left: pos(since(actual.sworn)) }} aria-hidden="true" />
+              <span className="gc-nowl" style={{ left: pos(since(actual.sworn)) }}>Sworn in {shortDate(actual.sworn)}</span>
+            </span>
+          </li>
+        )}
         {ROWS.map((r) => (
           <li key={r.id} className={`gc-row ${r.kind}`}>
             <span className="gc-lab">
@@ -60,7 +73,7 @@ export default function FormationClock({ steps, published, today, numbered = tru
                 <span className="sr-only">{`From day ${r.from} to day ${r.to}`}</span>
                 {r.to - r.from >= 21 && r.kind !== "any" && <span className="gc-len" aria-hidden="true">{r.to - r.from} days</span>}
               </span>
-              {day !== null && day >= 0 && day <= END && <i className="gc-now" style={{ left: pos(day) }} aria-hidden="true" />}
+              {!actual && day !== null && day >= 0 && day <= END && <i className="gc-now" style={{ left: pos(day) }} aria-hidden="true" />}
             </span>
           </li>
         ))}
@@ -69,7 +82,7 @@ export default function FormationClock({ steps, published, today, numbered = tru
         <span className="gc-lab" />
         <span className="gc-track">
           <span className="gc-end" style={{ left: pos(W8) }}>Day {W8}: no government, so the Knesset dissolves and a new election follows</span>
-          {day !== null && day >= 0 && day <= END && <span className="gc-nowl" style={{ left: pos(day) }}>Today, day {day}</span>}
+          {!actual && day !== null && day >= 0 && day <= END && <span className="gc-nowl" style={{ left: pos(day) }}>Today, day {day}</span>}
         </span>
       </div>
       <p className="fig-src gov-fig-src">

@@ -1,4 +1,4 @@
-import { markOf, tensionColumns, tensionRows } from "@/lib/gov-graphics";
+import { clauseOf, markOf, tensionColumns, tensionRows } from "@/lib/gov-graphics";
 import { governmentInOffice as g } from "@/lib/government-in-office";
 import { locale, type Lang } from "@/lib/i18n";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
@@ -16,6 +16,9 @@ export default function TensionMap({ lang = "en", only, heading = true }: { lang
   const rows = tensionRows.filter((r) => !only || r.id === only);
   const seats = (id: string) => g.factions.find((f) => f.id === id)?.seats ?? 0;
   const outside = (id: string) => g.factions.find((f) => f.id === id)?.role !== "coalition";
+  /** Who takes a side, or no clear one, by name: what phones show in place of the columns. */
+  const names = (ids: string[]) => new Intl.ListFormat(locale(lang), { type: "unit", style: "short" }).format(ids.map((id) => factionName(id, lang)));
+  const clauses = rows.flatMap((r) => clauseOf(r) ?? []);
   const viaParties = [...new Set(rows.flatMap((r) => r.via ?? []))];
   return (
     <figure className="gg gg-tensions" data-testid="gg-tensions">
@@ -34,15 +37,18 @@ export default function TensionMap({ lang = "en", only, heading = true }: { lang
         </thead>
         <tbody role="rowgroup">
           {rows.map((r) => {
-            const text = tt.rows[r.id];
+            const text = tt.rows[r.id], clause = clauseOf(r), signed = tt.signed[r.id];
+            const on = (side: "a" | "b" | null) => tensionColumns.filter((id) => markOf(r, id).side === side);
             return (
               <tr role="row" key={r.id} data-tension={r.id}>
                 <th role="rowheader" scope="row">
                   <span className="gg-dispute">{text.title}</span>
-                  {r.counts ? <span className="gg-side">{text.count}</span> : (
+                  {r.counts ? <span className="gg-side"><span>{text.count}<b className="gg-who">{tensionColumns.filter((id) => markOf(r, id).count).map((id) => `${factionName(id, lang)} ${n(markOf(r, id).count)}`).join("; ")}</b></span></span> : (
                     <>
-                      <span className="gg-side"><i className="gg-mark a" aria-hidden="true" />{text.a}</span>
-                      <span className="gg-side"><i className="gg-mark b" aria-hidden="true" />{text.b}</span>
+                      <span className="gg-side"><i className="gg-mark a" aria-hidden="true" /><span>{text.a}<b className="gg-who">{names(on("a"))}</b></span></span>
+                      <span className="gg-side"><i className="gg-mark b" aria-hidden="true" /><span>{text.b}<b className="gg-who">{names(on("b"))}</b></span></span>
+                      {on(null).length > 0 && <span className="gg-side gg-who">{names(on(null))}: {tt.none}</span>}
+                      {clause && signed && <span className="gg-signed"><b>{tt.signedLabel}: {tt.states[signed.state]}.</b> {signed.text} <small>{(clause.doc === "utj" ? tt.clauseUtj : tt.clause)(clause.number)}</small></span>}
                     </>
                   )}
                 </th>
@@ -61,8 +67,8 @@ export default function TensionMap({ lang = "en", only, heading = true }: { lang
           })}
         </tbody>
       </table>
-      <p className="fig-note">– {tt.none}. {tt.note} {viaParties.map((id) => tt.via(factionName(id, lang), factionName("byachad", lang))).join(" ")}</p>
-      <Src list={rows.flatMap((r) => r.sources)} lang={lang} />
+      <p className="fig-note">– {tt.none}. {tt.note} {clauses.length > 0 && tt.machine} {viaParties.map((id) => tt.via(factionName(id, lang), factionName("byachad", lang))).join(" ")}</p>
+      <Src list={[...clauses.map((c) => c.source), ...rows.flatMap((r) => r.sources)]} lang={lang} />
     </figure>
   );
 }

@@ -3,15 +3,25 @@
  * data/government-in-office.json and data/tension-map.json. Server side; the client pieces take plain props and use
  * lib/gov-days.ts, so the data files stay out of the browser bundle.
  */
+import agreements from "@/data/coalition-agreements.json";
 import map from "@/data/tension-map.json";
 import { governmentInOffice, seatsOf, stepState, type DatedStep, type GovernmentInOffice, type GovSource } from "./government-in-office";
 import { addDays } from "./formation";
 import { MAJORITY } from "./coalition";
 import { daysBetween } from "./gov-days";
 
-export type TensionRow = { id: string; a?: string[]; b?: string[]; via?: string[]; counts?: Record<string, number>; sources: GovSource[] };
+export type TensionRow = { id: string; a?: string[]; b?: string[]; via?: string[]; counts?: Record<string, number>; sources: GovSource[]; /** What they signed on this dispute: a clause of data/coalition-agreements.json, in one of its documents. */ clause?: { id: string; doc: "main" | "utj" } };
 export const tensionColumns: string[] = map.columns;
 export const tensionRows = map.rows as TensionRow[];
+
+/** A dispute's clause: the document, the number of its last reference there without the Hebrew sub-letters, and the published copy as a source. */
+export function clauseOf(row: TensionRow): { doc: "main" | "utj"; number: string; source: GovSource } | null {
+  if (!row.clause) return null;
+  const { id, doc } = row.clause, clause = agreements.clauses.find((c) => c.id === id), file = agreements.docs.find((d) => d.id === doc);
+  if (!clause || !file) throw new Error(`coalition-agreements.json has no clause "${id}" or document "${doc}"`);
+  const number = clause.refs.filter((r) => r.doc === doc).at(-1)!.n.match(/^\d+/)![0];
+  return { doc, number, source: { name: `${file.name} (Hebrew)`, date: "2026-12-09", url: file.url } };
+}
 
 export type Mark = { side: "a" | "b" | null; via: boolean; count: number };
 export const markOf = (row: TensionRow, id: string): Mark => ({
@@ -23,6 +33,15 @@ export function houseState(g: GovernmentInOffice = governmentInOffice): { state:
   const coalition = seatsOf("coalition", g), support = seatsOf("support", g);
   return { state: coalition >= MAJORITY ? "majority" : coalition + support >= MAJORITY ? "withSupport" : "short", coalition, support };
 }
+
+/** What the government would hold if one of the factions that voted it in left, largest first. Whole factions only. */
+export function partnerLoss(g: GovernmentInOffice = governmentInOffice) {
+  const partners = g.factions.filter((f) => f.role === "coalition" || f.role === "support").sort((a, b) => b.seats - a.seats);
+  const total = partners.reduce((n, f) => n + f.seats, 0);
+  return { total, short: Math.max(0, MAJORITY - total), rows: partners.map((f) => ({ id: f.id, left: total - f.seats, short: Math.max(0, MAJORITY - (total - f.seats)) })) };
+}
+/** Members of coalition factions who voted against the government on the day it was sworn in. */
+export const rebels = Object.values(tensionRows.find((r) => r.counts)?.counts ?? {}).reduce((a, b) => a + b, 0);
 
 const step = (id: string, g: GovernmentInOffice) => {
   const s = g.dates.find((d) => d.id === id);

@@ -42,6 +42,10 @@ import {
 } from "./ChartViz";
 import { barRefs, transpose } from "@/lib/chart-form";
 import SeatBar from "../SeatBar";
+import { compareWords, listToday } from "@/lib/compare-house";
+import { governmentInOffice, ROLES, seatsOf } from "@/lib/government-in-office";
+import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
+import { currentElection } from "@/lib/political-record/elections";
 import MiniKey from "./MiniKey";
 
 /*
@@ -340,6 +344,36 @@ type PositionRowData = Positions["rows"][number];
  * answer (each answer's lists' seats in the polling average on a 120-seat bar, shaded on the stance
  * ramp the profiles and Compare use), then each answer's lists with their words and sources.
  */
+const sittingNow = () => governmentInOffice.electionId === currentElection().id;
+/** How the seats are named beside a figure. */
+const basisOf = (context: SharedSeatContext | null) => (sittingNow() ? compareWords("en").seats : seatBasisPhrase(context, "en"));
+
+/**
+ * An answer's seats by side: one bar for each role in today's Knesset, all on one scale, so the reader sees whether the
+ * government agrees with itself and who agrees with it across the aisle. A faction that left its list keeps that list's answer.
+ */
+function SideBars({ groups }: Pick<ReturnType<typeof splitOf>, "groups">) {
+  const widest = Math.max(...ROLES.map((r) => seatsOf(r)));
+  return (
+    <ul className="ps-sides">
+      {ROLES.map((role) => {
+        const parts = groups.map((g) => ({ g, n: governmentInOffice.factions.filter((f) => f.role === role && g.rows.some((r) => r.party === (f.partyId ?? f.id))).reduce((a, f) => a + f.seats, 0) })).filter((x) => x.n);
+        const none = seatsOf(role) - parts.reduce((a, x) => a + x.n, 0), words = GOV_GRAPHICS.en.roles[role];
+        return (
+          <li key={role}>
+            <span className="ps-side">{words} <b>{seatsOf(role)}</b></span>
+            <span className="ps-track" style={{ width: `${(seatsOf(role) / widest) * 100}%` }}>
+              <SeatBar className="sb-fit" size="m" total={seatsOf(role)} majority={null} rest={{ title: `No recorded answer: ${none} seats`, hatch: true }}
+                segments={parts.map(({ g, n }) => ({ key: g.st.id, seats: n, color: shade(g.pos, g.n), ink: inkOn(g.pos), label: g.n, title: `${g.st.label}: ${n} seats`, style: g.pos === null ? { boxShadow: UNORDERED_EDGE } : undefined }))}
+                label={`${words}: ${[...parts.map(({ g, n }) => `${g.st.label} ${n}`), ...(none ? [`no recorded answer ${none}`] : [])].join(", ")}`} />
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** An issue's answers with the lists that gave each and their seats in the polling average, shared by the lead figure and the full block. */
 function splitOf(issue: string, context: SharedSeatContext | null = null) {
   const p = positions[issue];
@@ -349,7 +383,8 @@ function splitOf(issue: string, context: SharedSeatContext | null = null) {
   const scale = issue !== "economy" && stances.length > 1;
   const at = (i: number) => (scale ? i / (stances.length - 1) : null);
   // Seat weights follow the shared seat context (the count projection, then official seats); the poll average only without one.
-  const seats = (id: string) => (context ? context.pointSeats[id] ?? 0 : averagePoll.results[id]?.seats ?? 0);
+  // While this Knesset's government is in office, a list weighs what its factions hold today (lib/compare-house).
+  const seats = (id: string) => (sittingNow() ? listToday(id).seats : context ? context.pointSeats[id] ?? 0 : averagePoll.results[id]?.seats ?? 0);
   const hasText = (r: PositionRowData) =>
     !!r.text?.trim() &&
     !(r as PositionRow).declined &&
@@ -441,20 +476,21 @@ function SplitBar({
  */
 export async function PositionsLead({ issue }: { issue: string }) {
   const context = await seatContextForRender();
-  const basis = seatBasisPhrase(context, "en");
+  const basis = basisOf(context);
   const { p, scale, groups, rest } = splitOf(issue, context);
   if (!groups.length) return null;
   const name = (id: string) => parties.find((x) => x.id === id)!.name;
   return (
     <figure className="positions ps-lead">
       <figcaption className="ct">
+        {sittingNow() && p.question ? `${p.question.replace(/\?$/, "")}? How each side of the Knesset answered` : <>
         Where the lists stand
-        {p.question ? `: ${p.question.replace(/\?$/, "")}?` : ""}
+        {p.question ? `: ${p.question.replace(/\?$/, "")}?` : ""}</>}
       </figcaption>
-      <SplitBar groups={groups} rest={rest} basis={basis} />
+      {sittingNow() ? <SideBars groups={groups} /> : <SplitBar groups={groups} rest={rest} basis={basis} />}
       <ul className="ps-legend">
         {groups
-          .filter((g) => g.rows.length)
+          .filter((g) => (sittingNow() ? g.seats > 0 : g.rows.length))
           .map((g) => (
             <li key={g.st.id}>
               <span
@@ -467,7 +503,7 @@ export async function PositionsLead({ issue }: { issue: string }) {
               <span className="lab">
                 <b>{g.st.label}</b>
                 <span className="who">
-                  {g.rows.map((r) => (
+                  {g.rows.filter((r) => !sittingNow() || listToday(r.party).seats > 0).map((r) => (
                     <a
                       key={r.party}
                       href={`/parties/${r.party}`}
@@ -501,7 +537,7 @@ export async function PositionsLead({ issue }: { issue: string }) {
         {scale
           ? "Answers in order from one end of the debate to the other. "
           : "These priorities can coexist, so they are not ordered. "}
-        {context ? `Figures are ${basis}; the tick is 61.` : "Seats are the current polling average; the tick is 61."}{" "}
+        {sittingNow() ? "Answers are from the campaign, seats are today's. Hatched means no recorded answer." : context ? `Figures are ${basis}; the tick is 61.` : "Seats are the current polling average; the tick is 61."}{" "}
         {groups.some((g) => g.rows.some((r) => isUnstated(r as PositionRow))) &&
           "A dotted outline marks a list that has not said its position publicly; it is read from the list's votes, deals or ministers' actions. "}
         <a href="#positions">Each list&apos;s own words and sources</a>.
@@ -513,7 +549,7 @@ export async function PositionsLead({ issue }: { issue: string }) {
 /** An issue's split as a small figure for the Issues index: the bar and its largest answer. */
 export async function SplitMini({ issue }: { issue: string }) {
   const context = await seatContextForRender();
-  const basis = seatBasisPhrase(context, "en");
+  const basis = basisOf(context);
   const { groups, rest, scale } = splitOf(issue, context);
   if (!groups.length) return null;
   const top = [...groups].sort((a, b) => b.seats - a.seats)[0];
@@ -653,7 +689,7 @@ export async function Positions({
     <figure className="positions" id="positions">
       <figcaption className="ct">{field("title")}</figcaption>
       <p className="fig-src">
-        {T.seatnote(seatBasisPhrase(context, lang))}{" "}
+        {T.seatnote(sittingNow() ? compareWords(lang).seats : seatBasisPhrase(context, lang))}{" "}
         <time dateTime={stamp}>
           {mediumDate(stamp, lang)}
         </time>

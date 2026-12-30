@@ -79,7 +79,7 @@ function lines(t: string, room: number, px: number, family: string) {
  * or three lines when the block is tall enough to spare them; failing that, the shortest name, cut with an ellipsis.
  */
 function blocName(
-  id: BlocId,
+  id: BlocId | null,
   label: string,
   total: string,
   room: number,
@@ -87,7 +87,7 @@ function blocName(
   family: string,
   lang: Lang,
 ) {
-  const names = [label, ...(lang === "en" ? BLOC_SHORT[id] : [])];
+  const names = [label, ...(id && lang === "en" ? BLOC_SHORT[id] : [])];
   const one = names.find((t) => measure(`${t} ${total}`, 13, family) <= room);
   if (one) return { name: one, extra: 0 };
   for (const t of names) {
@@ -119,15 +119,17 @@ function useSize(ref: React.RefObject<HTMLElement | null>) {
 function About({
   lang,
   totals,
+  house,
 }: {
   lang: Lang;
+  house?: HouseMap;
   totals: Record<BlocId, number>;
 }) {
   const t = partyDirectoryText(lang);
   return (
     <details className="pm-about">
       <summary>{t.about}</summary>
-      <table className="btable">
+      {!house && <table className="btable">
         <tbody>
           {BLOC_ORDER.map((id) => {
             const b = blocs.find((b) => b.id === id)!;
@@ -148,8 +150,8 @@ function About({
             );
           })}
         </tbody>
-      </table>
-      <p>{t.method}</p>
+      </table>}
+      <p>{house ? house.note : t.method}</p>
       <p>{t.profileNote}</p>
       <p>{t.colorsNote}</p>
       <details className="party-color-key">
@@ -180,8 +182,21 @@ function About({
   );
 }
 
-/** `heading` replaces the page title when the map is a section of a page that has its own. */
-export default function PartyMap({ heading }: { heading?: string } = {}) {
+/** Today's Knesset for the map: factions as they sit, grouped by what each does for the government. */
+export type HouseMap = {
+  groups: { id: string; label: string; seats: number }[];
+  /** `list` is the elected list whose profile and colour the faction uses. */
+  factions: { id: string; list: string; group: string; seats: number; name: string; leader: string }[];
+  /** What the areas show, for the notes under the map. */
+  note: string;
+  intro: string;
+  seats: string;
+  /** Lists that ran and won no seats, with their share of the vote. */
+  below: { id: string; share: string }[];
+};
+
+/** `heading` replaces the page title when the map is a section of a page that has its own; `null` prints none. `house` draws today's factions instead of an election's seat allocation. */
+export default function PartyMap({ heading, house }: { heading?: string | null; house?: HouseMap } = {}) {
   const lang = useLang(),
     t = partyDirectoryText(lang),
     rtl = isRtl(lang),
@@ -202,7 +217,7 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
     averaged
       .filter(({ p }) => p.bloc === b)
       .reduce((n, { p }) => n + seatsOf(p.id), 0);
-  const offMap = parties.filter((p) => seatsOf(p.id) === 0);
+  const offMap = parties.filter((p) => house ? house.below.some((b) => b.id === p.id) : seatsOf(p.id) === 0);
   const [current, setCurrent] = useState<string | null>(null);
   const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(
     null,
@@ -280,8 +295,20 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
     el.style.top = `${tip.y + 16}px`;
   }, [tip]);
 
+  /** Members are whole; an average has a decimal. */
+  const fig = (v: number) => (house ? String(v) : seatFigure(v)), unit = house ? house.seats : t.seats;
+  type Tile = { id: string; list: string; v: number; full: string; short: string; nameLang?: string; shortLang?: string; leader: string; leaderLang?: string };
+  /** What the map draws: the government's roles over today's factions, or the campaign blocs over the seat allocation. */
+  const groups: { id: string; label: string; v: number; tiles: Tile[] }[] = house
+    ? house.groups.map((g) => ({ id: g.id, label: g.label, v: g.seats, tiles: house.factions.filter((f) => f.group === g.id).map((f) => ({ id: f.id, list: f.list, v: f.seats, full: f.name, short: f.name, leader: f.leader })) }))
+    : BLOC_ORDER.map((b) => ({
+        id: b, label: blocText(blocs.find((x) => x.id === b)!, lang).text, v: blocSum(b),
+        tiles: averaged.filter(({ p }) => p.bloc === b).map(({ p }) => ({
+          id: p.id, list: p.id, v: seatsOf(p.id), full: named(p).text, short: named(p, "short").text, nameLang: named(p).lang, shortLang: named(p, "short").lang, leader: named(p, "leader").text, leaderLang: named(p, "leader").lang,
+        })),
+      }));
   const cells: React.ReactNode[] = [];
-  const unclassified = context
+  const unclassified = context && !house
     ? unmappedLists(context, parties).reduce((n, p) => n + p.seats, 0)
     : 0;
   if (W && H) {
@@ -307,21 +334,17 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
         </div>,
       );
     // Squarify lays out largest first; ties keep the site's bloc order.
-    const blocItems = BLOC_ORDER.map((b) => ({ id: b, v: blocSum(b) })).sort(
-      (a, b) => b.v - a.v,
-    );
+    const blocItems = groups.filter((g) => g.v > 0).sort((a, b) => b.v - a.v);
     for (const br of squarify(blocItems, 0, 0, W, knownHeight)) {
       const bx = br.x + GAP / 2,
         by = br.y + GAP / 2,
         bw = br.w - GAP,
         bh = br.h - GAP;
-      const label = blocText(
-        blocs.find((b) => b.id === br.id)!,
-        lang,
-      ).text;
-      const total = seatFigure(br.v);
+      const group = groups.find((g) => g.id === br.id)!;
+      const label = group.label;
+      const total = fig(br.v);
       const { name, extra } = blocName(
-        br.id as BlocId,
+        house ? null : (br.id as BlocId),
         label,
         total,
         bw - 4,
@@ -349,12 +372,9 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
           <span className="bt">{total}</span>
         </div>,
       );
-      const ps = averaged
-        .filter(({ p }) => p.bloc === br.id)
-        .map(({ p }) => ({ id: p.id, v: seatsOf(p.id) }))
-        .sort((a, b) => b.v - a.v);
+      const ps = group.tiles.map(({ id, v }) => ({ id, v })).sort((a, b) => b.v - a.v);
       for (const r of squarify(ps, bx, by + lbl, bw, bh - lbl)) {
-        const p = parties.find((q) => q.id === r.id)!;
+        const p = group.tiles.find((q) => q.id === r.id)!;
         const cw = r.w - 3,
           ch = r.h - 3;
         let cls = "cell";
@@ -379,8 +399,7 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
           lines(t, room, nmPx, family) <= (ch >= 90 ? 3 : ch >= 70 ? 2 : 1);
         // The full name where it fits, else the short one; a short cell sets name and number on one line unless only
         // stacking them leaves room for a name at all.
-        const full = named(p).text,
-          short = named(p, "short").text;
+        const { full, short } = p;
         let flat = ch < 52,
           shown = full;
         if (flat && !fitsFlat(full)) {
@@ -396,14 +415,14 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
             key={p.id}
             type="button"
             className={cls}
-            aria-pressed={current === p.id}
-            data-party={p.id}
-            aria-label={`${full}, ${seatFigure(r.v)} ${t.seats}`}
-            onClick={() => select(p.id)}
+            aria-pressed={current === p.list}
+            data-party={p.list}
+            aria-label={`${full}, ${fig(r.v)} ${unit}`}
+            onClick={() => select(p.list)}
             onPointerMove={(e) => {
               if (e.pointerType !== "mouse") return setTip(null);
               setTip({
-                text: `${full}: ${seatFigure(r.v)} ${t.seats}. ${context ? L[context.basis] : ""}`,
+                text: `${full}: ${fig(r.v)} ${unit}. ${house ? label : context ? L[context.basis] : ""}`,
                 x: e.clientX,
                 y: e.clientY,
               });
@@ -413,23 +432,23 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
               top: r.y + 1.5,
               width: cw,
               height: ch,
-              ["--fill" as string]: partyColor(p.id),
-              ["--fill-ink" as string]: partyInk(p.id),
+              ["--fill" as string]: partyColor(p.list),
+              ["--fill-ink" as string]: partyInk(p.list),
             }}
           >
             <span
               className="nm"
-              lang={shown === short ? named(p, "short").lang : named(p).lang}
+              lang={shown === short ? p.shortLang : p.nameLang}
               dir="auto"
             >
               {shown}
             </span>
-            <span className="ld" lang={named(p, "leader").lang} dir="auto">
-              {named(p, "leader").text.split(" (")[0]}
+            <span className="ld" lang={p.leaderLang} dir="auto">
+              {p.leader.split(" (")[0]}
             </span>
             <span className="av">
-              {seatFigure(r.v)}
-              <small>{t.seats}</small>
+              {fig(r.v)}
+              <small>{unit}</small>
             </span>
           </button>,
         );
@@ -439,7 +458,7 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
 
   const party = parties.find((p) => p.id === current);
 
-  if (!context && refreshFailed)
+  if (!house && !context && refreshFailed)
     return <SeatBasis context={null} lang={lang} />;
   return (
     <div
@@ -451,8 +470,8 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
         }
       }}
     >
-      <SeatBasis context={context} lang={lang} share />
-      {context && unmappedLists(context, parties).length > 0 && (
+      {!house && <SeatBasis context={context} lang={lang} share />}
+      {!house && context && unmappedLists(context, parties).length > 0 && (
         <p>
           {L.unknown}:{" "}
           {unmappedLists(context, parties)
@@ -460,27 +479,27 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
             .join("; ")}
         </p>
       )}
-      {heading ? <h2 className="pm-sec sec-h">{heading}</h2> : <PageHead title={t.map} standfirst={t.mapIntro} />}
+      {heading === null ? null : heading ? <h2 className="pm-sec sec-h">{heading}</h2> : <PageHead title={t.map} standfirst={house ? house.intro : t.mapIntro} />}
 
       <div className={`layout${party ? " open" : ""}`}>
         <div className="mapcol">
-          {context && <h2 className="offmap-head">{official ? PC.groupInOfficial : PC.groupIn}</h2>}
+          {context && !house && <h2 className="offmap-head">{official ? PC.groupInOfficial : PC.groupIn}</h2>}
           <div
             className={`map${party ? " has-sel" : ""}`}
             ref={mapRef}
             role="group"
-            aria-label={t.mapGroup}
+            aria-label={house ? house.groups.map((g) => `${g.label} ${g.seats}`).join(", ") : t.mapGroup}
             onPointerLeave={() => setTip(null)}
           >
             {cells}
           </div>
-          {context && <h2 className="offmap-head">{official ? PC.groupBelowOfficial : PC.groupBelow}</h2>}
+          {(context || house) && offMap.length > 0 && <h2 className="offmap-head">{house || official ? PC.groupBelowOfficial : PC.groupBelow}</h2>}
           <div className="offmap">
             {offMap.map((p) => (
               <button
                 key={p.id}
                 type="button"
-                className={`chip${avgOf.has(p.id) ? "" : " na"}`}
+                className={`chip${house || avgOf.has(p.id) ? "" : " na"}`}
                 aria-pressed={current === p.id}
                 data-party={p.id}
                 onClick={() => select(p.id)}
@@ -488,7 +507,7 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
                 <span
                   className="sw"
                   style={
-                    avgOf.has(p.id)
+                    house || avgOf.has(p.id)
                       ? { background: partyColor(p.id) }
                       : undefined
                   }
@@ -497,7 +516,7 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
                   {named(p).text}
                 </b>
                 <em>
-                  {context
+                  {house ? house.below.find((b) => b.id === p.id)?.share : context
                     ? <ListStatusChip seats={0} seatStatus={context.seatStatus} pct={shareOf({ party: p.id, letters: lettersOf[p.id] }, shares, context)} lang={lang} />
                     : named(p, "status").text}
                 </em>
@@ -506,6 +525,7 @@ export default function PartyMap({ heading }: { heading?: string } = {}) {
           </div>
           <About
             lang={lang}
+            house={house}
             totals={
               Object.fromEntries(
                 BLOC_ORDER.map((id) => [id, blocSum(id)]),

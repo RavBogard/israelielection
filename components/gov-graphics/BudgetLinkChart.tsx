@@ -30,12 +30,18 @@ export default function BudgetLinkChart({ lang, rendered, heading, children, swo
     ...(lawPassed ? [] : [{ key: isReleased ? "released on" : "released", label: t.released, from: released, to: budget, when: t.since(d(released)) }]),
     { key: "bill", label: t.bill, from: billFirst, to: billLast },
   ];
+  // Three fixed cases to read without touching the slider: on time, the day after UTJ's release, and the last day.
+  const cases = [...new Set([law, plusDays(released, 1), budget])].filter((c) => c >= first && c <= budget);
+  const daysWord = GOV_GRAPHICS[lang].dates.days;
   const outcome = left > 0 ? t.left(left, n(left)) : t.none, also = isReleased && left > 0 ? t.releasedToo : null;
   return (
     <figure className="gg gg-link" data-testid="gg-link">
       {heading && <figcaption className="gg-h">{lawPassed ? t.passed : t.title(n(agreed))}</figcaption>}
       {!lawPassed && span > 0 && (
         <div className="gg-slide">
+          <div className="gg-cases" role="group" aria-label={t.slider}>
+            {cases.map((c) => { const k = Math.max(0, daysBetween(c, budget)); return <button key={c} type="button" aria-pressed={pass === c} onClick={() => setSlip(daysBetween(first, c))}>{d(c)}<b>{daysWord(k, n(k))}</b></button>; })}
+          </div>
           <label htmlFor={id}>{t.slider}{t.slider.endsWith("־") ? "" : " "}<b>{d(pass)}</b>{pass === law && <span>, {t.due}</span>}</label>
           <input id={id} type="range" min={0} max={span} step={1} value={Math.min(slip, span)} onChange={(e) => setSlip(Number(e.target.value))} aria-valuetext={`${d(pass)}, ${outcome}${also ? `, ${also}` : ""}`} />
           <output htmlFor={id} className="gg-left">{outcome}{also && <small>{also}</small>}</output>

@@ -1,12 +1,18 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { BudgetLink, KeyDates, RoleBar, SeatsByRole, TensionMap } from "@/components/gov-graphics";
-import { budgetLink, houseState, keyDates, tensionColumns, tensionRows } from "./gov-graphics";
+import { BudgetLink, KeyDates, PartnerLeaves, RoleBar, SeatsByRole, TensionMap } from "@/components/gov-graphics";
+import { budgetLink, clauseOf, houseState, keyDates, partnerLoss, tensionColumns, tensionRows } from "./gov-graphics";
 import { governmentInOffice as g, seatsOf } from "./government-in-office";
 import { GOV_GRAPHICS } from "./i18n/gov-graphics";
 import { daysBetween } from "./gov-days";
 import { LANGS } from "./i18n";
+import { houseMap } from "./house-map";
+import { listToday } from "./compare-house";
+import { sittingCabinet, sittingRoles, withoutPartner } from "./sitting-house";
+import { withSince } from "./party-history-since";
+import history from "@/data/party-history.json";
+import type { PartyHistory } from "./party-history";
 
 const today = "2026-12-30";
 
@@ -50,6 +56,40 @@ describe("government infographics", () => {
     expect(renderToStaticMarkup(createElement(TensionMap, { lang })).match(/<td/g)).toHaveLength(tensionRows.length * tensionColumns.length);
     expect(renderToStaticMarkup(createElement(BudgetLink, { lang, today }))).toContain('type="range"');
     expect(renderToStaticMarkup(createElement(KeyDates, { lang, today }))).not.toContain("undefined");
+  });
+  it("takes each partner's seats away once, and says how far below 61 that leaves the government", () => {
+    const loss = partnerLoss();
+    expect(loss.total).toBe(seatsOf("coalition") + seatsOf("support"));
+    for (const r of loss.rows) {
+      expect(loss.total - r.left, r.id).toBe(g.factions.find((f) => f.id === r.id)!.seats);
+      expect(r.short, r.id).toBe(Math.max(0, 61 - r.left));
+    }
+    for (const lang of LANGS) {
+      const html = renderToStaticMarkup(createElement(PartnerLeaves, { lang }));
+      expect(html).not.toContain("undefined");
+      // The Coalition Builder opens on today's Knesset in English only.
+      expect(html.includes("coalition-builder"), lang).toBe(lang === "en");
+    }
+  });
+  it("opens the builder without the partner that left, and with everyone else in place", () => {
+    for (const id of [...sittingCabinet]) expect(new URLSearchParams(withoutPartner(id).split("?")[1]).toString()).not.toMatch(new RegExp(`(^|[=,&]|%2C)${id}(%2C|,|&|:|%3A|$)`));
+    expect(Object.keys(sittingRoles).length).toBeGreaterThan(0);
+  });
+  it("cites a clause with a number and a source for every dispute the agreements settle", () => {
+    const cited = tensionRows.filter((r) => r.clause);
+    expect(cited.length).toBeGreaterThan(0);
+    for (const r of cited) expect(clauseOf(r), r.id).toMatchObject({ number: expect.stringMatching(/^\d+$/), source: { url: expect.stringMatching(/^https:/) } });
+  });
+  it.each(LANGS)("maps the whole sitting Knesset and carries the splits into the histories, in %s", (lang) => {
+    const map = houseMap(lang);
+    expect(map.factions.reduce((n, f) => n + f.seats, 0)).toBe(120);
+    expect(map.groups.reduce((n, r) => n + r.seats, 0)).toBe(120);
+    const plain = history.histories as PartyHistory[], rows = withSince(plain, lang);
+    expect(rows.filter((h, i) => h.events.length > plain[i].events.length).map((h) => h.id).sort()).toEqual(["byachad", "rz"]);
+  });
+  it("puts a list that split on no side, and one without seats outside the Knesset", () => {
+    expect(listToday("byachad").side).toBe("split");
+    expect(listToday("shas").seats).toBe(g.factions.find((f) => f.id === "shas")!.seats);
   });
   it("never shows a past deadline as still ahead or as met", () => {
     const html = renderToStaticMarkup(createElement(KeyDates, { today: "2027-05-10" }));

@@ -20,7 +20,7 @@ export const LEAD_CHARTS: Record<string, string> = {
   "/communities/russian-speakers": "russian-speakers.yb-towns",
   "/communities/secular": "secular.largest-list",
   "/communities/settlers": "settlers.vote-trend",
-  "/american-lens": "american-lens.vote-considerations",
+  "/american-lens": "american-lens.coexist-jews",
 };
 
 /**

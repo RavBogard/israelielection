@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { governmentInOffice as g, ROLES, seatsOf, type Role } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
-import { partyColor } from "@/lib/party-colors";
+import { paint } from "@/components/gov-graphics/paint";
+import "@/components/party-stroke.css";
+import "@/components/gov-graphics/gov-graphics.css";
 import { mediumDate } from "@/lib/format";
 import "./parties-now.css";
 
@@ -14,7 +16,7 @@ export const partiesNowApplies = () => g.electionId === currentElection().id;
 export default function PartiesNow() {
   return (
     <section className="psn" aria-labelledby="psn-h" data-testid="parties-now">
-      <h2 id="psn-h" className="sec-h">Which side each party is on now</h2>
+      <h2 id="psn-h" className="sec-h">Who leads each party</h2>
       <div className="psn-cols">
         {ROLES.map((r) => (
           <div key={r}>
@@ -22,7 +24,7 @@ export default function PartiesNow() {
             <ul>
               {g.factions.filter((f) => f.role === r).sort((a, b) => b.seats - a.seats).map((f) => (
                 <li key={f.id}>
-                  <i style={{ background: partyColor(f.partyId ?? f.id) }} aria-hidden="true" />
+                  <i className={`gg-sw pstroke gg-${r}`} style={paint(f)} aria-hidden="true" />
                   <span>{f.partyId ? <Link href={`/parties/${f.partyId}`}>{f.name}</Link> : f.name}{f.leader !== f.name && <small>{f.leader}</small>}</span>
                   <b>{f.seats}</b>
                 </li>
