@@ -291,7 +291,7 @@
           "said": "Golan, Times of Israel, May 27, 2026",
           "saidUrl": null,
           "outcome": "dropped",
-          "what": "The Democrats sit in the cabinet with UTJ. By November 7 Golan had already said he was open to a government with Haredim if they enlist.",
+          "what": "The Democrats sit in the cabinet with UTJ. On November 7 Golan had already said he was open to working with the Haredi parties, on conditions that included army service.",
           "sources": [
             {
               "name": "Times of Israel",
@@ -299,9 +299,9 @@
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             },
             {
-              "name": "Jerusalem Post",
-              "date": "2026-12-09",
-              "url": "https://www.jpost.com/israel-news/article-917592"
+              "name": "Anadolu Agency, via aNews",
+              "date": "2026-11-08",
+              "url": "https://www.anews.com.tr/middle-east/2026/11/08/israels-golan-open-to-working-with-ultra-orthodox-parties-sets-conditions-for-coalition"
             }
           ],
           "rule": "dem-no-haredi",
@@ -961,9 +961,14 @@
     },
     "bw": {
       "status": "Not in the Knesset",
-      "now": "Benny Gantz's party withdrew before the vote and has no seats.",
+      "now": "Benny Gantz withdrew eight days before the vote. The party stayed on the ballot and won no seats.",
       "posts": [],
       "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-10-19",
+          "url": "https://www.timesofisrael.com/liveblog_entry/gantz-pulls-out-of-election-race-eight-days-ahead-of-vote/"
+        },
         {
           "name": "Times of Israel",
           "date": "2026-10-30",

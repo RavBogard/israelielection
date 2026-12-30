@@ -3,7 +3,7 @@ import { pledgeRules } from "./data";
 import parties from "../data/parties.json";
 import { governmentInOffice as g } from "./government-in-office";
 import { campFactions, campSeats, opposition as o, OUTCOMES, partyNow, partyRoles } from "./party-now";
-import { finalResult } from "./final-result";
+import { finalResult, votersOf } from "./final-result";
 import { recent, withRecent, daysBetween, turningPoints } from "./timeline-26";
 import timeline from "../data/timeline.json";
 import type { Timeline } from "./timeline";
@@ -73,6 +73,7 @@ describe("the timeline since the vote", () => {
     expect(merged.elections).toHaveLength(timeline.elections.length);
     expect(merged.elections.at(-1)).toMatchObject({ knesset: 26, first: { seats: 27 }, second: { seats: 21 } });
     expect(merged.elections.at(-1)!.status).toBeUndefined();
+    expect(merged.elections.at(-1)!.turnout).toBeCloseTo((votersOf() / finalResult.eligible) * 100, 1);
     expect(merged.governments.at(-2)!.to).toBe(g.sworn);
     expect(merged.governments.at(-1)).toMatchObject({ pm: g.pm, from: g.sworn, to: "" });
   });
