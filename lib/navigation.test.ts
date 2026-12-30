@@ -44,10 +44,10 @@ describe("visitor navigation catalog",()=>{
  it("gates the count until close while the government stays independently accessible",()=>{
   const items=NAV_GROUPS.find(g=>g.id==="elections")!.items,hrefs=(closed:boolean,path:string)=>visibleNavItems(items,closed,path).map(n=>n.href);
   expect(hrefs(false,"/polls")).toEqual(["/polls","/forecast","/ballot","/elections"]);
-  expect(hrefs(true,"/polls")).toEqual(["/results","/polls","/forecast","/ballot","/elections"]);
+  expect(hrefs(true,"/polls")).toEqual(["/results","/polls-now","/polls","/forecast","/ballot","/elections"]);
   expect(hrefs(false,"/results")).toContain("/results");
   // While a government is in office the campaign's pages give way to the archive that holds them.
-  expect(visibleNavItems(items,true,"/polls",true).map(n=>n.href)).toEqual(["/results",archivePath(),"/elections"]);
+  expect(visibleNavItems(items,true,"/polls",true).map(n=>n.href)).toEqual(["/results","/polls-now",archivePath(),"/elections"]);
   expect(items.filter(n=>n.menu==="campaign").map(n=>n.href)).toEqual([...ARCHIVE_PAGES]);
   expect(HE_NAV_GROUPS.flatMap(g=>g.items).map(n=>[enPath(n.href),n.menu]).filter(([,m])=>m)).toEqual(items.map(n=>[n.href,n.menu]).filter(([,m])=>m));
   expect(NAV_GROUPS[0].items[0].href).toBe("/government");expect(NAV_GROUPS[0].items[0].afterClose).toBeUndefined();
