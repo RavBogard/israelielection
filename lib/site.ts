@@ -20,6 +20,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
   {href:"/government",label:"The government",aliases:["Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
   {href:"/government/agreements",label:"The coalition agreements",description:"What the partners signed, and which promises have been kept."},
+  {href:"/bills",label:"The bills that matter",short:"Bills",aliases:["Legislation","Laws"],description:"What the new Knesset has passed, what is moving, what was stopped."},
   {href:"/this-week",label:"This week in the Knesset",short:"This week",description:"The committee meetings coming up, and which ones matter."},
   {href:"/government/how-it-could-end",label:"Will it last?",aliases:["How it could fall"],description:"The dates that could end it, and every legal way out of office."},
   {href:"/news",label:"News and weekly summary",short:"News",aliases:["News and briefings"],description:"What changed each week, and the latest headlines."},
