@@ -6,32 +6,32 @@
       "machine": true
     },
     "source": {
-      "text": "IDI, juin 28, 2026",
+      "text": "IDI, 28 juin 2026",
       "src": "73142d8c",
       "machine": true
     },
     "groups.0.label": {
-      "text": "traditionnel",
+      "text": "traditionalistes",
       "src": "6b31b8c2",
       "machine": true
     },
     "groups.1.label": {
-      "text": "laïque",
+      "text": "laïcs",
       "src": "79f5cd44",
       "machine": true
     },
     "groups.2.label": {
-      "text": "national-religieux",
+      "text": "nationaux-religieux",
       "src": "1acb30c9",
       "machine": true
     },
     "groups.3.label": {
-      "text": "Harédi",
+      "text": "haredim",
       "src": "e31c2348",
       "machine": true
     },
     "won.0.label": {
-      "text": "électeurs traditionnels",
+      "text": "électeurs traditionalistes",
       "src": "6f7ab491",
       "machine": true
     },
@@ -43,22 +43,22 @@
   },
   "byachad": {
     "listName": {
-      "text": "Ouih Atid (2022)",
+      "text": "Yesh Atid (2022)",
       "src": "cc00207d",
       "machine": true
     },
     "source": {
-      "text": "IDI, juin 28, 2026",
+      "text": "IDI, 28 juin 2026",
       "src": "73142d8c",
       "machine": true
     },
     "groups.0.label": {
-      "text": "laïque",
+      "text": "laïcs",
       "src": "79f5cd44",
       "machine": true
     },
     "groups.1.label": {
-      "text": "traditionnel",
+      "text": "traditionalistes",
       "src": "6b31b8c2",
       "machine": true
     },
