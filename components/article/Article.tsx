@@ -256,7 +256,7 @@ export function Chart({
               </span>
               <span className="bt">
                 <span
-                  className="bf"
+                  className={id === "american-lens.coexist-jews" && r.label.startsWith("U.S.") ? "bf g2" : "bf"}
                   style={{ width: `${xOf(r.value ?? 0)}%` }}
                 />
                 {bars.refs.map((f) => (

@@ -26,8 +26,13 @@ import StrongholdsMap from "./profile/StrongholdsMap";
 import VoterBaseBar from "./profile/VoterBaseBar";
 import SeatBar from "./SeatBar";
 import PartyNow from "./profile/PartyNow";
+import { finalResult } from "@/lib/final-result";
 import { pageText } from "@/lib/i18n/page-text";
 import { partyNow } from "@/lib/party-now";
+import { factionsOfList, PartyInHouse } from "./gov-graphics";
+import { governmentInOffice } from "@/lib/government-in-office";
+import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
+import { currentElection } from "@/lib/political-record/elections";
 import ListStatusChip from "./list-status/ListStatusChip";
 import { shareOf, type ListShares } from "@/lib/list-status";
 
@@ -63,6 +68,9 @@ function joined(nodes: { key: string; text: string; node: ReactNode }[], and: st
 }
 
 
+/** The seat context with the seats the elections committee certified. */
+const certified = (c: SharedSeatContext): SharedSeatContext => ({ ...c, basis: "official_seats", seatStatus: "official", pointSeats: Object.fromEntries(finalResult.lists.map((l) => [l.id, l.seats])) });
+
 const thousands = (n: number) => n.toLocaleString("en-US");
 const MAJORITY = 61, TOTAL = 120;
 
@@ -74,7 +82,9 @@ const MAJORITY = 61, TOTAL = 120;
  * everything else is paper and ink. Both editions: the words are lib/i18n/profile's, and in Hebrew the
  * data text is read through lib/i18n/overlays (English where no current Hebrew exists, marked lang="en").
  */
-export default function PartyProfile({ party: p, lang = "en", context,unavailable=false,shares=null }: { party: Party; lang?: Lang; context?: SharedSeatContext | null;unavailable?:boolean;shares?:ListShares|null }) {
+export default function PartyProfile({ party: p, lang = "en", context: selected,unavailable=false,shares=null, governing = governmentInOffice.electionId === currentElection().id }: { party: Party; lang?: Lang; context?: SharedSeatContext | null;unavailable?:boolean;shares?:ListShares|null; /** A government from this election is in office. */ governing?: boolean }) {
+  // The certified seats replace the saved forecast once there is a government: the names and the campaign record follow the result.
+  const context = governing && selected ? certified(selected) : selected;
   const one=context ? (n:number)=>String(n) : seatFigure;
   const P = profileText[lang];
   const he = lang !== "en";
@@ -143,33 +153,12 @@ export default function PartyProfile({ party: p, lang = "en", context,unavailabl
   const surplusLine = partner ? fill(partner.both ? (partner.official ? R.surplusBothOfficial : R.surplusBoth) : partner.official ? R.surplusNotOfficial : R.surplusNot, { partner: partnerName }) : null;
   const markWords = { onTrack: R.onTrack, elected: R.elected, notElected: R.notElected };
   // Once a government is in office the profile opens with the party's part now; the campaign profile follows.
-  const now = partyNow(p.id), words = pageText(lang);
+  const now = governing ? partyNow(p.id) : null, words = pageText(lang);
+  // While a government is in office every edition leads with the party's place in today's Knesset, and the campaign figures fold away.
+  const factions = governing ? factionsOfList(p.id) : [];
+  const roles = [...new Set(factions.map((f) => f.role))], G = GOV_GRAPHICS[lang];
   const hasNumbered = !!context && !!p.names?.some((n) => /^\d+$/.test(n.slot));
-  return (
-    <article className="pp" style={{ ["--pc" as string]: color, ["--pc-ink" as string]: ink }}>
-      <header className="pp-head">
-        <div className="wrap">
-          {letters && (
-            <span className="letters" lang="he" dir="rtl" title={P.head.letters(letters)}>
-              {letters}
-            </span>
-          )}
-          <div className="who">
-            <h1><Loc v={name} /></h1>
-            <p className="lead">{P.head.ledBy}<b><Loc v={leader} /></b></p>
-          </div>
-          <div className="bloc">
-            <span className="chip"><i style={{ background: `var(--b-${p.bloc})` }} /><Loc v={bloc} /></span>
-            <span className="total">{now ? (now.seats > 0 ? <><b>{now.seats}</b> {words(now.factions.length > 1 ? "seats now, in separate factions" : now.seats === 1 ? "seat now" : "seats now")}</> : words(now.status)) : unavailable ? LIFECYCLE[lang].sourceUnavailable : context ? (countSeats > 0 ? <><b>{countSeats}</b> {LIFECYCLE[lang].seats} · {LIFECYCLE[lang][context.seatStatus]} {chip}</> : chip) : g.avg === null ? (unpolled ? P.head.noPolls : status ? <Loc v={status} /> : P.head.notPolledSeparately) : g.below ? P.head.belowAverage : <><b>{one(g.avg)}</b>{P.head.seatsAverage}</>}</span>
-          </div>
-        </div>
-      </header>
-
-      <div className="wrap">
-        {now && <PartyNow now={now} name={lang === "en" ? p.name : partyText(p, "name", lang).text} lang={lang} />}
-        {(context||unavailable) && <SeatBasis context={context??null} lang={lang} />}
-        <div className="pp-grid">
-          <div className="pp-col pp-col-f">
+  const glanceFigure = (
             <figure className="pp-fig o1">
               <figcaption className="lbl">{P.glance.title}</figcaption>
               <dl className="pp-glance">
@@ -205,8 +194,8 @@ export default function PartyProfile({ party: p, lang = "en", context,unavailabl
                 {r22 ? P.glance.cec2022(thousands(r22.votes)) : ""}
               </p>
             </figure>
-
-            {context && (
+  );
+  const resultFigure = context && (
               <figure className="pp-fig o2" data-testid="profile-result">
                 <figcaption className="lbl">{R.resultTitle}</figcaption>
                 <dl className="pp-glance pp-result">
@@ -241,10 +230,41 @@ export default function PartyProfile({ party: p, lang = "en", context,unavailabl
                 </dl>
                 <p className="fig-src">{official ? R.officialNote : R.provisionalNote}</p>
               </figure>
-            )}
+            );
+  return (
+    <article className="pp" style={{ ["--pc" as string]: color, ["--pc-ink" as string]: ink }}>
+      <header className="pp-head">
+        <div className="wrap">
+          {letters && (
+            <span className="letters" lang="he" dir="rtl" title={P.head.letters(letters)}>
+              {letters}
+            </span>
+          )}
+          <div className="who">
+            <h1><Loc v={name} /></h1>
+            <p className="lead">{P.head.ledBy}<b><Loc v={leader} /></b></p>
+          </div>
+          <div className="bloc">
+            {governing
+              ? roles.map((r) => <span className="chip" key={r}><i style={{ background: `var(--role-${r})` }} />{G.roles[r]}</span>)
+              : <span className="chip"><i style={{ background: `var(--b-${p.bloc})` }} /><Loc v={bloc} /></span>}
+            <span className="total">{now ? (now.seats > 0 ? <><b>{now.seats}</b> {words(now.factions.length > 1 ? "seats now, in separate factions" : now.seats === 1 ? "seat now" : "seats now")}</> : words(now.status)) : unavailable ? LIFECYCLE[lang].sourceUnavailable : context ? (countSeats > 0 ? <><b>{countSeats}</b> {LIFECYCLE[lang].seats} · {LIFECYCLE[lang][context.seatStatus]} {chip}</> : chip) : g.avg === null ? (unpolled ? P.head.noPolls : status ? <Loc v={status} /> : P.head.notPolledSeparately) : g.below ? P.head.belowAverage : <><b>{one(g.avg)}</b>{P.head.seatsAverage}</>}</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="wrap">
+        {governing && <PartyInHouse party={p.id} lang={lang} />}
+        {now && <PartyNow now={now} name={lang === "en" ? p.name : partyText(p, "name", lang).text} lang={lang} />}
+        {!governing && (context||unavailable) && <SeatBasis context={context??null} lang={lang} />}
+        <div className="pp-grid">
+          <div className="pp-col pp-col-f">
+            {!governing && glanceFigure}
+            {!governing && resultFigure}
 
             <details className="pp-fold o3">
               <summary>{R.campaignRecord}<small>{R.campaignRecordNote}</small></summary>
+            {governing && <>{glanceFigure}{resultFigure}</>}
             <figure className="pp-fig">
               <figcaption className="lbl">{P.spark.title}</figcaption>
               {reported.length < 2 ? (
@@ -321,7 +341,7 @@ export default function PartyProfile({ party: p, lang = "en", context,unavailabl
               )}
               {pledges && (
                 <>
-                  <h2>{P.text.pledges}</h2>
+                  <h2>{governing ? R.campaignPledges : P.text.pledges}</h2>
                   <Items items={pledges} he={he} />
                 </>
               )}

@@ -141,7 +141,7 @@ describe("heat shading", () => {
 
   it("keeps ink text at 4.5:1 on every step, light and dark", () => {
     for (const [theme, from] of [["light", css], ["dark", dark]] as const) {
-      const ink = hex(token("ink", from)), bg = toLab(hex(token("bg", from))), il = toLab(ink);
+      const ink = hex(token("ink", from)), bg = toLab(hex(token("bg", from))), il = toLab(hex(token("side-a", from))); // --measure is --side-a
       for (let k = 0; k <= HEAT_TOP; k++) {
         const cell = toRgb(il.map((v, i) => (v * k + bg[i] * (100 - k)) / 100) as RGB);
         expect(contrast(ink, cell), `${theme}, ${k}%`).toBeGreaterThanOrEqual(4.5);

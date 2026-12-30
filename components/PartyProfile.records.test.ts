@@ -35,8 +35,8 @@ const ctx = (over: Partial<SharedSeatContext> = {}) =>
     ...over,
   }) as unknown as SharedSeatContext;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
-const render = (id: string, lang: (typeof LANGS)[number], context: SharedSeatContext | null) =>
-  renderToStaticMarkup(createElement(PartyProfile, { party: parties.find((p) => p.id === id)!, lang, context }));
+const render = (id: string, lang: (typeof LANGS)[number], context: SharedSeatContext | null, governing = false) =>
+  renderToStaticMarkup(createElement(PartyProfile, { party: parties.find((p) => p.id === id)!, lang, context, governing }));
 
 describe("profile: result against the polls", () => {
   it("shows the count with its range, the final polls, 2022 and the last Knesset, in every edition", () => {
@@ -64,6 +64,22 @@ describe("profile: result against the polls", () => {
   });
   it("shows no result strip without a count context", () => {
     expect(render("likud", "en", null)).not.toContain('data-testid="profile-result"');
+  });
+});
+
+describe("profile: while a government is in office", () => {
+  it("leads every edition with the party's place in today's Knesset and folds the campaign figures", () => {
+    for (const lang of LANGS) {
+      const html = render("likud", lang, ctx(), true);
+      expect(html.indexOf('data-testid="gg-inhouse"'), lang).toBeGreaterThan(0);
+      expect(html.indexOf("pp-glance"), lang).toBeGreaterThan(html.indexOf('<details class="pp-fold'));
+      expect(html, lang).toContain(esc(POST_RECORDS[lang].campaignPledges));
+      expect(html, lang).toContain(POST_RECORDS[lang].officialResult);
+      expect(html, lang).not.toContain('data-mark="onTrack"');
+    }
+  });
+  it("draws no seats for a list outside the Knesset", () => {
+    expect(render("noam", "en", ctx(), true)).not.toContain('data-testid="gg-inhouse"');
   });
 });
 

@@ -22,6 +22,8 @@ export type PostRecordsText = {
   provisionalNote: string;
   officialNote: string;
   campaignRecord: string;
+  /** Heads the campaign pledges once a government is in office. */
+  campaignPledges: string;
   campaignRecordNote: string;
   onTrack: string;
   elected: string;
@@ -103,6 +105,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "Provisional until the Central Elections Committee certifies the result. This line then shows the official seats by itself.",
     officialNote: "Official result, certified by the Central Elections Committee.",
     campaignRecord: "Campaign record",
+    campaignPledges: "What it promised in the campaign",
     campaignRecordNote: "Every poll since the Knesset dissolved, drawn and tabulated",
     onTrack: "On track to enter at the current projection",
     elected: "Elected",
@@ -182,6 +185,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "זמני עד שוועדת הבחירות המרכזית תאשר את התוצאות. אז השורה הזו תציג את המנדטים הרשמיים מעצמה.",
     officialNote: "התוצאה הרשמית, כפי שאישרה ועדת הבחירות המרכזית.",
     campaignRecord: "תיעוד הקמפיין",
+    campaignPledges: "מה הבטיחה בבחירות",
     campaignRecordNote: "כל הסקרים מאז פיזור הכנסת, בגרף ובטבלה",
     onTrack: "בדרך להיכנס לפי התחזית הנוכחית",
     elected: "נבחר",
@@ -261,6 +265,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "مؤقتة إلى أن تصادق لجنة الانتخابات المركزية على النتيجة. عندها يعرض هذا السطر المقاعد الرسمية تلقائياً.",
     officialNote: "النتيجة الرسمية كما صادقت عليها لجنة الانتخابات المركزية.",
     campaignRecord: "سجل الحملة",
+    campaignPledges: "ما وعد به في الحملة",
     campaignRecordNote: "كل استطلاع منذ حل الكنيست، رسماً وجدولاً",
     onTrack: "في طريقها إلى الدخول وفق الإسقاط الحالي",
     elected: "منتخب",
@@ -340,6 +345,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "موقت تا زمانی که کمیته مرکزی انتخابات نتیجه را تأیید کند. آن‌گاه این خط خودش کرسی‌های رسمی را نشان می‌دهد.",
     officialNote: "نتیجه رسمی، تأییدشده توسط کمیته مرکزی انتخابات.",
     campaignRecord: "سابقه مبارزات انتخاباتی",
+    campaignPledges: "وعده‌های آن در کارزار",
     campaignRecordNote: "همه نظرسنجی‌ها از زمان انحلال کنست، در نمودار و جدول",
     onTrack: "بر پایه برآورد کنونی در مسیر ورود",
     elected: "منتخب",
@@ -419,6 +425,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "Vorläufig, bis die Zentrale Wahlkommission das Ergebnis bestätigt. Danach zeigt diese Zeile von selbst die amtlichen Sitze.",
     officialNote: "Amtliches Ergebnis, von der Zentralen Wahlkommission bestätigt.",
     campaignRecord: "Wahlkampfbilanz",
+    campaignPledges: "Was sie im Wahlkampf versprach",
     campaignRecordNote: "Jede Umfrage seit der Auflösung der Knesset, als Grafik und Tabelle",
     onTrack: "Auf Kurs, bei der aktuellen Hochrechnung einzuziehen",
     elected: "Gewählt",
@@ -498,6 +505,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "Provisoire jusqu'à ce que la Commission électorale centrale certifie le résultat. Cette ligne affichera alors d'elle-même les sièges officiels.",
     officialNote: "Résultat officiel, certifié par la Commission électorale centrale.",
     campaignRecord: "Bilan de la campagne",
+    campaignPledges: "Ce qu'il a promis pendant la campagne",
     campaignRecordNote: "Tous les sondages depuis la dissolution de la Knesset, en graphique et en tableau",
     onTrack: "En voie d'entrer selon la projection actuelle",
     elected: "Élu",
@@ -577,6 +585,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     provisionalNote: "在中央选举委员会认证结果之前均为暂定。届时本行会自动显示官方席位。",
     officialNote: "官方结果，已由中央选举委员会认证。",
     campaignRecord: "竞选期记录",
+    campaignPledges: "竞选时的承诺",
     campaignRecordNote: "议会解散以来的每一次民调，含图表与表格",
     onTrack: "按当前推算有望进入议会",
     elected: "当选",
