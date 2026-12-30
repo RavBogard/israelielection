@@ -1045,7 +1045,6 @@
   "American lens": "لنز آمریکایی",
   "Where American political categories help or misread Israel.": "جایی که دسته بندی های سیاسی آمریکا به اسرائیل کمک می کنند یا اشتباه می خوانند.",
   "Start here": "از اینجا شروع کنید",
-  "A short guided route through the election.": "یک مسیر کوتاه هدایت شده از طریق انتخابات.",
   "Search": "جستجو کنید",
   "Find parties, leaders, issues and terms by name or alias.": "احزاب، رهبران، مسائل و اصطلاحات را با نام یا نام مستعار پیدا کنید.",
   "All resources": "همه منابع",
@@ -1120,5 +1119,13 @@
   "Reference library": "کتابخانهٔ مرجع",
   "Guides, communities and issues with translation status.": "راهنماها، جوامع و مسائل همراه با وضعیت ترجمه.",
   "Email updates": "به‌روزرسانی‌ها با ایمیل",
-  "Choose email topics and confirm your subscription.": "موضوع‌های ایمیل را انتخاب کنید و اشتراک خود را تأیید کنید."
+  "Choose email topics and confirm your subscription.": "موضوع‌های ایمیل را انتخاب کنید و اشتراک خود را تأیید کنید.",
+  "Government": "دولت",
+  "The government": "دولت",
+  "The government, how it was formed, and the sources for both.": "دولت، چگونگی تشکیل آن و منابع هر دو.",
+  "The coalition agreements": "توافق‌نامه‌های ائتلاف",
+  "What the partners signed, and which promises have been kept.": "آنچه شرکا امضا کردند و وعده‌هایی که عملی شده‌اند.",
+  "Issues and voters": "مسائل و رأی‌دهندگان",
+  "Elections and polls": "انتخابات و نظرسنجی‌ها",
+  "The government in office, in about five minutes and five figures.": "دولت کنونی، در پنج نمودار و حدود پنج دقیقه."
 }

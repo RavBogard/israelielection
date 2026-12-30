@@ -50,7 +50,8 @@ a.lt-cell:focus-visible { outline-offset: 2px; }
 .nav-panel { position: absolute; inset-inline-start: 0; top: 100%; width: min(620px, calc(100vw - 2 * var(--gutter))); z-index: 50; background: var(--sheet); border: 1px solid var(--ink); padding: 18px 22px 12px; }
 .nav-panel[hidden] { display: none; }
 .nav-panel.compact { width: min(440px, calc(100vw - 2 * var(--gutter))); }
-.nav-group:nth-child(n+3) .nav-panel { inset-inline-start: auto; inset-inline-end: 0; }
+.nav-group:nth-child(n+4) .nav-panel { inset-inline-start: auto; inset-inline-end: 0; }
+@media (min-width:900px) and (max-width:1023px) { .nav-group:nth-child(3) .nav-panel:not(.compact) { width: 560px; } }
 .nav-panel-label { font: 700 23px var(--display); margin: 0 0 12px; }
 .nav-panel ul { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 28px; margin: 0; padding: 0; }
 .nav-panel.compact ul { grid-template-columns: 1fr; }
@@ -91,7 +92,7 @@ a.lt-cell:focus-visible { outline-offset: 2px; }
  .nav-trigger { height: auto; min-height: 56px; padding-inline: 0; font-size: 17px; }
  .nav-label { justify-content: space-between; }
  .nav-trigger[aria-expanded="true"],.nav-trigger:hover { background: transparent; }
- .nav-panel,.nav-panel.compact,.nav-group:nth-child(n+3) .nav-panel { position: static; width: auto; border: 0; border-top: 1px solid var(--line); box-shadow: none; padding: 0 6px 12px; }
+ .nav-panel,.nav-panel.compact,.nav-group:nth-child(n+4) .nav-panel { position: static; width: auto; border: 0; border-top: 1px solid var(--line); box-shadow: none; padding: 0 6px 12px; }
  .nav-panel-label { display: none; }
  .nav-panel ul { grid-template-columns: 1fr; gap: 0; }
  .nav-panel a { padding: 12px 4px; }
@@ -124,6 +125,10 @@ a.lt-cell:focus-visible { outline-offset: 2px; }
 .exit-line .sw { width: 10px; height: 10px; flex: none; }
 .exit-line li { white-space: nowrap; }
 .exit-line b { font: 700 16px var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* The government line speaks in sentences, not figures; the home page already leads with it. */
+.gov-line li { white-space: normal; }
+.gov-line b { font: 600 13.5px var(--body); }
+.masthead:has(.site-nav[data-home]) .gov-line { display: none; }
 .exit-line a.row:hover .el-lead { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 420px) { .exit-line { font-size: 12.5px; } .exit-line .row, .exit-line ul { gap: 2px 12px; } }
 @media print { .exit-line { display: none; } }

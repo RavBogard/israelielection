@@ -11,6 +11,7 @@ Everything the site shows lives in `data/*.json`, so every change is a reviewabl
 - `final-result.json`: the certified 2026 result: votes and seats by list, turnout, the committee's approval. `/results` leads with it.
 - `government-in-office.json`: the sworn-in government: factions as they sit now, agreement deadlines, disputes and the legal ways it could end. Checked by hand; update `checked` and each step's `status` together.
 - `coalition-agreements.json`: the agreements clause by clause, their dated promises and where they conflict. A promise already dated in `government-in-office.json` is named by `step` and takes its date and status from there.
+- `tension-map.json`: which side each governing party takes in each dispute, for the tension map. A party with no clear position is left out of the row.
 - `pledge-rules.json`: Coalition Builder warnings as declarative rules.
 
 ## Develop

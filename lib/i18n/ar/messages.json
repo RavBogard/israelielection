@@ -1045,7 +1045,6 @@
   "American lens": "عدسة أمريكية",
   "Where American political categories help or misread Israel.": "حيث تساعد الفئات السياسية الأمريكية إسرائيل أو تسيء فهمها.",
   "Start here": "ابدأ هنا",
-  "A short guided route through the election.": "طريق إرشادي قصير خلال الانتخابات.",
   "Search": "بحث",
   "Find parties, leaders, issues and terms by name or alias.": "ابحث عن الأحزاب والقادة والقضايا والمصطلحات بالاسم أو الاسم المستعار.",
   "All resources": "جميع الموارد",
@@ -1120,5 +1119,13 @@
   "Reference library": "مكتبة المراجع",
   "Guides, communities and issues with translation status.": "أدلة ومجتمعات وقضايا مع حالة الترجمة.",
   "Email updates": "تحديثات بالبريد الإلكتروني",
-  "Choose email topics and confirm your subscription.": "اختر موضوعات البريد الإلكتروني وأكّد اشتراكك."
+  "Choose email topics and confirm your subscription.": "اختر موضوعات البريد الإلكتروني وأكّد اشتراكك.",
+  "Government": "الحكومة",
+  "The government": "الحكومة",
+  "The government, how it was formed, and the sources for both.": "الحكومة وكيف تشكّلت، مع مصادر الأمرين.",
+  "The coalition agreements": "اتفاقات الائتلاف",
+  "What the partners signed, and which promises have been kept.": "ما وقّعه الشركاء، وأي الوعود نُفّذت.",
+  "Issues and voters": "القضايا والناخبون",
+  "Elections and polls": "الانتخابات والاستطلاعات",
+  "The government in office, in about five minutes and five figures.": "الحكومة القائمة في خمسة رسوم ونحو خمس دقائق."
 }

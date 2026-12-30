@@ -11,6 +11,8 @@ export type Segment = {
   label: string;
   /** Optional destination: the segment's cells form one accessible SVG link. */
   href?: string;
+  /** Added to the segment's cells, where a fill alone does not tell it apart (an outlined role). */
+  className?: string;
 };
 
 export const COLS = 12, ROWS = 10, TOTAL = 120, MAJORITY = 61;
@@ -73,7 +75,7 @@ export default function SeatGrid({
       segmentCells.push(
         <rect
           key={i}
-          className="c"
+          className={s.className ? `c ${s.className}` : "c"}
           x={cx(i)}
           y={Math.floor(i / COLS) * U + 1}
           width={C}
