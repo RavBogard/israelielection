@@ -8,9 +8,9 @@ const open = (phase: "early" | "count", freshness: "fresh" | "stale" = "fresh") 
 
 describe("menu facts", () => {
   it("keeps only the facts that change: the newest poll and briefing dates", () => {
-    expect(navFacts({ newestPoll: "2026-10-06", newestBriefing: "2026-10-05" })).toEqual({ government: "Briefing Oct 5", elections: "Poll Oct 6" });
+    expect(navFacts({ newestPoll: "2026-10-06", newestSummary: "2026-10-05" })).toEqual({ government: "Summary Oct 5", elections: "Poll Oct 6" });
     expect(navFacts({})).toEqual({});
-    expect(navFacts({ newestBriefing: "2026-10-05" })).toEqual({ government: "Briefing Oct 5" });
+    expect(navFacts({ newestSummary: "2026-10-05" })).toEqual({ government: "Summary Oct 5" });
   });
   it("clips captions at a word", () => {
     expect(clip("short", 10)).toBe("short");
@@ -41,8 +41,8 @@ describe("masthead seat meter", () => {
 
 describe("the Hebrew masthead", () => {
   it("dates the menu facts day first", () => {
-    expect(navFacts({ newestPoll: "2026-10-06", newestBriefing: "2026-10-05" }, "he")).toEqual({ government: "תדריך 5.10", elections: "סקר 6.10" });
-    expect(navFacts({ newestBriefing: "2026-10-05" }, "he")).toEqual({ government: "תדריך 5.10" });
+    expect(navFacts({ newestPoll: "2026-10-06", newestSummary: "2026-10-05" }, "he")).toEqual({ government: "סיכום 5.10", elections: "סקר 6.10" });
+    expect(navFacts({ newestSummary: "2026-10-05" }, "he")).toEqual({ government: "סיכום 5.10" });
   });
   it("reads the meter in Hebrew and links to the Hebrew pages", () => {
     expect(averageMeter(seats, "2026-10-05", "he")).toMatchObject({ href: "/he/polls", value: "54.6", text: "גוש נתניהו, ממוצע 5.10" });

@@ -5,7 +5,9 @@ import suppressedJson from "@/data/briefings/_suppressed.json";
 import type { Briefing } from "@/lib/briefing";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { briefingCopy, briefingSuppressed } from "@/lib/i18n/briefing";
-import { subscriptionText } from "@/lib/i18n/subscriptions";
+import WeeklyIssue from "@/components/weekly/WeeklyIssue";
+import EmailSignup from "@/components/weekly/EmailSignup";
+import { weeklies, weeklyOn } from "@/lib/weekly";
 import BriefingEvidence from "./BriefingEvidence";
 import "./reference.css";
 const briefings = briefingsJson as Briefing[];
@@ -17,21 +19,29 @@ export default function BriefingPage({
   lang: Lang;
   date?: string;
 }) {
+  const issue = date ? weeklyOn(date) : weeklies[0];
   const t = briefingCopy(lang),
     selected = date ? briefings.find((b) => b.date === date) : briefings[0];
   const missed = date ? (!selected ? suppressed.find((d) => d.date === date) : undefined) : suppressed.find((d) => !briefings[0] || d.date > briefings[0].date);
-  if (date && !selected && !missed) notFound();
+  if (date && !selected && !missed && !issue) notFound();
   return (
     <div className="wrap article-page reference-page">
       <header className="page-head">
         <h1 className="ph-title">{t.title}</h1>
         <p className="standfirst">{t.intro}</p>
-        <Link href={editionPath("/subscriptions", lang)!}>
-          {subscriptionText(lang).title}
-        </Link>
       </header>
-      {missed && <p role="status">{briefingSuppressed(lang, missed.date)}</p>}
-      {selected ? (
+      {issue && (
+        <section>
+          <div lang="en" dir="ltr">
+            <h2>{date ? issue.title : <Link href={`${editionPath("/news", lang)}/${issue.date}`}>{issue.title}</Link>}</h2>
+            <p className="note">{issue.lede}</p>
+          </div>
+          <WeeklyIssue w={issue} level={3} />
+        </section>
+      )}
+      <EmailSignup lang={lang} />
+      {!issue && missed && <p role="status">{briefingSuppressed(lang, missed.date)}</p>}
+      {issue && date ? null : selected ? (
         <>
           <h2>
             <time dateTime={selected.date}>

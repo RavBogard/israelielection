@@ -5,7 +5,7 @@
       "id": "about",
       "path": "/about",
       "file": "content/about.mdx",
-      "revision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "revision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "title": "About this site",
       "checked": "2026-10-05",
       "blocks": [
@@ -153,9 +153,11 @@
         },
         {
           "kind": "text",
-          "text": "Headlines are fetched automatically from news outlets’ feeds. Gemini Flash 3.8 writes the daily briefing from those headlines and summaries, with source links for every sentence.",
-          "id": "block-14-a63da7fa62ce",
+          "text": "Headlines are fetched automatically from news outlets’ feeds. Claude writes the weekly summary from the site’s own records and the reports linked under each item. It replaced a daily briefing, written by Gemini Flash 3.8, that ended in late December 2026 and stays in the archive.",
+          "id": "block-14-093848d693ac",
           "numbers": [
+            "12",
+            "2026",
             "3.8"
           ],
           "links": [],
@@ -164,12 +166,12 @@
         },
         {
           "kind": "text",
-          "text": "It publishes automatically after checks for valid source references and a basic match between the sentence and its cited material. Those checks do not establish that every claim is correct. There is no routine human review before publication; I can correct or remove a briefing.",
-          "id": "block-15-232afea781b4",
+          "text": "I approve each weekly summary before it is published, and I correct it if something turns out to be wrong. The daily briefings were published automatically, without routine human review.",
+          "id": "block-15-45d3c5cbacf7",
           "numbers": [],
           "links": [],
           "names": [],
-          "negated": true
+          "negated": false
         },
         {
           "kind": "text",
@@ -232,8 +234,8 @@
         },
         {
           "kind": "text",
-          "text": "Where email updates are available, a separate opt-in and confirmation are required. The service stores your verified email address, selected language and topics, confirmation and consent records, and delivery or suppression records needed to manage the subscription. Private links let you change preferences or unsubscribe. Unsubscribing stops future subscription messages; it does not promise deletion of every delivery, consent or suppression record. Confirmation and preference pages exclude analytics and use a no-referrer policy. Do not share their private links.",
-          "id": "block-21-e749cd7c4632",
+          "text": "The weekly email is optional. You join the list only by pressing the button in a confirmation email. Resend, the company that sends the email, stores your address, including one that was entered but never confirmed. We keep no list of our own and use the address for nothing else. Every email has an unsubscribe link. The confirmation page has no analytics.",
+          "id": "block-21-635b455a5e20",
           "numbers": [],
           "links": [],
           "names": [],
@@ -284,12 +286,14 @@
       "numbers": [
         "05",
         "10",
+        "12",
         "120",
         "14",
         "14",
         "14",
         "2",
         "2",
+        "2026",
         "2026",
         "24",
         "3.8",

@@ -15,7 +15,7 @@ import SiteNav from "@/components/SiteNav";
 import { resultsConfig } from "@/lib/results-live";
 import Countdown from "@/components/Countdown";
 import { DESCRIPTION, NAV_GROUPS, NAV_UTILITIES } from "@/lib/site";
-import briefingsJson from "@/data/briefings/_index.json";
+import { weeklies } from "@/lib/weekly";
 import { allPolls } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { visibleNavItems } from "@/lib/navigation";
@@ -45,7 +45,7 @@ export const VIEWPORT = { themeColor: [{ media: "(prefers-color-scheme: light)",
 
 const FACTS = navFacts({
   newestPoll: allPolls.find((p) => !isExit(p))?.published,
-  newestBriefing: (briefingsJson as { date: string }[]).map((b) => b.date).sort().at(-1),
+  newestSummary: weeklies[0]?.date,
 });
 
 /** Whether polls have closed as this page renders; the menus re-check in the browser. */

@@ -22,7 +22,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/government/agreements",label:"The coalition agreements",description:"What the partners signed, and which promises have been kept."},
   {href:"/this-week",label:"This week in the Knesset",short:"This week",description:"The committee meetings coming up, and which ones matter."},
   {href:"/government/how-it-could-end",label:"Will it last?",aliases:["How it could fall"],description:"The dates that could end it, and every legal way out of office."},
-  {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
+  {href:"/news",label:"News and weekly summary",short:"News",aliases:["News and briefings"],description:"What changed each week, and the latest headlines."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
   {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
  ]},
@@ -55,7 +55,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
 ];
 export const NAV_UTILITIES: readonly NavItem[] = [
- {href:"/subscriptions",label:"Email updates",description:"Choose email topics and confirm your subscription."},
+ {href:"/subscriptions",label:"Weekly email",aliases:["Email updates"],description:"What changed in Israel's government each week, by email."},
  {href:"/start",label:"Start here",description:"The government in office, in about five minutes and five figures."},
  {href:"/search",label:"Search",description:"Find parties, leaders, issues and terms by name or alias."},
  {href:"/resources",label:"All resources",aliases:["Reference library"],description:"Every section and tool on one page, with a picture of each."},

@@ -15,4 +15,10 @@ const suppressed = existsSync(sdir)
   ? readdirSync(sdir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse().slice(0, 14)
       .map((f) => JSON.parse(readFileSync(`${sdir}/${f}`, "utf8"))).filter((x) => !have.has(x.date)).map(({ date, checkedAt }) => ({ date, checkedAt }))
   : [];
+// The weekly summary: only issues Daniel has approved. WEEKLY_DRAFTS=1 also shows drafts, for a preview on one's own machine.
+const wdir = "data/weekly";
+const issues = readdirSync(wdir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse()
+  .map((f) => JSON.parse(readFileSync(`${wdir}/${f}`, "utf8"))).filter((w) => w.approved || process.env.WEEKLY_DRAFTS === "1");
+writeFileSync(`${wdir}/_index.json`, JSON.stringify(issues) + "\n");
+console.log(`weekly summaries: ${issues.length}`);
 writeFileSync(`${dir}/_suppressed.json`, JSON.stringify(suppressed) + "\n");

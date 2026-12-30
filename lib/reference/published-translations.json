@@ -56425,7 +56425,7 @@
     {
       "id": "about",
       "lang": "he",
-      "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -56484,12 +56484,12 @@
           "text": "חדשות, פיתוח ובדיקה"
         },
         {
-          "id": "block-14-a63da7fa62ce",
-          "text": "הכותרות נאספות אוטומטית מהפידים של כלי התקשורת. Gemini Flash 3.8 כותב את התדריך היומי מתוך הכותרות והתקצירים האלה, עם קישור למקור לכל משפט."
+          "id": "block-14-093848d693ac",
+          "text": "הכותרות נאספות אוטומטית מהפידים של כלי התקשורת. Claude כותב את הסיכום השבועי מתוך הרשומות של האתר עצמו ומתוך הדיווחים שמקושרים מתחת לכל פריט. הסיכום החליף תדריך יומי שכתב Gemini Flash 3.8. התדריך הסתיים בסוף דצמבר 2026 ונשאר בארכיון."
         },
         {
-          "id": "block-15-232afea781b4",
-          "text": "התדריך מתפרסם אוטומטית אחרי בדיקות שמוודאות שההפניות למקורות תקינות ושיש התאמה בסיסית בין המשפט לחומר שהוא מצטט. הבדיקות האלה אינן מבטיחות שכל טענה נכונה. אין בדיקה אנושית שגרתית לפני הפרסום; אני יכול לתקן תדריך או להסיר אותו."
+          "id": "block-15-45d3c5cbacf7",
+          "text": "אני מאשר כל סיכום שבועי לפני שהוא מתפרסם, ומתקן אותו אם מתגלה בו טעות. התדריכים היומיים התפרסמו אוטומטית, ללא בדיקה אנושית שגרתית."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -56512,8 +56512,8 @@
           "text": "האתר משתמש ב-Google Analytics כדי להבין את הביקורים ואת השימוש בעמודים. Google Analytics משתמש בקובצי Cookie ואוסף מידע על ביקורים בעמודים, על דפדפנים ומכשירים ועל מיקום משוער. אנחנו גם סופרים מתי מבקר משתמש בכלי, מעתיק קישור, ציטוט או קוד הטמעה, או מבקש עדכונים בדוא״ל. אנחנו שולחים ל־Google את סוג הפעולה, ולא מה נבחר, מה הוקלד או מה חיפשו. קראו [איך Google אוספת ומעבדת את המידע הזה](https://support.google.com/analytics/answer/6004245). Google מציעה גם [תוסף דפדפן לביטול ההשתתפות ב-Analytics](https://tools.google.com/dlpage/gaoptout) בדפדפנים הנתמכים."
         },
         {
-          "id": "block-21-e749cd7c4632",
-          "text": "כשעדכונים בדוא\"ל זמינים, נדרשים הרשמה נפרדת ואישור. השירות שומר את כתובת הדוא\"ל המאומתת שלכם, את השפה והנושאים שבחרתם, את רישומי האישור וההסכמה, ואת רישומי המשלוח או החסימה שנדרשים לניהול המינוי. קישורים פרטיים מאפשרים לשנות העדפות או לבטל את המינוי. ביטול המינוי עוצר את ההודעות העתידיות; הוא אינו מבטיח מחיקה של כל רישום משלוח, הסכמה או חסימה. עמודי האישור וההעדפות אינם כוללים כלי ניתוח, ומשתמשים במדיניות no-referrer. אל תשתפו את הקישורים הפרטיים שלהם."
+          "id": "block-21-635b455a5e20",
+          "text": "הדוא\"ל השבועי הוא רשות. מצטרפים לרשימה רק בלחיצה על הכפתור בהודעת אישור. Resend, החברה ששולחת את ההודעות, שומרת את הכתובת שלכם, גם אם הוזנה ולא אושרה. אין לנו רשימה משלנו, ואיננו משתמשים בכתובת לשום דבר אחר. בכל הודעה יש קישור להסרה. בעמוד האישור אין כלי ניתוח."
         },
         {
           "id": "block-22-443b744e50f5",
@@ -56529,10 +56529,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T15:33:47.190Z",
+      "publishedAt": "2026-12-30T15:47:54.129Z",
       "review": {
-        "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
-        "contentHash": "7b00f9e060fd9c133212ee756abb76ed9726a09cae3cbc2211824a924c87a67d",
+        "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+        "contentHash": "858ab50686791f2369373779749f62366ba75623c53da5f47341c94038caa6d3",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -56649,7 +56649,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-14-a63da7fa62ce",
+            "id": "block-14-093848d693ac",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -56657,7 +56657,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-232afea781b4",
+            "id": "block-15-45d3c5cbacf7",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -56705,7 +56705,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-21-e749cd7c4632",
+            "id": "block-21-635b455a5e20",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -56742,7 +56742,7 @@
     {
       "id": "about",
       "lang": "ar",
-      "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -56801,12 +56801,12 @@
           "text": "الأخبار والتطوير والتحقق"
         },
         {
-          "id": "block-14-a63da7fa62ce",
-          "text": "تُجلب العناوين آليًا من خلاصات وسائل الإعلام. ويكتب Gemini Flash 3.8 الموجز اليومي من تلك العناوين والملخصات، مع رابط للمصدر لكل جملة."
+          "id": "block-14-093848d693ac",
+          "text": "تُجلب العناوين آليًا من خلاصات وسائل الإعلام. يكتب Claude الملخص الأسبوعي من سجلات الموقع نفسه ومن التقارير المرتبطة أسفل كل بند. وقد حلّ محل ملخص يومي كان يكتبه Gemini Flash 3.8 وانتهى في أواخر ديسمبر 2026 وبقي في الأرشيف."
         },
         {
-          "id": "block-15-232afea781b4",
-          "text": "يُنشر الموجز آليًا بعد فحوص تتأكد من صحة الإحالات إلى المصادر ومن تطابق أساسي بين الجملة والمادة التي تستشهد بها. ولا تثبت هذه الفحوص أن كل ادعاء صحيح. ولا توجد مراجعة بشرية معتادة قبل النشر؛ ويمكنني تصحيح أي موجز أو إزالته."
+          "id": "block-15-45d3c5cbacf7",
+          "text": "أوافق على كل ملخص أسبوعي قبل نشره، وأصححه إذا تبيّن فيه خطأ. أما الملخصات اليومية فكانت تُنشر آليًا دون مراجعة بشرية معتادة."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -56829,8 +56829,8 @@
           "text": "يستخدم هذا الموقع Google Analytics لفهم الزيارات واستخدام الصفحات. ويستخدم Google Analytics ملفات تعريف الارتباط ويجمع معلومات عن زيارات الصفحات والمتصفحات والأجهزة والموقع التقريبي. ونحصي أيضًا متى يستخدم الزائر أداة، أو ينسخ رابطًا أو اقتباسًا مرجعيًا أو رمز تضمين، أو يطلب تحديثات بالبريد الإلكتروني. ونرسل إلى Google نوع الفعل، لا ما جرى اختياره أو كتابته أو البحث عنه. اقرأ [كيف تجمع Google هذه المعلومات وتعالجها](https://support.google.com/analytics/answer/6004245). وتوفر Google أيضًا [إضافة للمتصفح لإلغاء الاشتراك في Analytics](https://tools.google.com/dlpage/gaoptout) للمتصفحات المدعومة."
         },
         {
-          "id": "block-21-e749cd7c4632",
-          "text": "حيثما تتوفر التحديثات بالبريد الإلكتروني، يلزم اشتراك منفصل وتأكيده. وتحفظ الخدمة عنوان بريدك الإلكتروني المؤكَّد، واللغة والموضوعات التي اخترتها، وسجلات التأكيد والموافقة، وسجلات الإرسال أو المنع اللازمة لإدارة الاشتراك. وتتيح لك روابط خاصة تغيير التفضيلات أو إلغاء الاشتراك. يوقف إلغاء الاشتراك رسائل الاشتراك المستقبلية؛ ولا يَعِد بحذف كل سجل إرسال أو موافقة أو منع. ولا تتضمن صفحات التأكيد والتفضيلات أدوات تحليل، وتستخدم سياسة عدم إرسال عنوان الصفحة المُحيلة. لا تشارك روابطها الخاصة."
+          "id": "block-21-635b455a5e20",
+          "text": "الرسالة الأسبوعية اختيارية. لا تنضم إلى القائمة إلا بالضغط على الزر في رسالة التأكيد. تحفظ Resend، وهي الشركة التي ترسل الرسائل، عنوانك، حتى لو أُدخل ولم يُؤكَّد. لا نحتفظ بقائمة خاصة بنا ولا نستخدم العنوان لأي غرض آخر. في كل رسالة رابط لإلغاء الاشتراك. لا توجد أدوات تحليل في صفحة التأكيد."
         },
         {
           "id": "block-22-443b744e50f5",
@@ -56846,10 +56846,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T15:33:47.204Z",
+      "publishedAt": "2026-12-30T15:47:54.144Z",
       "review": {
-        "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
-        "contentHash": "4c7c40fcc84558285e5030f24f6d6f945f3202ca026e3cc4e1954d2613e00f62",
+        "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+        "contentHash": "0039c9fda0970c20f4988b98403df0dff50574879db9062fb4896e8e545ebe2f",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -56966,7 +56966,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-14-a63da7fa62ce",
+            "id": "block-14-093848d693ac",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -56974,7 +56974,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-232afea781b4",
+            "id": "block-15-45d3c5cbacf7",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57022,7 +57022,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-21-e749cd7c4632",
+            "id": "block-21-635b455a5e20",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57059,7 +57059,7 @@
     {
       "id": "about",
       "lang": "fa",
-      "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -57118,12 +57118,12 @@
           "text": "خبر، توسعه و بررسی"
         },
         {
-          "id": "block-14-a63da7fa62ce",
-          "text": "تیترها خودکار از خوراک رسانه‌های خبری گرفته می‌شوند. Gemini Flash 3.8 گزارش روزانه را از همان تیترها و خلاصه‌ها می‌نویسد، با پیوند منبع برای هر جمله."
+          "id": "block-14-093848d693ac",
+          "text": "عنوان‌ها خودکار از خوراک‌های رسانه‌ها گرفته می‌شوند. Claude خلاصهٔ هفتگی را از داده‌های خود سایت و گزارش‌هایی که زیر هر مورد پیوند شده‌اند می‌نویسد. این خلاصه جای خلاصهٔ روزانه‌ای را گرفت که Gemini Flash 3.8 می‌نوشت، در اواخر دسامبر 2026 پایان یافت و در بایگانی مانده است."
         },
         {
-          "id": "block-15-232afea781b4",
-          "text": "گزارش پس از بررسی درستی ارجاع به منابع و همخوانی پایه‌ای جمله با مطلب استنادشده، خودکار منتشر می‌شود. این بررسی‌ها ثابت نمی‌کنند که هر ادعا درست است. پیش از انتشار بازبینی انسانی معمولی انجام نمی‌شود؛ من می‌توانم گزارشی را اصلاح یا حذف کنم."
+          "id": "block-15-45d3c5cbacf7",
+          "text": "من هر خلاصهٔ هفتگی را پیش از انتشار تأیید می‌کنم و اگر چیزی در آن نادرست باشد اصلاحش می‌کنم. خلاصه‌های روزانه خودکار و بدون بازبینی انسانی معمول منتشر می‌شدند."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -57146,8 +57146,8 @@
           "text": "این سایت برای فهم بازدیدها و استفاده از صفحه‌ها از Google Analytics استفاده می‌کند. Google Analytics از کوکی استفاده می‌کند و اطلاعاتی دربارهٔ بازدید صفحه‌ها، مرورگرها و دستگاه‌ها و مکان تقریبی گرد می‌آورد. همچنین می‌شماریم که بازدیدکننده چه هنگام از ابزاری استفاده می‌کند، پیوند، ارجاع یا کد جاسازی را کپی می‌کند، یا درخواست به‌روزرسانی ایمیلی می‌دهد. ما نوع کنش را برای Google می‌فرستیم، نه آنچه انتخاب، تایپ یا جست‌وجو شده است. بخوانید [Google چگونه این اطلاعات را گرد می‌آورد و پردازش می‌کند](https://support.google.com/analytics/answer/6004245). Google برای مرورگرهای پشتیبانی‌شده [افزونه‌ای برای خروج از Analytics](https://tools.google.com/dlpage/gaoptout) هم دارد."
         },
         {
-          "id": "block-21-e749cd7c4632",
-          "text": "هر جا به‌روزرسانی ایمیلی موجود باشد، ثبت‌نام و تأیید جداگانه لازم است. این خدمت نشانی ایمیل تأییدشدهٔ شما، زبان و موضوع‌های انتخابی، سوابق تأیید و رضایت، و سوابق ارسال یا مسدودسازی لازم برای مدیریت اشتراک را نگه می‌دارد. پیوندهای خصوصی به شما امکان می‌دهند ترجیح‌ها را تغییر دهید یا اشتراک را لغو کنید. لغو اشتراک پیام‌های آینده را متوقف می‌کند؛ وعدهٔ حذف همهٔ سوابق ارسال، رضایت یا مسدودسازی را نمی‌دهد. صفحه‌های تأیید و ترجیح‌ها ابزار تحلیل ندارند و از سیاست نفرستادن نشانی صفحهٔ ارجاع‌دهنده استفاده می‌کنند. پیوندهای خصوصی آن‌ها را به اشتراک نگذارید."
+          "id": "block-21-635b455a5e20",
+          "text": "ایمیل هفتگی اختیاری است. فقط با فشردن دکمهٔ ایمیل تأیید به فهرست می‌پیوندید. Resend، شرکتی که ایمیل‌ها را می‌فرستد، نشانی شما را نگه می‌دارد، حتی اگر وارد شده ولی هرگز تأیید نشده باشد. ما فهرستی از خودمان نگه نمی‌داریم و نشانی را برای هیچ کار دیگری به کار نمی‌بریم. هر ایمیل پیوند لغو اشتراک دارد. صفحهٔ تأیید ابزار تحلیل ندارد."
         },
         {
           "id": "block-22-443b744e50f5",
@@ -57163,10 +57163,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T15:33:47.206Z",
+      "publishedAt": "2026-12-30T15:47:54.151Z",
       "review": {
-        "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
-        "contentHash": "319a8242627c87c6260296bc87ffccb7c12556795dd34e36723c2c14f350c57d",
+        "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+        "contentHash": "f7658dabef1b6dfd472c3944303641c05fb2791a45d048e93504de14f9590132",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57283,7 +57283,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-14-a63da7fa62ce",
+            "id": "block-14-093848d693ac",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57291,7 +57291,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-232afea781b4",
+            "id": "block-15-45d3c5cbacf7",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57339,7 +57339,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-21-e749cd7c4632",
+            "id": "block-21-635b455a5e20",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57376,7 +57376,7 @@
     {
       "id": "about",
       "lang": "de",
-      "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -57435,12 +57435,12 @@
           "text": "Nachrichten, Entwicklung und Prüfung"
         },
         {
-          "id": "block-14-a63da7fa62ce",
-          "text": "Schlagzeilen werden automatisch aus den Feeds der Nachrichtenmedien abgerufen. Gemini Flash 3.8 schreibt aus diesen Schlagzeilen und Zusammenfassungen das tägliche Briefing, mit einem Quellenlink zu jedem Satz."
+          "id": "block-14-093848d693ac",
+          "text": "Schlagzeilen werden automatisch aus den Feeds der Nachrichtenmedien abgerufen. Claude schreibt die Wochenübersicht aus den eigenen Daten der Website und den Berichten, die unter jedem Punkt verlinkt sind. Sie ersetzt ein tägliches Briefing von Gemini Flash 3.8, das Ende Dezember 2026 endete und im Archiv bleibt."
         },
         {
-          "id": "block-15-232afea781b4",
-          "text": "Es erscheint automatisch, nachdem geprüft wurde, ob die Quellenverweise gültig sind und ob der Satz im Wesentlichen zum zitierten Material passt. Diese Prüfungen belegen nicht, dass jede Aussage stimmt. Eine regelmäßige Prüfung durch Menschen vor der Veröffentlichung gibt es nicht; ich kann ein Briefing berichtigen oder entfernen."
+          "id": "block-15-45d3c5cbacf7",
+          "text": "Ich gebe jede Wochenübersicht frei, bevor sie erscheint, und berichtige sie, wenn sich etwas als falsch erweist. Die täglichen Briefings erschienen automatisch, ohne regelmäßige Prüfung durch einen Menschen."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -57463,8 +57463,8 @@
           "text": "Diese Website nutzt Google Analytics, um Besuche und die Nutzung der Seiten zu verstehen. Google Analytics verwendet Cookies und erfasst Informationen über Seitenaufrufe, Browser und Geräte sowie den ungefähren Standort. Wir zählen auch, wann jemand ein Werkzeug benutzt, einen Link, eine Quellenangabe oder einen Einbettungscode kopiert oder E-Mail-Updates anfordert. Wir übermitteln Google die Art der Handlung, nicht, was ausgewählt, eingegeben oder gesucht wurde. Lesen Sie, [wie Google diese Informationen erfasst und verarbeitet](https://support.google.com/analytics/answer/6004245). Google bietet für unterstützte Browser auch ein [Add-on zum Deaktivieren von Analytics](https://tools.google.com/dlpage/gaoptout) an."
         },
         {
-          "id": "block-21-e749cd7c4632",
-          "text": "Wo E-Mail-Updates angeboten werden, sind eine gesonderte Anmeldung und eine Bestätigung nötig. Der Dienst speichert Ihre bestätigte E-Mail-Adresse, die gewählte Sprache und die gewählten Themen, Nachweise über Bestätigung und Einwilligung sowie Versand- oder Sperrdaten, die zur Verwaltung des Abonnements nötig sind. Über private Links können Sie Einstellungen ändern oder sich abmelden. Die Abmeldung beendet künftige Nachrichten; sie verspricht nicht, dass jeder Versand-, Einwilligungs- oder Sperrdatensatz gelöscht wird. Die Bestätigungs- und Einstellungsseiten enthalten keine Analysewerkzeuge und übermitteln keine verweisende Adresse (No-Referrer-Richtlinie). Geben Sie deren private Links nicht weiter."
+          "id": "block-21-635b455a5e20",
+          "text": "Die wöchentliche E-Mail ist freiwillig. In die Liste kommen Sie nur, wenn Sie in einer Bestätigungs-E-Mail auf die Schaltfläche klicken. Resend, das Unternehmen, das die E-Mail verschickt, speichert Ihre Adresse, auch wenn sie eingegeben, aber nie bestätigt wurde. Wir führen keine eigene Liste und verwenden die Adresse für nichts anderes. Jede E-Mail enthält einen Abmeldelink. Die Bestätigungsseite kommt ohne Analysewerkzeuge aus."
         },
         {
           "id": "block-22-443b744e50f5",
@@ -57480,10 +57480,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T15:33:47.207Z",
+      "publishedAt": "2026-12-30T15:47:54.154Z",
       "review": {
-        "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
-        "contentHash": "ed8228df19df809420e20086cbf176c02f4b315839b76b160f59a228f0499616",
+        "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+        "contentHash": "52407279287324d7474aa1d9f3a5c7b4846b4d51063688e1b794dc64f7d5b67e",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57600,7 +57600,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-14-a63da7fa62ce",
+            "id": "block-14-093848d693ac",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57608,7 +57608,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-232afea781b4",
+            "id": "block-15-45d3c5cbacf7",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57656,7 +57656,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-21-e749cd7c4632",
+            "id": "block-21-635b455a5e20",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57693,7 +57693,7 @@
     {
       "id": "about",
       "lang": "fr",
-      "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -57752,12 +57752,12 @@
           "text": "Actualités, développement et vérification"
         },
         {
-          "id": "block-14-a63da7fa62ce",
-          "text": "Les titres sont récupérés automatiquement dans les flux des médias. Gemini Flash 3.8 rédige le point quotidien à partir de ces titres et résumés, avec un lien vers la source pour chaque phrase."
+          "id": "block-14-093848d693ac",
+          "text": "Les titres sont récupérés automatiquement dans les flux des médias. Claude rédige le résumé de la semaine à partir des données du site et des articles liés sous chaque point. Il a remplacé un résumé quotidien rédigé par Gemini Flash 3.8, arrêté à la fin de décembre 2026, et qui reste dans les archives."
         },
         {
-          "id": "block-15-232afea781b4",
-          "text": "Il est publié automatiquement après des contrôles portant sur la validité des références et sur une correspondance élémentaire entre la phrase et le texte cité. Ces contrôles n'établissent pas que chaque affirmation est exacte. Il n'y a pas de relecture humaine systématique avant la publication ; je peux corriger ou retirer un point quotidien."
+          "id": "block-15-45d3c5cbacf7",
+          "text": "J'approuve chaque résumé hebdomadaire avant sa publication et je le corrige si quelque chose se révèle faux. Les résumés quotidiens étaient publiés automatiquement, sans relecture humaine systématique."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -57780,8 +57780,8 @@
           "text": "Ce site utilise Google Analytics pour comprendre les visites et l'utilisation des pages. Google Analytics utilise des cookies et recueille des informations sur les visites, les navigateurs et les appareils, ainsi que la localisation approximative. Nous comptons aussi les fois où un visiteur utilise un outil, copie un lien, une citation ou un code d'intégration, ou demande des mises à jour par e-mail. Nous envoyons à Google le type d'action, et non ce qui a été choisi, saisi ou recherché. Lisez [comment Google recueille et traite ces informations](https://support.google.com/analytics/answer/6004245). Google propose aussi un [module de désactivation d'Analytics](https://tools.google.com/dlpage/gaoptout) pour les navigateurs pris en charge."
         },
         {
-          "id": "block-21-e749cd7c4632",
-          "text": "Lorsque des mises à jour par e-mail sont proposées, une inscription distincte et une confirmation sont nécessaires. Le service conserve votre adresse e-mail vérifiée, la langue et les sujets choisis, les traces de confirmation et de consentement, ainsi que les données d'envoi ou de blocage nécessaires à la gestion de l'abonnement. Des liens privés vous permettent de modifier vos préférences ou de vous désabonner. Le désabonnement met fin aux messages futurs ; il ne garantit pas la suppression de toutes les données d'envoi, de consentement ou de blocage. Les pages de confirmation et de préférences n'utilisent pas d'outil d'analyse et ne transmettent pas l'adresse de provenance (politique no-referrer). Ne partagez pas leurs liens privés."
+          "id": "block-21-635b455a5e20",
+          "text": "L'e-mail hebdomadaire est facultatif. Vous ne rejoignez la liste qu'en appuyant sur le bouton d'un e-mail de confirmation. Resend, l'entreprise qui envoie l'e-mail, conserve votre adresse, même si elle a été saisie sans jamais être confirmée. Nous ne tenons aucune liste de notre côté et n'utilisons l'adresse pour rien d'autre. Chaque e-mail contient un lien de désinscription. La page de confirmation ne contient aucun outil d'analyse."
         },
         {
           "id": "block-22-443b744e50f5",
@@ -57797,10 +57797,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T15:33:47.209Z",
+      "publishedAt": "2026-12-30T15:47:54.157Z",
       "review": {
-        "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
-        "contentHash": "be8488f570e0666986b655706b0acc477646872938faab005903cbe67319a2a9",
+        "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+        "contentHash": "841818ea87294713991c3e94940db1c36005417a8c02050dec2e4dfb8d16581f",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57917,7 +57917,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-14-a63da7fa62ce",
+            "id": "block-14-093848d693ac",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57925,7 +57925,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-232afea781b4",
+            "id": "block-15-45d3c5cbacf7",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57973,7 +57973,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-21-e749cd7c4632",
+            "id": "block-21-635b455a5e20",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -58010,7 +58010,7 @@
     {
       "id": "about",
       "lang": "zh",
-      "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
+      "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -58069,12 +58069,12 @@
           "text": "新闻、开发与核查"
         },
         {
-          "id": "block-14-a63da7fa62ce",
-          "text": "标题自动取自新闻媒体的订阅源。Gemini Flash 3.8根据这些标题和摘要撰写每日简报，每句话都附有来源链接。"
+          "id": "block-14-093848d693ac",
+          "text": "新闻标题自动取自各新闻媒体的订阅源。Claude 根据本站自己的记录和每项内容下方链接的报道撰写每周摘要。它取代了由 Gemini Flash 3.8 撰写的每日摘要；每日摘要已于2026年12月底停止，仍保留在存档中。"
         },
         {
-          "id": "block-15-232afea781b4",
-          "text": "简报先经检查，确认来源引用有效，且句子与所引材料基本相符，然后自动发布。这些检查不能证明每项说法都正确。发布前没有例行的人工审核；我可以更正或撤下简报。"
+          "id": "block-15-45d3c5cbacf7",
+          "text": "每期每周摘要都经我批准后才发布，如发现有误，我会更正。每日摘要当时是自动发布的，没有例行的人工审核。"
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -58097,8 +58097,8 @@
           "text": "本站使用Google Analytics了解访问和页面使用情况。Google Analytics使用Cookie，并收集有关页面访问、浏览器和设备以及大致位置的信息。我们还会统计访问者何时使用工具，复制链接、引用格式或嵌入代码，或申请电子邮件更新。我们向Google发送的是操作的类型，而不是所选择、输入或搜索的内容。请阅读[Google如何收集和处理这些信息](https://support.google.com/analytics/answer/6004245)。Google还为受支持的浏览器提供[停用Analytics的浏览器插件](https://tools.google.com/dlpage/gaoptout)。"
         },
         {
-          "id": "block-21-e749cd7c4632",
-          "text": "在提供电子邮件更新的地方，需要单独订阅并确认。该服务保存您经过验证的电子邮件地址、所选语言和主题、确认与同意记录，以及管理订阅所需的投递或屏蔽记录。您可以通过专用链接更改偏好或退订。退订会停止今后的订阅邮件；但不承诺删除每一条投递、同意或屏蔽记录。确认页面和偏好页面不含分析工具，并采用不发送来源地址（no-referrer）的策略。请不要分享这些专用链接。"
+          "id": "block-21-635b455a5e20",
+          "text": "每周邮件完全自愿。只有点击确认邮件中的按钮，您才会加入名单。发送邮件的公司 Resend 会保存您的邮箱地址，包括已输入但从未确认的地址。我们自己不保留名单，也不会将该地址用于其他任何用途。每封邮件都有退订链接。确认页面不使用任何分析工具。"
         },
         {
           "id": "block-22-443b744e50f5",
@@ -58114,10 +58114,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T15:33:47.210Z",
+      "publishedAt": "2026-12-30T15:47:54.160Z",
       "review": {
-        "sourceRevision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
-        "contentHash": "1967dc61478d56ab66cf8fda952f5179f0b02277df8849f7ec91f3129c68090c",
+        "sourceRevision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+        "contentHash": "0f5f49854bf9b078ea5bf35f863d4760ee60673a2339fe820f9e4ae4dd192d96",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -58234,7 +58234,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-14-a63da7fa62ce",
+            "id": "block-14-093848d693ac",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -58242,7 +58242,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-232afea781b4",
+            "id": "block-15-45d3c5cbacf7",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -58290,7 +58290,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-21-e749cd7c4632",
+            "id": "block-21-635b455a5e20",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
