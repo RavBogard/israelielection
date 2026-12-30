@@ -100,7 +100,7 @@ export default function EnglishShell({ children, seatContext = null, government 
                 <div key={g.label}>
                   <p className="lbl">{g.label}</p>
                   <ul>
-                    {visibleNavItems(g.items, closedBy(pollsClose), "").map((n) => (
+                    {visibleNavItems(g.items, closedBy(pollsClose), "", !!government).map((n) => (
                       <li key={n.href}>
                         <Link href={n.href}>{n.label}</Link>
                       </li>

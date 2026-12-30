@@ -158,7 +158,7 @@ async function main() {
       !passed ||
       ((locale === "en" || requireAllLocales) && ready.length === 0) ||
       (conditionalStatus !== null && conditionalStatus !== 304);
-    for (const view of ["/changes", "/policies/economy"]) {
+    for (const view of ["/government", "/issues"]) {
       const path = (locale === "en" ? "" : "/" + locale) + view,
         result = await fetchOwned(path),
         html = await result.text(),
@@ -183,7 +183,7 @@ async function main() {
       const passed =
         result.status === 200 &&
         privacy &&
-        (view === "/changes"
+        (view === "/government"
           ? !requireChanges || noticeRendered
           : september && source && time);
       checks.push({
@@ -228,7 +228,7 @@ async function main() {
         let pageErrors = 0;
         page.on("pageerror", () => pageErrors++);
         const response = await page.goto(
-          origin + (locale === "en" ? "" : "/he") + "/changes",
+          origin + (locale === "en" ? "" : "/he") + "/government",
           { waitUntil: "networkidle", timeout: 60000 },
         );
         const notice = page.locator("[data-global-publications]");

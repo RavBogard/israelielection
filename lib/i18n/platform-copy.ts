@@ -1,6 +1,6 @@
 import type { Lang } from "./index";
 
-/** Edition pages (frozen certified result, read-only archive editions) and the count log on /changes (Daniel, 2026-10-28). */
+/** Edition pages (frozen certified result, read-only archive editions) and the count log on /results (Daniel, 2026-10-28). */
 export type PlatformCopy = {
   /** "Final official result, certified 4 November 2026" */
   finalCertified: (date: string) => string;

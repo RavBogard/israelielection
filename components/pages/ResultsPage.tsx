@@ -36,6 +36,8 @@ import ExitPollTable from "@/components/results/ExitPollTable";
 import { EXIT_TABLE } from "@/lib/i18n/exit-table";
 import FinalResult, { finalStandfirst } from "@/components/results/FinalResult";
 import { isFinal } from "@/lib/final-result";
+import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
+import CountLog from "./CountLog";
 import { israelDate } from "@/lib/home-since";
 import ElectionNight from "@/components/ElectionNight";
 import { locale, type Lang } from "@/lib/i18n";
@@ -397,6 +399,10 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
             <ExitPollTable polls={allPolls} pollsConfig={pollsData.config} config={cfg} lang={lang} lists={null} coverage={null} />
           </details>
         )}
+        <details>
+          <summary>{PLATFORM_COPY[lang].countLog}</summary>
+          {await CountLog({ lang })}
+        </details>
         <ExportLinks lang={lang} />
       </div>
     </div>
@@ -450,6 +456,7 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
             <ExitPollTable polls={allPolls} pollsConfig={pollsData.config} config={cfg} lang={lang} lists={r?.lists ?? null} coverage={r ? coverage : null} />
           </details>
         )}
+        {await CountLog({ lang })}
         <ExportLinks lang={lang} />
       </div>
     </div>

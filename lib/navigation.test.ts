@@ -6,6 +6,8 @@ const EN="app/(en)";
 import {NAV,NAV_BAR,NAV_GROUPS,NAV_TOOLS,NAV_UTILITIES} from "./site";
 import {HE_NAV_GROUPS,HE_NAV_UTILITIES} from "./i18n/chrome";
 import {editionPath,enPath} from "./i18n";
+import {ELECTIONS} from "./political-record/elections";
+import {ARCHIVE_PAGES,archivePath} from "./campaign-archive";
 import {resourceGroups} from "./i18n/resources";
 import {activeNavGroup,canonicalNavPaths,currentNavPage,visibleNavItems,withinNavPage} from "./navigation";
 describe("visitor navigation catalog",()=>{
@@ -13,7 +15,7 @@ describe("visitor navigation catalog",()=>{
   const pages=readdirSync(EN,{withFileTypes:true}).filter(d=>d.isDirectory()&&existsSync(join(EN,d.name,"page.tsx"))&&d.name!=="match"/* retired, redirects to /parties (Daniel, 2026-10-28) */).map(d=>`/${d.name}`);
   // Every first-level page is listed; a page below one (/government/…) may be listed too, if it exists.
   const nested=NAV.map(n=>n.href).filter(h=>h.split("/").length>2);
-  for(const h of nested)expect(existsSync(join(EN,h,"page.tsx"))).toBe(true);
+  for(const h of nested)expect(existsSync(join(EN,h,"page.tsx"))||ELECTIONS.some(e=>h===`/elections/${e.id}`)).toBe(true);
   expect(new Set(NAV.map(n=>n.href))).toEqual(new Set([...pages,...nested]));expect(NAV).toHaveLength(pages.length+nested.length);
   expect(NAV_GROUPS.map(g=>g.label)).toEqual(["Government","Parties","Issues and voters","Elections and polls","How it works"]);
   expect(NAV_UTILITIES.map(n=>n.href)).toEqual(["/subscriptions","/start","/search","/resources","/about","/corrections"]);
@@ -44,6 +46,10 @@ describe("visitor navigation catalog",()=>{
   expect(hrefs(false,"/polls")).toEqual(["/polls","/forecast","/ballot","/elections"]);
   expect(hrefs(true,"/polls")).toEqual(["/results","/polls","/forecast","/ballot","/elections"]);
   expect(hrefs(false,"/results")).toContain("/results");
+  // While a government is in office the campaign's pages give way to the archive that holds them.
+  expect(visibleNavItems(items,true,"/polls",true).map(n=>n.href)).toEqual(["/results",archivePath(),"/elections"]);
+  expect(items.filter(n=>n.menu==="campaign").map(n=>n.href)).toEqual([...ARCHIVE_PAGES]);
+  expect(HE_NAV_GROUPS.flatMap(g=>g.items).map(n=>[enPath(n.href),n.menu]).filter(([,m])=>m)).toEqual(items.map(n=>[n.href,n.menu]).filter(([,m])=>m));
   expect(NAV_GROUPS[0].items[0].href).toBe("/government");expect(NAV_GROUPS[0].items[0].afterClose).toBeUndefined();
  });
  it("keeps the Hebrew menus on the same groups, pages and order as the English ones, in Hebrew where the page is",()=>{

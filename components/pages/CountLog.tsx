@@ -3,7 +3,7 @@ import { EXIT_LINE } from "@/lib/i18n/exit-line";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
 import { countLogRows } from "@/lib/count-log";
 
-/** The public count log on /changes: each stored committee file with its time and share counted, and the projection's bloc seats after it. */
+/** The public count log on /results: each stored committee file with its time and share counted, and the projection's bloc seats after it. */
 export default async function CountLog({ lang }: { lang: Lang }) {
   const t = PLATFORM_COPY[lang],
     b = EXIT_LINE[lang],

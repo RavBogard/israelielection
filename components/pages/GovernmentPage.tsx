@@ -13,6 +13,7 @@ import GovernmentInOffice from "../government/GovernmentInOffice";
 import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
 import { resultsNow } from "@/lib/results-live";
+import ChangeRecord from "../government/ChangeRecord";
 import NextSteps from "../government/NextSteps";
 import { ELECTION_NIGHT } from "@/lib/i18n/election-night";
 import "../article/article.css";
@@ -36,6 +37,7 @@ export default async function GovernmentPage({ lang }: { lang: Lang }) {
           {...forecastPresentation(lang)}
         />
       )}
+      {await ChangeRecord({ history: model.recordHistory, lang })}
     </>
   );
   return (

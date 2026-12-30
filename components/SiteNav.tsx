@@ -68,8 +68,8 @@ export default function SiteNav({facts={},pollsClose,closedAtRender=false,groups
    <div className="nav-main">
     <ul className="nav-groups">{displayGroups.map(g=><li key={g.id} className={`nav-group${active===g.id?" section-active":""}`}>
      <button ref={el=>{triggerRefs.current[g.id]=el;}} type="button" className="nav-trigger" aria-expanded={expanded===g.id} aria-controls={`nav-panel-${g.id}`} onClick={()=>setExpanded(old=>old===g.id?null:g.id)}><span className="nav-label">{g.label}<span className="nav-caret" aria-hidden="true"/></span>{preview(g.id)&&<span className="nav-preview">{preview(g.id)}</span>}</button>
-     <div id={`nav-panel-${g.id}`} className={`nav-panel${g.items.length<5?" compact":""}`} hidden={expanded!==g.id}>
-      <p className="nav-panel-label">{g.label}</p><ul>{visibleNavItems(g.items,closed,path).map(n=><li key={n.href}><Link href={n.href} hrefLang={n.hrefLang} aria-current={currentNavPage(n.href,path)?"page":undefined} onClick={follow}><span><Label n={n} text={n.label} lang={lang}/></span>{n.description&&<small>{n.description}</small>}</Link></li>)}</ul>
+     <div id={`nav-panel-${g.id}`} className={`nav-panel${visibleNavItems(g.items,closed,path,governing).length<5?" compact":""}`} hidden={expanded!==g.id}>
+      <p className="nav-panel-label">{g.label}</p><ul>{visibleNavItems(g.items,closed,path,governing).map(n=><li key={n.href}><Link href={n.href} hrefLang={n.hrefLang} aria-current={currentNavPage(n.href,path)?"page":undefined} onClick={follow}><span><Label n={n} text={n.label} lang={lang}/></span>{n.description&&<small>{n.description}</small>}</Link></li>)}</ul>
       <ul className="nav-panel-more" aria-label={t.more}>{more.map(n=><li key={n.href}>{link(n)}</li>)}</ul>
      </div>
     </li>)}</ul>
