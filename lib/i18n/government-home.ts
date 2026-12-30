@@ -10,7 +10,6 @@ export type GovernmentHomeText = {
   sworn: (date: string, checked: string) => string;
   holds: {
     q: string; answer: (votes: string, support: string, majority: string) => string;
-    chart: string; without: (party: string) => string; note: (votes: string, majority: string) => string;
     dealsH: string; deals: (utj: string) => string; supportH: (raam: string) => string; support: (raam: string) => string;
     abstainH: (jl: string) => string; abstain: (n: string, yes: string, no: string) => string;
   };
@@ -30,7 +29,6 @@ const en: GovernmentHomeText = {
   sworn: (d, c) => `Sworn in ${d}. Seats and dates checked ${c}.`,
   holds: {
     q: "What holds it together?", answer: (v, s, m) => `With ${s}, the government has ${v} votes. Take away any one party and it has fewer than ${m}.`,
-    chart: "Votes left if one party goes", without: (p) => `Without ${p.replace(/^The /, "the ")}`, note: (v, m) => `Out of ${v}, counting every member of each party. The line marks ${m}. Falling below it does not end the government by itself.`,
     dealsH: "The agreements", deals: (u) => `${u} joined in return for a law that keeps an exemption for yeshiva students. The main agreement blocks the final budget votes until Basic Law: Service passes.`,
     supportH: (r) => `The votes of ${r}`, support: (r) => `${r} voted for the government without joining it, and is asking to join.`,
     abstainH: (j) => `The ${j}'s abstention`, abstain: (n, y, no) => `Its ${n} members abstained when the government was sworn in. Had they voted against, it would have lost, ${y} to ${no}.`,
@@ -54,7 +52,6 @@ const he: GovernmentHomeText = {
   sworn: (d, c) => `הממשלה הושבעה ב־${d}. המנדטים והמועדים נבדקו ב־${c}.`,
   holds: {
     q: "מה מחזיק אותה?", answer: (v, s, m) => `עם ${s} יש לממשלה ${v} קולות. בלי אחת המפלגות, לא משנה איזו, יש לה פחות מ־${m}.`,
-    chart: "כמה קולות נשארים אם מפלגה אחת פורשת", without: (p) => `בלי ${p}`, note: (v, m) => `מתוך ${v}, אם כל חברי הסיעות מצביעים יחד. הקו מסמן ${m}. ירידה מתחתיו אינה מפילה את הממשלה מעצמה.`,
     dealsH: "ההסכמים", deals: (u) => `${u} הצטרפה תמורת חוק שישמור על פטור ללומדי תורה. ההסכם הראשי חוסם את ההצבעות הסופיות על התקציב עד שיעבור חוק־יסוד: השירות.`,
     supportH: (r) => `הקולות של ${r}`, support: (r) => `${r} הצביעה בעד הממשלה בלי להצטרף אליה, ומבקשת להיכנס.`,
     abstainH: (j) => `ההימנעות של ${j}`, abstain: (n, y, no) => `${n} חבריה נמנעו בהצבעה על הקמת הממשלה. אילו הצביעו נגד, הממשלה הייתה מפסידה ${no} מול ${y}.`,
@@ -78,7 +75,6 @@ const ar: GovernmentHomeText = {
   sworn: (d, c) => `أدت الحكومة اليمين في ${d}. جرى التحقق من المقاعد والمواعيد في ${c}.`,
   holds: {
     q: "ما الذي يبقيها متماسكة؟", answer: (v, s, m) => `مع ${s} تملك الحكومة ${v} صوتًا. وإذا خرج أي حزب منها هبطت إلى أقل من ${m}.`,
-    chart: "الأصوات الباقية إذا خرج حزب واحد", without: (p) => `من دون ${p}`, note: (v, m) => `من أصل ${v}، باحتساب جميع أعضاء كل حزب. الخط يشير إلى ${m}. الهبوط دونه لا يُسقط الحكومة تلقائيًا.`,
     dealsH: "الاتفاقات", deals: (u) => `انضمت ${u} مقابل قانون يُبقي على إعفاء طلاب المدارس الدينية. ويمنع الاتفاق الرئيسي التصويت النهائي على الميزانية إلى أن يُقرّ قانون الأساس: الخدمة.`,
     supportH: (r) => `أصوات ${r}`, support: (r) => `صوتت ${r} لصالح الحكومة من دون أن تنضم إليها، وهي تطلب الانضمام.`,
     abstainH: (j) => `امتناع ${j}`, abstain: (n, y, no) => `امتنع أعضاؤها، وعددهم ${n}، عند التصويت على تنصيب الحكومة. لو صوتوا ضدها لخسرت: ${y} مع و${no} ضد.`,
@@ -102,7 +98,6 @@ const fa: GovernmentHomeText = {
   sworn: (d, c) => `دولت در ${d} سوگند خورد. کرسی‌ها و تاریخ‌ها در ${c} بررسی شده است.`,
   holds: {
     q: "چه چیزی آن را سر پا نگه می‌دارد؟", answer: (v, s, m) => `دولت با ${s} دارای ${v} رأی است. با رفتن هر یک از حزب‌ها، رأی‌هایش به کمتر از ${m} می‌رسد.`,
-    chart: "رأی‌های باقی‌مانده اگر یک حزب برود", without: (p) => `بدون ${p}`, note: (v, m) => `از ${v} رأی، با احتساب همهٔ اعضای هر حزب. خط نشان‌دهندهٔ ${m} است. پایین‌تر رفتن از آن به‌خودی‌خود دولت را پایان نمی‌دهد.`,
     dealsH: "توافق‌ها", deals: (u) => `${u} در ازای قانونی به دولت پیوست که معافیت طلاب مدارس دینی را حفظ می‌کند. توافق اصلی، رأی‌گیری‌های نهایی بودجه را تا تصویب «قانون پایه: خدمت» متوقف می‌کند.`,
     supportH: (r) => `رأی‌های ${r}`, support: (r) => `${r} بی‌آنکه به دولت بپیوندد به آن رأی داد و خواهان پیوستن است.`,
     abstainH: (j) => `رأی ممتنع ${j}`, abstain: (n, y, no) => `${n} عضو آن هنگام رأی به تشکیل دولت رأی ممتنع دادند. اگر رأی مخالف می‌دادند، دولت با ${y} موافق در برابر ${no} مخالف شکست می‌خورد.`,
@@ -126,7 +121,6 @@ const de: GovernmentHomeText = {
   sworn: (d, c) => `Vereidigt am ${d}. Sitze und Termine geprüft am ${c}.`,
   holds: {
     q: "Was hält sie zusammen?", answer: (v, s, m) => `Mit ${s} hat die Regierung ${v} Stimmen. Fällt eine der Parteien weg, gleich welche, sind es weniger als ${m}.`,
-    chart: "Verbleibende Stimmen, wenn eine Partei geht", without: (p) => `Ohne ${p.replace(/^Die /, "die ")}`, note: (v, m) => `Von ${v}, wenn alle Mitglieder jeder Partei zählen. Die Linie markiert ${m}. Darunter zu fallen, beendet die Regierung noch nicht.`,
     dealsH: "Die Verträge", deals: (u) => `${u} trat bei und erhielt dafür die Zusage eines Gesetzes, das Jeschiwa-Studenten weiter befreit. Der Hauptvertrag sperrt die letzten Abstimmungen über den Haushalt, bis das Grundgesetz: Dienst verabschiedet ist.`,
     supportH: (r) => `Die Stimmen von ${r}`, support: (r) => `${r} stimmte für die Regierung, ohne ihr beizutreten, und möchte aufgenommen werden.`,
     abstainH: (j) => `Die Enthaltung: ${j}`, abstain: (n, y, no) => `Die ${n} Abgeordneten enthielten sich bei der Wahl der Regierung. Hätten sie dagegen gestimmt, wäre sie mit ${y} zu ${no} gescheitert.`,
@@ -150,7 +144,6 @@ const fr: GovernmentHomeText = {
   sworn: (d, c) => `Investi le ${d}. Sièges et dates vérifiés le ${c}.`,
   holds: {
     q: "Qu'est-ce qui le fait tenir ?", answer: (v, s, m) => `Avec ${s}, le gouvernement dispose de ${v} voix. Qu'un seul parti s'en aille, n'importe lequel, et il passe sous les ${m}.`,
-    chart: "Voix restantes si un parti s'en va", without: (p) => `Sans ${p.replace(/^Les /, "les ")}`, note: (v, m) => `Sur ${v}, en comptant tous les élus de chaque parti. Le trait marque ${m}. Passer en dessous ne met pas fin au gouvernement à lui seul.`,
     dealsH: "Les accords", deals: (u) => `${u} a rejoint la coalition en échange d'une loi qui maintient une exemption pour les étudiants de yeshiva. L'accord principal bloque les derniers votes du budget jusqu'à l'adoption de la Loi fondamentale : le service.`,
     supportH: (r) => `Les voix de ${r}`, support: (r) => `${r} a voté pour le gouvernement sans y entrer, et demande à le rejoindre.`,
     abstainH: (j) => `L'abstention de la ${j}`, abstain: (n, y, no) => `Ses ${n} députés se sont abstenus lors du vote d'investiture. S'ils avaient voté contre, le gouvernement aurait perdu, ${y} voix contre ${no}.`,
@@ -174,7 +167,6 @@ const zh: GovernmentHomeText = {
   sworn: (d, c) => `政府于${d}宣誓就职。席位与日期核对于${c}。`,
   holds: {
     q: "靠什么维持？", answer: (v, s, m) => `加上${s}，政府有${v}票。无论哪个党离开，都会不足${m}票。`,
-    chart: "若一党离开，还剩多少票", without: (p) => `没有${p}`, note: (v, m) => `共${v}票，按各党全体议员计算。竖线表示${m}票。低于此线本身并不会使政府终结。`,
     dealsH: "联盟协议", deals: (u) => `${u}加入的条件是立法保留对犹太经学院学生的豁免。主协议规定，在《基本法：兵役》通过之前，不得对预算进行最后表决。`,
     supportH: (r) => `${r}的选票`, support: (r) => `${r}投票支持政府但没有入阁，目前要求加入。`,
     abstainH: (j) => `${j}弃权`, abstain: (n, y, no) => `政府就职表决时，其${n}名议员弃权。如果他们投反对票，政府就会以${y}比${no}落败。`,

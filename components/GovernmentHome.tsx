@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { KeyDates, SeatsByRole, TensionMap } from "@/components/gov-graphics";
+import { KeyDates, PartnerLeaves, SeatsByRole, TensionMap } from "@/components/gov-graphics";
 import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
@@ -66,25 +66,7 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
 
       <section className="gh-part" aria-labelledby="gh-holds" data-testid="gh-holds">
         <Head id="gh-holds" q={t.holds.q}>{allNeeded && t.holds.answer(n(votes), list(support.map((f) => f.id)), n(MAJORITY))}</Head>
-        {allNeeded && (
-          <figure className="gg gh-loss" data-testid="gh-loss">
-            <figcaption>{t.holds.chart}</figcaption>
-            <ul>
-              {[...backers].sort((a, b) => b.seats - a.seats).map((f) => (
-                <li key={f.id}>
-                  <span className="gh-lab">{t.holds.without(name(f.id))}</span>
-                  <span className="gh-track" aria-hidden="true">
-                    <span className="gh-left" style={{ inlineSize: pct(votes - f.seats, votes) }} />
-                    <span className="gh-gone pstroke" style={{ ...paint(f), inlineSize: pct(f.seats, votes) }} />
-                    <i style={{ insetInlineStart: pct(MAJORITY, votes) }} />
-                  </span>
-                  <b>{n(votes - f.seats)}</b>
-                </li>
-              ))}
-            </ul>
-            <p className="fig-note">{t.holds.note(n(votes), n(MAJORITY))}</p>
-          </figure>
-        )}
+        <PartnerLeaves lang={lang} heading={false} />
         <div className="gh-text">
           <dl className="gh-reasons">
             <div><dt>{t.holds.dealsH}</dt><dd>{t.holds.deals(name("utj"))}</dd></div>
