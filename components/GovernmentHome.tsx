@@ -4,6 +4,7 @@ import { KeyDates, SeatsByRole, TensionMap } from "@/components/gov-graphics";
 import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
+import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
 import { longDate } from "@/lib/format";
@@ -14,7 +15,7 @@ import { locale, type Lang } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
 import { GOVERNMENT_HOME } from "@/lib/i18n/government-home";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
-import { PERSON_NAMES, STANDING } from "@/lib/i18n/standing-home";
+import { personName, STANDING } from "@/lib/i18n/standing-home";
 import { currentElection } from "@/lib/political-record/elections";
 import { nextElectionDue } from "@/lib/standing-home";
 import "./government-home.css";
@@ -40,7 +41,7 @@ const Head = ({ id, q, children }: { id: string; q: string; children?: ReactNode
 export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** YYYY-MM-DD in Israel. */ today: string; news?: ReactNode }) {
   const t = GOVERNMENT_HOME[lang], s = STANDING[lang], n = (x: number) => x.toLocaleString(locale(lang)), name = (id: string) => factionName(id, lang);
   const list = (ids: string[]) => new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(ids.map(name));
-  const pm = PERSON_NAMES[g.pm]?.[lang] ?? g.pm, house = houseState(), h = GOV_GRAPHICS[lang].house;
+  const pm = personName(g.pm, lang), house = houseState(), h = GOV_GRAPHICS[lang].house;
   const support = factionsByRole("support"), backers = [...factionsByRole("coalition"), ...support], votes = house.coalition + house.support;
   // The claim that every party is needed is made only while it is true.
   const allNeeded = votes >= MAJORITY && backers.every((f) => votes - f.seats < MAJORITY);
@@ -60,6 +61,7 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
           <p>{t.sworn(longDate(g.sworn, lang), longDate(g.checked, lang))}</p>
           <ul className="gh-links"><To lang={lang} path="/government#gio-who">{t.links.who}</To><To lang={lang} path="/opposition">{t.links.opposition}</To></ul>
         </div>
+        <WhatChanged lang={lang} page="home" today={today} />
       </section>
 
       <section className="gh-part" aria-labelledby="gh-holds" data-testid="gh-holds">

@@ -3,7 +3,7 @@ import type { ResultsText } from "../results";
 const en: ResultsText = {
     meta: {
         title: "选举结果",
-        description: "中央选举委员会统计的以色列 2026 议会选举之夜结果，按党派和集团划分席位。",
+        description: "以色列2026年议会选举正式结果：各名单和各阵营的得票与席位。",
     },
     title: "选举结果",
     phases: {

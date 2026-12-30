@@ -3,7 +3,7 @@ import type { ResultsText } from "../results";
 const en: ResultsText = {
     meta: {
         title: "R\u00E9sultats",
-        description: "R\u00E9sultats du soir des \u00E9lections pour l'\u00E9lection 2026 \u00E0 la Knesset en Isra\u00EBl, d'apr\u00E8s le d\u00E9compte de la Commission \u00E9lectorale centrale, avec les si\u00E8ges par parti et par bloc.",
+        description: "Les résultats officiels des élections de 2026 à la Knesset : voix et sièges de chaque liste et de chaque bloc.",
     },
     title: "R\u00E9sultats",
     phases: {

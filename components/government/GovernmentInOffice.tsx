@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { SeatsByRole } from "@/components/gov-graphics";
+import WhatChanged from "@/components/WhatChanged";
 import { MAJORITY } from "@/lib/coalition";
 import { mediumDate } from "@/lib/format";
 import { israelDate } from "@/lib/home-since";
 import { governmentInOffice as g, ROLES, seatsOf, shortOfMajority, stepState, type GovSource, type Role } from "@/lib/government-in-office";
 import "./government-in-office.css";
 
-const TOTAL = 120;
 const ROLE: Record<Role, string> = { coalition: "In the coalition", support: "Outside support", abstained: "Abstained", opposition: "Opposition" };
 const STATE = { done: "Done", missed: "Deadline missed", ahead: "Ahead", passed: "Date passed, not yet checked" } as const;
 const BASIS = { law: "Set by law", agreement: "Coalition agreement", reported: "Press reports" } as const;
@@ -18,21 +19,15 @@ function Srcs({ list }: { list: GovSource[] }) {
   );
 }
 
-/** The house as 120 seats on one line, in the order that answers the question: coalition, outside support, abstainers, opposition. */
+/** The 120 seats by party and role (components/gov-graphics), with how the vote went. */
 function House() {
-  const summary = ROLES.map((r) => `${ROLE[r]} ${seatsOf(r)}`).join(", ");
   return (
-    <figure className="gio-house" data-testid="gio-house">
-      <div className="gio-bar" role="img" aria-label={`The Knesset's 120 seats: ${summary}. A majority is ${MAJORITY}.`}>
-        {ROLES.map((r) => <span key={r} className={`gio-part ${r}`} style={{ inlineSize: `${(seatsOf(r) / TOTAL) * 100}%` }}><b>{seatsOf(r)}</b></span>)}
-        <i className="gio-maj" style={{ insetInlineStart: `${(MAJORITY / TOTAL) * 100}%` }}><span>{MAJORITY}</span></i>
-      </div>
-      <ul className="gio-key">{ROLES.map((r) => <li key={r}><span className={`gio-sw ${r}`} aria-hidden="true" />{ROLE[r]} <b>{seatsOf(r)}</b></li>)}</ul>
-      <figcaption>
+    <div className="gio-house" data-testid="gio-house">
+      <SeatsByRole heading={false} />
+      <p className="gio-vote">
         The coalition is {shortOfMajority()} seats short of {MAJORITY}. It won its confidence vote {g.vote.for} to {g.vote.against}, with {g.vote.abstained} abstaining and {g.vote.absent} absent. {g.vote.note} Seats are the factions as they sit now, after B&apos;Yachad and Religious Zionism–Zehut split.
-      </figcaption>
-      <Srcs list={[g.vote.source]} />
-    </figure>
+      </p>
+    </div>
   );
 }
 
@@ -42,6 +37,7 @@ export default function GovernmentInOffice({ now }: { now: number }) {
   return (
     <div className="gio" data-testid="government-in-office">
       <House />
+      <WhatChanged page="government" today={today} />
 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">How it could end</h2>

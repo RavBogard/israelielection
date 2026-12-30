@@ -70,7 +70,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
       <Provider><SeatContextProvider initial={seatContext}>
         <ChromeGate><a href="#main" className="skip">{t.skip}</a>
         <header className="masthead he-masthead">
-          <div className="row"><Logo lang={lang} /><Countdown lang={lang} /><SiteNav facts={facts} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
+          <div className="row"><Logo lang={lang} />{!government && <Countdown lang={lang} />}<SiteNav facts={facts} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
           {government ? <GovernmentLine government={government} lang={lang} /> : <ExitBlocLine lang={lang} />}
         </header></ChromeGate>
         <main id="main" className="flex-1">{children}</main>

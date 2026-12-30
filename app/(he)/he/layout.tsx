@@ -101,7 +101,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
           <header className="masthead he-masthead">
             <div className="row">
               <Logo lang="he" />
-              <Countdown lang="he" />
+              {!government && <Countdown lang="he" />}
               <SiteNav facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} groups={GROUPS} utilities={HE_NAV_UTILITIES} bar={HE_NAV_BAR} home="/he" />
             </div>
             {government ? <GovernmentLine government={government} lang="he" /> : <ExitBlocLine lang="he" />}

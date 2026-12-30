@@ -8,19 +8,7 @@
 .gio .fig-src, .gio .fig-src a, .gio .gio-tags, .gio .gio-tags a, .gio .gio-checked { font-size: 13px; color: var(--ink-2); }
 .gio .fig-src { margin-top: 6px; }
 .gio-house { margin: 28px 0 0; }
-.gio-house figcaption { font-size: 14.5px; line-height: 1.5; color: var(--text); margin-top: 12px; max-width: 74ch; }
-.gio-bar { position: relative; display: flex; height: 64px; background: var(--cell); margin-top: 26px; }
-.gio-part { display: flex; align-items: center; padding-inline-start: 10px; min-width: 0; }
-.gio-part b { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; }
-.gio-part.coalition, .gio-sw.coalition { background: var(--ink); color: var(--bg); }
-.gio-part.support, .gio-sw.support { background: var(--ink-3); color: var(--bg); }
-.gio-part.abstained, .gio-sw.abstained { background: var(--cell); color: var(--ink); }
-.gio-part.opposition, .gio-sw.opposition { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
-.gio-maj { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-inline-start: -1.5px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); }
-.gio-maj span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 700 15px/1.3 var(--display); color: var(--ink); } /* physical: chart geometry */
-.gio-key { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
-.gio-key li { display: flex; align-items: center; gap: 7px; }
-.gio-sw { width: 12px; height: 12px; }
+.gio-house .gio-vote { font-size: 14.5px; line-height: 1.5; color: var(--text); margin-top: 12px; max-width: 74ch; }
 .gio-exits, .gio-tensions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 26px 40px; }
 .gio .gio-need { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
 .gio-dates { list-style: none; margin: 0; padding: 0; }
@@ -43,6 +31,4 @@
 .gio .gio-checked { margin-top: 24px; }
 @media (max-width: 600px) {
   .gio-dates li, .gio-promises div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .gio-part { padding-inline-start: 5px; }
-  .gio-part b { font-size: 20px; }
 }
