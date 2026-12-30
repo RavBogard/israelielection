@@ -17,6 +17,7 @@ import recentJson from "@/data/timeline-26.json";
 import pollsJson from "@/data/polls.json";
 import nextPollsJson from "@/data/next-election-polls.json";
 import governmentJson from "@/data/government-in-office.json";
+import may9Json from "@/data/may-9-game.json";
 import endingsJson from "@/data/government-endings.json";
 import forecastJson from "@/data/forecast.json";
 import resultsJson from "@/data/results.json";
@@ -27,6 +28,9 @@ import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
 import { NAV } from "@/lib/site";
 import { HE_PUBLIC, LANGS, editionPath } from "@/lib/i18n";
 import { ELECTIONS } from "@/lib/political-record/elections";
+import { members } from "@/lib/knesset";
+import { posts } from "@/lib/knesset-posts";
+import { memberPath } from "@/lib/knesset-people";
 import { ARCHIVE_EDITION_IDS } from "@/lib/archive-editions";
 
 const BASE = "https://www.israelvotes.org";
@@ -52,11 +56,12 @@ const DATED: Record<string, string | undefined> = {
   "/news": briefingDates.at(-1),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked, "/government/how-it-could-end": endingsJson.checked, "/government/agreements": agreementsJson.checked,
+  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked, "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/results/voters": votersJson.checked,
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
   "/issues": latest(...Object.values(issues)), "/communities": latest(...Object.values(communities)), "/how-it-works": latest(...Object.values(guides)),
+  "/parliament": posts.checked, ...Object.fromEntries(members.map((m) => [memberPath(m), posts.checked])),
   ...issues, ...communities, ...guides,
   ...Object.fromEntries(briefingDates.map((d) => [`/news/${d}`, d])),
   ...Object.fromEntries(partiesJson.parties.map((p) => [`/parties/${p.id}`, profiles])),
@@ -85,10 +90,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/communities",
     "/coalition-builder",
     "/government/how-it-could-end",
+    "/coalition-builder/get-to-may-9",
   ];
   const dynamic = [
     ...briefingDates.map(date=>`/news/${date}`),
     ...partiesJson.parties.map((p) => `/parties/${p.id}`),
+    ...members.map(memberPath),
     ...ISSUES.map((s) => `/issues/${s}`),
     ...COMMUNITIES.map((s) => `/communities/${s}`),
     ...GUIDES.map((s) => `/how-it-works/${s}`),
