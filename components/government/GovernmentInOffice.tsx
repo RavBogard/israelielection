@@ -9,6 +9,7 @@ import { governmentInOffice as g, ROLES, seatsOf, shortOfMajority, stepState, ty
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import { comma } from "@/lib/i18n/page-text-client";
+import Cabinet from "./Cabinet";
 import "./government-in-office.css";
 
 const ROLE: Record<Role, string> = { coalition: "In the coalition", support: "Outside support", abstained: "Abstained", opposition: "Opposition" };
@@ -36,6 +37,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
     <div className="gio" data-testid="government-in-office">
       <House lang={lang} />
       <WhatChanged lang={lang} page="government" today={today} />
+      <Cabinet lang={lang} />
 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">{t("How it could end")}</h2>
