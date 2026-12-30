@@ -29,7 +29,6 @@ import { ballotLists } from "@/lib/ballot";
 import { currentElection } from "@/lib/political-record/registry";
 import { allPolls, mainPolls, parties, pollsData } from "@/lib/data";
 import { initialOf } from "@/lib/glossary";
-import { journeys } from "@/lib/journeys";
 import { isExit } from "@/lib/polls";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import { contextToPoll } from "@/lib/seat-context";
@@ -291,12 +290,10 @@ export default async function ResourcesPage({ lang = "en" }: { lang?: Lang }) {
                     : ""}
                 </Link>
                 <p
-                  lang={n.href === "/start" ? lang : label.descriptionLang}
+                  lang={label.descriptionLang}
                   dir="auto"
                 >
-                  {n.href === "/start"
-                    ? resourceFact(t.routes, journeys.routes.length)
-                    : label.description}
+                  {label.description}
                 </p>
               </li>
             );

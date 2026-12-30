@@ -175,34 +175,15 @@ export function resourceFact(template: string, ...values: (string | number)[]) {
   );
 }
 
+/** In NAV_GROUPS order. */
 export const resourceGroups: Record<Lang, string[]> = {
-  en: ["Polls and news", "Parties", "Voters and places", "How it works"],
-  he: ["סקרים ותוצאות", "המפלגות", "בוחרים ומקומות", "איך זה עובד"],
-  ar: [
-    "الاستطلاعات والأخبار",
-    "الأحزاب",
-    "الناخبون والأماكن",
-    "كيف يعمل النظام",
-  ],
-  fa: [
-    "نظرسنجی‌ها و اخبار",
-    "احزاب",
-    "رأی‌دهندگان و مکان‌ها",
-    "سازوکار انتخابات",
-  ],
-  de: [
-    "Umfragen und Nachrichten",
-    "Parteien",
-    "Wählerschaft und Orte",
-    "So funktioniert es",
-  ],
-  fr: [
-    "Sondages et actualités",
-    "Partis",
-    "Électeurs et lieux",
-    "Comprendre le système",
-  ],
-  zh: ["民调与新闻", "政党", "选民与地方", "制度详解"],
+  en: ["Government", "Parties", "Issues and voters", "Elections and polls", "How it works"],
+  he: ["הממשלה", "המפלגות", "סוגיות ובוחרים", "בחירות וסקרים", "איך זה עובד"],
+  ar: ["الحكومة", "الأحزاب", "القضايا والناخبون", "الانتخابات والاستطلاعات", "كيف يعمل النظام"],
+  fa: ["دولت", "احزاب", "مسائل و رأی‌دهندگان", "انتخابات و نظرسنجی‌ها", "سازوکار انتخابات"],
+  de: ["Regierung", "Parteien", "Themen und Wähler", "Wahlen und Umfragen", "So funktioniert es"],
+  fr: ["Gouvernement", "Partis", "Enjeux et électeurs", "Élections et sondages", "Comprendre le système"],
+  zh: ["政府", "政党", "议题与选民", "选举与民调", "制度详解"],
 };
 export const resourceOpen = (lang: Lang) =>
   ({
