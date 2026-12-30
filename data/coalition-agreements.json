@@ -3,7 +3,7 @@
   "electionId": "il-knesset-26",
   "title": "The coalition agreements",
   "standfirst": "What Israel's governing parties promised each other, clause by clause, and what they have done so far.",
-  "basis": "This page rests on machine translation of Hebrew PDFs published by Israeli news sites. The annexes on the military draft are missing from those PDFs, so what we say about them comes from press reports.",
+  "basis": "This page rests on machine translation of Hebrew PDFs published by Israeli news sites. We read every clause cited here twice and compared the main ones with Israeli press reports. No Hebrew-reading lawyer has reviewed it. The annexes on the military draft are missing from those PDFs, so what we say about them comes from press reports.",
   "docs": [
     {
       "id": "main",
@@ -39,9 +39,9 @@
     },
     {
       "id": "ya",
-      "name": "Yesh Atid and B'Yachad agreement",
-      "short": "Yesh Atid agreement",
-      "parties": "Yashar!, Yesh Atid and B'Yachad",
+      "name": "B'Yachad's agreement",
+      "short": "B'Yachad agreement",
+      "parties": "Yashar! and B'Yachad, with a signature line for Yesh Atid",
       "url": "https://img.mako.co.il/2026/12/09/beyahad.pdf",
       "note": "Gives way to the main agreement where the two conflict (clause 1(ג))."
     },
@@ -138,11 +138,19 @@
           "n": "12(ב)"
         },
         {
+          "doc": "main",
+          "n": "12(ו)"
+        },
+        {
+          "doc": "main",
+          "n": "28"
+        },
+        {
           "doc": "utj",
           "n": "3(ב)"
         }
       ],
-      "text": "The outline published on December 9 defers service for a man who devotes most of his life to Torah study, and exempts him at an age the law will set. It has no numerical targets. The age, the hours of study and the sanctions are all left open.",
+      "text": "The outline published on December 9 defers service for a man who devotes most of his life to Torah study, and exempts him at an age the law will set. It has no numerical targets. The age, the hours of study and the sanctions are all left open. The main agreement says the Basic Law takes effect when it passes. The outline says it waits for the draft law, and the annexes on service win any conflict.",
       "issues": [
         "haredi-draft"
       ],
@@ -156,6 +164,11 @@
           "name": "Kipa",
           "date": "2026-12-09",
           "url": "https://kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238474-0"
+        },
+        {
+          "name": "Kikar HaShabbat",
+          "date": "2026-12-11",
+          "url": "https://www.kikar.co.il/political-news/coalition-agreement-draft-law-timeline"
         }
       ]
     },
@@ -220,7 +233,7 @@
           "n": "25(ג)–(ח)"
         }
       ],
-      "text": "A change made by a ministry is to be reversed within 45 days, and a change by a local authority must be acted on within 30. If a court makes the change, the partners look for a law to restore the old arrangement. If the deadlines pass, UTJ may vote as it likes.",
+      "text": "A change made by a ministry is to be reversed within 45 days, where the law allows, and the minister must act on a change by a local authority within 30. If a court makes the change, the partners have 30 days to agree on a remedy, which may be a new law. If the deadlines pass, UTJ may vote as it likes.",
       "issues": [
         "religion-state",
         "courts"
@@ -363,7 +376,7 @@
           "n": "6"
         }
       ],
-      "text": "The agreement calls for destroying Hamas's military and governing power through military and diplomatic action. The guidelines commit the government to the U.S. 20-point plan and to demilitarizing Gaza.",
+      "text": "The agreement calls for destroying Hamas's military and governing power through military and diplomatic action. The guidelines commit the government to the U.S. 20-point plan and make demilitarizing Gaza a condition for rebuilding it.",
       "he": "להביא להשמדת כוחו הצבאי והשלטוני של חמאס",
       "issues": [
         "war-hostages",
@@ -432,7 +445,7 @@
           "n": "11(טו)–(טז)"
         }
       ],
-      "text": "The government commits to use every lawful means against what the agreement calls nationalist crime. A security cabinet team is to review how the army, police, Shin Bet and prosecution divide the work, with monthly reports to the prime minister.",
+      "text": "The government commits to use every lawful means against what the agreement calls nationalist crime. A security cabinet team is to review how the army, police, Shin Bet and prosecution divide the work, with monthly reports to the prime minister and cabinet ministers.",
       "issues": [
         "west-bank"
       ],
@@ -497,7 +510,7 @@
           "n": "2(י)(1)"
         }
       ],
-      "text": "A base defense budget of at least NIS 185 billion in 2027. Welfare gets NIS 1.25 billion more in 2027 and NIS 2.5 billion more in 2028, of which NIS 500 million is permission to commit to later spending.",
+      "text": "A base defense budget of at least NIS 185 billion in 2027. Welfare gets NIS 1.25 billion more than its 2026 budget in 2027, and NIS 2.5 billion more in 2028. Of the two sums together, NIS 500 million is permission to commit to later spending.",
       "issues": [
         "economy"
       ],
@@ -546,7 +559,7 @@
       "refs": [
         {
           "doc": "main",
-          "n": "31"
+          "n": "31(ב)"
         },
         {
           "doc": "utj",
@@ -928,7 +941,7 @@
           "doc": "utj",
           "n": "5(ט)(1)"
         },
-        "text": "Keep the Shabbat status quo and enforce the existing law."
+        "text": "Keep the Shabbat status quo, with proportionate enforcement of the existing law."
       }
     },
     {
@@ -945,7 +958,7 @@
           "doc": "utj",
           "n": "5(ט)(5)"
         },
-        "text": "Keep the 2024 kosher phone law unless UTJ agrees to change it."
+        "text": "Keep the 2024 kosher phone law unless UTJ agrees to change it. The clause adds that changes may not hold up number portability, so the gap may be narrow."
       }
     },
     {
@@ -953,7 +966,7 @@
       "a": {
         "ref": {
           "doc": "main",
-          "n": "31"
+          "n": "31(ב)"
         },
         "text": "Yashar! may add a faction after consulting its partners."
       },
@@ -972,7 +985,7 @@
           "doc": "dem",
           "n": "1(ג)"
         },
-        "text": "The main agreement prevails. Yisrael Beiteinu's and Yesh Atid's agreements say the same."
+        "text": "The main agreement prevails. Yisrael Beiteinu's and B'Yachad's agreements say the same."
       },
       "b": {
         "ref": {
@@ -1009,12 +1022,12 @@
       {
         "after": 14,
         "title": "Free votes",
-        "text": "UTJ's members may vote as they like, except on the budget."
+        "text": "UTJ's members may vote as they like, except on the budget and the economic bill that goes with it."
       },
       {
         "after": 28,
         "title": "Bills frozen",
-        "text": "Basic Laws, other partners' promised bills and major economic reforms stop."
+        "text": "Basic Laws, other partners' promised bills and major economic reforms stop. The service laws, the budget and urgent security matters are exempt."
       },
       {
         "after": 44,
@@ -1022,11 +1035,11 @@
         "text": "UTJ owes the coalition nothing, including its votes for the budget."
       }
     ],
-    "extension": "If a joint committee finds an outside cause, such as a court ruling or a security emergency, the date can move by up to 20 days."
+    "extension": "If a joint committee finds an outside cause, such as a court ruling or a security emergency, the date can move by up to 20 days, or longer if the committee is unanimous."
   },
   "limits": [
-    "The clauses were read in the PDFs that Israeli news sites published on December 9, with automated reading and translation tools. No Hebrew-reading lawyer has reviewed this page.",
-    "The published copies show blank signature lines. We have not compared them with the versions filed with the Knesset.",
+    "The clauses were read in the PDFs that Israeli news sites published on December 9, with automated reading and translation tools. Each clause cited here was read a second time, and the main agreement was checked in a second published copy.",
+    "The other agreements were read in one published copy each. The copies show blank signature lines, and we found no copy published by the Knesset to compare them with.",
     "The annexes on the draft are not in the PDFs. What this page says about them comes from press reports of the outline published on December 9.",
     "The main agreement leaves blank the list of its core clauses. The UTJ agreement names them as 12, 19 and 25.",
     "A few cross-references in the UTJ agreement are broken, including one in the list of failures that start its penalty clock.",
