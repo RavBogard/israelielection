@@ -33,6 +33,18 @@ export const EVENT_LINES: Record<string, { home: string; text: Partial<Record<La
       zh: "议会以61票对44票通过各委员会名单。联合名单的艾哈迈德·蒂比出任卫生委员会主席，是三位担任委员会主席的阿拉伯议员之一。",
     },
   },
+  "https://www.kikar.co.il/news/knesset-second-no-confidence-vote-rejected": {
+    home: "#gh-ends",
+    text: {
+      en: "Two more opposition no-confidence motions got 38 and 36 votes. They needed 61.",
+      he: "שתי הצעות אי־אמון נוספות של האופוזיציה קיבלו 38 ו־36 קולות, ונדרשו להן 61.",
+      ar: "حصل اقتراحان آخران من المعارضة لحجب الثقة على 38 و36 صوتًا، وكان المطلوب 61.",
+      fa: "دو طرح دیگر عدم اعتماد اپوزیسیون 38 و 36 رأی آورد، در حالی که 61 رأی لازم بود.",
+      de: "Zwei weitere Misstrauensanträge der Opposition erhielten 38 und 36 Stimmen. Nötig waren 61.",
+      fr: "Deux autres motions de censure de l'opposition ont obtenu 38 et 36 voix. Il en fallait 61.",
+      zh: "反对派的另外两项不信任动议分别获得38票和36票，而通过需要61票。",
+    },
+  },
   "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/": {
     home: "#gh-holds",
     text: {

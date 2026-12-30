@@ -1074,7 +1074,7 @@
   "A dissolution law needs 61 members. The Netanyahu bloc has 46, so it would need at least 15 more, from the Joint List, Ra'am, Bennett or the coalition itself.": "Ein Auflösungsgesetz braucht 61 Abgeordnete. Der Netanjahu-Block hat 46, ihm fehlen also mindestens 15 weitere, von der Gemeinsamen Liste, Ra'am, Bennett oder aus der Koalition selbst.",
   "The Knesset replaces the government": "Die Knesset ersetzt die Regierung",
   "61 votes for a named alternative": "61 Stimmen für eine benannte Alternative",
-  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes.": "Ein Misstrauensantrag hat nur Erfolg, wenn 61 Abgeordnete zugleich eine andere Regierung unterstützen. Die ersten beiden Anträge am 21. Dezember erhielten 40 und 41 Stimmen.",
+  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes. Two more, on December 28, drew 38 and 36.": "Ein Misstrauensantrag hat nur Erfolg, wenn 61 Abgeordnete zugleich eine andere Regierung unterstützen. Die ersten beiden Anträge am 21. Dezember erhielten 40 und 41 Stimmen. Zwei weitere am 28. Dezember erhielten 38 und 36 Stimmen.",
   "Basic Law: The Government, art. 28": "Grundgesetz: Die Regierung, Art. 28",
   "A partner walks out": "Ein Partner geht",
   "No election by itself": "Führt allein nicht zu einer Wahl",
@@ -1582,5 +1582,7 @@
   "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "Ablauf: {0}; ein beschriebener Zettel, ein zerrissener Zettel oder ein Umschlag mit mehr als einem Zettel ist ungültig. Zettel: die {1} vom Zentralen Wahlausschuss veröffentlichten Listen, in der Reihenfolge der Veröffentlichung ({2}). Doppelte Umschläge: {3}, berechnet.",
   "Ynet, Oct 31, 2022": "Ynet, 31. Oktober 2022",
   "the ballot directory": "das Stimmzettelverzeichnis",
-  "Central Elections Committee, results by locality (computed)": "Zentraler Wahlausschuss, Ergebnisse nach Orten (berechnet)"
+  "Central Elections Committee, results by locality (computed)": "Zentraler Wahlausschuss, Ergebnisse nach Orten (berechnet)",
+  "Second no-confidence votes fail": "Auch die zweiten Misstrauensvoten scheitern",
+  "Two more opposition motions got 38 and 36 votes. They needed 61.": "Zwei weitere Anträge der Opposition erhielten 38 und 36 Stimmen. 61 waren nötig."
 }

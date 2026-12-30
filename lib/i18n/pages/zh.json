@@ -1074,7 +1074,7 @@
   "A dissolution law needs 61 members. The Netanyahu bloc has 46, so it would need at least 15 more, from the Joint List, Ra'am, Bennett or the coalition itself.": "解散议会的法律需要61名议员支持。内塔尼亚胡阵营有46席，因此至少还需要15票，来自联合名单、拉阿姆党、贝内特或执政联盟内部。",
   "The Knesset replaces the government": "议会更换政府",
   "61 votes for a named alternative": "61票支持指定的替代政府",
-  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes.": "只有61名议员同时支持另一个政府，不信任动议才能成立。12月21日的头两项动议分别获得40票和41票。",
+  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes. Two more, on December 28, drew 38 and 36.": "只有61名议员同时支持另一个政府，不信任动议才能成立。12月21日的头两项动议分别获得40票和41票。12月28日的另外两项动议分别获得38票和36票。",
   "Basic Law: The Government, art. 28": "《基本法：政府》第28条",
   "A partner walks out": "一个伙伴退出",
   "No election by itself": "本身不会引发选举",
@@ -1582,5 +1582,7 @@
   "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "程序：{0}；写有字迹的选票、撕破的选票，或装有不止一张选票的信封均作废。选票：中央选举委员会公布的{1}份名单，按公布顺序排列（{2}）。双信封：{3}，经计算。",
   "Ynet, Oct 31, 2022": "Ynet，2022年10月31日",
   "the ballot directory": "选票目录",
-  "Central Elections Committee, results by locality (computed)": "中央选举委员会，分地结果（经计算）"
+  "Central Elections Committee, results by locality (computed)": "中央选举委员会，分地结果（经计算）",
+  "Second no-confidence votes fail": "第二批不信任投票失败",
+  "Two more opposition motions got 38 and 36 votes. They needed 61.": "反对派的另外两项动议分别获得38票和36票，而需要61票。"
 }

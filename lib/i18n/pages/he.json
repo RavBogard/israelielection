@@ -1074,7 +1074,7 @@
   "A dissolution law needs 61 members. The Netanyahu bloc has 46, so it would need at least 15 more, from the Joint List, Ra'am, Bennett or the coalition itself.": "חוק לפיזור הכנסת דורש 61 חברי כנסת. לגוש נתניהו יש 46, ולכן יחסרו לו לפחות עוד 15, מהרשימה המשותפת, מרע\"ם, מבנט או מהקואליציה עצמה.",
   "The Knesset replaces the government": "הכנסת מחליפה את הממשלה",
   "61 votes for a named alternative": "61 קולות לממשלה חלופית מוסכמת",
-  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes.": "הצעת אי־אמון עוברת רק אם 61 חברי כנסת תומכים באותה הצבעה בממשלה אחרת. שתי ההצעות הראשונות, ב־21 בדצמבר, קיבלו 40 ו־41 קולות.",
+  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes. Two more, on December 28, drew 38 and 36.": "הצעת אי־אמון עוברת רק אם 61 חברי כנסת תומכים באותה הצבעה בממשלה אחרת. שתי ההצעות הראשונות, ב־21 בדצמבר, קיבלו 40 ו־41 קולות. שתי הצעות נוספות, ב־28 בדצמבר, קיבלו 38 ו־36.",
   "Basic Law: The Government, art. 28": "חוק־יסוד: הממשלה, סעיף 28",
   "A partner walks out": "שותפה פורשת",
   "No election by itself": "כשלעצמה אינה מביאה לבחירות",
@@ -1582,5 +1582,7 @@
   "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "ההליך: {0}; פתק שכתבו עליו, פתק קרוע או מעטפה שיש בה יותר מפתק אחד נפסלים. הפתקים: {1} הרשימות שפרסמה ועדת הבחירות המרכזית, לפי הסדר שבו פורסמו ({2}). מעטפות כפולות: {3}, חישוב.",
   "Ynet, Oct 31, 2022": "Ynet, 31 באוקטובר 2022",
   "the ballot directory": "מדריך הפתקים",
-  "Central Elections Committee, results by locality (computed)": "ועדת הבחירות המרכזית, תוצאות לפי יישוב (חישוב)"
+  "Central Elections Committee, results by locality (computed)": "ועדת הבחירות המרכזית, תוצאות לפי יישוב (חישוב)",
+  "Second no-confidence votes fail": "גם הצבעות האי־אמון השניות נכשלות",
+  "Two more opposition motions got 38 and 36 votes. They needed 61.": "שתי הצעות נוספות של האופוזיציה קיבלו 38 ו־36 קולות. דרושים היו 61."
 }

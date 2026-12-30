@@ -1074,7 +1074,7 @@
   "A dissolution law needs 61 members. The Netanyahu bloc has 46, so it would need at least 15 more, from the Joint List, Ra'am, Bennett or the coalition itself.": "يحتاج قانون حل الكنيست إلى 61 عضوًا. لدى كتلة نتنياهو 46، فيلزمها 15 صوتًا آخر على الأقل من القائمة المشتركة أو القائمة الموحدة أو بينيت أو الائتلاف نفسه.",
   "The Knesset replaces the government": "الكنيست يستبدل الحكومة",
   "61 votes for a named alternative": "61 صوتًا لبديل محدد بالاسم",
-  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes.": "لا ينجح اقتراح حجب الثقة إلا إذا أيّد 61 عضوًا في الوقت نفسه حكومة أخرى. حصل الاقتراحان الأولان، في 21 ديسمبر، على 40 و41 صوتًا.",
+  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes. Two more, on December 28, drew 38 and 36.": "لا ينجح اقتراح حجب الثقة إلا إذا أيّد 61 عضوًا في الوقت نفسه حكومة أخرى. حصل الاقتراحان الأولان، في 21 ديسمبر، على 40 و41 صوتًا. ونال اقتراحان آخران، في 28 ديسمبر، 38 و36 صوتًا.",
   "Basic Law: The Government, art. 28": "قانون الأساس: الحكومة، المادة 28",
   "A partner walks out": "شريك ينسحب",
   "No election by itself": "لا يؤدي وحده إلى انتخابات",
@@ -1598,5 +1598,7 @@
   "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "الإجراء: {0}؛ تُبطل ورقة كُتب عليها، أو ورقة ممزقة، أو مغلف فيه أكثر من ورقة واحدة. الأوراق: القوائم الـ{1} التي نشرتها لجنة الانتخابات المركزية، بترتيب نشرها ({2}). المغلفات المزدوجة: {3}، محسوبة.",
   "Ynet, Oct 31, 2022": "Ynet، 31 أكتوبر 2022",
   "the ballot directory": "دليل أوراق الاقتراع",
-  "Central Elections Committee, results by locality (computed)": "لجنة الانتخابات المركزية، النتائج بحسب البلدات (محسوبة)"
+  "Central Elections Committee, results by locality (computed)": "لجنة الانتخابات المركزية، النتائج بحسب البلدات (محسوبة)",
+  "Second no-confidence votes fail": "فشل تصويتين آخرين لحجب الثقة",
+  "Two more opposition motions got 38 and 36 votes. They needed 61.": "نال اقتراحان آخران للمعارضة 38 و36 صوتًا. وكان المطلوب 61."
 }
