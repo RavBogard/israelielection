@@ -68,6 +68,8 @@
 /* Vertical names, read bottom to top, ending on the ballot letters below. */
 .cmp .mx-party { text-align: center; }
 .cmp .mx-party a { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 150px; text-align: left; font-size: 12.5px; font-weight: 600; line-height: 1.15; color: var(--ink); text-decoration: none; } /* physical: vertical label */
+/* Chinese characters stand upright in vertical text, so the half turn would put them upside down. */
+.cmp :is(.mx-party a, .letters.nm):lang(zh) { text-orientation: sideways; }
 .cmp .mx-party a:hover { text-decoration: underline; }
 /* Only the letters and seats stay pinned while the rows scroll under them. */
 .cmp .mx thead .mx-heads > * { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--ink); padding-top: 6px; }

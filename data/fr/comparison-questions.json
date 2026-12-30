@@ -1,126 +1,126 @@
 {
   "draft-left-yeshiva": {
     "label": {
-      "text": "Conscription haredi : des hommes qui quittent la yeshiva",
+      "text": "Conscription des haredim : les hommes qui quittent la yeshiva",
       "src": "e986cbd9",
       "machine": true
     },
     "question": {
-      "text": "Exiger le service des jeunes Haredi qui ont quitté la yeshiva ?",
+      "text": "Imposer le service aux jeunes hommes haredim qui ont quitté la yeshiva ?",
       "src": "81926059",
       "machine": true
     },
     "stances.0.label": {
-      "text": "Exiger un service",
+      "text": "Imposer le service",
       "src": "4f9c721f",
       "machine": true
     },
     "stances.1.label": {
-      "text": "S'opposer au service obligatoire",
+      "text": "Contre un service obligatoire",
       "src": "3b3f71ff",
       "machine": true
     },
     "answerSources.rz.text": {
-      "text": "Smotrich a posé une condition à tout projet de loi : « Quiconque n'étudie pas la Torah doit s'enrôler ».",
+      "text": "Smotrich a posé une condition à toute loi sur la conscription : « Celui qui n'étudie pas la Torah doit s'enrôler. »",
       "src": "af582960",
       "machine": true
     },
     "answerSources.yashar.text": {
-      "text": "Service national pour tous, où « le seul mécanisme de report du service sera une allocation allant jusqu'à 3 % de chaque cohorte annuelle pour les individus exceptionnels ».",
+      "text": "Un service national pour tous, où « le seul mécanisme de report du service sera un quota allant jusqu'à 3 % de chaque classe d'âge pour des personnes d'exception ».",
       "src": "c3840df7",
       "machine": true
     },
     "answerSources.bw.text": {
-      "text": "\"Un cadre de service pour tous : chaque jeune homme et chaque jeune femme servira l'Etat\", a ajouté Haredim.",
+      "text": "« Un cadre de service pour tous : chaque jeune homme et chaque jeune femme servira l'État », haredim compris.",
       "src": "e65df3a8",
       "machine": true
     },
     "answerSources.res.text": {
-      "text": "\"Chaque citoyen se présentera au centre d'intégration.\"",
+      "text": "« Chaque citoyen se présentera au centre de recrutement. »",
       "src": "6f33338c",
       "machine": true
     },
     "answerSources.poi.text": {
-      "text": "Winter : \"Tout jeune en âge de servir devra rendre compte à l'Etat. Aucun secteur n'est au-dessus des lois.\"",
+      "text": "Winter : « Chaque jeune en âge de servir se présentera devant l'État. Aucun secteur n'est au-dessus de la loi. »",
       "src": "e4d830fb",
       "machine": true
     },
     "unstated.likud.text": {
-      "text": "Le Likud a refusé de répondre, mais le projet de loi 2025 de son député Boaz Bismuth visait à enrôler la moitié des hommes Haredi ne faisant pas partie de la yeshiva d'ici cinq ans.",
+      "text": "Le Likoud a refusé de répondre, mais le projet de loi de 2025 de son député Boaz Bismuth visait à enrôler en cinq ans la moitié des hommes haredim qui ne sont pas en yeshiva.",
       "src": "002ddded",
       "machine": true
     },
     "note": {
-      "text": "Le Shas et l’UTJ diffèrent sur les hommes qui ont quitté la yeshiva. Les propositions de service militaire ou civil universel couvrent également ce groupe ; la même réponse ici n'établit pas d'accord sur la poursuite des étudiants.",
+      "text": "Shas et UTJ divergent sur les hommes qui ont quitté la yeshiva. Les propositions de service universel, militaire ou civil, couvrent aussi ce groupe ; une même réponse ici n'établit pas un accord sur ceux qui continuent d'étudier.",
       "src": "98d04a8e",
       "machine": true
     }
   },
   "draft-exemptions": {
     "label": {
-      "text": "Projet haredi : exemptions de service",
+      "text": "Conscription des haredim : les exemptions",
       "src": "1a480774",
       "machine": true
     },
     "question": {
-      "text": "Autoriser des exemptions dans le cadre du service militaire ou civil ?",
+      "text": "Autoriser des exemptions dans un cadre de service militaire ou civil ?",
       "src": "8cf4f577",
       "machine": true
     },
     "stances.0.label": {
-      "text": "Pas d'exemptions ni de quotas",
+      "text": "Ni exemptions ni quotas",
       "src": "55ccde00",
       "machine": true
     },
     "stances.1.label": {
-      "text": "Exceptions pour les personnes exceptionnelles",
+      "text": "Des exceptions pour des personnes d'exception",
       "src": "c72820c4",
       "machine": true
     },
     "stances.2.label": {
-      "text": "Étudiants de yeshiva à temps plein exemptés",
+      "text": "Exempter les étudiants de yeshiva à plein temps",
       "src": "9e85c3d2",
       "machine": true
     },
     "answerSources.shas.text": {
-      "text": "Le résumé du Shas et de l’UTJ publié par le Jerusalem Post : « l’étude de la Torah à plein temps est une valeur religieuse centrale qui devrait bénéficier d’une protection juridique ».",
+      "text": "Résumé du Jerusalem Post sur Shas et UTJ : « l'étude de la Torah à plein temps est une valeur religieuse centrale qui doit recevoir une protection juridique ».",
       "src": "579f09f1",
       "machine": true
     },
     "answerSources.utj.text": {
-      "text": "Le résumé du Shas et de l’UTJ publié par le Jerusalem Post : « l’étude de la Torah à plein temps est une valeur religieuse centrale qui devrait bénéficier d’une protection juridique ».",
+      "text": "Résumé du Jerusalem Post sur Shas et UTJ : « l'étude de la Torah à plein temps est une valeur religieuse centrale qui doit recevoir une protection juridique ».",
       "src": "579f09f1",
       "machine": true
     },
     "answerSources.rz.text": {
-      "text": "Smotrich accepte des exemptions pour les hommes inscrits à plein temps dans une yeshiva, à condition que les dirigeants Haredi soutiennent que « quiconque n'étudie pas doit s'enrôler ».",
+      "text": "Smotrich accepte des exemptions pour les hommes inscrits à plein temps en yeshiva, à condition que les dirigeants haredim approuvent le principe que « quiconque n'étudie pas doit s'enrôler ».",
       "src": "c1582d53",
       "machine": true
     },
     "unstated.likud.text": {
-      "text": "Le Likud a refusé de répondre, mais le projet de loi 2025 de son député Boaz Bismuth permet aux étudiants de yeshiva à temps plein de continuer à différer leur service, l'âge d'exemption étant laissé à 26.",
+      "text": "Le Likoud a refusé de répondre, mais le projet de loi de 2025 de son député Boaz Bismuth laissait les étudiants de yeshiva à plein temps continuer à reporter leur service, l'âge d'exemption restant à 26 ans.",
       "src": "8656b6d3",
       "machine": true
     },
     "unstated.noam.text": {
-      "text": "Avi Maoz a déclaré qu’il soutiendrait uniquement un projet de loi non coercitif approuvé par les rabbins Haredi, et ces rabbins soutiennent l’exemption de la yeshiva.",
+      "text": "Avi Maoz a dit qu'il ne soutiendrait qu'une loi sur la conscription sans contrainte, approuvée par les rabbins haredim, et ces rabbins défendent l'exemption des yeshivas.",
       "src": "db1f5d9d",
       "machine": true
     },
     "note": {
-      "text": "Yashar précise jusqu'à 3 % de chaque cohorte nationale annuelle ; Kakhol lavan propose des quotas et des exceptions individuelles exceptionnelles sans la même limite quantifiée. L’exonération des étudiants à temps plein d’une yeshiva est un mécanisme différent des deux. Un engagement général en faveur du service pour tous n’établit pas de mécanisme d’exemption.",
+      "text": "Yashar fixe jusqu'à 3 % de chaque classe d'âge ; Bleu et Blanc propose des quotas et des exceptions pour des personnes d'exception, sans limite chiffrée comparable. Exempter les étudiants de yeshiva à plein temps est un mécanisme différent des deux. Un engagement général en faveur du service pour tous ne fixe pas le mécanisme d'exemption.",
       "src": "6e822187",
       "machine": true
     }
   },
   "courts-appointments": {
     "label": {
-      "text": "Tribunaux : nominations judiciaires",
+      "text": "Tribunaux : nomination des juges",
       "src": "33cb190a",
       "machine": true
     },
     "question": {
-      "text": "Abroger la loi 2025 sur les nominations judiciaires ?",
+      "text": "Abroger la loi de 2025 sur la nomination des juges ?",
       "src": "dd61f9f4",
       "machine": true
     },
@@ -130,292 +130,292 @@
       "machine": true
     },
     "stances.1.label": {
-      "text": "Adopté la loi (document historique)",
+      "text": "A adopté la loi (actes passés)",
       "src": "b2fa75fc",
       "machine": true
     },
     "answerSources.dem.text": {
-      "text": "Golan, avec Lapid, Gantz et Liberman, dans une déclaration commune : « Dans le prochain gouvernement, nous veillerons à ce que la loi modifiant la Commission de sélection judiciaire soit abrogée » (traduit).",
+      "text": "Golan, avec Lapid, Gantz et Liberman, dans une déclaration commune : « Dans le prochain gouvernement, nous veillerons à ce que la loi modifiant la commission de sélection des juges soit abrogée » (traduit).",
       "src": "314a97c5",
       "machine": true
     },
     "answerSources.yb.text": {
-      "text": "Liberman, avec Lapid, Gantz et Golan, dans une déclaration commune : « Dans le prochain gouvernement, nous veillerons à ce que la loi modifiant la Commission de sélection judiciaire soit abrogée » (traduit).",
+      "text": "Liberman, avec Lapid, Gantz et Golan, dans une déclaration commune : « Dans le prochain gouvernement, nous veillerons à ce que la loi modifiant la commission de sélection des juges soit abrogée » (traduit).",
       "src": "dd2cfceb",
       "machine": true
     },
     "answerSources.bw.text": {
-      "text": "Gantz, avec Lapid, Liberman et Golan, dans une déclaration commune : « Dans le prochain gouvernement, nous veillerons à ce que la loi modifiant la Commission de sélection judiciaire soit abrogée » (traduit).",
+      "text": "Gantz, avec Lapid, Liberman et Golan, dans une déclaration commune : « Dans le prochain gouvernement, nous veillerons à ce que la loi modifiant la commission de sélection des juges soit abrogée » (traduit).",
       "src": "71ef50cb",
       "machine": true
     },
     "unstated.shas.text": {
-      "text": "Le Shas faisait partie de la coalition qui a adopté la loi 67 à 1 en mars 2025, tandis que l'opposition a boycotté le vote.",
+      "text": "Shas faisait partie de la coalition qui a adopté la loi par 67 voix contre 1 en mars 2025, l'opposition boycottant le vote.",
       "src": "afa74aab",
       "machine": true
     },
     "unstated.utj.text": {
-      "text": "UTJ faisait partie de la coalition qui a adopté la loi 67 à 1 en mars 2025, tandis que l'opposition a boycotté le vote.",
+      "text": "UTJ faisait partie de la coalition qui a adopté la loi par 67 voix contre 1 en mars 2025, l'opposition boycottant le vote.",
       "src": "8a5b68f3",
       "machine": true
     },
     "unstated.rz.text": {
-      "text": "Le sionisme religieux faisait partie de la coalition qui a adopté la loi 67 à 1 en mars 2025, tandis que l'opposition a boycotté le vote.",
+      "text": "Sionisme religieux faisait partie de la coalition qui a adopté la loi par 67 voix contre 1 en mars 2025, l'opposition boycottant le vote.",
       "src": "35c9acc8",
       "machine": true
     },
     "unstated.otzma.text": {
-      "text": "Ben Gvir a salué la loi lorsqu'elle a été adoptée en mars 2025 et a déclaré que le gouvernement devrait poursuivre le reste de la refonte.",
+      "text": "Ben Gvir a salué la loi à son adoption en mars 2025 et a dit que le gouvernement devait poursuivre le reste de la refonte.",
       "src": "c2b5abae",
       "machine": true
     },
     "unstated.res.text": {
-      "text": "La liste souhaite \"une nouvelle composition équilibrée\" pour la Commission de sélection judiciaire, qui remplacerait celle fixée par la loi 2025.",
+      "text": "La liste veut « une nouvelle composition équilibrée » de la commission de sélection des juges, qui remplacerait celle fixée par la loi de 2025.",
       "src": "96682d9d",
       "machine": true
     },
     "unstated.jl.text": {
-      "text": "La liste souhaite un mécanisme de nomination qui « préserve l’indépendance judiciaire », ce qui, selon elle, n’est pas le cas du mécanisme actuel.",
+      "text": "La liste veut un mécanisme de nomination qui « préserve l'indépendance de la justice », ce que l'actuel ne fait pas selon elle.",
       "src": "8ca0d7a5",
       "machine": true
     },
     "note": {
-      "text": "La réponse du Likoud est un bilan législatif de mars 2025, et non une nouvelle réponse de campagne. L'engagement des dirigeants de l'opposition à abroger la loi date du jour où la loi a été adoptée. L'abrogation de la même loi ne constitue pas un accord sur son remplacement.",
+      "text": "La réponse du Likoud est son vote de mars 2025, pas une nouvelle réponse de campagne. La promesse d'abrogation des chefs de l'opposition date du jour de l'adoption. Vouloir abroger la même loi n'établit pas un accord sur ce qui la remplacerait.",
       "src": "098ea9db",
       "machine": true
     }
   },
   "courts-override": {
     "label": {
-      "text": "Tribunaux : dérogation législative",
+      "text": "Tribunaux : passer outre par la loi",
       "src": "c9257edc",
       "machine": true
     },
     "question": {
-      "text": "La Knesset devrait-elle pouvoir réadopter une loi invalidée par la Cour suprême ?",
+      "text": "La Knesset doit-elle pouvoir adopter de nouveau une loi annulée par la Cour suprême ?",
       "src": "b9918024",
       "machine": true
     },
     "stances.0.label": {
-      "text": "S'opposer à une clause dérogatoire",
+      "text": "Contre une clause dérogatoire",
       "src": "ae2eaa9b",
       "machine": true
     },
     "stances.1.label": {
-      "text": "Remplacer uniquement avec une majorité spéciale (70 MK ou plus)",
+      "text": "Passer outre seulement avec une majorité spéciale (70 députés ou plus)",
       "src": "8e956759",
       "machine": true
     },
     "stances.2.label": {
-      "text": "Remplacer par 61 MK",
+      "text": "Passer outre avec 61 députés",
       "src": "d2dc0f25",
       "machine": true
     },
     "answerSources.yb.text": {
-      "text": "Liberman a proposé une cour constitutionnelle et « une clause de dérogation avec une majorité de 70 députés » (traduit).",
+      "text": "Liberman a proposé une cour constitutionnelle et « une clause dérogatoire avec une majorité de 70 députés » (traduit).",
       "src": "425b1b54",
       "machine": true
     },
     "unstated.shas.text": {
-      "text": "Les partis Haredi ont été les principaux partisans d’une victoire par une simple majorité à la Knesset au début du 2023, bien qu’ils soient restés silencieux sur ce sujet au printemps et ne l’aient pas réitéré.",
+      "text": "Les partis haredim étaient les principaux partisans d'une dérogation à la majorité absolue de la Knesset début 2023, mais ils n'en ont plus parlé à partir du printemps et ne l'ont pas redemandée.",
       "src": "19f18c66",
       "machine": true
     },
     "unstated.utj.text": {
-      "text": "UJT a fait de la clause de dérogation une condition pour rejoindre la coalition 2022, et les partis Haredi ont soutenu une dérogation par une simple majorité à la Knesset au début de 2023.",
+      "text": "UTJ a fait de la clause dérogatoire une condition de son entrée dans la coalition de 2022, et les partis haredim ont soutenu début 2023 une dérogation à la majorité absolue de la Knesset.",
       "src": "e3358606",
       "machine": true
     },
     "note": {
-      "text": "Les seuils sont des différences substantielles : les réservistes disent plus que 72 députés, selon la proposition 2023 d'Yisrael Beytenu 70. La codification constitutionnelle à elle seule ne fournit aucune réponse en cas de dérogation.",
+      "text": "Les seuils sont de vraies différences : les Réservistes disent plus de 72 députés, la proposition de Israël Beitenou de 2023 disait 70. Inscrire une constitution dans la loi ne répond pas, à soi seul, à la question de la dérogation.",
       "src": "58633d4c",
       "machine": true
     }
   },
   "courts-reasonableness": {
     "label": {
-      "text": "Tribunaux : examen du caractère raisonnable",
+      "text": "Tribunaux : le contrôle du caractère raisonnable",
       "src": "c04c2500",
       "machine": true
     },
     "question": {
-      "text": "Réduire la norme du caractère raisonnable tout en la conservant ?",
+      "text": "Restreindre le critère du caractère raisonnable tout en le conservant ?",
       "src": "983dbc21",
       "machine": true
     },
     "stances.0.label": {
-      "text": "Réduire plutôt que supprimer",
+      "text": "Restreindre, sans abolir",
       "src": "c47891a7",
       "machine": true
     },
     "stances.1.label": {
-      "text": "Supprimez-le pour les décisions du cabinet et des ministres",
+      "text": "L'abolir pour les décisions du gouvernement et des ministres",
       "src": "6edb36c8",
       "machine": true
     },
     "unstated.likud.text": {
-      "text": "Le Likoud a voté pour la loi 2023 de juillet interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du cabinet et des ministres, adoptée 64 à 0 avec le boycott de l'opposition.",
+      "text": "Le Likoud a voté la loi de juillet 2023 interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du gouvernement et des ministres, adoptée par 64 voix contre 0, l'opposition boycottant le vote.",
       "src": "6409b36e",
       "machine": true
     },
     "unstated.shas.text": {
-      "text": "Le Shas a voté pour la loi 2023 de juillet interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du cabinet et des ministres, adoptée 64 à 0 avec le boycott de l'opposition.",
+      "text": "Shas a voté la loi de juillet 2023 interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du gouvernement et des ministres, adoptée par 64 voix contre 0, l'opposition boycottant le vote.",
       "src": "665dbd02",
       "machine": true
     },
     "unstated.utj.text": {
-      "text": "UTJ a voté pour la loi 2023 de juillet interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du cabinet et des ministres, adoptée 64 à 0 avec le boycott de l'opposition.",
+      "text": "UTJ a voté la loi de juillet 2023 interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du gouvernement et des ministres, adoptée par 64 voix contre 0, l'opposition boycottant le vote.",
       "src": "6ecae05a",
       "machine": true
     },
     "unstated.rz.text": {
-      "text": "Le sionisme religieux a voté pour la loi 2023 de juillet interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du cabinet et des ministres, adoptée 64 à 0 avec le boycott de l'opposition.",
+      "text": "Sionisme religieux a voté la loi de juillet 2023 interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du gouvernement et des ministres, adoptée par 64 voix contre 0, l'opposition boycottant le vote.",
       "src": "027ebe2d",
       "machine": true
     },
     "unstated.otzma.text": {
-      "text": "Otzma Yehudit a voté pour la loi 2023 de juillet interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du cabinet et des ministres, adoptée 64 à 0 avec le boycott de l'opposition.",
+      "text": "Otzma Yehudit a voté la loi de juillet 2023 interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du gouvernement et des ministres, adoptée par 64 voix contre 0, l'opposition boycottant le vote.",
       "src": "2e582b84",
       "machine": true
     },
     "unstated.noam.text": {
-      "text": "Noam a voté pour la loi 2023 de juillet interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du cabinet et des ministres, adoptée 64 à 0 avec le boycott de l'opposition.",
+      "text": "Noam a voté la loi de juillet 2023 interdisant aux tribunaux de contrôler le caractère raisonnable des décisions du gouvernement et des ministres, adoptée par 64 voix contre 0, l'opposition boycottant le vote.",
       "src": "d5003350",
       "machine": true
     },
     "note": {
-      "text": "S'opposer à l'abolition lors d'un vote 2023 ne répond pas nécessairement à une proposition visant à restreindre la norme dans 2026. Les réponses d'abolition reposent sur le même vote 2023 ; aucun de ces partis ne l’a réitéré dans cette campagne.",
+      "text": "S'être opposé à l'abolition lors d'un vote de 2023 ne répond pas forcément à une proposition de 2026 de restreindre le critère. Les réponses favorables à l'abolition reposent sur ce même vote de 2023 ; aucun de ces partis ne l'a réaffirmée pendant cette campagne.",
       "src": "762c56ff",
       "machine": true
     }
   },
   "relig-marriage": {
     "label": {
-      "text": "Religion et État : mariage civil",
+      "text": "Religion et État : le mariage civil",
       "src": "83d5e189",
       "machine": true
     },
     "question": {
-      "text": "Autoriser une option de mariage civil en Israël ?",
+      "text": "Permettre un mariage civil en Israël ?",
       "src": "87248cfc",
       "machine": true
     },
     "stances.0.label": {
-      "text": "Autoriser une option civile",
+      "text": "Permettre une option civile",
       "src": "dd46a4a7",
       "machine": true
     },
     "stances.1.label": {
-      "text": "S'opposer aux alternatives civiles",
+      "text": "Contre les alternatives civiles",
       "src": "df2215b0",
       "machine": true
     },
     "unstated.noam.text": {
-      "text": "Le programme de Noam appelle à un Grand Rabbinat plus fort, qui gère tous les mariages juifs en Israël.",
+      "text": "Le programme de Noam demande un grand rabbinat plus fort, qui gère tous les mariages juifs en Israël.",
       "src": "36ec86c5",
       "machine": true
     },
     "unstated.bw.text": {
-      "text": "Kakhol lavan n’a donné aucune réponse 2026, mais Gantz a demandé l’enregistrement du mariage civil en 2021, affirmant que « beaucoup se voient retirer leur droit fondamental de se marier ».",
+      "text": "Bleu et Blanc n'a pas donné de réponse en 2026, mais Gantz voulait en 2021 l'enregistrement de mariages civils et disait : « beaucoup se voient privés de leur droit fondamental de se marier ».",
       "src": "c1efb0d6",
       "machine": true
     },
     "unstated.res.text": {
-      "text": "La liste n'a donné aucune réponse, mais Yoaz Hendel a déclaré en tant que ministre en 2021 : \"Nous devons offrir une alternative à ceux qui ne peuvent pas se marier\" (traduit).",
+      "text": "La liste n'a pas répondu, mais Yoaz Hendel disait en 2021, alors ministre : « Nous devons offrir une alternative à ceux qui ne peuvent pas se marier » (traduit).",
       "src": "0deac5df",
       "machine": true
     },
     "unstated.jl.text": {
-      "text": "Le programme de la liste appelle à la séparation de la religion et de l'État.",
+      "text": "Le programme de la liste demande la séparation de la religion et de l'État.",
       "src": "d9ba291a",
       "machine": true
     },
     "note": {
-      "text": "Certaines réponses sont des résumés secondaires. Une plate-forme de parti plus ancienne ne constitue pas un engagement actuel de l’ensemble de sa liste commune.",
+      "text": "Certaines réponses sont des résumés de seconde main. Le programme plus ancien d'un parti membre n'est pas un engagement actuel de toute sa liste commune.",
       "src": "83232c18",
       "machine": true
     },
     "stances.2.label": {
-      "text": "Scission : les accords de coalition maintiennent le monopole du rabbinat ; Les hauts députés votent pour le mariage civil",
+      "text": "Partagé : les accords de coalition gardent le monopole du rabbinat ; des députés de premier plan votent pour le mariage civil",
       "src": "e3ee9761",
       "machine": true
     }
   },
   "relig-shabbat": {
     "label": {
-      "text": "Religion et État : transport de Shabbat",
+      "text": "Religion et État : les transports le Shabbat",
       "src": "4c11f64a",
       "machine": true
     },
     "question": {
-      "text": "Autoriser les transports publics le jour du Shabbat par choix local ?",
+      "text": "Permettre les transports publics le Shabbat par choix local ?",
       "src": "d914e556",
       "machine": true
     },
     "stances.0.label": {
-      "text": "Permettre un choix local / un service limité",
+      "text": "Permettre le choix local / un service limité",
       "src": "fd165203",
       "machine": true
     },
     "stances.1.label": {
-      "text": "Gardez les règles actuelles du Shabbat",
+      "text": "Garder les règles actuelles du Shabbat",
       "src": "e1051f62",
       "machine": true
     },
     "answerSources.bw.text": {
-      "text": "Kakhol lavan gèrerait les transports publics pendant Shabbat « dans le cadre d'une réforme transférant les pouvoirs aux autorités locales » (traduit).",
+      "text": "Bleu et Blanc ferait circuler des transports publics le Shabbat « dans le cadre d'une réforme transférant des pouvoirs aux autorités locales » (traduit).",
       "src": "1c6a5d2d",
       "machine": true
     },
     "answerSources.jl.text": {
-      "text": "La Liste arabe unie soutient la gestion des transports publics urbains et interurbains pendant le Shabbat, y compris les transports en commun (traduit) ; il veut plus qu'un choix local.",
+      "text": "La Liste commune soutient des transports publics urbains et interurbains le Shabbat, transports de masse compris (traduit) ; elle veut plus que le choix local.",
       "src": "a40e9ce2",
       "machine": true
     },
     "answerSources.likud.text": {
-      "text": "Likoud : « Nous voulons connecter Israël pendant les six jours ouvrables, tout en respectant le Shabbat » (traduit), ce que Ynet considère comme le maintien du statu quo.",
+      "text": "Likoud : « Nous voulons relier Israël pendant les six jours ouvrés, tout en gardant le Shabbat » (traduit), ce que Ynet lit comme un maintien du statu quo.",
       "src": "dc0e72ce",
       "machine": true
     },
     "answerSources.rz.text": {
-      "text": "Ynet rapporte que le sionisme religieux s’aligne pleinement sur 83% de ses partisans qui s’opposent à tout changement.",
+      "text": "Ynet rapporte que Sionisme religieux est entièrement en accord avec les 83 % de ses partisans qui s'opposent à tout changement.",
       "src": "b643aeb2",
       "machine": true
     },
     "answerSources.shas.text": {
-      "text": "\"Les deux partis se sont historiquement opposés au développement des transports publics et à d'autres activités soutenues par l'État pendant le Shabbat.\"",
+      "text": "« Les deux partis se sont toujours opposés à l'extension des transports publics et des autres activités soutenues par l'État le Shabbat. »",
       "src": "a9e99570",
       "machine": true
     },
     "answerSources.utj.text": {
-      "text": "\"Les deux partis se sont historiquement opposés au développement des transports publics et à d'autres activités soutenues par l'État pendant le Shabbat.\"",
+      "text": "« Les deux partis se sont toujours opposés à l'extension des transports publics et des autres activités soutenues par l'État le Shabbat. »",
       "src": "a9e99570",
       "machine": true
     },
     "answerSources.noam.text": {
-      "text": "Le programme de Noam : « Un Shabbat public, un Grand Rabbinat plus fort et une politique conservatrice de conversion et de cacherout. »",
+      "text": "Programme de Noam : « Un Shabbat public, un grand rabbinat plus fort et une politique conservatrice en matière de conversion et de cacherout. »",
       "src": "93b4af10",
       "machine": true
     },
     "unstated.otzma.text": {
-      "text": "Otzma Yehudit n’a pas répondu à Ynet en 2026 ; sa liste commune 2022 avec le sionisme religieux a déclaré que les deux partis s'opposent aux transports publics le jour du Shabbat.",
+      "text": "Otzma Yehudit n'a pas répondu à Ynet en 2026 ; sa liste commune de 2022 avec Sionisme religieux disait que les deux partis s'opposent aux transports publics le Shabbat.",
       "src": "f2d1347a",
       "machine": true
     },
     "note": {
-      "text": "La déclaration de transport de Bennett date du 20 avril 2026, avant la liste commune de B'Yachad. La réponse affichée enregistre cette déclaration du leader, et non une plateforme de liste commune adoptée. Les Démocrates et la Liste arabe unie ont déclaré à Ynet en août 2026 qu’ils voulaient un service dans tout le pays, et pas seulement un choix local.",
+      "text": "La déclaration de Bennett sur les transports date du 20 avril 2026, avant la liste commune B'Yachad. La réponse affichée consigne cette déclaration, pas un programme adopté par la liste commune. Les Démocrates et la Liste commune ont dit à Ynet en août 2026 vouloir un service dans tout le pays, et pas seulement un choix local.",
       "src": "1fb42393",
       "machine": true
     }
   },
   "relig-conversion": {
     "label": {
-      "text": "Religion et État : conversion",
+      "text": "Religion et État : la conversion",
       "src": "2ae46528",
       "machine": true
     },
     "question": {
-      "text": "Reconnaître la conversion au-delà de l’establishment religieux orthodoxe ?",
+      "text": "Reconnaître les conversions hors de l'institution religieuse orthodoxe ?",
       "src": "93ab9615",
       "machine": true
     },
@@ -425,32 +425,32 @@
       "machine": true
     },
     "stances.1.label": {
-      "text": "Gardez l'autorité orthodoxe",
+      "text": "Garder l'autorité orthodoxe",
       "src": "d8d4387c",
       "machine": true
     },
     "answerSources.rz.text": {
-      "text": "Sa liste commune 2022 s'est engagée à « ancrer dans la loi le statut exclusif de conversion d'État sous le Rabbinat » (traduit), et son accord de coalition de décembre disait la même chose.",
+      "text": "Sa liste commune de 2022 promettait d'« inscrire dans la loi le statut exclusif de la conversion d'État sous l'autorité du rabbinat » (traduit), et son accord de coalition de décembre de la même année disait la même chose.",
       "src": "b863444f",
       "machine": true
     },
     "answerSources.noam.text": {
-      "text": "Le programme de Noam : « Un Shabbat public, un Grand Rabbinat plus fort et une politique conservatrice de conversion et de cacherout. »",
+      "text": "Programme de Noam : « Un Shabbat public, un grand rabbinat plus fort et une politique conservatrice en matière de conversion et de cacherout. »",
       "src": "93b4af10",
       "machine": true
     },
     "unstated.likud.text": {
-      "text": "Le Likoud a signé des accords de coalition 2022 avec le sionisme religieux et l'UTJ pour reconnaître uniquement les conversions effectuées sous le grand rabbinat orthodoxe.",
+      "text": "Le Likoud a signé en 2022 des accords de coalition avec Sionisme religieux et UTJ pour ne reconnaître que les conversions faites sous le grand rabbinat orthodoxe.",
       "src": "652293d2",
       "machine": true
     },
     "unstated.otzma.text": {
-      "text": "Otzma Yehudit n'a pas répondu ; sa liste commune 2022 avec le sionisme religieux s'est engagée à faire de la conversion de l'État dirigée par le rabbinat la seule voie reconnue.",
+      "text": "Otzma Yehudit n'a pas répondu ; sa liste commune de 2022 avec Sionisme religieux promettait de faire de la conversion d'État gérée par le rabbinat la seule voie reconnue.",
       "src": "d6bb10d0",
       "machine": true
     },
     "note": {
-      "text": "Le soutien au mariage civil n’implique pas une opinion sur la conversion. Yisrael Beytenu a poussé les rabbins orthodoxes municipaux à se convertir, ce qui n’est pas une position ici.",
+      "text": "Soutenir le mariage civil ne dit rien d'une position sur la conversion. Israël Beitenou a poussé pour que des rabbins municipaux orthodoxes puissent convertir, ce qui ne correspond à aucune des deux positions ici.",
       "src": "3f975c84",
       "machine": true
     }

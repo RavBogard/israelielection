@@ -170,7 +170,7 @@ export default async function PollsPage({ lang }: { lang: Lang }) {
       <>
         <p className="note" data-testid="exit-fold-note">{R.exitNote} <Link href={editionPath("/results", lang)! + "#exit-record"}>{R.exitLink}</Link>.</p>
         <Suspense fallback={<p>{t.loadingBrowser}</p>}>
-          <PollBrowser title={t.browserTitle(campaign.length, pollsters, he ? dayMonthHe(from) : mediumDate(from))} polls={campaign} parties={named} currentIds={mainPolls.map((p) => p.id)} config={cfg} />
+          <PollBrowser title={t.browserTitle(campaign.length, pollsters, lang === "he" ? dayMonthHe(from) : mediumDate(from, lang))} polls={campaign} parties={named} currentIds={mainPolls.map((p) => p.id)} config={cfg} />
         </Suspense>
       </>
     ) },
@@ -191,7 +191,7 @@ export default async function PollsPage({ lang }: { lang: Lang }) {
           <div className="pd-facts">
             <p className="pd-count">{counterText(majorityCounts(mainPolls, parties), lang)}.</p>
             {newest && (he
-              ? <p>{t.facts.newest}<a href="#browser"><Tx text={pollLabel(newest, lang)} lang={lang} />, {dayMonthHe(newest.published)}</a></p>
+              ? <p>{t.facts.newest}<a href="#browser"><Tx text={pollLabel(newest, lang)} lang={lang} />, {lang === "he" ? dayMonthHe(newest.published) : mediumDate(newest.published, lang)}</a></p>
               : <p>Newest poll: <a href="#browser">{pollLabel(newest)}, {mediumDate(newest.published)}</a></p>)}
             <CiteButton text={citeText(avg, mainPolls.length, asOf, undefined, lang)} label={t.facts.cite} />
           </div>
