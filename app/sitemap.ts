@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
+import agreementsJson from "@/data/coalition-agreements.json";
 import ballotJson from "@/data/ballot-directory.json";
 import briefingsJson from "@/data/briefings/_index.json";
 import comparisonJson from "@/data/comparison-questions.json";
@@ -10,9 +11,14 @@ import glossaryJson from "@/data/glossary.json";
 import historyJson from "@/data/party-history.json";
 import journeysJson from "@/data/journeys.json";
 import partiesJson from "@/data/parties.json";
+import partyRolesJson from "@/data/party-roles.json";
+import oppositionJson from "@/data/opposition.json";
+import recentJson from "@/data/timeline-26.json";
 import pollsJson from "@/data/polls.json";
+import endingsJson from "@/data/government-endings.json";
 import forecastJson from "@/data/forecast.json";
 import resultsJson from "@/data/results.json";
+import votersJson from "@/data/voters-2026.json";
 import timelineJson from "@/data/timeline.json";
 import { COMMUNITIES, GUIDES, ISSUES } from "@/lib/articles";
 import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
@@ -36,16 +42,17 @@ const issues = Object.fromEntries(ISSUES.map((s) => [`/issues/${s}`, checked(`is
 const communities = Object.fromEntries(COMMUNITIES.map((s) => [`/communities/${s}`, checked(`communities/${s}.mdx`)]));
 const guides = Object.fromEntries(GUIDES.map((s) => [`/how-it-works/${s}`, checked(`guides/${s}.mdx`)]));
 const polls = pollsJson.updated;
-const profiles = latest(partiesJson.updated, polls);
+const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
   "/": polls, "/polls": polls, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": polls,
   "/news": briefingDates.at(-1),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
-  "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": timelineJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked,
+  "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/glossary": glossaryJson.checked,
+  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked, "/government/how-it-could-end": endingsJson.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
+  "/results/voters": votersJson.checked,
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
   "/issues": latest(...Object.values(issues)), "/communities": latest(...Object.values(communities)), "/how-it-works": latest(...Object.values(guides)),
   ...issues, ...communities, ...guides,
@@ -68,12 +75,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/results",
     "/timeline",
     "/glossary",
+    "/government/agreements",
     "/vote-map",
     "/american-lens",
     "/how-it-works",
     "/issues",
     "/communities",
     "/coalition-builder",
+    "/government/how-it-could-end",
   ];
   const dynamic = [
     ...briefingDates.map(date=>`/news/${date}`),

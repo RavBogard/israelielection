@@ -102,9 +102,11 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "הממשלה",
     items: [
       { href: "/he/government", label: "הממשלה והרכבתה", description: "הממשלה, איך הורכבה והמקורות לכך." },
+      { href: "/government/agreements", label: "ההסכמים הקואליציוניים", description: "על מה חתמו השותפות, ואילו הבטחות קוימו.", hrefLang: "en" },
+      { href: "/government/how-it-could-end", label: "איך הממשלה עלולה ליפול", description: "הדרכים החוקיות לסיום כהונתה, והתאריכים החשובים.", hrefLang: "en" },
       { href: "/he/news", label: "התדריך היומי", description: "תדריך מתוארך בכל יום, עם קישורים לדיווחים המקוריים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
-      { href: "/he/parliament", label: "הכנסת", description: "חלוקת המנדטים, בנפרד מרשימת חברי הכנסת המאומתת." },
+      { href: "/he/parliament", label: "חברי הכנסת והצבעותיהם", description: "כל 120 חברי הכנסת, הצד שבו כל אחד יושב ומה הצביעו." },
     ],
   },
   {
@@ -112,6 +114,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "מפלגות ועמדות",
     items: [
       { href: "/he/parties", label: "מפת המפלגות", description: "כל הרשימות לפי מספר המנדטים, ולכל אחת פרופיל עם מקורות." },
+      { href: "/opposition", label: "האופוזיציה", description: "ארבעת המחנות שמחוץ לממשלה, ומה מפריד ביניהם.", hrefLang: "en" },
       { href: "/he/compare", label: "השוואת עמדות", description: "עמדות המפלגות בסוגיות המרכזיות, זו לצד זו, עם מקורות." },
       { href: "/he/party-history", label: "אילן היוחסין של המפלגות", description: "מאיפה באה כל מפלגה: פילוגים, איחודים ובריתות." },
     ],
@@ -123,6 +126,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "סוגיות ובוחרים",
     items: [
       { href: "/he/issues", label: "סוגיות", description: "שאלות המדיניות שעיצבו את הבחירות." },
+      { href: "/results/voters", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב-2026.", hrefLang: "en" },
       { href: "/he/communities", label: "קהילות", description: "קהילות הבוחרים, תולדותיהן ומה חשוב להן." },
       { href: "/he/vote-map", label: "מפת ההצבעה", description: "איך הצביע כל יישוב בחמש מערכות הבחירות, 2019 עד 2022." },
       { href: "/he/american-lens", label: "נקודת המבט האמריקאית", description: "איפה מושגים פוליטיים אמריקאיים עוזרים להבין את ישראל, ואיפה הם מטעים." },

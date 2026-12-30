@@ -19,17 +19,21 @@ export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
 export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
   {href:"/government",label:"The government",aliases:["Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
+  {href:"/government/agreements",label:"The coalition agreements",description:"What the partners signed, and which promises have been kept."},
+  {href:"/government/how-it-could-end",label:"How it could fall",description:"The legal routes out of office, and the dates that matter."},
   {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
-  {href:"/parliament",label:"Parliament",description:"Seat allocation, separated from verified membership records."},
+  {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
  ]},
  {id:"parties",label:"Parties",items:[
-  {href:"/parties",label:"Party Map",description:"Profiled lists sized by shared seat evidence, with sources."},
+  {href:"/parties",label:"The parties",aliases:["Party Map"],description:"Which side each party in the Knesset is on, with sources."},
+  {href:"/opposition",label:"The opposition",description:"The four camps outside the government and what divides them."},
   {href:"/compare",label:"Compare positions",aliases:["Compare party positions"],description:"Recorded positions on major issues, side by side, with sources."},
   {href:"/party-history",label:"Party family tree",description:"Origins, splits, mergers and alliances over time."},
  ]},
  {id:"voters",label:"Issues and voters",items:[
   {href:"/issues",label:"Issues",aliases:["Policies"],description:"The policy questions shaping the election."},
+  {href:"/results/voters",label:"How Israel voted",description:"Turnout, party gains and losses, and how towns voted in 2026."},
   {href:"/communities",label:"Communities",aliases:["Voter communities"],description:"Voter communities, their histories and political concerns."},
   {href:"/vote-map",label:"Vote map",aliases:["Historical vote map"],description:"Verified locality results and historical election comparisons."},
   {href:"/american-lens",label:"American lens",aliases:["The American lens"],description:"Where American political categories help or misread Israel."},

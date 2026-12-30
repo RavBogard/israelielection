@@ -1,5 +1,8 @@
 import ReferenceHub from "@/components/reference/ReferenceHub";
-import {referenceText} from "@/lib/i18n/reference";
+import ParliamentPage from "@/components/pages/ParliamentPage";
+import {governmentInOffice} from "@/lib/government-in-office";
+import {KNESSET_TEXT} from "@/lib/i18n/knesset";
+import {currentElection} from "@/lib/political-record/elections";
 import {localizedAlternates} from "@/lib/canonical";
-export const metadata={title:referenceText("zh").parliament,alternates:localizedAlternates("/zh/parliament")};
-export default async function Page(){return <ReferenceHub kind="parliament" lang="zh"/>;}
+export const metadata={title:KNESSET_TEXT["zh"].title,alternates:localizedAlternates("/zh/parliament")};
+export default async function Page(){return governmentInOffice.electionId===currentElection().id?<ParliamentPage lang="zh"/>:<ReferenceHub kind="parliament" lang="zh"/>;}

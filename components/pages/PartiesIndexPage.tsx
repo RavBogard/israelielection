@@ -3,6 +3,8 @@ import PartyMap from "@/components/PartyMap";
 import { ListSharesProvider } from "@/components/list-status/ListSharesProvider";
 import { listSharesForRender } from "@/lib/list-shares-server";
 import { PollSources, ProfileSources } from "@/components/Sources";
+import PageHead from "@/components/PageHead";
+import PartiesNow, { partiesNowApplies } from "@/components/parties/PartiesNow";
 import SourcesBox from "@/components/SourcesBox";
 import { allPolls } from "@/lib/data";
 import { editionPath, type Lang } from "@/lib/i18n";
@@ -11,11 +13,18 @@ import chrome from "@/lib/i18n/chrome";
 export default async function PartiesIndexPage({ lang }: { lang: Lang }) {
   const t = partyDirectoryText(lang);
   const shares = await listSharesForRender();
+  const now = lang === "en" && partiesNowApplies();
   return (
     <div className="ix">
       <div className="wrap">
+        {now && (
+          <>
+            <PageHead title="The parties" standfirst="Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges." />
+            <PartiesNow />
+          </>
+        )}
         <ListSharesProvider shares={shares}>
-          <PartyMap />
+          <PartyMap heading={now ? "The campaign Party Map" : undefined} />
         </ListSharesProvider>
         <p>
           <Link href="/party-history" hrefLang="en">

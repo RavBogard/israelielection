@@ -1,6 +1,7 @@
 import { averagePoll, exitPolls, mainPolls } from "./data";
 import { forecastPoll } from "./forecast";
 import { getSharedSeatContext } from "./election-lifecycle/server";
+import { SITTING_ID, sittingPoll } from "./sitting-house";
 import { contextToPoll } from "./seat-context";
 import { fetchCount, resultsConfig } from "./results-live";
 import { RESULTS_ID, resultsAsPoll } from "./results";
@@ -22,6 +23,7 @@ export async function resolveSeatSelection(q: URLSearchParams) {
         }
       : null;
   }
+  if (requested === SITTING_ID) return { poll: sittingPoll, context: null };
   const poll = [forecastPoll, averagePoll, ...exitPolls, ...mainPolls].find(
     (p) => p.id === requested,
   );

@@ -1,0 +1,82 @@
+/* The members page. Ink and greys only, with the government figures' role fills (gov-graphics.css). Offsets are logical. */
+.kn section { margin-top: 44px; max-width: 960px; }
+.kn h2 { font: 700 var(--fs-sec)/1.15 var(--display); letter-spacing: -.01em; margin: 0 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); text-wrap: balance; }
+.kn h3 { font: 700 var(--fs-sec3)/1.2 var(--display); margin: 0 0 4px; color: var(--ink); }
+.kn .kn-lead { font: 400 18px/1.5 var(--display); margin: 0 0 16px; max-width: 66ch; }
+.kn ul, .kn ol { list-style: none; margin: 0; padding: 0; }
+.kn .fig-key { margin: 0 0 8px; }
+.kn .fig-note { margin: 14px 0 0; max-width: 74ch; }
+.kn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.kn-r-coalition { background: var(--ink); color: var(--bg); }
+.kn-r-support { background: var(--ink-3); color: var(--bg); }
+.kn-r-abstained { background: var(--line-2); color: var(--ink); }
+.kn-r-opposition { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 4px), var(--sheet); }
+.kn-bars li { padding: 12px 0; border-top: 1px solid var(--line); }
+.kn-bars li:first-child { border-top: 0; }
+.kn .kn-bar-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin: 0 0 6px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.kn-bar-h time { font-size: 13px; color: var(--ink-2); }
+.kn-bar-row { display: grid; grid-template-columns: 6em minmax(0, 1fr) 2em; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.kn-bar-row > b { font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.kn-bar { display: flex; block-size: 20px; margin-block: 2px; }
+.kn-bar i { display: flex; align-items: center; padding-inline-start: 6px; box-sizing: border-box; font: 600 13px/1 var(--body); font-variant-numeric: tabular-nums; min-inline-size: 0; }
+.kn-bar .kn-r-opposition { padding: 0; }
+.kn-bar .kn-r-against { background: var(--sheet); border: 1.5px solid var(--ink-2); }
+
+.kn-rebels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 22px 40px; }
+.kn-rebels h3 span { font: 400 15px/1.3 var(--body); color: var(--ink-2); margin-inline-start: 4px; }
+.kn-rebels p, .kn-rebels li li { margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+
+.kn-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
+.kn-tools label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.kn-tools input[type="search"], .kn-tools select { min-block-size: 44px; min-inline-size: 200px; padding: 8px 10px; font: 400 16px/1.2 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: var(--r); }
+.kn-tools .kn-check { display: flex; align-items: center; gap: 9px; min-block-size: 44px; font-size: 14px; font-weight: 400; cursor: pointer; }
+.kn-check input { inline-size: 18px; block-size: 18px; accent-color: var(--ink); }
+.kn .kn-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; font-size: 13px; color: var(--ink-2); }
+.kn-key li { display: flex; align-items: center; gap: 7px; }
+.kn .kn-count { margin: 12px 0 6px; font-size: 13px; color: var(--ink-2); }
+
+.kn-m { display: inline-block; box-sizing: border-box; inline-size: 14px; block-size: 14px; vertical-align: middle; }
+.kn-m.for { background: var(--ink); }
+.kn-m.against { background: var(--sheet); border: 2px solid var(--ink); }
+.kn-m.abstained { background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat; }
+.kn-m.present { background: radial-gradient(circle, var(--ink-2) 3px, transparent 3.5px); }
+.kn-m.none { border: 1px dotted var(--line-2); }
+.kn-m.notYet { background: repeating-linear-gradient(135deg, var(--line-2) 0 1px, transparent 1px 4px); }
+.kn-hl { background: var(--warn-bg); }
+span.kn-hl { display: inline-grid; place-items: center; inline-size: 22px; block-size: 22px; outline: 1px solid var(--warn-line); }
+
+.kn-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+.kn-table th, .kn-table td { padding: 5px 0; border-top: 1px solid var(--line); text-align: center; vertical-align: middle; font-weight: 400; position: relative; }
+.kn-table th:first-child { text-align: start; inline-size: 38%; padding-inline-end: 10px; color: var(--ink); line-height: 1.3; }
+.kn-table thead th { position: sticky; top: 0; z-index: 1; background: var(--bg); border-top: 0; border-bottom: 1px solid var(--ink); font-size: 13px; }
+.kn-table thead a { display: grid; place-items: center; min-block-size: 30px; font-variant-numeric: tabular-nums; }
+.kn-table small { display: block; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.kn-table td.kn-hl { box-shadow: inset 0 0 0 1px var(--warn-line); }
+.kn-table .kn-group th { padding: 22px 0 6px; border-top: 0; border-bottom: 1px solid var(--ink-2); font: 700 18px/1.2 var(--display); }
+.kn-group .gg-sw { margin-inline-end: 8px; }
+.kn-group small { display: inline; font: 400 13px/1.2 var(--body); margin-inline-start: 6px; }
+.kn-anchor { position: absolute; inset-block-start: -20px; }
+.kn-table .kn-left td { text-align: start; font-size: 13px; line-height: 1.45; color: var(--ink-2); padding: 8px 0; }
+
+.kn #kn-votes { margin-top: 32px; }
+.kn-votes li { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 0 8px; padding: 10px 0; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.kn-votes li:target { background: var(--info-bg); }
+.kn-n { font: 700 18px/1.3 var(--display); font-variant-numeric: tabular-nums; }
+.kn-votes p { margin: 0; font-size: 15px; line-height: 1.45; }
+.kn-votes .kn-vote-meta { font-size: 13.5px; color: var(--ink-2); }
+.kn .kn-gaps { list-style: disc; padding-inline-start: 20px; }
+.kn .kn-blanks { font-size: 15px; line-height: 1.5; margin: 0 0 18px; max-width: 70ch; }
+.kn-gaps li, .kn .kn-official { font-size: 15.5px; line-height: 1.5; margin: 0 0 8px; max-width: 70ch; }
+.kn .kn-official { margin-top: 14px; }
+
+@media (max-width: 600px) {
+  .kn-tools label:not(.kn-check), .kn-tools input[type="search"], .kn-tools select { inline-size: 100%; }
+  .kn-table { font-size: 14px; }
+  .kn-table th:first-child { inline-size: 36%; padding-inline-end: 6px; }
+  .kn-m { inline-size: 11px; block-size: 11px; }
+  .kn-table thead th { font-size: 10.5px; }
+  .kn-table thead a { text-decoration: none; border: 0; letter-spacing: -.03em; }
+  .kn-bar-row { grid-template-columns: 4.6em minmax(0, 1fr) 1.6em; gap: 6px; }
+}
+@media print { .kn, .kn * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .kn-tools { display: none; } .kn-table thead th { position: static; } }

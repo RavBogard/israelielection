@@ -45,7 +45,7 @@ export default function GovernmentInOffice({ now }: { now: number }) {
 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">How it could end</h2>
-        <p className="gio-lead">These are the main routes. A partner leaving does not end the government by itself.</p>
+        <p className="gio-lead">These are the main routes. A partner leaving does not end the government by itself. <Link href="/government/how-it-could-end">Try the votes and see what follows each</Link>.</p>
         <ul className="gio-exits">
           {g.exits.map((e) => <li key={e.id}><h3>{e.title}</h3><p className="gio-need">{e.need}</p><p>{e.text}</p><Srcs list={e.sources} /></li>)}
         </ul>
@@ -93,7 +93,7 @@ export default function GovernmentInOffice({ now }: { now: number }) {
 
       <section aria-labelledby="gio-promises">
         <h2 id="gio-promises">What the coalition agreements promise</h2>
-        <p className="gio-lead">Each partner signed its own agreement with Eisenkot&apos;s party. These are commitments between parties, not laws, and the spending in them still needs a budget.</p>
+        <p className="gio-lead">Each partner signed its own agreement with Eisenkot&apos;s party. These are commitments between parties, not laws, and the spending in them still needs a budget. <Link href="/government/agreements">Read them clause by clause, and see which promises have been kept</Link>.</p>
         <dl className="gio-promises">
           {g.promises.map((p) => <div key={p.topic}><dt>{p.topic}</dt><dd>{p.text} <span className="fig-src"><a href={p.source.url}>{p.source.name}</a>{p.source.date && <>, {mediumDate(p.source.date)}</>}</span></dd></div>)}
         </dl>
