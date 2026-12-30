@@ -16,11 +16,16 @@ export type Member = {
   /** The Knesset's own faction id. 1111 (B'Yachad) still held Yesh Atid, Bennett and the six who joined Yashar! on 2026-12-30. */
   officialFaction: number;
   from: string; to: string | null; replaced?: number;
+  /** Keeps the page's address when the English spelling of the name is corrected (lib/knesset-people.ts). */
+  slug?: string;
 };
 export type VoteKind = "confidence" | "noConfidence" | "final" | "first" | "other";
 export type PlenumVote = { id: number; at: string; title: string; kind: VoteKind; for: number[]; against: number[]; abstained: number[]; present: number[] };
 export type Cast = "for" | "against" | "abstained" | "present";
 export const CASTS: readonly Cast[] = ["for", "against", "abstained", "present"];
+
+/** The day this Knesset was sworn in. */
+export const OPENED = "2026-11-10";
 
 export const members = membersJson.members as Member[];
 export const sitting = members.filter((m) => !m.to);
@@ -37,7 +42,7 @@ export const castOf = (v: PlenumVote, id: number): Cast | null => CASTS.find((c)
 /** Could this member have voted? On the day a seat changes hands the feed gives no hour, so that day counts only if a vote is recorded. */
 export function couldVote(v: PlenumVote, m: Member): boolean {
   const day = v.at.slice(0, 10);
-  return castOf(v, m.id) !== null || ((m.from < day || m.from === "2026-11-10") && (!m.to || m.to > day));
+  return castOf(v, m.id) !== null || ((m.from < day || m.from === OPENED) && (!m.to || m.to > day));
 }
 
 /** How a party split on a vote. Its line is what most of its members who voted for or against did; a tie, or one voter, sets no line. */

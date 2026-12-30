@@ -1,7 +1,8 @@
 name: Knesset members and votes
 
 # Once a day, after the previous day's sitting is published: members who joined or left, and every new vote on a whole
-# item, from the Knesset's open data feed. A failed check writes nothing and fails the run.
+# item, from the Knesset's open data feed; then who holds which office and committee seat. A failed check writes nothing
+# and fails the run. The votes are saved first, so a problem with the offices does not hold them back.
 on:
   schedule:
     - cron: "30 5 * * *"
@@ -34,5 +35,17 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/knesset-members.json data/knesset-votes.json
           git commit -m 'knesset: refresh members and votes'
-          git pull --rebase --autostash origin main
-          git push origin HEAD:main
+          git pull --rebase --autostash origin '${{ github.ref_name }}'
+          git push origin 'HEAD:${{ github.ref_name }}'
+      - name: Read offices and committee seats
+        run: npx tsx scripts/jobs/knesset-posts.mts
+      - name: Verify and commit them
+        run: |
+          git diff --quiet data/knesset-posts.json && exit 0
+          npx vitest run lib/knesset-posts.test.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/knesset-posts.json
+          git commit -m 'knesset: refresh offices and committee seats'
+          git pull --rebase --autostash origin '${{ github.ref_name }}'
+          git push origin 'HEAD:${{ github.ref_name }}'

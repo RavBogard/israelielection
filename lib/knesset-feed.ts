@@ -2,7 +2,7 @@
 import type { Cast, Member, PlenumVote, VoteKind } from "./knesset";
 import { FEED_URL } from "./knesset";
 
-type Row = Record<string, unknown>;
+export type Row = Record<string, unknown>;
 const RESULT: Record<number, Cast> = { 6: "present", 7: "for", 8: "against", 9: "abstained" };
 /** Factions whose sitting place follows from the Knesset's own id. 1111 (B'Yachad) has split, so its newcomers are placed by hand. */
 const FACTION: Record<number, string> = { 1112: "dem", 1113: "likud", 1114: "rz", 1115: "jl", 1116: "shas", 1117: "utj", 1118: "yashar", 1119: "yb", 1121: "otzma", 1123: "raam", 1124: "zehut" };
@@ -17,7 +17,7 @@ export function kindOf(title: string, forOption: string): VoteKind {
   return /הצעת חוק/.test(title) ? "first" : "other";
 }
 
-async function all(path: string, query: Record<string, string>, fetcher: typeof fetch): Promise<Row[]> {
+export async function readAll(path: string, query: Record<string, string>, fetcher: typeof fetch): Promise<Row[]> {
   const q = Object.entries({ ...query, $count: "true" }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
   const rows: Row[] = [];
   let total = Infinity;
@@ -32,11 +32,11 @@ async function all(path: string, query: Record<string, string>, fetcher: typeof 
   }
   return rows;
 }
-const day = (v: unknown) => (typeof v === "string" ? v.slice(0, 10) : null);
+export const day = (v: unknown) => (typeof v === "string" ? v.slice(0, 10) : null);
 
 /** Applies arrivals and departures. Throws, changing nothing, when a newcomer cannot be placed or the house is not 120. */
 export async function readMembers(known: Member[], knesset: number, fetcher: typeof fetch = fetch): Promise<Member[]> {
-  const rows = await all("KNS_PersonToPosition", { $filter: `KnessetNum eq ${knesset} and PositionID eq ${MEMBER_POSITION}`, $orderby: "Id" }, fetcher);
+  const rows = await readAll("KNS_PersonToPosition", { $filter: `KnessetNum eq ${knesset} and PositionID eq ${MEMBER_POSITION}`, $orderby: "Id" }, fetcher);
   const next = known.map((m) => ({ ...m }));
   const strangers: string[] = [];
   for (const id of new Set(rows.map((r) => Number(r.PersonID)))) {
@@ -51,7 +51,7 @@ export async function readMembers(known: Member[], knesset: number, fetcher: typ
     }
     const seat = open ?? mine.at(-1)!, official = Number(seat.FactionID), faction = FACTION[official];
     if (!faction) { strangers.push(`${id} (faction ${official})`); continue; }
-    const person = (await all("KNS_Person", { $filter: `Id eq ${id}` }, fetcher))[0];
+    const person = (await readAll("KNS_Person", { $filter: `Id eq ${id}` }, fetcher))[0];
     const he = `${person?.FirstName ?? ""} ${person?.LastName ?? ""}`.trim();
     if (!he) throw new Error(`Knesset feed: no name for ${id}`);
     next.push({ id, name: he, he, faction, officialFaction: official, from: day(seat.StartDate)!, to: open ? null : last });
@@ -64,14 +64,14 @@ export async function readMembers(known: Member[], knesset: number, fetcher: typ
 
 /** Every whole-item vote since the given day, and how many clause and amendment votes were left out. */
 export async function readVotes(since: string, members: Member[], known: PlenumVote[], fetcher: typeof fetch = fetch): Promise<{ votes: PlenumVote[]; detailVotes: number }> {
-  const rows = await all("KNS_PlenumVote", { $filter: `VoteDateTime ge ${since}T00:00:00Z`, $orderby: "Id" }, fetcher);
+  const rows = await readAll("KNS_PlenumVote", { $filter: `VoteDateTime ge ${since}T00:00:00Z`, $orderby: "Id" }, fetcher);
   const unique = [...new Map(rows.map((r) => [Number(r.Id), r])).values()]; // the feed repeats the government vote
   const ids = new Set(members.map((m) => m.id));
   const votes: PlenumVote[] = [];
   for (const r of unique.filter((x) => !isDetail(x.VoteSubject))) {
     const id = Number(r.Id), title = String(r.VoteTitle ?? "").trim();
     const vote: PlenumVote = { id, at: String(r.VoteDateTime).slice(0, 16), title, kind: known.find((v) => v.id === id)?.kind ?? kindOf(title, String(r.ForOptionDesc ?? "")), for: [], against: [], abstained: [], present: [] };
-    for (const x of await all("KNS_PlenumVoteResult", { $filter: `VoteID eq ${id}`, $orderby: "MkId" }, fetcher)) {
+    for (const x of await readAll("KNS_PlenumVoteResult", { $filter: `VoteID eq ${id}`, $orderby: "MkId" }, fetcher)) {
       const cast = RESULT[Number(x.ResultCode)], mk = Number(x.MkId);
       if (!cast) throw new Error(`Vote ${id}: unknown result code ${String(x.ResultCode)}`);
       if (!ids.has(mk)) throw new Error(`Vote ${id}: member ${mk} is not in data/knesset-members.json`);
