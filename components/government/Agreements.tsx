@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { agreements as a, budgetDeadline, clausesFor, docOf, ladderSteps, promises, promiseState, type Ref } from "@/lib/coalition-agreements";
+import { agreements as a, budgetDeadline, clausesFor, docOf, GRADES, ladderSteps, promises, promiseState, type Grade, type Ref } from "@/lib/coalition-agreements";
 import type { IssueSlug } from "@/lib/articles";
 import { mediumDate, shortDate } from "@/lib/format";
 import type { GovSource } from "@/lib/government-in-office";
 import { israelDate } from "@/lib/home-since";
 import "./agreements.css";
 
-const STATE = { done: "Done", late: "Done late", missed: "Missed", passed: "Date passed, not yet checked", ahead: "Ahead" } as const;
-type State = keyof typeof STATE;
-const ORDER: State[] = ["done", "late", "missed", "passed", "ahead"];
-const MARK: Record<State, string> = { done: "✓", late: "✓", missed: "✕", passed: "?", ahead: "" };
+type State = Grade | "passed";
+const ORDER: State[] = ["done", "partly", "begun", "none", "missed", "passed"];
+const MARK: Record<State, string> = { done: "✓", partly: "", begun: "", none: "", missed: "✕", passed: "?" };
+const gradeOf = (s: State) => (s === "passed" ? { name: "Date passed", rule: "It fell due after our last check, so we have not graded it." } : a.grades[s]);
 
 /** A left-to-right mark after each Hebrew letter keeps "5(א)–(ב)" in reading order inside English. */
 const ltrClause = (n: string) => n.replace(/[\u05d0-\u05ea]+/g, "$&\u200e");
@@ -22,20 +22,27 @@ function Sources({ list }: { list: GovSource[] }) {
   return <>{list.map((s) => <span key={s.url}>; <a href={s.url}>{s.name}</a>{s.date && <>, {mediumDate(s.date)}</>}</span>)}</>;
 }
 
-/** Every dated promise as one square, in date order: the page's opening figure. */
+/** Every dated promise as one square under its grade, each grade with the rule it was counted by: the page's opening figure. */
 function Score({ today }: { today: string }) {
-  const states = promises.map((p) => promiseState(p, today));
-  const count = (s: State) => states.filter((x) => x === s).length;
-  const shown = ORDER.filter((s) => count(s) > 0);
+  const rows = ORDER.map((s) => ({ s, list: promises.filter((p) => promiseState(p, today) === s) })).filter((r) => r.list.length > 0 || GRADES.some((g) => g === r.s));
+  const count = (s: State) => rows.find((r) => r.s === s)?.list.length ?? 0;
+  const due = promises.filter((p) => p.date <= a.checked || p.grade === "done" || p.grade === "missed").length;
   return (
-    <figure className="agr-score" data-testid="agr-score">
-      <ol>
-        {promises.map((p, i) => (
-          <li key={p.id}><a href={`#p-${p.id}`} className={states[i]} title={`${mediumDate(p.date)}: ${p.title}. ${STATE[states[i]]}`}><span aria-hidden="true">{MARK[states[i]]}</span><span className="sr-only">{p.title}: {STATE[states[i]]}</span></a></li>
+    <figure className="agr-score" data-testid="agr-score" aria-labelledby="agr-score-h">
+      <h2 id="agr-score-h">{count("done")} of {promises.length} dated promises are done</h2>
+      <p className="agr-lead">{due} have come due or been settled so far, and {promises.length - due} are not due yet. Each square is one promise, earliest first.</p>
+      <dl>
+        {rows.map(({ s, list }) => (
+          <div key={s} className="agr-grade" data-grade={s}>
+            <dt><b>{list.length}</b> {gradeOf(s).name}</dt>
+            <dd>
+              {list.length > 0 && <ol>{list.map((p) => <li key={p.id}><a href={`#p-${p.id}`} className={`agr-sq ${s}`} title={`${p.title}, ${mediumDate(p.date)}`}><span aria-hidden="true">{MARK[s]}</span><span className="sr-only">{p.title}, {mediumDate(p.date)}</span></a></li>)}</ol>}
+              <p>{gradeOf(s).rule}</p>
+            </dd>
+          </div>
         ))}
-      </ol>
-      <ul className="agr-key">{shown.map((s) => <li key={s}><span className={`agr-sw ${s}`} aria-hidden="true">{MARK[s]}</span>{STATE[s]} <b>{count(s)}</b></li>)}</ul>
-      <figcaption>{promises.length} promises that carry a date, earliest first. The agreements hold many more that do not. Checked {mediumDate(a.checked)}.</figcaption>
+      </dl>
+      <figcaption>Checked {mediumDate(a.checked)}. The agreements hold many more promises that carry no date, and those are not counted here.</figcaption>
     </figure>
   );
 }
@@ -81,7 +88,7 @@ export default function Agreements({ now }: { now: number }) {
             return (
               <li key={p.id} id={`p-${p.id}`} className={state}>
                 <time dateTime={p.date}>{mediumDate(p.date)}</time>
-                <div><h3>{p.title}</h3><p>{p.text}</p><p className="agr-src"><b>{STATE[state]}</b> · <Refs refs={p.refs} /><Sources list={p.sources} /></p></div>
+                <div><h3>{p.title}</h3><p>{p.text}</p><p className="agr-src"><span className={`agr-sq agr-sw ${state}`} aria-hidden="true">{MARK[state]}</span><b>{gradeOf(state).name}</b> · <Refs refs={p.refs} /><Sources list={p.sources} /></p></div>
               </li>
             );
           })}
