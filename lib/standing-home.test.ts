@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fromHandRecord, nextElectionDue, standingGovernment, swornGovernment } from "./standing-home";
+import { REGULAR_ELECTION } from "./government-endings";
+import { fromHandRecord, isHebrewLeapYear, nextElectionDue, standingGovernment, swornGovernment } from "./standing-home";
 import { governingSnapshot, formingSnapshot } from "./fixtures/standing-home";
 import { governmentInOffice } from "./government-in-office";
 
@@ -46,8 +47,15 @@ describe("standingGovernment", () => {
 
 describe("nextElectionDue", () => {
   it("is the third Tuesday of Heshvan in the year a four-year term ends", () => {
-    expect(nextElectionDue("2026-10-27")).toBe("2030-11-12");
     // The 25th Knesset, elected 1 November 2022, was due to be replaced on 27 October 2026.
     expect(nextElectionDue("2022-11-01")).toBe("2026-10-27");
+  });
+  it("is the first Tuesday when the Hebrew year before was a leap year", () => {
+    expect([5784, 5787, 5790].map(isHebrewLeapYear)).toEqual([true, true, true]);
+    expect([5785, 5786, 5788, 5789].map(isHebrewLeapYear)).toEqual([false, false, false, false]);
+    expect(nextElectionDue("2026-10-27")).toBe("2030-10-29");
+  });
+  it("is the same date on the home page and on the page about how the government could end", () => {
+    expect(nextElectionDue("2026-10-27")).toBe(REGULAR_ELECTION);
   });
 });
