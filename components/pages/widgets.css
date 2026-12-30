@@ -1,0 +1,4 @@
+.widgets section { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 16px; }
+.widgets h2 { font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--display); margin: 0; }
+.widgets section > p { margin: 8px 0 16px; max-width: 62ch; }
+.widgets iframe { display: block; inline-size: 100%; max-inline-size: 640px; border: 1px solid var(--line-2); background: var(--bg); }

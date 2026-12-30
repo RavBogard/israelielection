@@ -26,6 +26,8 @@ import AfterTheVote from "@/components/history/AfterTheVote";
 import OppositionPage from "@/components/opposition/OppositionPage";
 import PartiesNow from "@/components/parties/PartiesNow";
 import PartyNow from "@/components/profile/PartyNow";
+import WidgetsPage from "@/components/pages/WidgetsPage";
+import { PAGE_META } from "@/lib/page-meta";
 import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
 import { ISSUES } from "@/lib/articles";
 import agreementsJson from "@/data/coalition-agreements.json";
@@ -59,12 +61,12 @@ function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
     createElement(OppositionPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
-    createElement(PollsNowPage, { lang }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
+    createElement(PollsNowPage, { lang }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
-  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }

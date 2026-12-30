@@ -1,11 +1,8 @@
 import "@/lib/i18n/de/register";
+import { pageMeta } from "@/lib/page-meta";
 import OppositionPage from "@/components/opposition/OppositionPage";
-import { localizedAlternates } from "@/lib/canonical";
-import { pageText } from "@/lib/i18n/page-text";
-import { opposition } from "@/lib/party-now";
 
-const t = pageText("de");
-export const metadata = { title: t("The opposition"), description: t(opposition.standfirst), alternates: localizedAlternates("/de/opposition") };
+export const metadata = pageMeta("/opposition", "de");
 export default function Page() {
   return <OppositionPage lang="de" />;
 }

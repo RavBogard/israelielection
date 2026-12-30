@@ -8,9 +8,10 @@ import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { voteTestStrings } from "./vote-test-strings";
 import PageHead from "../PageHead";
+import DeadlineBoard from "./DeadlineBoard";
 import EndPath from "./EndPath";
 import VoteTest from "./VoteTest";
-import { PartnerLeaves } from "@/components/gov-graphics";
+import { KeyDates, PartnerLeaves } from "@/components/gov-graphics";
 import "./government-in-office.css";
 import "./government-endings.css";
 
@@ -65,6 +66,11 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
     <div className="wrap article-page gov">
       <PageHead title={t(endings.title)} standfirst={t(endings.standfirst)} />
       <div className="gio ge" data-testid="government-endings">
+        <DeadlineBoard lang={lang} today={israelDate(now)} />
+        <section aria-labelledby="ge-record">
+          <h2 id="ge-record">{t("Every deadline, kept and missed")}</h2>
+          <KeyDates lang={lang} today={israelDate(now)} heading={false} />
+        </section>
         <EndPath lang={lang} />
         {/* English only until its words are approved and translated. */}
         {lang === "en" && <p className="ge-next"><Link href="/coalition-builder/get-to-may-9">Try it yourself: play “Get to May 9”</Link></p>}
@@ -104,7 +110,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
             {endings.steadier.map((s) => <li key={s.title}><h3>{t(s.title)}</h3><p>{fillFacts(t(s.text), lang, s.add ? { "{total}": String(coalitionWith(s.add)) } : {})}</p><SourceList list={s.sources} lang={lang} /></li>)}
           </ul>
         </section>
-        <p className="ge-next"><Link href={to("/government")}>{t("The government in office")}</Link> <Link href={to("/coalition-builder")}>{t("Try other coalitions in the Coalition Builder")}</Link></p>
+        <p className="ge-next"><Link href={to("/government")}>{t("The government in office")}</Link> <Link href={to("/coalition-builder")}>{t("Try other coalitions in the Coalition Builder")}</Link> <Link href={to("/widgets")}>{t("Put this countdown on your site")}</Link></p>
         <p className="gio-checked">{t("Checked {0}, on the factions as of {1}. This page gives no odds.", mediumDate(endings.checked, lang), mediumDate(g.checked, lang))}</p>
       </div>
     </div>

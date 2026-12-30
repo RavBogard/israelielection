@@ -2,6 +2,9 @@
    its graphic and its links. The question and answer sit beside the graphic on wide screens and above it on phones. */
 .gov-home { padding-block: 28px 12px; }
 .gov-home h1 { font: 700 clamp(38px, 4.8vw, 64px)/1 var(--display); letter-spacing: -.02em; margin: 0; max-width: 18ch; text-wrap: balance; }
+.gov-home .gh-who { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.gov-home .gh-who > h2 { font: 700 clamp(28px, 3vw, 40px)/1.05 var(--display); margin: 0; text-wrap: balance; }
+.gov-home .gh-lasts .db { margin-bottom: 14px; }
 .gov-home:lang(he) h1, .gov-home:lang(ar) h1, .gov-home:lang(fa) h1 { letter-spacing: 0; line-height: 1.1; }
 .gov-home .gh-answer { margin: 12px 0 0; font: 400 clamp(18px, 1.5vw, 21px)/1.45 var(--display); color: var(--ink); max-width: 60ch; text-wrap: pretty; }
 .gov-home .gh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; align-items: baseline; margin-top: 14px; }
