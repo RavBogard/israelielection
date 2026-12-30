@@ -186,7 +186,7 @@ const ar: GovGraphicsText = {
   },
   leaves: {
     title: "ما يبقى إذا انسحب شريك واحد", allShort: (m) => `إذا انسحب أي شريك، تهبط الحكومة إلى ما دون ${m} مقعدًا`,
-    today: "اليوم", without: (p) => `بدون ${p}`, short: (n, f) => `ينقصها ${f}`, enough: "أغلبية", try: "",
+    today: "اليوم", without: (p) => `بدون ${p.replace(/الديمقراطيون$/, "الديمقراطيين")}`, short: (n, f) => `ينقصها ${f}`, enough: "أغلبية", try: "",
     note: (r) => `الحساب بحسب أحزاب كاملة، وليس توقعًا. الهبوط دون 61 لا يُسقط الحكومة وحده، ففي معظم التصويتات يكفي أن يزيد المؤيدون على المعارضين. في 10 ديسمبر بلغ عدد أعضاء أحزاب الائتلاف الذين صوّتوا ضد الحكومة ${r}.`,
   },
   sources: "المصادر",
@@ -288,7 +288,7 @@ const de: GovGraphicsText = {
   },
   leaves: {
     title: "Was bleibt, wenn ein Partner geht", allShort: (m) => `Geht ein einziger Partner, fällt die Regierung unter ${m} Sitze`,
-    today: "Heute", without: (p) => `Ohne ${p}`, short: (n, f) => (n === 1 ? "1 fehlt" : `${f} fehlen`), enough: "Mehrheit", try: "",
+    today: "Heute", without: (p) => `Ohne ${p.replace(/^Die /, "die ")}`, short: (n, f) => (n === 1 ? "1 fehlt" : `${f} fehlen`), enough: "Mehrheit", try: "",
     note: (r) => `Gerechnet mit ganzen Parteien, keine Prognose. Weniger als 61 Sitze beenden die Regierung nicht von selbst: Für die meisten Abstimmungen genügen mehr Ja- als Nein-Stimmen. Am 10. Dezember stimmten ${r} Mitglieder von Koalitionsparteien mit Nein.`,
   },
   sources: "Quellen",
@@ -339,7 +339,7 @@ const fr: GovGraphicsText = {
   },
   leaves: {
     title: "Ce qui reste si un partenaire s'en va", allShort: (m) => `Si un seul partenaire s'en va, le gouvernement passe sous les ${m} sièges`,
-    today: "Aujourd'hui", without: (p) => `Sans ${p}`, short: (n, f) => (n === 1 ? "il en manque 1" : `il en manque ${f}`), enough: "majorité", try: "",
+    today: "Aujourd'hui", without: (p) => `Sans ${p.replace(/^Les /, "les ")}`, short: (n, f) => (n === 1 ? "il en manque 1" : `il en manque ${f}`), enough: "majorité", try: "",
     note: (r) => `Calcul par partis entiers, pas une prévision. Passer sous 61 ne met pas fin à lui seul au gouvernement : pour la plupart des votes, il suffit de plus de pour que de contre. Le 10 décembre, ${r} députés de partis de la coalition ont voté contre.`,
   },
   sources: "Sources",
