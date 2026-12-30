@@ -19,7 +19,7 @@ import { heText } from "./he-text";
 const en = {
   meta: {
     title: "Results",
-    description: "Election-night results for Israel's 2026 Knesset election from the Central Elections Committee's count, with seats by party and bloc.",
+    description: "The official results of Israel's 2026 Knesset election: votes and seats for every list, and for each bloc.",
   },
   title: "Results",
   /** The phase strip (its step labels are lib/results-phase phases(lang)). */

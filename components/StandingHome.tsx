@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { chamberLayout, seatGroups, shadeOf } from "@/lib/chamber";
 import { CHAMBER } from "@/lib/i18n/chamber";
-import { FACTION_NAMES, PERSON_NAMES, STANDING } from "@/lib/i18n/standing-home";
+import { FACTION_NAMES, personName, STANDING } from "@/lib/i18n/standing-home";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { listName } from "@/components/results/names";
 import chrome from "@/lib/i18n/chrome";
@@ -76,7 +76,7 @@ export default function StandingHome({ government, lang, news }: { government: S
           <h1 id="standing-h">{t.heading}</h1>
           <dl className="sh-facts" data-testid="standing-facts">
             <dt>{t.pm}</dt>
-            <dd className="sh-pm"><bdi>{PERSON_NAMES[government.person]?.[lang] ?? government.person}</bdi></dd>
+            <dd className="sh-pm"><bdi>{personName(government.person, lang)}</bdi></dd>
             <dt>{t.coalition}</dt>
             <dd>{t.seatsOf(n(coalitionSeats), n(TOTAL))}</dd>
             <dt>{t.sworn}</dt>

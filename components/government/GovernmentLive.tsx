@@ -5,6 +5,7 @@ import type { ElectionLifecycleSnapshot } from "@/lib/election-lifecycle/types";
 import type { Lang } from "@/lib/i18n";
 import { editionPath, locale } from "@/lib/i18n";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
+import { personName } from "@/lib/i18n/standing-home";
 import { FORMATION } from "@/lib/i18n/formation-live";
 import {DASHBOARD} from "@/lib/i18n/election-dashboard";
 import { acceptsSeatContext } from "@/lib/seat-context";
@@ -173,7 +174,7 @@ export default function GovernmentLive({
             return (
               <section key={proposal.id} className="proposal">
                 <h3>
-                  {f.target}: {proposal.person}
+                  {f.target}: {personName(proposal.person, lang)}
                 </h3>
                 <ProposalLedger seats={snapshot.seatContext.pointSeats} decisions={proposal.decisions} lang={lang}/>
                 <h4>{t.confirmed}</h4>
@@ -236,15 +237,12 @@ export default function GovernmentLive({
                 <h3>{f[event.templateKey]}</h3>
                 <p>
                   {event.partyIds.map(name).join(" · ")}
-                  {event.person && <> · {event.person}</>}
+                  {event.person && <> · {personName(event.person, lang)}</>}
                   {event.proposalId && (
                     <>
                       {" "}
                       · {f.target}:{" "}
-                      {p.proposals.find((p) => p.id === event.proposalId)
-                        ?.person ??
-                        event.person ??
-                        t.undecided}
+                      {personName(p.proposals.find((p) => p.id === event.proposalId)?.person ?? event.person ?? t.undecided, lang)}
                     </>
                   )}
                   {event.positionScope && (
