@@ -1546,5 +1546,14 @@
   "Voted down at the first step.": "在第一步就被否决。",
   "How each member voted": "每位议员如何投票",
   "Checked {0} against the Knesset's open data. We chose these bills because they were voted on and reported widely, or because the coalition agreements promise them. Hundreds more have been submitted.": "核实日期：{0}，依据议会的公开数据。我们选择这些法案，是因为它们已付诸表决并被广泛报道，或因为执政联盟协议承诺了它们。另有数百项法案已提交。",
-  "Israel's new Knesset: the bills that matter": "以色列新一届议会：重要法案"
+  "Israel's new Knesset: the bills that matter": "以色列新一届议会：重要法案",
+  "Israel's government: the deadlines": "以色列政府：各项期限",
+  "The date is approximate.": "日期为大致时间。",
+  "Put these dates in your calendar": "把这些日期加入您的日历",
+  "Download the file": "下载文件",
+  "With the first two, your calendar changes by itself when a date moves. A downloaded file stays as it is.": "前两种方式下，日期变动时您的日历会自动更新。下载的文件则保持不变。",
+  "All {0}": "全部{0}项",
+  "Due in the next 30 days: {0}": "未来30天内到期：{0}项",
+  "Copy the link": "复制链接",
+  "Link copied": "链接已复制"
 }

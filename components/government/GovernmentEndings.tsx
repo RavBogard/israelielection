@@ -1,3 +1,4 @@
+import CalendarLinks from "./CalendarLinks";
 import Link from "next/link";
 import SourceList from "@/components/SourceList";
 import { longDate, mediumDate } from "@/lib/format";
@@ -76,6 +77,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
         <section aria-labelledby="ge-record">
           <h2 id="ge-record">{t("Every deadline, kept and missed")}</h2>
           <KeyDates lang={lang} today={israelDate(now)} heading={false} />
+          <CalendarLinks lang={lang} />
         </section>
         <EndPath lang={lang} />
         <p className="ge-next"><Link href={to("/coalition-builder/get-to-may-9")}>{t("Play “Get to May 9”")}</Link></p>

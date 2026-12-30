@@ -1546,5 +1546,14 @@
   "Voted down at the first step.": "Rejeté dès la première étape.",
   "How each member voted": "Comment chaque député a voté",
   "Checked {0} against the Knesset's open data. We chose these bills because they were voted on and reported widely, or because the coalition agreements promise them. Hundreds more have been submitted.": "Vérifié le {0} avec les données ouvertes de la Knesset. Nous avons choisi ces textes parce qu'ils ont été votés et largement commentés, ou parce que les accords de coalition les promettent. Des centaines d'autres ont été déposés.",
-  "Israel's new Knesset: the bills that matter": "La nouvelle Knesset : les projets de loi qui comptent"
+  "Israel's new Knesset: the bills that matter": "La nouvelle Knesset : les projets de loi qui comptent",
+  "Israel's government: the deadlines": "Le gouvernement d'Israël : les échéances",
+  "The date is approximate.": "La date est approximative.",
+  "Put these dates in your calendar": "Ajouter ces dates à votre agenda",
+  "Download the file": "Télécharger le fichier",
+  "With the first two, your calendar changes by itself when a date moves. A downloaded file stays as it is.": "Avec les deux premiers, votre agenda se met à jour tout seul quand une date change. Un fichier téléchargé reste tel quel.",
+  "All {0}": "Toutes : {0}",
+  "Due in the next 30 days: {0}": "À tenir dans les 30 jours : {0}",
+  "Copy the link": "Copier le lien",
+  "Link copied": "Lien copié"
 }
