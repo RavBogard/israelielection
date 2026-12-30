@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { LANGS, editionPath } from "@/lib/i18n";
+import { TOUR } from "@/lib/i18n/government-tour";
 import { journeyText } from "@/lib/i18n/journeys";
 import { referenceText } from "@/lib/i18n/reference";
 import { campaignContext } from "@/lib/election-lifecycle/resolver";
@@ -9,10 +10,14 @@ import type { SharedSeatContext } from "@/lib/election-lifecycle/types";
 const state = vi.hoisted(() => ({
   context: null as SharedSeatContext | null,
   query: new URLSearchParams("route=five&step=0"),
+  /** Before the certified result and the swearing-in, unless a test moves it. */
+  now: Date.parse("2026-10-28T12:00:00Z"),
 }));
 vi.mock("@/lib/seat-context-server", () => ({
   seatContextForRender: async () => state.context,
+  lifecycleForRender: async () => null,
 }));
+vi.mock("@/lib/results-live", () => ({ resultsNow: () => state.now }));
 vi.mock("@/lib/reference/catalog", () => ({
   translatedTool: (_id: string, lang: string, data: unknown) => ({
     data,
@@ -68,6 +73,27 @@ describe("seven-language learning routes", () => {
     expect(official).toContain("data-current-allocation");
     expect(official).toContain("/he/government");
     state.context = null;
+  });
+  it("leads with the tour of the government in office in every language, with nothing left unfilled", async () => {
+    state.now = Date.parse("2026-12-30T12:00:00Z");
+    state.query = new URLSearchParams("route=result&step=1");
+    for (const lang of LANGS) {
+      const html = renderToStaticMarkup(await StartPage({ lang }));
+      expect(html).toContain(TOUR[lang].intro);
+      expect(html.match(/<li id="(who|how|clash|tie|end)"/g)).toHaveLength(5);
+      expect(html).not.toMatch(/\{\w+\}/);
+      expect(html.indexOf("gov-tour")).toBeLessThan(html.indexOf("journey-routes"));
+      // The count-to-talks route is over; an old link to it lands on the first route.
+      expect(html).not.toContain("route=result");
+      expect(html).toContain(lang === "en" ? 'href="/government"' : 'href="/government?original=en"');
+    }
+    state.query = new URLSearchParams("route=five&step=2");
+    const govern = renderToStaticMarkup(await StartPage({ lang: "en" }));
+    expect(govern).toContain("gg-rolebar");
+    state.now = Date.parse("2027-05-10T12:00:00Z");
+    expect(renderToStaticMarkup(await StartPage({ lang: "en" }))).not.toContain("If the budget has not passed by");
+    state.now = Date.parse("2026-10-28T12:00:00Z");
+    state.query = new URLSearchParams("route=five&step=0");
   });
   it("preserves every legal source and makes the voting matrix keyboard reachable", () => {
     const html = renderToStaticMarkup(

@@ -964,7 +964,7 @@
   "Sources: ": "Quellen: ",
   "Wikipedia's English polling tables": "Wikipedias englische Umfragetabellen",
   " and the original reports linked from ": " und die Originalberichte, die von verlinkt sind ",
-  "briefing": "Einweisung",
+  "briefing": "Briefing",
   "Netanyahu bloc, average {0}": "Netanyahu-Block, Durchschnitt {0}",
   "early count": "frühe Zählung",
   "Netanyahu bloc, {0}": "Netanyahu-Block, {0}",
@@ -1045,7 +1045,6 @@
   "American lens": "Amerikanische Linse",
   "Where American political categories help or misread Israel.": "Wo amerikanische politische Kategorien helfen oder Israel falsch interpretieren.",
   "Start here": "Beginnen Sie hier",
-  "A short guided route through the election.": "Eine kurze Führung durch die Wahl.",
   "Search": "Suchen",
   "Find parties, leaders, issues and terms by name or alias.": "Finden Sie Parteien, Anführer, Themen und Begriffe anhand ihres Namens oder Pseudonyms.",
   "All resources": "Alle Ressourcen",
@@ -1120,5 +1119,11 @@
   "Reference library": "Nachschlagewerk",
   "Guides, communities and issues with translation status.": "Leitfäden, Gemeinschaften und Themen mit Übersetzungsstand.",
   "Email updates": "E-Mail-Updates",
-  "Choose email topics and confirm your subscription.": "Wählen Sie E-Mail-Themen und bestätigen Sie Ihr Abonnement."
+  "Choose email topics and confirm your subscription.": "Wählen Sie E-Mail-Themen und bestätigen Sie Ihr Abonnement.",
+  "Government": "Regierung",
+  "The government": "Die Regierung",
+  "The government, how it was formed, and the sources for both.": "Die Regierung, wie sie gebildet wurde, und die Quellen dazu.",
+  "Issues and voters": "Themen und Wähler",
+  "Elections and polls": "Wahlen und Umfragen",
+  "The government in office, in about five minutes and five figures.": "Die amtierende Regierung in fünf Grafiken und etwa fünf Minuten."
 }

@@ -81,12 +81,15 @@ export default function GuidedJourney({
   copy = journeys,
   contentLang = "en",
   copyState = "original",
+  governing = false,
 }: {
   figures?: Record<string, ReactNode>;
   lang?: Lang;
   copy?: typeof journeys;
   contentLang?: Lang;
   copyState?: string;
+  /** A government is in office: the count-to-coalition-talks route and the notes about an open count go. */
+  governing?: boolean;
 }) {
   const { context, cadence } = useSeatContext();
   const phase = readinessPhase(
@@ -97,17 +100,19 @@ export default function GuidedJourney({
     t = journeyText(lang),
     ref = referenceText(lang);
   const next =
-    phase === "campaign"
+    governing || phase === "campaign"
       ? null
       : phase === "official"
         ? { href: "/government", label: words.governmentNext }
         : { href: "/results", label: words.resultsNext };
   const params = useSearchParams(),
     router = useRouter();
-  const selected = journeyState(params.get("route"), params.get("step")),
+  const routes = copy.routes.filter((r) => !governing || r.id !== "result"),
+    asked = params.get("route"),
+    selected = journeyState(governing && asked === "result" ? null : asked, params.get("step")),
     index = selected.index;
   const route =
-    copy.routes.find((r) => r.id === selected.route.id) ?? copy.routes[0];
+    routes.find((r) => r.id === selected.route.id) ?? routes[0];
   const key = route.steps[index] as keyof typeof copy.steps,
     step = copy.steps[key];
   const local = (href: string) => editionPath(href, lang) ?? href;
@@ -127,7 +132,7 @@ export default function GuidedJourney({
         </p>
       )}
       <nav aria-label={t.routes} className="journey-routes">
-        {copy.routes.map((r) => (
+        {routes.map((r) => (
           <button
             type="button"
             key={r.id}
