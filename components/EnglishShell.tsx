@@ -9,15 +9,17 @@ import ChromeGate from "@/components/ChromeGate";
 import Logo from "@/components/Logo";
 import EditionDescription from "@/components/EditionDescription";
 import ExitBlocLine from "./ExitBlocLine";
+import GovernmentLine from "./GovernmentLine";
+import { standingGovernment, type StandingGovernment } from "@/lib/standing-home";
 import SiteNav from "@/components/SiteNav";
 import { resultsConfig } from "@/lib/results-live";
 import Countdown from "@/components/Countdown";
 import { DESCRIPTION, NAV_GROUPS, NAV_UTILITIES } from "@/lib/site";
 import briefingsJson from "@/data/briefings/_index.json";
-import { allPolls, averagePoll, exitPolls, mainPolls, parties } from "@/lib/data";
-import { averageMeter, firstExit, navFacts } from "@/lib/nav-facts";
+import { allPolls } from "@/lib/data";
+import { navFacts } from "@/lib/nav-facts";
 import { visibleNavItems } from "@/lib/navigation";
-import { blocTotals, isExit } from "@/lib/polls";
+import { isExit } from "@/lib/polls";
 import { RSS } from "@/lib/canonical";
 import { frank, sans } from "@/lib/fonts";
 import { GA_ID } from "@/lib/analytics";
@@ -45,13 +47,14 @@ const FACTS = navFacts({
   newestPoll: allPolls.find((p) => !isExit(p))?.published,
   newestBriefing: (briefingsJson as { date: string }[]).map((b) => b.date).sort().at(-1),
 });
-/** The masthead seat meter: the average until polls close, then the first channel's exit poll until the count arrives. */
-const METER = { average: averageMeter(blocTotals(averagePoll, parties), mainPolls.map((p) => p.published).sort().at(-1)!), exit: firstExit(exitPolls, parties) };
 
 /** Whether polls have closed as this page renders; the menus re-check in the browser. */
 const closedBy = (iso: string) => Date.now() >= Date.parse(iso);
 
-export default function EnglishShell({ children, seatContext = null }: { children: ReactNode; seatContext?: SharedSeatContext | null }) {
+/** Without a lifecycle snapshot (the 404 page): the hand-checked record alone. */
+const governmentNow = () => standingGovernment(null, Date.now());
+
+export default function EnglishShell({ children, seatContext = null, government = governmentNow() }: { children: ReactNode; seatContext?: SharedSeatContext | null; government?: StandingGovernment | null }) {
   // RESULTS_FIXTURE (next dev only) rehearses the night: the strip and the menus treat the polls as closed.
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   return (
@@ -65,9 +68,9 @@ export default function EnglishShell({ children, seatContext = null }: { childre
           <div className="row">
             <Logo />
             <Countdown />
-            <SiteNav facts={FACTS} meter={METER} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
+            <SiteNav facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
           </div>
-          <ExitBlocLine />
+          {government ? <GovernmentLine government={government} /> : <ExitBlocLine />}
         </header>
         </ChromeGate>
         <main id="main" className="flex-1">

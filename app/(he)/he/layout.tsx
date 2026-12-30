@@ -1,7 +1,7 @@
 import SeatContextProvider from "@/components/seat-context/SeatContextProvider";
 import ChromeGate from "@/components/ChromeGate";
 import { FootSupport } from "@/components/Support";
-import { seatContextForRender } from "@/lib/seat-context-server";
+import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 // Loads the Hebrew interface words before this module reads them (lib/i18n/he-text.ts).
 import "@/lib/i18n/he/register";
 import type { Metadata } from "next";
@@ -12,6 +12,8 @@ import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import Logo from "@/components/Logo";
 import EditionDescription from "@/components/EditionDescription";
 import Countdown from "@/components/Countdown";
+import GovernmentLine from "@/components/GovernmentLine";
+import { standingGovernment } from "@/lib/standing-home";
 import ExitBlocLine from "@/components/ExitBlocLine";
 import SiteNav from "@/components/SiteNav";
 import { LangLink } from "@/components/LangSwitch";
@@ -22,11 +24,11 @@ import { HebrewProvider } from "@/lib/i18n/HebrewProvider";
 import { HE_PUBLIC } from "@/lib/i18n";
 import { partyText } from "@/lib/i18n/overlays";
 import briefingsJson from "@/data/briefings/_index.json";
-import { allPolls, averagePoll, exitPolls, mainPolls, parties } from "@/lib/data";
-import { averageMeter, firstExit, navFacts } from "@/lib/nav-facts";
+import { allPolls, parties } from "@/lib/data";
+import { navFacts } from "@/lib/nav-facts";
 import { visibleNavItems } from "@/lib/navigation";
-import { blocTotals, isExit } from "@/lib/polls";
-import { resultsConfig } from "@/lib/results-live";
+import { isExit } from "@/lib/polls";
+import { resultsConfig, resultsNow } from "@/lib/results-live";
 import type { NavGroup } from "@/lib/site";
 import "../../globals.css";
 import "@/components/site-nav.css";
@@ -65,11 +67,10 @@ const FACTS = navFacts(
   },
   "he",
 );
-const METER = { average: averageMeter(blocTotals(averagePoll, parties), mainPolls.map((p) => p.published).sort().at(-1)!, "he"), exit: firstExit(exitPolls, parties) };
 
 /** The menus, with the parties group filled from the party data: each name in Hebrew where the overlay has it. */
 const GROUPS: NavGroup[] = HE_NAV_GROUPS.map((g) =>
-  g.id !== "parties"
+  g.id !== "lists"
     ? g
     : {
         ...g,
@@ -86,7 +87,8 @@ const inEnglish = (lang?: string) => (lang === "en" ? ` ${t.inEnglish}` : "");
 
 export default async function HebrewLayout({ children }: { children: ReactNode }) {
   // RESULTS_FIXTURE (next dev only) rehearses the night, as in the English shell.
-  const seatContext = await seatContextForRender();
+  const [seatContext, lifecycle] = await Promise.all([seatContextForRender(), lifecycleForRender()]);
+  const government = standingGovernment(lifecycle, resultsNow());
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   return (
     <html lang="he" dir="rtl" className={`${frank.variable} ${sans.variable} ${heSans.variable}`}>
@@ -100,9 +102,9 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             <div className="row">
               <Logo lang="he" />
               <Countdown lang="he" />
-              <SiteNav facts={FACTS} meter={METER} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} groups={GROUPS} utilities={HE_NAV_UTILITIES} bar={HE_NAV_BAR} home="/he" />
+              <SiteNav facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} groups={GROUPS} utilities={HE_NAV_UTILITIES} bar={HE_NAV_BAR} home="/he" />
             </div>
-            <ExitBlocLine lang="he" />
+            {government ? <GovernmentLine government={government} lang="he" /> : <ExitBlocLine lang="he" />}
           </header>
           </ChromeGate>
           <main id="main" className="flex-1">

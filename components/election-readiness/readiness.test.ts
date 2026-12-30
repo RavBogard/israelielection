@@ -28,7 +28,9 @@ describe("current election readiness", () => {
     for (const phase of ["campaign", "exit", "counting", "official"] as const) {
       const groups = phaseNavGroups(NAV_GROUPS, phase, lang);
       expect(groups.flatMap(g => g.items.map(n => n.href)).sort()).toEqual(before);
-      if (phase !== "campaign") expect(groups[0].items[0].href).toBe(phase === "official" ? "/government" : "/results");
+      expect(groups[0].id).toBe(phase === "official" ? "government" : "elections");
+      // A government in office leads whatever the count's record says.
+      expect(phaseNavGroups(NAV_GROUPS, phase, lang, true)).toBe(NAV_GROUPS);
     }
     const html = renderToStaticMarkup(createElement(UnprofiledLists,{initial:context,knownIds:["likud"],lang}));
     expect(html).toContain("New list");
