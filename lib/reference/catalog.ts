@@ -17,22 +17,6 @@ export const translatedReference = (path: string, lang: Lang) => {
     ? selectTranslation(doc, lang, published.documents as TranslationDocument[])
     : null;
 };
-export const publicReading = referenceDocuments.map((d) => ({
-  id: d.id,
-  path: d.path,
-  title: d.title,
-  topic: d.id.split(":")[0],
-}));
-
-export function readingTitles(lang: Lang): Record<string, string> {
-  return Object.fromEntries(
-    referenceDocuments.flatMap((d) => {
-      const s = translatedReference(d.path, lang);
-      return s?.state === "ready" ? [[d.id, s.translation.blocks[0].text]] : [];
-    }),
-  );
-}
-
 export const widgetDocuments = widgetSources.documents as SourceDocument[];
 export const toolDocuments = toolSources.documents as SourceDocument[];
 export const generationDocuments = [

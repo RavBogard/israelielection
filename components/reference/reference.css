@@ -1,4 +1,5 @@
 .reference-page code { overflow-wrap: anywhere; word-break: break-word; }
-.reference-page .suggested-reading { margin-block-start: 2rem; }
-.suggested-reading button { margin-block: .25rem; }
-.suggested-reading li p { margin-block-start: .25rem; }
+.related-links { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font: 400 1rem/1.5 var(--body); }
+.related-links h2 { font: 600 1rem var(--body); margin: 0 0 .5rem; }
+.related-links ul { list-style: none; margin: 0; padding: 0; }
+.related-links li { padding-block: .25rem; }
