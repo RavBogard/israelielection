@@ -10,24 +10,33 @@ import opposition from "@/data/opposition.json";
 import { tensionRows } from "@/lib/gov-graphics";
 import { governmentInOffice as g, seatsOf } from "@/lib/government-in-office";
 import { LANGS } from "@/lib/i18n";
+import { EVENT_LINES } from "@/lib/i18n/what-changed";
 import GovernmentHome from "./GovernmentHome";
 
 const render = (lang: (typeof LANGS)[number], today = "2026-12-30") => renderToStaticMarkup(createElement(GovernmentHome, { lang, today }));
 
 describe.each(LANGS)("%s government home", (lang) => {
-  it("answers the five questions, each with its graphic and a way to its page", () => {
+  it("opens on the question and the hall, then the dates and the four questions, each with a way to its page", () => {
     const html = render(lang);
-    for (const id of ["gh-lasts", "deadline-board", "gh-who", "gh-holds", "gh-strains", "gh-next", "gh-ends", "gg-seats", "gg-leaves", "gg-tensions", "gg-dates", "gh-meter"]) expect(html).toContain(`data-testid="${id}"`);
+    for (const id of ["gh-who", "government-chamber", "gh-lasts", "deadline-board", "gh-holds", "gh-strains", "gh-next", "gh-ends", "what-changed"]) expect(html).toContain(`data-testid="${id}"`);
     expect(html.match(/<h1/g)).toHaveLength(1);
     const edition = lang === "en" ? "" : `/${lang}`;
-    for (const page of ["/government/agreements", "/government/how-it-could-end", "/opposition"]) expect(html).toContain(`href="${edition}${page}"`);
-    expect(html).toContain(`href="${edition}/government#gio-tensions"`);
-    expect(html).toContain(`href="${edition}/coalition-builder"`);
+    for (const page of ["/government/agreements", "/government/how-it-could-end", "/opposition", "/government#gio-tensions", "/government#gio-dates", "/coalition-builder", "/coalition-builder/get-to-may-9"]) expect(html).toContain(`href="${edition}${page}"`);
     expect(html).not.toMatch(/undefined|NaN/);
   });
-  it("drops the budget route once its last day has passed", () => {
-    expect(render(lang, "2027-05-09").match(/<dt/g)).toHaveLength(8);
-    expect(render(lang, "2027-05-10").match(/<dt/g)).toHaveLength(7);
+  it("draws every seat in the finished picture, so nothing waits for a script", () => {
+    const html = render(lang), hall = html.slice(html.indexOf("gc-hall"), html.indexOf("gc-pick"));
+    expect(hall.match(/<circle/g)).toHaveLength(120);
+    expect(hall).toContain("<b>62</b>");
+    expect(html.match(/<button[^>]*aria-pressed="false"/g)).toHaveLength(6);
+  });
+  it("drops the budget deadline and the game once its last day has passed", () => {
+    expect(render(lang, "2027-05-09")).toContain("get-to-may-9");
+    expect(render(lang, "2027-05-10")).not.toContain("get-to-may-9");
+  });
+  it("has a place on the page for every link from What changed", () => {
+    const html = render(lang);
+    for (const { home } of Object.values(EVENT_LINES)) if (home.startsWith("#")) expect(html).toContain(`id="${home.slice(1)}"`);
   });
 });
 

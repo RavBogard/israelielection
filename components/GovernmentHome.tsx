@@ -1,145 +1,115 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { KeyDates, PartnerLeaves, SeatsByRole, TensionMap } from "@/components/gov-graphics";
+import DeadlineBoard from "@/components/government/DeadlineBoard";
 import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
 import EmailSignup from "@/components/weekly/EmailSignup";
-import DeadlineBoard from "@/components/government/DeadlineBoard";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
 import { longDate } from "@/lib/format";
-import { houseState, keyDates } from "@/lib/gov-graphics";
-import { governmentInOffice as g, stepState } from "@/lib/government-in-office";
+import { houseState, partnerLoss, rebels } from "@/lib/gov-graphics";
+import { governmentInOffice as g, ROLES, seatsOf, stepState } from "@/lib/government-in-office";
 import { governmentLink } from "@/lib/government-links";
-import { locale, type Lang } from "@/lib/i18n";
+import { editionPath, locale, type Lang } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
+import { CHAMBER } from "@/lib/i18n/chamber";
 import { GOVERNMENT_HOME } from "@/lib/i18n/government-home";
-import { pageText } from "@/lib/i18n/page-text";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
+import HOME from "@/lib/i18n/home";
+import { pageText } from "@/lib/i18n/page-text";
 import { personName, STANDING } from "@/lib/i18n/standing-home";
-import { currentElection } from "@/lib/political-record/elections";
-import { nextElectionDue } from "@/lib/standing-home";
+import { PATH as MAY_9 } from "@/lib/may-9";
+import { withoutPartner } from "@/lib/sitting-house";
+import GovernmentChamber, { type HallParty } from "./GovernmentChamber";
+import { DatesGlyph, EndsGlyph, LeavesGlyph, MayGlyph, PartiesGlyph, SlipsGlyph, StrainsGlyph } from "./GovernmentHomeGlyphs";
+import { VoteMapGlyph } from "./HomeGlyphs";
 import "./government-home.css";
 
 const TOTAL = g.factions.reduce((a, f) => a + f.seats, 0);
 /** Netanyahu's bloc: the one camp outside the government that is trying to bring it down (data/opposition.json). */
 const BLOC = opposition.camps.find((c) => c.id === "netanyahu")!.factions.map((id) => g.factions.find((f) => f.id === id)!).filter(Boolean);
-const pct = (seats: number, of: number) => `${(seats / of) * 100}%`;
-const exit = (id: string) => g.exits.find((e) => e.id === id)?.sources ?? [];
 
 /** A link to a page behind an answer, marked where that page is in English only. */
 function To({ path, lang, children }: { path: string; lang: Lang; children: ReactNode }) {
   const { href, english } = governmentLink(path, lang);
   return <li><Link href={href} hrefLang={english ? "en" : undefined}>{children}</Link>{english && <small> {chrome[lang].inEnglish}</small>}</li>;
 }
-const Head = ({ id, q, children }: { id: string; q: string; children?: ReactNode }) => <div className="gh-head"><h2 id={id}>{q}</h2>{children && <p className="gh-answer">{children}</p>}</div>;
+/** A picture that opens a page: a question with its one-sentence answer, or a tool's name alone. */
+function Tile({ id, path, lang, picture, title, children }: { id?: string; path: string; lang: Lang; picture: ReactNode; title: string; children?: ReactNode }) {
+  const { href, english } = governmentLink(path, lang), T = children ? "h2" : "span";
+  return <li id={id} data-testid={id}><Link href={href} hrefLang={english ? "en" : undefined}>{picture}<T className="t">{title}</T>{children && <span className="p">{children}</span>}{english && <small> {chrome[lang].inEnglish}</small>}</Link></li>;
+}
 
 /**
- * The home page while the hand-checked government is in office. It opens on "Will this government last?" and the dates
- * that could end it (Daniel, 2026-12-30), then five questions, each
- * with a one-sentence answer, one graphic and links to the pages behind it (Daniel, 2026-12-30). Everything is read
- * from data/government-in-office.json; the words are in lib/i18n/government-home.ts. No odds, and no order of likelihood.
+ * The home page while the hand-checked government is in office. It asks "Will this government last?" over the hall of
+ * 120 seats, which fills until the government crosses 61 (the hall and its animation are back, calmer
+ * on a phone), then gives the dates that could end it, what changed, and four questions as pictures that open the pages
+ * holding the full graphics. Everything is read from data/government-in-office.json; the words are in
+ * lib/i18n/government-home.ts. No odds, and no order of likelihood.
  */
 export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** YYYY-MM-DD in Israel. */ today: string; news?: ReactNode }) {
-  const t = GOVERNMENT_HOME[lang], s = STANDING[lang], n = (x: number) => x.toLocaleString(locale(lang)), name = (id: string) => factionName(id, lang);
-  const list = (ids: string[]) => new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(ids.map(name));
-  const pm = personName(g.pm, lang), house = houseState(), h = GOV_GRAPHICS[lang].house;
-  const support = factionsByRole("support"), backers = [...factionsByRole("coalition"), ...support], votes = house.coalition + house.support;
+  const t = GOVERNMENT_HOME[lang], s = STANDING[lang], gg = GOV_GRAPHICS[lang], tools = HOME[lang].tools, n = (x: number) => x.toLocaleString(locale(lang)), name = (id: string) => factionName(id, lang);
+  const list = (ids: string[]) => new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(ids.map(name)), stop = lang === "zh" ? "。" : ". ";
+  const pm = personName(g.pm, lang), house = houseState(), loss = partnerLoss();
+  const support = factionsByRole("support"), votes = house.coalition + house.support;
   // The claim that every party is needed is made only while it is true.
-  const allNeeded = votes >= MAJORITY && backers.every((f) => votes - f.seats < MAJORITY);
-  const raam = support.find((f) => f.id === "raam"), jl = g.factions.find((f) => f.id === "jl" && f.role === "abstained");
-  const bloc = BLOC.reduce((a, f) => a + f.seats, 0), short = MAJORITY - bloc;
+  const allNeeded = votes >= MAJORITY && support.length > 0 && loss.rows.every((r) => r.short > 0);
+  const bloc = BLOC.reduce((a, f) => a + f.seats, 0);
   const budget = g.dates.find((d) => d.id === "budget"), budgetAhead = budget && stepState(budget, today) === "ahead" ? longDate(budget.date, lang) : null;
-  // The next four dates, the budget's last day, and the two that have just passed.
-  const all = keyDates(), ahead = all.filter((d) => d.status === "ahead" && d.date >= today), past = all.filter((d) => !ahead.includes(d));
-  const shown = [...new Set([...past.slice(-2), ...ahead.slice(0, 4), ...ahead.filter((d) => d.id === "budget")].map((d) => d.id))];
+  const holds = t.holds.answer(n(votes), list(support.map((f) => f.id)), n(MAJORITY));
+  const hall: HallParty[] = ROLES.flatMap((role) => factionsByRole(role).map((f) => {
+    const row = loss.rows.find((r) => r.id === f.id), short = row && (row.short ? gg.leaves.short(row.short, n(row.short)) : gg.leaves.enough);
+    return { id: f.id, name: name(f.id), seats: f.seats, role, style: paint(f), title: `${name(f.id)}, ${gg.roles[role]}: ${n(f.seats)}`,
+      without: row && { left: n(row.left), short: short!, line: `${gg.leaves.without(name(f.id))}: ${n(row.left)} (${short})`, href: editionPath(withoutPartner(f.id), lang)! } };
+  }));
   return (
     <div className="gov-home" data-testid="government-home">
-      <section className="gh-lasts" aria-labelledby="gh-lasts" data-testid="gh-lasts">
-        <h1 id="gh-lasts">{t.lasts.q}</h1>
-        <p className="gh-answer">{house.coalition < MAJORITY ? t.lasts.answer(pm, n(house.coalition), n(TOTAL)) : t.lasts.plain}</p>
-        <DeadlineBoard lang={lang} today={today} />
-        <ul className="gh-links"><To lang={lang} path="/government/how-it-could-end">{t.lasts.link}</To></ul>
-      </section>
-
-      <section className="gh-who" aria-labelledby="gh-who" data-testid="gh-who">
-        <h2 id="gh-who">{t.title(pm, n(house.coalition), n(TOTAL))}</h2>
-        <p className="gh-answer">{house.state === "withSupport" ? h.withSupport(n(house.coalition), n(house.support), list(support.map((f) => f.id)), n(MAJORITY)) : h[house.state](n(house.coalition), n(MAJORITY))}{lang === "zh" ? "。" : "."}</p>
-        <SeatsByRole lang={lang} heading={false} />
-        <div className="gh-foot">
-          <p>{t.sworn(longDate(g.sworn, lang), longDate(g.checked, lang))}</p>
+      <section className="gh-hero" id="gh-who" aria-labelledby="gh-lasts" data-testid="gh-who">
+        <div className="gh-intro">
+          <h1 id="gh-lasts">{t.lasts.q}</h1>
+          <p className="gh-answer">{t.title(pm, n(house.coalition), n(TOTAL))}{stop}{allNeeded && holds}</p>
+        </div>
+        <div className="gh-hall">
+          <GovernmentChamber parties={hall} coalition={house.coalition} support={house.support}
+            t={{ aria: ROLES.map((r) => `${gg.roles[r]}: ${n(seatsOf(r))}`).join("; "), votes: n(votes), majority: votes >= MAJORITY ? gg.leaves.enough : gg.leaves.short(MAJORITY - votes, n(MAJORITY - votes)), coalition: gg.roles.coalition, support: gg.roles.support, line: CHAMBER[lang].centre(n(MAJORITY)), prompt: gg.leaves.title, note: gg.leaves.note(n(rebels)), tryIt: gg.leaves.try }} />
+        </div>
+        <div className="gh-side">
+          <ul className="gh-roles">{ROLES.filter((r) => seatsOf(r) > 0).map((r) => <li key={r} className={`gh-r-${r}`}><i aria-hidden="true" /><b>{n(seatsOf(r))}</b> <span>{gg.roles[r]}</span></li>)}</ul>
           <ul className="gh-links"><To lang={lang} path="/government#gio-who">{t.links.who}</To><To lang={lang} path="/opposition">{t.links.opposition}</To></ul>
-        </div>
-        <WhatChanged lang={lang} today={today} />
-      </section>
-
-      <section className="gh-part" aria-labelledby="gh-holds" data-testid="gh-holds">
-        <Head id="gh-holds" q={t.holds.q}>{allNeeded && t.holds.answer(n(votes), list(support.map((f) => f.id)), n(MAJORITY))}</Head>
-        <PartnerLeaves lang={lang} heading={false} />
-        <div className="gh-text">
-          <dl className="gh-reasons">
-            <div><dt>{t.holds.dealsH}</dt><dd>{t.holds.deals(name("utj"))}</dd></div>
-            {raam && <div><dt>{t.holds.supportH(name("raam"))}</dt><dd>{t.holds.support(name("raam"))}</dd></div>}
-            {jl && <div><dt>{t.holds.abstainH(name("jl"))}</dt><dd>{t.holds.abstain(n(jl.seats), n(g.vote.for), n(g.vote.against + jl.seats))}</dd></div>}
-          </dl>
-          <ul className="gh-links"><To lang={lang} path="/government/agreements">{t.links.agreements}</To></ul>
-          <Src lang={lang} list={[g.vote.source, ...g.tensions.filter((x) => x.id === "draft" || x.id === "raam").map((x) => x.sources[0])]} />
+          <Src lang={lang} list={[g.vote.source]} />
         </div>
       </section>
 
-      <section className="gh-part gh-wide" aria-labelledby="gh-strains" data-testid="gh-strains">
-        <Head id="gh-strains" q={t.strains.q}>{t.strains.answer(name("utj"))}</Head>
-        <TensionMap lang={lang} heading={false} />
-        <ul className="gh-links"><To lang={lang} path="/government#gio-tensions">{t.links.disputes}</To></ul>
+      <section className="gh-dates" aria-labelledby="gh-dates" data-testid="gh-lasts">
+        <h2 id="gh-dates">{pageText(lang)("The dates that could end it")}</h2>
+        <DeadlineBoard lang={lang} today={today} sources={false} compact />
+        <ul className="gh-links"><To lang={lang} path="/government/how-it-could-end">{t.lasts.link}</To><To lang={lang} path="/this-week">{pageText(lang)("This week in the Knesset")}</To></ul>
       </section>
 
-      <section className="gh-part" aria-labelledby="gh-next" data-testid="gh-next">
-        <Head id="gh-next" q={t.next.q}>{budgetAhead ? t.next.answer(budgetAhead) : t.next.plain}</Head>
-        <KeyDates lang={lang} today={today} ids={shown} heading={false} />
-        <div className="gh-text">
-          <ul className="gh-links"><To lang={lang} path="/this-week">{pageText(lang)("This week in the Knesset")}</To><To lang={lang} path="/government#gio-dates">{t.links.dates}</To><To lang={lang} path="/timeline">{t.links.timeline}</To></ul>
-          {news && <div className="gh-news">{news}</div>}
-        </div>
-      </section>
+      <ul className="gh-tiles gh-questions">
+        <Tile id="gh-holds" lang={lang} path="/government/agreements" picture={<LeavesGlyph />} title={t.holds.q}>{t.holds.deals(name("utj"))}</Tile>
+        <Tile id="gh-strains" lang={lang} path="/government#gio-tensions" picture={<StrainsGlyph />} title={t.strains.q}>{t.strains.answer(name("utj"))}</Tile>
+        <Tile id="gh-next" lang={lang} path="/government#gio-dates" picture={<DatesGlyph today={today} />} title={t.next.q}>{budgetAhead ? t.next.answer(budgetAhead) : t.next.plain}</Tile>
+        <Tile id="gh-ends" lang={lang} path="/government/how-it-could-end" picture={<EndsGlyph bloc={BLOC} />} title={t.ends.q}>{t.ends.answer(n(MAJORITY), n(bloc))}{budgetAhead && ` ${t.ends.noVote}`}</Tile>
+      </ul>
 
-      <section className="gh-part" aria-labelledby="gh-ends" data-testid="gh-ends">
-        <Head id="gh-ends" q={t.ends.q}>{t.ends.answer(n(MAJORITY), n(bloc))}{budgetAhead && ` ${t.ends.noVote}`}</Head>
-        <div className="gh-routes">
-          {short > 0 && (
-            <figure className="gg gh-meter" data-testid="gh-meter">
-              <div className="gh-meter-ends"><span>{t.ends.bloc} <b>{n(bloc)}</b></span><span>{t.ends.short(n(short))}</span></div>
-              <div className="gh-bar" role="img" aria-label={`${BLOC.map((f) => `${name(f.id)} ${n(f.seats)}`).join(", ")}. ${t.ends.short(n(short))}. ${t.ends.needed(n(MAJORITY))}.`}>
-                {BLOC.map((f) => <span key={f.id} className="gh-have" style={{ ...paint(f), inlineSize: pct(f.seats, MAJORITY) }} title={`${name(f.id)}, ${n(f.seats)}`}>{f.seats > 1 && n(f.seats)}</span>)}
-                <span className="gh-miss" style={{ inlineSize: pct(short, MAJORITY) }} />
-              </div>
-              <ul className="gh-key">{BLOC.map((f) => <li key={f.id}><i style={paint(f)} aria-hidden="true" />{name(f.id)} <b>{n(f.seats)}</b></li>)}</ul>
-            </figure>
-          )}
-          <dl className="gh-reasons gh-ways">
-            {budgetAhead && <div><dt>{t.ends.budgetH}</dt><dd>{t.ends.budget(budgetAhead)}</dd></div>}
-            <div><dt>{t.ends.voteH}</dt><dd>{t.ends.vote(n(MAJORITY))}</dd></div>
-            <div><dt>{t.ends.pmH}</dt><dd>{t.ends.pm}</dd></div>
-            <div><dt>{t.ends.partnerH}</dt><dd>{t.ends.partner}</dd></div>
-            <div><dt>{t.ends.noneH}</dt><dd>{t.ends.none(longDate(nextElectionDue(currentElection().electionDay), lang))}</dd></div>
-          </dl>
-        </div>
-        <div className="gh-text">
-          <ul className="gh-links"><To lang={lang} path="/government/how-it-could-end">{t.links.ends}</To><To lang={lang} path="/coalition-builder">{t.links.builder}</To></ul>
-          <Src lang={lang} list={[...exit("budget"), ...exit("dissolve"), ...exit("replace"), ...exit("partner")]} />
-        </div>
-      </section>
+      <WhatChanged lang={lang} today={today} />
 
-      <EmailSignup lang={lang} />
-
-      <nav className="gh-more" aria-labelledby="gh-more" data-testid="gh-more">
-        <h2 id="gh-more">{s.linksH}</h2>
-        <ul className="gh-links">
-          <To lang={lang} path="/results/voters">{t.links.voters}</To><To lang={lang} path="/results">{s.results}</To><To lang={lang} path="/parliament">{t.links.votes}</To>
-          <To lang={lang} path="/parties">{s.parties}</To><To lang={lang} path="/vote-map">{s.voteMap}</To><To lang={lang} path="/how-it-works">{s.how}</To><To lang={lang} path="/glossary">{s.glossary}</To>
+      <section className="gh-tools" aria-labelledby="gh-tools">
+        <h2 id="gh-tools">{tools.heading}</h2>
+        <ul className="gh-tiles">
+          {budgetAhead && <Tile lang={lang} path={MAY_9} picture={<MayGlyph />} title={pageText(lang)("Get to May 9")} />}
+          <Tile lang={lang} path="/coalition-builder" picture={<SlipsGlyph />} title={tools.builder} />
+          <Tile lang={lang} path="/parties" picture={<PartiesGlyph />} title={s.parties} />
+          <Tile lang={lang} path="/vote-map" picture={<VoteMapGlyph />} title={s.voteMap} />
         </ul>
-      </nav>
+      </section>
+
+      {news && <div className="gh-news">{news}</div>}
+      <EmailSignup lang={lang} />
+      <p className="gh-checked">{t.sworn(longDate(g.sworn, lang), longDate(g.checked, lang))}</p>
     </div>
   );
 }
