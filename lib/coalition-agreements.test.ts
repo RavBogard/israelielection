@@ -1,3 +1,4 @@
+import { posts } from "./knesset-posts";
 import { describe, expect, it } from "vitest";
 import election from "../data/election.json";
 import { ISSUES } from "./articles";
@@ -73,5 +74,8 @@ describe("what each governing list signed", () => {
   });
   it("covers the governing lists of the government in office", () => {
     expect(Object.keys(SIGNED).sort()).toEqual([...new Set(g.factions.filter((f) => f.role === "coalition").map((f) => f.partyId ?? f.id))].sort());
+  });
+  it("places promises only with ministries that exist", () => {
+    for (const p of promises.filter((x) => x.ministry)) expect(posts.ministries.map((m) => m.id), p.id).toContain(p.ministry);
   });
 });

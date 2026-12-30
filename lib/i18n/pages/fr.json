@@ -1555,5 +1555,8 @@
   "All {0}": "Toutes : {0}",
   "Due in the next 30 days: {0}": "À tenir dans les 30 jours : {0}",
   "Copy the link": "Copier le lien",
-  "Link copied": "Lien copié"
+  "Link copied": "Lien copié",
+  "Due by {0}:": "Avant le {0} :",
+  "A promise is listed with a ministry when the coalition agreement names that ministry, or when the subject is plainly its own. The others fall to the whole cabinet.": "Une promesse figure à côté d'un ministère quand l'accord de coalition le nomme, ou quand le sujet relève clairement de lui. Les autres reviennent à tout le gouvernement.",
+  "All the dated promises": "Toutes les promesses datées"
 }
