@@ -1,5 +1,6 @@
 "use client";
 
+import { countShare } from "@/lib/usage";
 import { useSeatContext } from "./SeatContextProvider";
 import { useState } from "react";
 import { israelAndLocal, useReaderZone } from "@/lib/local-time";
@@ -48,6 +49,7 @@ export default function SeatBasis({
         new URL(path, window.location.origin).href,
       );
       setCopied(true);
+      countShare("link");
     } catch {
       setCopied(false);
     }

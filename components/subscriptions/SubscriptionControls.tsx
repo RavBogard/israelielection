@@ -1,4 +1,5 @@
 "use client";
+import { countSignup } from "@/lib/usage";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { editionPath, LANGS, type Lang } from "@/lib/i18n";
 import "./subscriptions.css";
@@ -110,6 +111,7 @@ export default function SubscriptionControls({
         );
         return;
       }
+      if (mode === "signup") countSignup();
       const data = await response.json();
       if (mode === "preferences" && !loaded) {
         const restoredTopics = validTopics(data.topics),

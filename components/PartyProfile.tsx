@@ -15,6 +15,7 @@ import { editionPath, locale, type Lang } from "@/lib/i18n";
 import type { Localized } from "@/lib/i18n/localize";
 import { overlays, blocText, overlayText, partyText, pollsterText } from "@/lib/i18n/overlays";
 import profileText from "@/lib/i18n/profile";
+import { referenceText } from "@/lib/i18n/reference";
 import { seatFigure } from "@/lib/polls";
 import { lettersOf } from "@/lib/letters";
 import type { Party } from "@/lib/types";
@@ -35,6 +36,12 @@ import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
 import { currentElection } from "@/lib/political-record/elections";
 import ListStatusChip from "./list-status/ListStatusChip";
 import { shareOf, type ListShares } from "@/lib/list-status";
+
+/** Editions whose first translation of the stance records was poor. The section points to the English until the new one is checked. */
+const STANCES_HELD: Lang[] = ["ar", "fa", "de", "fr", "zh"];
+
+/** Quotation marks for a quote printed in the edition's own language. */
+const QUOTES: Partial<Record<Lang, [string, string]>> = { ar: ["«", "»"], fa: ["«", "»"], de: ["„", "“"], fr: ["« ", " »"] };
 
 /** An item as the page prints it: in Hebrew `text` is Localized and `prefix` (the surplus line's lead) is Hebrew UI. */
 type Item = { text: Txt; source: string | null; prefix?: string };
@@ -300,7 +307,11 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
           <div className="pp-col pp-col-t">
             <section className="pp-text o4">
               <h2>{P.text.stand}</h2>
-              <StanceTiles tiles={stand} partyName={plain(name)} />
+              {STANCES_HELD.includes(lang) ? (
+                <p>{referenceText(lang).pending}. <a href={`/parties/${p.id}?original=en`} hrefLang="en">{referenceText(lang).original}</a></p>
+              ) : (
+                <StanceTiles tiles={stand} partyName={plain(name)} />
+              )}
             </section>
 
             {/* Shares order 4 with the stances, so on phones it follows them, as it does here. */}
@@ -352,7 +363,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                 <>
                   <h2>{P.text.words}</h2>
                   <blockquote className="pp-quote">
-                    {P.text.quoteOpen}{typeof quote === "string" ? quote : <Loc v={{ ...quote, translated: undefined }} />}{P.text.quoteClose}
+                    {QUOTES[lang]?.[0] ?? P.text.quoteOpen}{typeof quote === "string" ? quote : <Loc v={{ ...quote, translated: undefined }} />}{QUOTES[lang]?.[1] ?? P.text.quoteClose}
                     {typeof quote !== "string" && quote.translated ? ` ${{en:"(translation)",he:"(תרגום)",ar:"(ترجمة)",fa:"(ترجمه)",de:"(Übersetzung)",fr:"(traduction)",zh:"（译文）"}[lang]}` : null}
                     <footer><Loc v={speaker} />. {he ? <span lang="en" dir="ltr">{p.quote.source}</span> : p.quote.source}</footer>
                   </blockquote>
@@ -364,7 +375,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                   {p.bios.map((b, i) => (
                     <p className="pp-bio" key={b.name}><b><Loc v={pt(`bios.${i}.name`, b.name)} />.</b> <Loc v={pt(`bios.${i}.text`, b.text)} /></p>
                   ))}
-                  <p className="fig-src">{P.text.bioSource(partiesData.bioSource)}</p>
+                  {(lang === "en" || lang === "he") && <p className="fig-src">{P.text.bioSource(partiesData.bioSource)}</p>}
                 </>
               ) : (
                 <>

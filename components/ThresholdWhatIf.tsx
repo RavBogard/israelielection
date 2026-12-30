@@ -47,7 +47,7 @@ export default function ThresholdWhatIf({ parties, blocs, threshold, agreements,
   const wasted = now.wasted / VALID;
 
   return (
-    <figure className="whatif" aria-label={T.whatIfLabel}>
+    <figure className="whatif" data-usage="threshold" aria-label={T.whatIfLabel}>
       <figcaption>
         <b>{T.whatIfTry}</b>{basis === "count" ? T.whatIfCaptionCount(pollsLabel, threshold * 100) : T.whatIfCaption(pollsLabel, threshold * 100)}
       </figcaption>

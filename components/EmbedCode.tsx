@@ -1,5 +1,6 @@
 "use client";
 
+import { countShare } from "@/lib/usage";
 import { useEffect, useState } from "react";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { EMBEDS } from "@/lib/i18n/embeds";
@@ -34,6 +35,7 @@ export default function EmbedCode({
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(snippet);
+      countShare("embed");
       setFailed(false);
       setCopied(true);
     } catch {

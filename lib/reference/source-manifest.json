@@ -5,7 +5,7 @@
       "id": "about",
       "path": "/about",
       "file": "content/about.mdx",
-      "revision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "revision": "3ab261f176d4da41fb54a6cc8f72540c98c9c76ba7d97aea6bbb6091f7337d73",
       "title": "About this site",
       "checked": "2026-10-05",
       "blocks": [
@@ -218,8 +218,8 @@
         },
         {
           "kind": "text",
-          "text": "This site uses Google Analytics to understand visits and page use. Google Analytics uses cookies and collects information about page visits, browsers and devices, and approximate location. Read [how Google collects and processes this information](https://support.google.com/analytics/answer/6004245). Google also offers an [Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) for supported browsers.",
-          "id": "block-20-9ff5cdd4f1e8",
+          "text": "This site uses Google Analytics to understand visits and page use. Google Analytics uses cookies and collects information about page visits, browsers and devices, and approximate location. We also count when a visitor uses a tool, copies a link, citation or embed code, or asks for email updates. We send Google the kind of action, not what was chosen, typed or searched for. Read [how Google collects and processes this information](https://support.google.com/analytics/answer/6004245). Google also offers an [Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) for supported browsers.",
+          "id": "block-20-bfba4cbe7f5b",
           "numbers": [
             "6004245"
           ],
@@ -228,7 +228,7 @@
             "https://tools.google.com/dlpage/gaoptout"
           ],
           "names": [],
-          "negated": false
+          "negated": true
         },
         {
           "kind": "text",
