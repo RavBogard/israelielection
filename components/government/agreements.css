@@ -80,3 +80,9 @@
   .agr-ladder i { grid-row: 1 / span 3; height: auto; margin: 0 0 -14px; }
   .agr-ladder li > :not(i) { grid-column: 2; }
 }
+/* Which dated promises to show, and a link to each. */
+.agr-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.agr-filter-bar button { min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 600 15px/1.2 var(--body); cursor: pointer; }
+.agr-filter-bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.agr-filter[data-only="soon"] .agr-list > li:not([data-soon]):not(:target) { display: none; }
+.agr-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; color: var(--ink-2); }

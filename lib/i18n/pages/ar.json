@@ -1562,5 +1562,17 @@
   "Voted down at the first step.": "رُفض في القراءة التمهيدية.",
   "How each member voted": "كيف صوّت كل عضو",
   "Checked {0} against the Knesset's open data. We chose these bills because they were voted on and reported widely, or because the coalition agreements promise them. Hundreds more have been submitted.": "رُوجع في {0} مقابل البيانات المفتوحة للكنيست. اخترنا هذه المشاريع لأنها طُرحت للتصويت وحظيت بتغطية واسعة، أو لأن اتفاقات الائتلاف تعد بها. وقد قُدمت مئات المشاريع الأخرى.",
-  "Israel's new Knesset: the bills that matter": "الكنيست الجديد: مشاريع القوانين المهمة"
+  "Israel's new Knesset: the bills that matter": "الكنيست الجديد: مشاريع القوانين المهمة",
+  "Israel's government: the deadlines": "حكومة إسرائيل: المواعيد النهائية",
+  "The date is approximate.": "التاريخ تقريبي.",
+  "Put these dates in your calendar": "أضف هذه المواعيد إلى تقويمك",
+  "Download the file": "تنزيل الملف",
+  "With the first two, your calendar changes by itself when a date moves. A downloaded file stays as it is.": "مع الخيارين الأولين يتغير تقويمك تلقائيًا عندما يتغير موعد. أما الملف الذي تنزّله فيبقى كما هو.",
+  "All {0}": "الكل: {0}",
+  "Due in the next 30 days: {0}": "تستحق خلال 30 يومًا: {0}",
+  "Copy the link": "نسخ الرابط",
+  "Link copied": "تم نسخ الرابط",
+  "New": "جديد",
+  "New since your last visit on {0}: {1}": "الجديد منذ زيارتك الأخيرة في {0}: {1}",
+  "Nothing new here since your last visit on {0}.": "لا جديد هنا منذ زيارتك الأخيرة في {0}."
 }

@@ -1546,5 +1546,17 @@
   "Voted down at the first step.": "נדחתה כבר בקריאה הטרומית.",
   "How each member voted": "איך הצביע כל חבר כנסת",
   "Checked {0} against the Knesset's open data. We chose these bills because they were voted on and reported widely, or because the coalition agreements promise them. Hundreds more have been submitted.": "נבדק ב־{0} מול הנתונים הפתוחים של הכנסת. בחרנו הצעות שהוצבעו וזכו לסיקור רחב, או שההסכמים הקואליציוניים מבטיחים אותן. מאות הצעות נוספות הוגשו.",
-  "Israel's new Knesset: the bills that matter": "הכנסת החדשה: הצעות החוק שחשוב להכיר"
+  "Israel's new Knesset: the bills that matter": "הכנסת החדשה: הצעות החוק שחשוב להכיר",
+  "Israel's government: the deadlines": "הממשלה: המועדים האחרונים",
+  "The date is approximate.": "התאריך משוער.",
+  "Put these dates in your calendar": "הוספת התאריכים ליומן שלך",
+  "Download the file": "הורדת הקובץ",
+  "With the first two, your calendar changes by itself when a date moves. A downloaded file stays as it is.": "בשתי האפשרויות הראשונות היומן מתעדכן מעצמו כשמועד זז. קובץ שהורד נשאר כמו שהוא.",
+  "All {0}": "כל {0}",
+  "Due in the next 30 days: {0}": "ב־30 הימים הקרובים: {0}",
+  "Copy the link": "העתקת הקישור",
+  "Link copied": "הקישור הועתק",
+  "New": "חדש",
+  "New since your last visit on {0}: {1}": "חדש מאז הביקור הקודם שלך ב־{0}: {1}",
+  "Nothing new here since your last visit on {0}.": "אין כאן חדש מאז הביקור הקודם שלך ב־{0}."
 }
