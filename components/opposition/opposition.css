@@ -14,11 +14,12 @@
 .opp-bar { position: relative; display: flex; block-size: 64px; background: var(--cell); }
 .opp-part { display: flex; align-items: center; padding-inline-start: 10px; min-width: 0; box-sizing: border-box; border-inline-end: 2px solid var(--bg); }
 .opp-part b { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; }
-.opp-part.netanyahu, .opp-sw.netanyahu, .opp-part.m0, .opp-sw.m0 { background: var(--ink); color: var(--bg); }
-.opp-part.jl, .opp-sw.jl, .opp-part.m1, .opp-sw.m1 { background: var(--ink-3); color: var(--bg); }
-.opp-part.raam, .opp-sw.raam { background: var(--line-2); color: var(--ink); }
-.opp-part.bennett, .opp-sw.bennett, .opp-part.m2, .opp-sw.m2 { background: repeating-linear-gradient(45deg, var(--ink) 0 2px, var(--bg) 2px 4px); }
-.opp-part.gov, .opp-sw.gov { background: var(--sheet); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.opp-part.netanyahu, .opp-sw.netanyahu, .opp-part.m0, .opp-sw.m0 { background: var(--role-opposition); color: var(--role-opposition-ink); }
+.opp-part.jl, .opp-sw.jl { background: var(--role-abstained); color: var(--role-abstained-ink); }
+.opp-part.m1, .opp-sw.m1 { background: var(--role-coalition); color: var(--role-coalition-ink); }
+.opp-part.raam, .opp-sw.raam { background: var(--role-support); color: var(--role-support-ink); }
+.opp-part.bennett, .opp-sw.bennett, .opp-part.m2, .opp-sw.m2 { background: repeating-linear-gradient(45deg, var(--role-opposition) 0 2px, var(--bg) 2px 4px); }
+.opp-part.gov, .opp-sw.gov { background: var(--sheet); color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--role-coalition); }
 .opp-part.gap, .opp-sw.gap { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
 .opp-sw { display: inline-block; inline-size: 13px; block-size: 13px; margin-inline-end: 8px; vertical-align: -1px; }
 .opp-camps { list-style: none; margin: 26px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 36px; }
@@ -33,8 +34,8 @@
 .opp tbody th { vertical-align: middle; }
 .opp th small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
 .opp td { inline-size: 17%; padding: 10px; font-weight: 600; }
-.opp td.with, .opp-key .with { background: var(--ink); color: var(--bg); }
-.opp td.against, .opp-key .against { background: var(--line-2); color: var(--ink); }
+.opp td.with, .opp-key .with { background: var(--side-a); color: var(--role-opposition-ink); }
+.opp td.against, .opp-key .against { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 2px var(--side-b); }
 .opp td.neither, .opp-key .neither { background: var(--sheet); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
 .opp .opp-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0; font-size: 14px; }
 .opp-key i { display: inline-block; inline-size: 13px; block-size: 13px; margin-inline-end: 7px; vertical-align: -1px; }

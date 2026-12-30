@@ -8,10 +8,10 @@
 .kn .fig-note { margin: 14px 0 0; max-width: 74ch; }
 .kn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.kn-r-coalition { background: var(--ink); color: var(--bg); }
-.kn-r-support { background: var(--ink-3); color: var(--bg); }
-.kn-r-abstained { background: var(--line-2); color: var(--ink); }
-.kn-r-opposition { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 4px), var(--sheet); }
+.kn-r-coalition { background: var(--role-coalition); color: var(--role-coalition-ink); }
+.kn-r-support { background: var(--role-support); color: var(--role-support-ink); }
+.kn-r-abstained { background: var(--role-abstained); color: var(--role-abstained-ink); }
+.kn-r-opposition { background: repeating-linear-gradient(135deg, var(--role-opposition) 0 1.5px, transparent 1.5px 4px), var(--sheet); }
 .kn-bars li { padding: 12px 0; border-top: 1px solid var(--line); }
 .kn-bars li:first-child { border-top: 0; }
 .kn .kn-bar-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin: 0 0 6px; font-size: 15px; line-height: 1.35; color: var(--ink); }
@@ -37,8 +37,8 @@
 .kn .kn-count { margin: 12px 0 6px; font-size: 13px; color: var(--ink-2); }
 
 .kn-m { display: inline-block; box-sizing: border-box; inline-size: 14px; block-size: 14px; vertical-align: middle; }
-.kn-m.for { background: var(--ink); }
-.kn-m.against { background: var(--sheet); border: 2px solid var(--ink); }
+.kn-m.for { background: var(--side-a); }
+.kn-m.against { background: var(--sheet); border: 2px solid var(--side-b); }
 .kn-m.abstained { background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat; }
 .kn-m.present { background: radial-gradient(circle, var(--ink-2) 3px, transparent 3.5px); }
 .kn-m.none { border: 1px dotted var(--line-2); }

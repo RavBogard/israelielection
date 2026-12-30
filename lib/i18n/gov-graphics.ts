@@ -10,11 +10,16 @@ export type GovGraphicsText = {
   seats: string;
   /** The seats figure's heading, by what the numbers add up to (houseState). */
   house: { majority: (c: string, m: string) => string; withSupport: (c: string, s: string, names: string, m: string) => string; short: (c: string, m: string) => string };
+  /** What a square stands for, under the heading. */
   houseNote: string;
+  /** The 61 line, explained in the key where it falls. */
+  houseLine: { title: (m: string) => string; note: string };
   tensions: {
     title: string;
     rows: Record<string, { title: string; a?: string; b?: string; count?: string }>;
-    outside: string; none: string; dispute: string; note: string; via: (party: string, list: string) => string;
+    outside: string; none: string; dispute: string;
+    /** What the coalition agreements say on a dispute, by its id, with the main agreement's clause. */
+    signedLabel: string; signed: Record<string, { state: "open" | "partly" | "settled"; text: string }>; states: Record<"open" | "partly" | "settled", string>; clause: (n: string) => string; /** The same for a clause in the UTJ agreement. */ clauseUtj: (n: string) => string; /** How the clauses were read. */ machine: string; note: string; via: (party: string, list: string) => string;
   };
   link: {
     title: (days: string) => string; passed: string;
@@ -31,6 +36,7 @@ export type GovGraphicsText = {
     state: Record<"done" | "missed" | "passed", string>;
     past: string; titles: Record<string, string>;
   };
+  leaves: { title: string; allShort: (m: string) => string; today: string; without: (name: string) => string; short: (n: number, f: string) => string; enough: string; try: string; note: (rebels: string) => string };
   sources: string;
 };
 
@@ -42,7 +48,8 @@ const en: GovGraphicsText = {
     withSupport: (c, s, names, m) => `The coalition holds ${c} seats. Only with the ${s} of ${names} does it pass ${m}`,
     short: (c, m) => `The coalition holds ${c} seats, short of ${m} even with outside support`,
   },
-  houseNote: "Each square is one member. The heavy line falls after 60, so the next square makes a majority.",
+  houseNote: "Each square is one member of the Knesset.",
+  houseLine: { title: (m) => `${m} makes a majority.`, note: "The first square below the line is the 61st." },
   tensions: {
     title: "Where the partners pull apart",
     rows: {
@@ -53,6 +60,8 @@ const en: GovGraphicsText = {
       rebels: { title: "Members who voted against the government", count: "Members voting no on December 10" },
     },
     outside: "Outside support", none: "No clear position on record", dispute: "Dispute",
+    signedLabel: "What they signed", states: { open: "still open", partly: "partly settled", settled: "settled for now" }, clauseUtj: (n) => `UTJ agreement, clause ${n}`, machine: "We read the Hebrew agreements in machine translation.", clause: (n) => `Main agreement, clause ${n}`,
+    signed: { draft: { state: "partly", text: "A Basic Law on service within 90 days. The exemption age, study hours and penalties are left open." }, religion: { state: "settled", text: "Nothing changes without written consent from both Yashar! and UTJ." }, "west-bank": { state: "partly", text: "Settlement centers on blocs and security zones. It does not mention a Palestinian state or annexation." }, raam: { state: "open", text: "A new partner needs the consent of every faction that formed the government." } },
     note: "Sides come from what each party said in the campaign. The coalition agreements may bind it to something else.",
     via: (p, l) => `${p} is marked by the answers of ${l}, the list it ran on, on the draft and the West Bank.`,
   },
@@ -73,6 +82,11 @@ const en: GovGraphicsText = {
     state: { done: "Done", missed: "Missed", passed: "Date passed, not yet checked" },
     past: "Already due", titles: {},
   },
+  leaves: {
+    title: "What is left if one partner leaves", allShort: (m) => `If any one partner leaves, the government falls below ${m} seats`,
+    today: "Today", without: (p) => `Without ${p.replace(/^The /, "the ")}`, short: (n, f) => `${f} short`, enough: "a majority", try: "Try it in the Coalition Builder",
+    note: (r) => `Whole parties only, as arithmetic and not a forecast. Falling below 61 does not end the government by itself: most votes need only more for than against. On December 10, ${r} members of coalition parties voted no.`,
+  },
   sources: "Sources",
 };
 
@@ -84,7 +98,8 @@ const he: GovGraphicsText = {
     withSupport: (c, s, names, m) => `לקואליציה ${c} מנדטים. רק עם ${s} המנדטים של ${names} היא עוברת את ${m}`,
     short: (c, m) => `לקואליציה ${c} מנדטים, פחות מ־${m} גם עם התמיכה מבחוץ`,
   },
-  houseNote: "כל ריבוע הוא חבר כנסת אחד. הקו העבה עובר אחרי 60, והריבוע הבא אחריו הוא הרוב.",
+  houseNote: "כל ריבוע הוא חבר כנסת אחד.",
+  houseLine: { title: (m) => `${m} הם רוב.`, note: "הריבוע הראשון מתחת לקו הוא ה־61." },
   tensions: {
     title: "על מה השותפות חלוקות",
     rows: {
@@ -95,6 +110,8 @@ const he: GovGraphicsText = {
       rebels: { title: "חברי כנסת שהצביעו נגד הממשלה", count: "מספר המצביעים נגד ב־10 בדצמבר" },
     },
     outside: "תמיכה מבחוץ", none: "אין עמדה ברורה", dispute: "מחלוקת",
+    signedLabel: "על מה חתמו", states: { open: "עדיין פתוח", partly: "הוסדר בחלקו", settled: "הוסדר לעת עתה" }, clauseUtj: (n) => `ההסכם עם יהדות התורה, סעיף ${n}`, machine: "קראנו את ההסכמים בתרגום מכונה.", clause: (n) => `ההסכם הראשי, סעיף ${n}`,
+    signed: { draft: { state: "partly", text: "חוק־יסוד: השירות בתוך 90 יום. גיל הפטור, שעות הלימוד והסנקציות נשארו פתוחים." }, religion: { state: "settled", text: "שום שינוי בלי הסכמה בכתב של ישר! ושל יהדות התורה." }, "west-bank": { state: "partly", text: "ההתיישבות תתמקד בגושים ובאזורי ביטחון. מדינה פלסטינית וסיפוח אינם מוזכרים." }, raam: { state: "open", text: "צירוף שותפה חדשה דורש הסכמה של כל הסיעות שהקימו את הממשלה." } },
     note: "העמדות לפי מה שכל מפלגה אמרה בבחירות. ייתכן שההסכמים הקואליציוניים מחייבים אותה למשהו אחר.",
     via: (p, l) => `בגיוס ובגדה המערבית ${p} מסומנת לפי התשובות של ${l}, הרשימה שבה רצה.`,
   },
@@ -116,6 +133,11 @@ const he: GovGraphicsText = {
     past: "מועדים שחלפו",
     titles: { inquiry: "אושרה ועדת חקירה ממלכתית ל־7 באוקטובר", framework: "הממשלה אישרה את מתווה הגיוס", "utj-second": "ההסכם השני עם יהדות התורה", "settlement-admin": "ביטול מינהלת ההתיישבות", raam: "המועד שרע\"ם הציבה, לפי הדיווחים", "crime-plan": "תוכנית למאבק בפשיעה בחברה הערבית", committee: "ועדת שקדי מגישה את המלצותיה", "budget-submit": "הגשת התקציב לכנסת", "service-law": "חוק־יסוד: השירות", "draft-bill": "חוק הגיוס בקריאה ראשונה", budget: "היום האחרון להעביר את התקציב" },
   },
+  leaves: {
+    title: "מה נשאר אם שותפה אחת עוזבת", allShort: (m) => `אם שותפה אחת עוזבת, לממשלה יש פחות מ־${m} מנדטים`,
+    today: "היום", without: (p) => `בלי ${p}`, short: (n, f) => (n === 1 ? "חסר מנדט אחד" : `חסרים ${f}`), enough: "רוב", try: "לנסות במרכיבים קואליציה",
+    note: (r) => `החישוב לפי מפלגות שלמות ואינו תחזית. ירידה אל מתחת ל־61 אינה מפילה לבדה את הממשלה: ברוב ההצבעות די ביותר תומכים ממתנגדים. ב־10 בדצמבר הצביעו נגד הממשלה ${r} חברי כנסת ממפלגות הקואליציה.`,
+  },
   sources: "מקורות",
 };
 
@@ -127,7 +149,8 @@ const ar: GovGraphicsText = {
     withSupport: (c, s, names, m) => `للائتلاف ${c} مقعدًا، ولا يتجاوز ${m} إلا بمقاعد ${names} وعددها ${s}`,
     short: (c, m) => `للائتلاف ${c} مقعدًا، أقل من ${m} حتى مع الدعم من الخارج`,
   },
-  houseNote: "كل مربع عضو كنيست واحد. يقع الخط العريض بعد 60، والمربع التالي يصنع الأغلبية.",
+  houseNote: "كل مربع عضو كنيست واحد.",
+  houseLine: { title: (m) => `${m} مقعدًا تصنع الأغلبية.`, note: "المربع الأول تحت الخط هو الحادي والستون." },
   tensions: {
     title: "أين يختلف الشركاء",
     rows: {
@@ -138,6 +161,8 @@ const ar: GovGraphicsText = {
       rebels: { title: "أعضاء صوّتوا ضد الحكومة", count: "عدد المصوّتين ضدها في 10 ديسمبر" },
     },
     outside: "دعم من الخارج", none: "لا موقف واضح", dispute: "الخلاف",
+    signedLabel: "ما وقّعوا عليه", states: { open: "ما زال مفتوحًا", partly: "حُسم جزئيًا", settled: "محسوم حاليًا" }, clauseUtj: (n) => `اتفاق يهدوت هتوراه، البند ${n}`, machine: "قرأنا الاتفاقات العبرية بترجمة آلية.", clause: (n) => `الاتفاق الرئيسي، البند ${n}`,
+    signed: { draft: { state: "partly", text: "قانون أساس للخدمة خلال 90 يومًا. بقي سن الإعفاء وساعات الدراسة والعقوبات دون تحديد." }, religion: { state: "settled", text: "لا تغيير دون موافقة خطية من يشار! ويهدوت هتوراه معًا." }, "west-bank": { state: "partly", text: "يتركز الاستيطان في الكتل ومناطق الأمن. لا ذكر لدولة فلسطينية أو للضم." }, raam: { state: "open", text: "ضم شريك جديد يتطلب موافقة كل الكتل التي شكّلت الحكومة." } },
     note: "المواقف بحسب ما قاله كل حزب في الحملة الانتخابية. قد تلزمه اتفاقات الائتلاف بغير ذلك.",
     via: (p, l) => `في التجنيد والضفة الغربية وُضعت علامة ${p} بحسب إجابات ${l}، القائمة التي خاض الانتخابات ضمنها.`,
   },
@@ -159,6 +184,11 @@ const ar: GovGraphicsText = {
     past: "مواعيد انقضت",
     titles: { inquiry: "إقرار لجنة تحقيق رسمية في 7 أكتوبر", framework: "الحكومة تقر إطار التجنيد", "utj-second": "الاتفاق الثاني مع يهدوت هتوراه", "settlement-admin": "إلغاء إدارة الاستيطان", raam: "مهلة القائمة الموحدة، بحسب التقارير", "crime-plan": "خطة مكافحة الجريمة في المجتمع العربي", committee: "لجنة شكيدي تقدم توصياتها", "budget-submit": "تقديم الميزانية إلى الكنيست", "service-law": "قانون الأساس: الخدمة", "draft-bill": "التصويت الأول على قانون التجنيد", budget: "آخر يوم لإقرار الميزانية" },
   },
+  leaves: {
+    title: "ما يبقى إذا انسحب شريك واحد", allShort: (m) => `إذا انسحب أي شريك، تهبط الحكومة إلى ما دون ${m} مقعدًا`,
+    today: "اليوم", without: (p) => `بدون ${p}`, short: (n, f) => `ينقصها ${f}`, enough: "أغلبية", try: "جرّبوه في أداة تشكيل الائتلاف",
+    note: (r) => `الحساب بحسب أحزاب كاملة، وليس توقعًا. الهبوط دون 61 لا يُسقط الحكومة وحده، ففي معظم التصويتات يكفي أن يزيد المؤيدون على المعارضين. في 10 ديسمبر بلغ عدد أعضاء أحزاب الائتلاف الذين صوّتوا ضد الحكومة ${r}.`,
+  },
   sources: "المصادر",
 };
 
@@ -170,7 +200,8 @@ const fa: GovGraphicsText = {
     withSupport: (c, s, names, m) => `ائتلاف ${c} کرسی دارد و فقط با ${s} کرسی ${names} از ${m} می‌گذرد`,
     short: (c, m) => `ائتلاف ${c} کرسی دارد و حتی با حمایت از بیرون به ${m} نمی‌رسد`,
   },
-  houseNote: "هر مربع یک نماینده است. خط ضخیم پس از 60 می‌آید و مربع بعدی اکثریت را می‌سازد.",
+  houseNote: "هر مربع یک نمایندهٔ کنست است.",
+  houseLine: { title: (m) => `${m} کرسی اکثریت است.`, note: "نخستین مربع زیر خط، شصت‌ویکمین است." },
   tensions: {
     title: "شریکان بر سر چه اختلاف دارند",
     rows: {
@@ -181,6 +212,8 @@ const fa: GovGraphicsText = {
       rebels: { title: "نمایندگانی که به دولت رأی مخالف دادند", count: "شمار رأی‌های مخالف در 10 دسامبر" },
     },
     outside: "حمایت از بیرون", none: "موضع روشنی ثبت نشده", dispute: "اختلاف",
+    signedLabel: "آنچه امضا کردند", states: { open: "هنوز باز", partly: "تا حدی حل‌شده", settled: "فعلاً حل‌شده" }, clauseUtj: (n) => `توافق یهودیت متحد تورات، بند ${n}`, machine: "متن عبری توافق‌ها را با ترجمهٔ ماشینی خوانده‌ایم.", clause: (n) => `توافق اصلی، بند ${n}`,
+    signed: { draft: { state: "partly", text: "قانون پایهٔ خدمت ظرف 90 روز. سن معافیت، ساعت‌های تحصیل و مجازات‌ها نامشخص مانده است." }, religion: { state: "settled", text: "هیچ تغییری بدون رضایت کتبی یاشار! و یهودیت متحد تورات انجام نمی‌شود." }, "west-bank": { state: "partly", text: "شهرک‌سازی بر بلوک‌ها و مناطق امنیتی متمرکز است. از کشور فلسطینی یا الحاق سخنی نیست." }, raam: { state: "open", text: "پیوستن شریک تازه به رضایت همهٔ فراکسیون‌های تشکیل‌دهندهٔ دولت نیاز دارد." } },
     note: "مواضع بر پایهٔ گفته‌های هر حزب در کارزار انتخاباتی است. توافق‌های ائتلافی ممکن است آن را به چیز دیگری متعهد کند.",
     via: (p, l) => `در سربازی و کرانهٔ باختری، ${p} بر پایهٔ پاسخ‌های ${l}، فهرستی که با آن نامزد شد، نشان داده شده است.`,
   },
@@ -202,6 +235,11 @@ const fa: GovGraphicsText = {
     past: "موعدهای گذشته",
     titles: { inquiry: "تصویب کمیسیون رسمی تحقیق دربارهٔ 7 اکتبر", framework: "کابینه چارچوب سربازی را تصویب کرد", "utj-second": "توافق دوم با یهودیت متحد تورات", "settlement-admin": "لغو ادارهٔ شهرک‌سازی", raam: "مهلت رعام، به گزارش رسانه‌ها", "crime-plan": "برنامهٔ مقابله با جرم در جامعهٔ عرب", committee: "گزارش کمیتهٔ شکدی", "budget-submit": "ارائهٔ بودجه به کنست", "service-law": "قانون پایه: خدمت", "draft-bill": "نخستین رأی‌گیری لایحهٔ سربازی", budget: "آخرین روز تصویب بودجه" },
   },
+  leaves: {
+    title: "اگر یک شریک برود چه می‌ماند", allShort: (m) => `با رفتن هر یک از شریکان، دولت کمتر از ${m} کرسی خواهد داشت`,
+    today: "امروز", without: (p) => `بدون ${p}`, short: (n, f) => `${f} کرسی کم`, enough: "اکثریت", try: "در ائتلاف‌ساز امتحان کنید",
+    note: (r) => `محاسبه بر پایهٔ حزب‌های کامل است و پیش‌بینی نیست. کمتر شدن از 61 به‌تنهایی دولت را پایان نمی‌دهد؛ در بیشتر رأی‌گیری‌ها کافی است موافقان بیش از مخالفان باشند. در 10 دسامبر، ${r} نماینده از حزب‌های ائتلاف به دولت رأی منفی دادند.`,
+  },
   sources: "منابع",
 };
 
@@ -213,7 +251,8 @@ const de: GovGraphicsText = {
     withSupport: (c, s, names, m) => `Die Koalition hat ${c} Sitze. Erst mit den ${s} von ${names} kommt sie über ${m}`,
     short: (c, m) => `Die Koalition hat ${c} Sitze, selbst mit Unterstützung von außen weniger als ${m}`,
   },
-  houseNote: "Jedes Quadrat ist ein Mitglied. Die dicke Linie liegt nach 60, das nächste Quadrat ergibt die Mehrheit.",
+  houseNote: "Jedes Quadrat ist ein Mitglied der Knesset.",
+  houseLine: { title: (m) => `${m} Sitze sind die Mehrheit.`, note: "Das erste Quadrat unter der Linie ist das 61." },
   tensions: {
     title: "Wo die Partner auseinandergehen",
     rows: {
@@ -224,6 +263,8 @@ const de: GovGraphicsText = {
       rebels: { title: "Abgeordnete, die gegen die Regierung stimmten", count: "Neinstimmen am 10. Dezember" },
     },
     outside: "Unterstützung von außen", none: "Keine klare Position", dispute: "Streitpunkt",
+    signedLabel: "Was sie unterschrieben", states: { open: "noch offen", partly: "teils geregelt", settled: "vorerst geregelt" }, clauseUtj: (n) => `UTJ-Vertrag, Klausel ${n}`, machine: "Wir haben die hebräischen Verträge in maschineller Übersetzung gelesen.", clause: (n) => `Hauptvertrag, Klausel ${n}`,
+    signed: { draft: { state: "partly", text: "Ein Grundgesetz zum Dienst binnen 90 Tagen. Befreiungsalter, Lernstunden und Sanktionen bleiben offen." }, religion: { state: "settled", text: "Keine Änderung ohne schriftliche Zustimmung von Yashar! und UTJ." }, "west-bank": { state: "partly", text: "Siedlungsbau vor allem in Blöcken und Sicherheitszonen. Ein palästinensischer Staat oder eine Annexion kommt nicht vor." }, raam: { state: "open", text: "Ein neuer Partner braucht die Zustimmung aller Fraktionen, die die Regierung gebildet haben." } },
     note: "Die Seiten folgen den Aussagen im Wahlkampf. Die Koalitionsverträge können eine Partei auf anderes festlegen.",
     via: (p, l) => `Bei Wehrpflicht und Westjordanland gelten für ${p} die Antworten von ${l}, der Liste, auf der sie antrat.`,
   },
@@ -245,6 +286,11 @@ const de: GovGraphicsText = {
     past: "Bereits fällig",
     titles: { inquiry: "Staatliche Untersuchung zum 7. Oktober beschlossen", framework: "Kabinett billigt Rahmen für die Wehrpflicht", "utj-second": "Zweiter Vertrag mit UTJ", "settlement-admin": "Auflösung der Siedlungsverwaltung", raam: "Frist von Ra'am laut Berichten", "crime-plan": "Plan gegen Kriminalität in arabischen Orten", committee: "Bericht des Shkedy-Ausschusses", "budget-submit": "Haushalt muss der Knesset vorliegen", "service-law": "Grundgesetz: Dienst", "draft-bill": "Erste Abstimmung über das Wehrpflichtgesetz", budget: "Letzter Tag für den Haushalt" },
   },
+  leaves: {
+    title: "Was bleibt, wenn ein Partner geht", allShort: (m) => `Geht ein einziger Partner, fällt die Regierung unter ${m} Sitze`,
+    today: "Heute", without: (p) => `Ohne ${p}`, short: (n, f) => (n === 1 ? "1 fehlt" : `${f} fehlen`), enough: "Mehrheit", try: "Im Koalitionsrechner ausprobieren",
+    note: (r) => `Gerechnet mit ganzen Parteien, keine Prognose. Weniger als 61 Sitze beenden die Regierung nicht von selbst: Für die meisten Abstimmungen genügen mehr Ja- als Nein-Stimmen. Am 10. Dezember stimmten ${r} Mitglieder von Koalitionsparteien mit Nein.`,
+  },
   sources: "Quellen",
 };
 
@@ -256,7 +302,8 @@ const fr: GovGraphicsText = {
     withSupport: (c, s, names, m) => `La coalition a ${c} sièges. Il lui faut les ${s} de ${names} pour dépasser ${m}`,
     short: (c, m) => `La coalition a ${c} sièges, moins de ${m} même avec le soutien extérieur`,
   },
-  houseNote: "Chaque carré est un député. Le trait épais suit le 60e, le carré suivant fait la majorité.",
+  houseNote: "Chaque carré est un député de la Knesset.",
+  houseLine: { title: (m) => `${m} sièges font la majorité.`, note: "Le premier carré sous le trait est le 61e." },
   tensions: {
     title: "Là où les partenaires s'opposent",
     rows: {
@@ -267,6 +314,8 @@ const fr: GovGraphicsText = {
       rebels: { title: "Députés ayant voté contre le gouvernement", count: "Votes contre le 10 décembre" },
     },
     outside: "Soutien extérieur", none: "Pas de position claire", dispute: "Désaccord",
+    signedLabel: "Ce qu'ils ont signé", states: { open: "encore ouvert", partly: "réglé en partie", settled: "réglé pour l'instant" }, clauseUtj: (n) => `Accord avec UTJ, clause ${n}`, machine: "Nous avons lu les accords en hébreu en traduction automatique.", clause: (n) => `Accord principal, clause ${n}`,
+    signed: { draft: { state: "partly", text: "Une Loi fondamentale sur le service sous 90 jours. L'âge d'exemption, les heures d'étude et les sanctions restent ouverts." }, religion: { state: "settled", text: "Aucun changement sans l'accord écrit de Yashar! et de UTJ." }, "west-bank": { state: "partly", text: "La colonisation se concentre sur les blocs et les zones de sécurité. Ni État palestinien ni annexion ne sont mentionnés." }, raam: { state: "open", text: "Tout nouveau partenaire doit avoir l'accord de chaque groupe qui a formé le gouvernement." } },
     note: "Les camps suivent les positions de campagne. Les accords de coalition peuvent engager un parti à autre chose.",
     via: (p, l) => `Sur la conscription et la Cisjordanie, ${p} est classé selon les réponses de ${l}, la liste sur laquelle il s'est présenté.`,
   },
@@ -288,6 +337,11 @@ const fr: GovGraphicsText = {
     past: "Déjà échues",
     titles: { inquiry: "Commission d'enquête d'État sur le 7 octobre approuvée", framework: "Le cabinet approuve le cadre de la conscription", "utj-second": "Deuxième accord avec UTJ", "settlement-admin": "Suppression de l'administration des colonies", raam: "Échéance de Ra'am, selon la presse", "crime-plan": "Plan contre la criminalité dans les localités arabes", committee: "Rapport de la commission Shkedy", "budget-submit": "Dépôt du budget à la Knesset", "service-law": "Loi fondamentale : le service", "draft-bill": "Premier vote sur la loi de conscription", budget: "Dernier jour pour voter le budget" },
   },
+  leaves: {
+    title: "Ce qui reste si un partenaire s'en va", allShort: (m) => `Si un seul partenaire s'en va, le gouvernement passe sous les ${m} sièges`,
+    today: "Aujourd'hui", without: (p) => `Sans ${p}`, short: (n, f) => (n === 1 ? "il en manque 1" : `il en manque ${f}`), enough: "majorité", try: "Essayer dans le Simulateur de coalition",
+    note: (r) => `Calcul par partis entiers, pas une prévision. Passer sous 61 ne met pas fin à lui seul au gouvernement : pour la plupart des votes, il suffit de plus de pour que de contre. Le 10 décembre, ${r} députés de partis de la coalition ont voté contre.`,
+  },
   sources: "Sources",
 };
 
@@ -299,7 +353,8 @@ const zh: GovGraphicsText = {
     withSupport: (c, s, names, m) => `执政联盟有 ${c} 席，加上${names}的 ${s} 席才超过 ${m} 席`,
     short: (c, m) => `执政联盟有 ${c} 席，加上外部支持仍不足 ${m} 席`,
   },
-  houseNote: "每个方格代表一名议员。粗线位于第 60 席之后，下一格即构成多数。",
+  houseNote: "每个方格代表一名议会议员。",
+  houseLine: { title: (m) => `${m} 席即为多数。`, note: "线下第一格就是第 61 席。" },
   tensions: {
     title: "执政伙伴的分歧",
     rows: {
@@ -310,6 +365,8 @@ const zh: GovGraphicsText = {
       rebels: { title: "投票反对政府的议员", count: "12 月 10 日投反对票的人数" },
     },
     outside: "外部支持", none: "没有明确立场", dispute: "分歧",
+    signedLabel: "他们签署的内容", states: { open: "仍未确定", partly: "部分解决", settled: "暂时解决" }, clauseUtj: (n) => `与 UTJ 的协议第 ${n} 条`, machine: "希伯来语协议由我们借助机器翻译阅读。", clause: (n) => `主协议第 ${n} 条`,
+    signed: { draft: { state: "partly", text: "90 天内通过《基本法：兵役》。豁免年龄、学习时数和处罚尚未确定。" }, religion: { state: "settled", text: "未经亚沙尔！与 UTJ 双方书面同意，不作任何改变。" }, "west-bank": { state: "partly", text: "定居点以定居点集团和安全区为重点。未提及巴勒斯坦国或吞并。" }, raam: { state: "open", text: "新伙伴加入须经组成政府的每个党团同意。" } },
     note: "立场依据各党竞选期间的表态。联盟协议可能要求其采取不同做法。",
     via: (p, l) => `在征兵和约旦河西岸问题上，${p} 按其参选名单${l}的答复标注。`,
   },
@@ -330,6 +387,11 @@ const zh: GovGraphicsText = {
     state: { done: "已完成", missed: "已错过", passed: "日期已过，尚未核实" },
     past: "已到期",
     titles: { inquiry: "批准就 10 月 7 日事件成立国家调查委员会", framework: "内阁批准征兵框架", "utj-second": "与 UTJ 的第二份协议", "settlement-admin": "撤销定居点管理机构", raam: "据报道拉阿姆党设定的期限", "crime-plan": "阿拉伯社区犯罪治理计划", committee: "什凯迪委员会提交报告", "budget-submit": "向议会提交预算", "service-law": "《基本法：兵役》", "draft-bill": "征兵法案首次表决", budget: "通过预算的最后一天" },
+  },
+  leaves: {
+    title: "若一个伙伴退出，还剩多少席", allShort: (m) => `任何一个伙伴退出，政府都会低于 ${m} 席`,
+    today: "目前", without: (p) => `${p}退出`, short: (n, f) => `差 ${f} 席`, enough: "过半数", try: "在组阁模拟器中试一试",
+    note: (r) => `按整个政党计算，并非预测。低于 61 席本身不会使政府倒台：多数表决只需赞成票多于反对票。12 月 10 日，联盟各党共有 ${r} 名议员投了反对票。`,
   },
   sources: "来源",
 };

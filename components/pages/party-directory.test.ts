@@ -4,6 +4,7 @@ import { campaignContext } from "@/lib/election-lifecycle/resolver";
 import { LANGS, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import { partyDirectoryText } from "@/lib/i18n/party-directory";
+import { houseMap } from "@/lib/house-map";
 const state = vi.hoisted(() => ({
   lang: "en" as Lang,
   election: "2026-10-27" as string | null,
@@ -63,8 +64,9 @@ describe("seven-edition party and ballot routes", () => {
         "https://www.gov.il/BlobFolder/guide/candidates-lists-26/he/Approved%20Voting%20Slips.pdf",
       );
       expect(ballot).toContain('lang="he"');
-      expect(map).toContain(pageText(lang)("The campaign Party Map"));
-      expect(map).toContain(t.method);
+      // The map is today's Knesset, so it carries its own note and not the seat allocation's.
+      expect(map).toContain(pageText(lang)("The parties"));
+      expect(map).toContain(houseMap(lang).note.replaceAll("'", "&#x27;"));
       if (lang !== "en") {
         expect(ballot).toContain("/ballot?original=en");
         expect(map).toContain("/parties?original=en");

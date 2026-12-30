@@ -34,7 +34,7 @@ import { PAGES, pageDict, pageText, sourceName, untranslated } from "./page-text
 const BY_STATE = [
   "Done", "Missed", "Deadline missed", "Ahead", "Date passed, not yet checked", "Kept", "Partly kept", "Dropped", "Did not happen", "Not settled",
   "seats now, in separate factions", "seat now", "seats now", "About {0}", "After {0}", "From {0}", "undated", VOTERS_DESCRIPTION,
-  "Automatic record of the count and the talks", "The parties", "The campaign Party Map",
+  "Automatic record of the count and the talks", "The parties",
   "A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.",
   "Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges.",
   "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote.", "Since 1977",

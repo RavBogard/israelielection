@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { governmentInOffice as g, ROLES, seatsOf, type Role } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
-import { partyColor } from "@/lib/party-colors";
+import { paint } from "@/components/gov-graphics/paint";
+import "@/components/party-stroke.css";
+import "@/components/gov-graphics/gov-graphics.css";
 import { mediumDate } from "@/lib/format";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
@@ -17,7 +19,7 @@ export default function PartiesNow({ lang = "en" }: { lang?: Lang }) {
   const t = pageText(lang);
   return (
     <section className="psn" aria-labelledby="psn-h" data-testid="parties-now">
-      <h2 id="psn-h" className="sec-h">{t("Which side each party is on now")}</h2>
+      <h2 id="psn-h" className="sec-h">{t("Who leads each party")}</h2>
       <div className="psn-cols">
         {ROLES.map((r) => (
           <div key={r}>
@@ -25,7 +27,7 @@ export default function PartiesNow({ lang = "en" }: { lang?: Lang }) {
             <ul>
               {g.factions.filter((f) => f.role === r).sort((a, b) => b.seats - a.seats).map((f) => (
                 <li key={f.id}>
-                  <i style={{ background: partyColor(f.partyId ?? f.id) }} aria-hidden="true" />
+                  <i className={`gg-sw pstroke gg-${r}`} style={paint(f)} aria-hidden="true" />
                   <span>{f.partyId ? <Link href={editionPath(`/parties/${f.partyId}`, lang)!}>{t(f.name)}</Link> : t(f.name)}{f.leader !== f.name && <small>{t(f.leader)}</small>}</span>
                   <b>{f.seats}</b>
                 </li>

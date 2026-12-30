@@ -1,4 +1,5 @@
 import json from "@/data/party-history.json";
+import { SINCE_SOURCES, withSince } from "./party-history-since";
 export const HISTORY_KINDS = {
   party: "Party established",
   alliance: "Electoral alliance",
@@ -26,11 +27,11 @@ export type PartyHistory = {
   related: string[];
   events: HistoryEvent[];
 };
-export const histories = json.histories as PartyHistory[];
+export const histories = withSince(json.histories as PartyHistory[], "en");
 export const historySources: Record<
   string,
   { name: string; url: string; date: string | null }
-> = json.sources;
+> = { ...json.sources, ...SINCE_SOURCES };
 export const historyFamilies = [...new Set(histories.map((h) => h.family))];
 export function filterHistories(
   family: string,

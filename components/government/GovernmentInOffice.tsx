@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SeatsByRole } from "@/components/gov-graphics";
+import { BudgetLink, KeyDates, PartnerLeaves, SeatsByRole, TensionMap } from "@/components/gov-graphics";
 import WhatChanged from "@/components/WhatChanged";
 import { MAJORITY } from "@/lib/coalition";
 import SourceList, { SourceItems } from "@/components/SourceList";
@@ -40,6 +40,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">{t("How it could end")}</h2>
         <p className="gio-lead">{t("These are the main routes. A partner leaving does not end the government by itself.")} <Link href={editionPath("/government/how-it-could-end", lang)!}>{t("Try the votes and see what follows each")}</Link></p>
+        <PartnerLeaves lang={lang} />
         <ul className="gio-exits">
           {g.exits.map((e) => <li key={e.id}><h3>{t(e.title)}</h3><p className="gio-need">{t(e.need)}</p><p>{t(e.text)}</p><SourceList list={e.sources} lang={lang} /></li>)}
         </ul>
@@ -47,6 +48,8 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
 
       <section aria-labelledby="gio-dates">
         <h2 id="gio-dates">{t("The dates to watch")}</h2>
+        <BudgetLink lang={lang} today={today} />
+        <KeyDates lang={lang} today={today} past={false} />
         <ol className="gio-dates">
           {g.dates.map((d) => {
             const state = stepState(d, today);
@@ -62,6 +65,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
 
       <section aria-labelledby="gio-tensions">
         <h2 id="gio-tensions">{t("Where it strains")}</h2>
+        <TensionMap lang={lang} />
         <ul className="gio-tensions">
           {g.tensions.map((x) => <li key={x.id}><h3>{t(x.title)}</h3><p className="gio-need">{t(x.between)}</p><p>{t(x.text)}</p><SourceList list={x.sources} lang={lang} /></li>)}
         </ul>

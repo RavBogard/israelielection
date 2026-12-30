@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-30",
-  "about": "Which side each governing party, and Ra'am, takes in the disputes of data/government-in-office.json, for the tension map. A side rests on the party's own campaign answer or its record in data/positions/*.json; a party with no clear position is left out of the row, never guessed. `via` marks a side taken from the joint list a faction ran on.",
+  "about": "Which side each governing party, and Ra'am, takes in the disputes of data/government-in-office.json, for the tension map. `clause` names the clause in data/coalition-agreements.json on what they signed. A side rests on the party's own campaign answer or its record in data/positions/*.json; a party with no clear position is left out of the row, never guessed. `via` marks a side taken from the joint list a faction ran on.",
   "columns": [
     "yashar",
     "dem",
@@ -11,7 +11,7 @@
   ],
   "rows": [
     {
-      "id": "draft",
+      "id": "draft", "clause": { "id": "service-law", "doc": "main" },
       "a": [
         "utj"
       ],
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "id": "raam",
+      "id": "raam", "clause": { "id": "new-partners", "doc": "utj" },
       "a": [
         "raam",
         "dem"
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "id": "religion",
+      "id": "religion", "clause": { "id": "status-quo", "doc": "main" },
       "a": [
         "utj"
       ],
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "id": "west-bank",
+      "id": "west-bank", "clause": { "id": "settlement-policy", "doc": "main" },
       "a": [
         "yashar",
         "yb",

@@ -7,7 +7,7 @@ import rolesFile from "@/data/party-roles.json";
 import { parties, pledgeRules } from "./data";
 import { governmentInOffice as g, type GovSource, type Role } from "./government-in-office";
 import type { PartyRole } from "./party-now";
-import type { RoleOverrides } from "./coalition-arrangement";
+import { writeRoles, type RoleOverrides } from "./coalition-arrangement";
 import type { Condition, Party, PledgeRule, Poll } from "./types";
 
 export const SITTING_ID = "now";
@@ -33,6 +33,11 @@ export const rosterOf = (poll: { id: string }): Party[] => (poll.id === SITTING_
 const ids = (role: Role) => g.factions.filter((f) => f.role === role).map((f) => f.id);
 export const sittingCabinet = ids("coalition");
 export const sittingRoles: RoleOverrides = Object.fromEntries([...ids("support").map((id) => [id, "support"]), ...ids("abstained").map((id) => [id, "abstain"])]);
+/** The Coalition Builder with today's roles, less one partner: that party then votes against. */
+export function withoutPartner(id: string): string {
+  const cabinet = new Set(sittingCabinet.filter((x) => x !== id)), roles = Object.fromEntries(Object.entries(sittingRoles).filter(([k]) => k !== id));
+  return `/coalition-builder?${writeRoles(new URLSearchParams({ poll: SITTING_ID }), cabinet, roles, g.factions.map((f) => f.id)).toString().replace(/%2C/g, ",")}`;
+}
 /** Today's factions in the order the builder groups them. */
 export const sittingGroups: { role: Role; label: string; ids: string[] }[] = [
   { role: "coalition", label: "In the coalition", ids: ids("coalition") }, { role: "support", label: "Outside support", ids: ids("support") },

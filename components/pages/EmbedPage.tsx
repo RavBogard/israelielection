@@ -15,10 +15,18 @@ import { seatContextForRender } from "@/lib/seat-context-server";
 import SeatGrid from "@/components/SeatGrid";
 import SeatBasis from "@/components/seat-context/SeatBasis";
 import CoalitionBuilder from "@/components/CoalitionBuilder";
+import { SeatsByRole } from "@/components/gov-graphics";
+import { nowStrings } from "@/components/coalition/now-strings";
+import { pageDict } from "@/lib/i18n/page-text";
+import { governmentInOffice } from "@/lib/government-in-office";
+import { currentElection } from "@/lib/political-record/elections";
+import { STANDING } from "@/lib/i18n/standing-home";
 import EmbedFooter from "@/components/EmbedFooter";
 
 export type EmbedKind = "grid" | "average" | "builder";
 export type EmbedQuery = Promise<Record<string, string | string[] | undefined>>;
+/** The query keys that name a saved set of seats (lib/seat-selection.ts). */
+const SAVED = ["context", "poll"];
 export default async function EmbedPage({
   kind,
   lang,
@@ -36,18 +44,28 @@ export default async function EmbedPage({
     ),
   );
   const revision = q.get("context") ?? undefined;
+  const inOffice = governmentInOffice.electionId === currentElection().id;
+  // A frame with no saved selection shows today's Knesset, at the address it always had. A pinned one keeps its own seats.
+  if (kind === "grid" && inOffice && !SAVED.some((k) => q.has(k)))
+    return (
+      <div className="embed-page" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
+        <SeatsByRole lang={lang} />
+        <EmbedFooter lang={lang} path="/government" asOf={governmentInOffice.checked} dateLine={STANDING[lang].heading} />
+      </div>
+    );
   if (kind === "builder") {
+    const sitting = !revision && inOffice;
     const context = await seatContextForRender(revision);
     if (!context)
       return <SeatBasis context={null} lang={lang} pinned={!!revision} />;
     return (
       <div className="embed-page ix">
-        <CoalitionBuilder initialContext={context} pinned={!!revision} />
+        <CoalitionBuilder initialContext={context} pinned={!!revision} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} />
         <EmbedFooter
           lang={lang}
           path="/coalition-builder"
-          asOf={context.countSourceUpdatedAt ?? context.updatedAt}
-          dateLine={`${LIFECYCLE[lang][context.basis]}. ${LIFECYCLE[lang][context.seatStatus]}`}
+          asOf={sitting ? governmentInOffice.checked : (context.countSourceUpdatedAt ?? context.updatedAt)}
+          dateLine={sitting ? STANDING[lang].heading : `${LIFECYCLE[lang][context.basis]}. ${LIFECYCLE[lang][context.seatStatus]}`}
         />
       </div>
     );

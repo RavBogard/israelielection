@@ -7,10 +7,10 @@ import PageHead from "@/components/PageHead";
 import PartiesNow, { partiesNowApplies } from "@/components/parties/PartiesNow";
 import SourcesBox from "@/components/SourcesBox";
 import { allPolls } from "@/lib/data";
+import { houseMap } from "@/lib/house-map";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import { partyDirectoryText } from "@/lib/i18n/party-directory";
-import chrome from "@/lib/i18n/chrome";
 export default async function PartiesIndexPage({ lang }: { lang: Lang }) {
   const t = partyDirectoryText(lang);
   const shares = await listSharesForRender();
@@ -22,16 +22,15 @@ export default async function PartiesIndexPage({ lang }: { lang: Lang }) {
         {now && (
           <>
             <PageHead title={p("The parties")} standfirst={p("Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges.")} />
-            <PartiesNow lang={lang} />
           </>
         )}
         <ListSharesProvider shares={shares}>
-          <PartyMap heading={now ? p("The campaign Party Map") : undefined} />
+          <PartyMap heading={now ? null : undefined} house={now ? houseMap(lang) : undefined} />
         </ListSharesProvider>
+        {now && <PartiesNow lang={lang} />}
         <p>
-          <Link href="/party-history" hrefLang="en">
+          <Link href={editionPath("/party-history", lang) ?? "/party-history"}>
             {t.familyTree}
-            {lang !== "en" && ` ${chrome[lang].inEnglish}`}
           </Link>
           .{" "}
           <Link href={editionPath("/ballot", lang) ?? "/ballot"}>
@@ -48,14 +47,16 @@ export default async function PartiesIndexPage({ lang }: { lang: Lang }) {
             .
           </p>
         ) : (
-          <SourcesBox count={allPolls.length + 5}>
-            <PollSources />
-            <li>
-              <b>Campaign comparison:</b> Polling averages are our arithmetic
-              from each pollster’s latest current poll above, weighted by the
-              square root of sample size, each party over the polls where it
-              passed the threshold.
-            </li>
+          <SourcesBox count={now ? 5 : allPolls.length + 5}>
+            {!now && <>
+              <PollSources />
+              <li>
+                <b>Campaign comparison:</b> Polling averages are our arithmetic
+                from each pollster’s latest current poll above, weighted by the
+                square root of sample size, each party over the polls where it
+                passed the threshold.
+              </li>
+            </>}
             <ProfileSources />
             <li>
               <b>List count:</b>Historical reporting: Ynet, September 27, 2026.

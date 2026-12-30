@@ -4,7 +4,7 @@ import type { Cast } from "@/lib/knesset";
 
 export type Cell = Cast | "none" | "notYet";
 export type MemberRow = { id: number; name: string; latin: boolean; alt: string; cells: Cell[]; broke: number[]; note: string | null; /** Null for a member who has not yet had a vote to cast. */ recorded: string | null };
-export type MemberGroup = { id: string; anchors: string[]; name: string; role: string; roleLabel: string; count: string; rows: MemberRow[]; left: string | null };
+export type MemberGroup = { id: string; anchors: string[]; name: string; role: string; /** The party's own fill, outlined in its side's colour. */ fill: React.CSSProperties; roleLabel: string; count: string; rows: MemberRow[]; left: string | null };
 export type MemberTableText = { search: string; party: string; all: string; onlyBroke: string; member: string; empty: string; cast: Record<Cell, string>; brokeKey: string };
 
 /** The mark for one vote. For is solid, against open, abstained a bar, present a dot; an empty cell is no vote recorded. */
@@ -41,7 +41,7 @@ export default function MemberTable({ groups, columns, shown, t }: { groups: Mem
           <thead><tr><th scope="col">{t.member}</th>{columns.map((c) => <th key={c.n} scope="col" title={c.title}><a href={`#vote-${c.n}`} aria-label={`${c.n}: ${c.title}`}>{c.n}</a></th>)}</tr></thead>
           {visible.map((g) => (
             <tbody key={g.id}>
-              <tr className="kn-group"><th scope="rowgroup" colSpan={columns.length + 1}>{g.anchors.map((a) => <span key={a} id={a} className="kn-anchor" />)}<span className={`gg-sw gg-${g.role}`} aria-hidden="true" />{g.name} <b>{g.count}</b> <small>{g.roleLabel}</small></th></tr>
+              <tr className="kn-group"><th scope="rowgroup" colSpan={columns.length + 1}>{g.anchors.map((a) => <span key={a} id={a} className="kn-anchor" />)}<span className={`gg-sw pstroke gg-${g.role}`} style={g.fill} aria-hidden="true" />{g.name} <b>{g.count}</b> <small>{g.roleLabel}</small></th></tr>
               {g.rows.map((r) => (
                 <tr key={r.id}>
                   <th scope="row"><bdi lang={r.latin ? "en" : undefined}>{r.name}</bdi><small>{[r.recorded, r.note].filter(Boolean).join(". ")}</small></th>

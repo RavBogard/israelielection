@@ -10,6 +10,7 @@ import { voteTestStrings } from "./vote-test-strings";
 import PageHead from "../PageHead";
 import EndPath from "./EndPath";
 import VoteTest from "./VoteTest";
+import { PartnerLeaves } from "@/components/gov-graphics";
 import "./government-in-office.css";
 import "./government-endings.css";
 
@@ -48,7 +49,7 @@ function Clocks({ today, lang }: { today: string; lang: Lang }) {
         </div>
       </div>
       <ol className="ge-keys">
-        {numbered.map((s, i) => <li key={s.lane + s.date}><b className="ge-num">{i + 1}</b><time dateTime={s.date}>{s.approx ? t("About {0}", mediumDate(s.date, lang)) : mediumDate(s.date, lang)}</time><span>{t("{0}: {1}.", t(s.title), t(s.short))} <em>{t(BASIS[s.basis])}</em></span></li>)}
+        {numbered.map((s, i) => <li key={s.lane + s.date}><b className={`ge-num ${s.basis}`}>{i + 1}</b><time dateTime={s.date}>{s.approx ? t("About {0}", mediumDate(s.date, lang)) : mediumDate(s.date, lang)}</time><span>{t("{0}: {1}.", t(s.title), t(s.short))} <em>{t(BASIS[s.basis])}</em></span></li>)}
       </ol>
       <figcaption>{t("The heavy line is the budget deadline, {0}. If it is missed, the shaded stretch is the election campaign, ending on {1}.", mediumDate(budgetDeadline, lang), longDate(budgetElection, lang))} {t(endings.lanesNote)}</figcaption>
       <SourceList list={endings.lanesSources} lang={lang} />
@@ -66,6 +67,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
       <div className="gio ge" data-testid="government-endings">
         <EndPath lang={lang} />
         <VoteTest dict={pageDict(lang, voteTestStrings())} lang={lang} />
+        <PartnerLeaves lang={lang} />
 
         <section aria-labelledby="ge-routes">
           <h2 id="ge-routes">{t("Six ways it could go, and what follows")}</h2>
