@@ -82,6 +82,11 @@ describe("the importer on the next election's page", () => {
     expect(r.accepted[0].results["yesh-atid"]).toEqual({ seats: 4 });
   });
 
+  it("knows B'Yachad under the name the page uses for it", () => {
+    // The live page's column on 2026-12-30 (revision 1394051190).
+    expect(pollSources.next.headerMap["B'Yachad"]).toBe("byachad");
+  });
+
   it("stops at a party column it does not know", () => {
     const r = read(page(later + "\n|4", ["A New Party"]));
     expect(r.accepted).toEqual([]);
