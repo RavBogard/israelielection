@@ -70,7 +70,7 @@ export default function BlocRace({ trend, dots, labels, hollowNames, windowDays,
             {ticks.map((n) => <g key={n}><line x1={PAD.l} x2={w - PAD.r} y1={y(n)} y2={y(n)} className="br-grid" /><text x={PAD.l - 8} y={y(n)} textAnchor="end" dominantBaseline="middle" className="br-tick">{n}</text></g>)}
             {weeks.map((t, i) => {
               const label = (weeks.length - 1 - i) % every === 0;
-              return <g key={t}><line x1={xt(t)} x2={xt(t)} y1={H - PAD.b} y2={H - PAD.b + 5} className="br-wk" />{label && <text x={xt(t)} y={H - 8} className="br-tick" textAnchor={i === weeks.length - 1 ? "end" : "middle"}>{sd(new Date(t).toISOString().slice(0, 10))}</text>}</g>;
+              return <g key={t}><line x1={xt(t)} x2={xt(t)} y1={H - PAD.b} y2={H - PAD.b + 5} className="br-wk" />{label && <text x={xt(t)} y={H - 8} className="br-tick" textAnchor={i === weeks.length - 1 ? "end" : "middle"}>{sd(new Date(t).toISOString().slice(0, 10)).replace(/\u200f/g, "")}</text>}</g>;
             })}
             <line x1={xt(Date.parse(until))} x2={xt(Date.parse(until))} y1={PAD.t} y2={H - PAD.b} className="br-eday" />
             <text x={xt(Date.parse(until)) - 6} y={PAD.t + 12} {...svgText(isRtl(lang), "end")} className="br-edaylbl">{R.electionDay}</text>

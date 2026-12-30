@@ -16,7 +16,7 @@ const en: ProfileText = {
     glance: {
         title: "En bref",
         notPolled: "Pas sond\u00E9",
-        below: "sous",
+        below: "en dessous",
         seatsLabel: "Si\u00E8ges, moyenne des sondages",
         noSeatFigures: "pas de chiffres en si\u00E8ges",
         wherePasses: (x: string) => `${x} l\u00E0 o\u00F9 elle passe le seuil`,
@@ -93,7 +93,7 @@ const en: ProfileText = {
         voters: "Qui vote pour eux",
         names: "Noms sur la liste",
         slot: (s: string) => `No ${s}`,
-        pledges: "Promesses que les n\u00E9gociations de coalition mettront \u00E0 l'\u00E9preuve",
+        pledges: "Des promesses \u00E0 l'\u00E9preuve des n\u00E9gociations de coalition",
         words: "Dans leurs propres mots",
         quoteOpen: "“",
         quoteClose: "”",
@@ -107,7 +107,7 @@ const en: ProfileText = {
     links: {
         map: "Panorama des partis",
         tree: "Arbre g\u00E9n\u00E9alogique des partis",
-        ballot: "Inscription officielle au scrutin",
+        ballot: "Inscription officielle dans le registre des listes",
         builder: "Simulateur de coalition",
     },
     tiles: {
@@ -123,8 +123,8 @@ const en: ProfileText = {
         keyUnstated: "Bordure int\u00E9rieure en pointill\u00E9 : position pas dite publiquement, tir\u00E9e du dossier ; ouvrez la case pour voir pourquoi.",
         noWords: "Aucune position consign\u00E9e dans les sources du site.",
         recordNote: "D’apr\u00E8s le dossier, car le parti n’a pas r\u00E9pondu au questionnaire. ",
-        unstatedNote: "Pas dit publiquement : d\u00E9duit du dossier du parti, que le texte ci-dessus pr\u00E9cise. ",
-        unstatedPrefix: "Pas dit publiquement : ",
+        unstatedNote: "Non dit publiquement : tir\u00E9 des actes du parti, que le texte ci-dessus pr\u00E9cise. ",
+        unstatedPrefix: "Non dit publiquement : ",
         sourcePrefix: "",
         same: "M\u00EAme position consign\u00E9e :",
         more: "Comparer toutes les listes sur cette question",

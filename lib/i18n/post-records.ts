@@ -516,7 +516,7 @@ export const POST_RECORDS: Record<Lang, PostRecordsText> = {
     surplusNot: "Accord de surplus de voix avec {partner} : il ne compte que si les deux listes franchissent le seuil, et l'une est sous le seuil dans le décompte à ce stade.",
     surplusBothOfficial: "Accord de surplus de voix avec {partner} : les deux listes ont franchi le seuil.",
     surplusNotOfficial: "Accord de surplus de voix avec {partner} : il ne s'est pas appliqué, car une liste n'a pas franchi le seuil.",
-    pollsTitle: "Les sondages de la campagne : le bilan final",
+    pollsTitle: "Les sondages de la campagne\u00a0: le bilan final",
     pollsDescription: "Chaque sondage de sièges à la Knesset de la campagne 2026 que nous avons suivi, conservé comme bilan final et comparé au décompte.",
     pollsStandfirst: "Dans le décompte à ce stade, le {bn} a {n} sièges et le {bo} {o}. La dernière moyenne des sondages les donnait à {an} et {ao}.",
     pollsStandfirstOfficial: "Dans le résultat officiel, le {bn} a {n} sièges et le {bo} {o}. La dernière moyenne des sondages les donnait à {an} et {ao}.",
