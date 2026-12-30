@@ -14,7 +14,9 @@ export type VoteTest = { id: TestId; label: string; rule: "majority-voting" | "6
 export type Scenario = { id: string; test: TestId; title: string; votes: Record<string, Vote>; text: string };
 export type EndRoute = { id: string; exitId?: string; title?: string; need?: string; text?: string; happens: string; after: string; sources: GovSource[] };
 export type LaneStep = { ref?: string; date?: string; afterSworn?: number; short: string; basis?: "calculated" | "reported" };
+export type PathNodeId = "now" | "law" | "lift" | "open" | "budget" | "on" | "end";
 type Endings = {
+  path: { title: string; lead: string; nodes: Record<PathNodeId, { title: string; sub: string; /** Where each answer leads, in words: what phones and screen readers get instead of the arrows. */ go?: string }>; anyTitle: string; any: { lead: string; text: string }[]; note: string; sources: GovSource[] };
   checked: string; electionId: string; title: string; standfirst: string;
   dissenters: { name: string; faction: string }[];
   tests: VoteTest[]; scenarios: Scenario[]; routes: EndRoute[];
@@ -50,6 +52,11 @@ export const dissolvedOn = addDays(budgetDeadline, 1);
 export const budgetElection = lastTuesdayBefore(dissolvedOn, 90);
 /** The next regular election: the first Tuesday of Heshvan 5791, because 5790 is a leap year (Basic Law: The Knesset, 9). Checked against the calendar in the test. */
 export const REGULAR_ELECTION = "2030-10-29";
+
+const dated = (id: string) => governmentInOffice.dates.find((d) => (d as { id?: string }).id === id)!;
+/** The dates the path prints, and whether its first steps are behind us, from the government's own record. */
+export const pathDates = { committee: dated("committee").date, law: dated("service-law").date, budget: budgetDeadline, election: budgetElection };
+export const lawPassed = dated("service-law").status === "done";
 
 export type PlacedStep = { date: string; short: string; basis: "law" | "agreement" | "reported" | "calculated"; approx: boolean };
 export function placedStep(s: LaneStep): PlacedStep {

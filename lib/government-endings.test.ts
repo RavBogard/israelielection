@@ -3,7 +3,7 @@ import { arrangement, arrangementWarnings } from "./coalition-arrangement";
 import { MAJORITY } from "./coalition";
 import { pledgeRules } from "./data";
 import { addDays } from "./formation";
-import { budgetDeadline, budgetElection, coalitionWith, countVotes, dissolvedOn, endings, fullRoute, placedStep, REGULAR_ELECTION, voteUnits } from "./government-endings";
+import { budgetDeadline, budgetElection, coalitionWith, countVotes, dissolvedOn, endings, fullRoute, lawPassed, pathDates, placedStep, REGULAR_ELECTION, voteUnits } from "./government-endings";
 import { governmentInOffice as g } from "./government-in-office";
 import { pledgeOutcomes, sittingCabinet, sittingParties, sittingPoll, sittingRoles, sittingRules } from "./sitting-house";
 
@@ -73,7 +73,7 @@ describe("dates", () => {
 it("routes resolve and every source is https", () => {
   expect(endings.electionId).toBe(g.electionId);
   expect(new Set(endings.routes.flatMap((r) => r.exitId ?? []))).toEqual(new Set(g.exits.map((e) => e.id)));
-  const sources = [...endings.routes.flatMap((r) => fullRoute(r).sources), ...endings.lanesSources, ...endings.deadline.sources, ...endings.steadier.flatMap((s) => s.sources), ...Object.values(pledgeOutcomes).flatMap((o) => o.sources)];
+  const sources = [...endings.path.sources, ...endings.routes.flatMap((r) => fullRoute(r).sources), ...endings.lanesSources, ...endings.deadline.sources, ...endings.steadier.flatMap((s) => s.sources), ...Object.values(pledgeOutcomes).flatMap((o) => o.sources)];
   for (const s of sources) { expect(new URL(s.url).protocol).toBe("https:"); if (!s.name.startsWith("Basic Law")) expect(s.date, s.url).toBeTruthy(); }
   expect(JSON.stringify(endings) + JSON.stringify(pledgeOutcomes)).not.toMatch(/Lieberman|ultra-Orthodox|caretaker|\blikely\b|probab|\bodds\b/);
 });
@@ -96,5 +96,15 @@ describe("the sitting house in the Coalition Builder", () => {
     const with_ = (id: string) => arrangementWarnings(new Set([id, "likud"]), {}, sittingParties, sittingRules).map((w) => w.id);
     expect(with_("bennett")).toContain("byachad-no-netanyahu");
     expect(with_("yesh-atid")).not.toContain("byachad-no-netanyahu");
+  });
+});
+
+describe("the path of ways it could end", () => {
+  it("fills every date it prints, and draws the service law only while it is pending", () => {
+    const used = JSON.stringify(endings.path).match(/\{\w+\}/g)!.map((x) => x.slice(1, -1));
+    for (const u of used) expect(Object.keys(pathDates)).toContain(u);
+    expect(pathDates.budget).toBe(budgetDeadline);
+    expect(lawPassed).toBe(g.dates.find((d) => (d as { id?: string }).id === "service-law")!.status === "done");
+    expect(pathDates.committee < pathDates.law && pathDates.law < pathDates.budget).toBe(true);
   });
 });

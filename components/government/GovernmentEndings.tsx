@@ -5,6 +5,7 @@ import { budgetDeadline, budgetElection, coalitionWith, dissolvedOn, endings, fu
 import { governmentInOffice as g } from "@/lib/government-in-office";
 import type { GovSource } from "@/lib/government-in-office";
 import PageHead from "../PageHead";
+import EndPath from "./EndPath";
 import VoteTest from "./VoteTest";
 import "./government-in-office.css";
 import "./government-endings.css";
@@ -59,6 +60,7 @@ export default function GovernmentEndings({ now }: { now: number }) {
     <div className="wrap article-page gov">
       <PageHead title={endings.title} standfirst={endings.standfirst} />
       <div className="gio ge" data-testid="government-endings">
+        <EndPath />
         <VoteTest />
 
         <section aria-labelledby="ge-routes">

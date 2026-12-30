@@ -409,6 +409,12 @@ Four figures about the sworn-in government, all read from data/government-in-off
 - **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched in side-b (cannot), allowed votes solid side-a, drafting work grey. UTJ's release from backing the budget is in its party stroke, an outline until the slider passes its day, because it happens only if the law is still missing. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
 - **KeyDates:** days left as bars on one scale. The fill says who set the date: law side-a, coalition agreement side-b, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
 
+### Path of ways it could end (components/government/EndPath.tsx, end-path.css)
+Boxes on a grid with 2px ink arrows, one weight throughout, because weight would read as likelihood. Questions are sheet boxes, the start is on cell, the government carrying on is `--role-coalition`, and dissolution is ink. Dates come from data/government-in-office.json; once the service law is marked done, the steps before the final votes drop out. Under 700px the arrows go and each question says in words where its answers lead. Those words are always there for screen readers.
+
+### Changed from today (Coalition Builder)
+On today's Knesset, a faction the reader has moved gets a 3px dotted ink outline 3px outside its card, and the words "Changed. Today: …" on it.
+
 ### Promises by grade (components/government/Agreements.tsx, /government/agreements)
 - One 44px square per dated promise, in a row under its grade, with the count, the grade's name and the rule it was counted by. Done is full side-a with a tick, partly half full on the diagonal, begun a 28% tint, not begun empty with an ink-3 edge, missed an open side-b square with a cross, and one that fell due after the last check dashed with a question mark. The heading gives done out of the total; the caption gives the date checked.
 
