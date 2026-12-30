@@ -5,11 +5,10 @@ import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import "./widgets.css";
 
-/** `height` fits the widget at a phone's width, where it is tallest; components/pages/widgets.css narrows the previews. */
+/** `height` fits the widget at 360 pixels, where it is tallest; widgets.css shows the previews at the width of an article column. The Coalition Builder is left out: it is a page, 5,000 pixels tall. */
 export const WIDGETS = [
-  { path: "deadlines", height: 800, title: "Will Israel's government last?", text: "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day." },
-  { path: "grid", height: 860, title: "Who sits where in the Knesset", text: "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides." },
-  { path: "builder", height: 1100, title: "Coalition Builder", text: "Readers start from today's Knesset and try to reach 61 seats. It suits a full-width page." },
+  { path: "deadlines", height: 960, title: "Will Israel's government last?", text: "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day." },
+  { path: "grid", height: 1000, title: "Who sits where in the Knesset", text: "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides." },
 ] as const;
 
 /** /widgets: the embeds other sites can use, each shown live above its code. */
@@ -28,7 +27,7 @@ export default function WidgetsPage({ lang = "en" }: { lang?: Lang }) {
       ))}
       <section aria-labelledby="w-terms">
         <h2 id="w-terms">{t("Using them")}</h2>
-        <p>{t("Any site may embed these, newspapers included. Keep the credit line under each one. If your site needs a different size, change the height number in the code.")}</p>
+        <p>{t("Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.")}</p>
       </section>
     </div>
   );

@@ -1131,10 +1131,7 @@
   "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day.": "تاریخ‌هایی که ممکن است به دولت پایان دهند، با روزهای باقی‌مانده و پیامد از دست رفتن هر یک. شمارش هر روز خودکار تغییر می‌کند.",
   "Who sits where in the Knesset": "در کنست چه کسی کجا می‌نشیند",
   "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides.": "هر 120 کرسی: ائتلاف، حامیان بیرونی آن و اپوزیسیون. اگر حزبی جبهه عوض کند، نمودار هم تغییر می‌کند.",
-  "Coalition Builder": "ائتلاف‌ساز",
-  "Readers start from today's Knesset and try to reach 61 seats. It suits a full-width page.": "خوانندگان از کنست امروز آغاز می‌کنند و می‌کوشند به 61 کرسی برسند. برای صفحهٔ تمام‌عرض مناسب است.",
   "Using them": "شیوهٔ استفاده",
-  "Any site may embed these, newspapers included. Keep the credit line under each one. If your site needs a different size, change the height number in the code.": "هر سایتی، از جمله سایت روزنامه‌ها، می‌تواند این‌ها را در صفحهٔ خود بگذارد. سطر ذکر منبع را زیر هر کدام نگه دارید. اگر سایت شما به اندازهٔ دیگری نیاز دارد، عدد ارتفاع را در کد تغییر دهید.",
   "Israel's government explained: who governs, and will it last?": "دولت اسرائیل به زبان ساده: چه کسی حکومت می‌کند و آیا دوام می‌آورد؟",
   "Who governs Israel now, what holds the coalition together, the deadlines it faces and what could end it. Every number dated and sourced.": "اکنون چه کسی بر اسرائیل حکومت می‌کند، چه چیزی ائتلاف را کنار هم نگه می‌دارد، چه مهلت‌هایی پیش رو دارد و چه چیزی ممکن است به آن پایان دهد. هر عدد تاریخ و منبع دارد.",
   "Israel's government: Eisenkot's coalition, parties and seats": "دولت اسرائیل: ائتلاف آیزنکوت، احزاب و کرسی‌ها",
@@ -1146,5 +1143,6 @@
   "Israel Coalition Builder: can you reach 61 seats?": "ائتلاف‌ساز اسرائیل: آیا می‌توانید به 61 کرسی برسید؟",
   "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break.": "از کنست امروز آغاز کنید، احزاب را بیفزایید یا بردارید و ببینید آیا به 61 کرسی از 120 می‌رسند و کدام وعده‌های انتخاباتی را زیر پا می‌گذارند.",
   "Free widgets on Israel's government for your site": "ابزارک‌های رایگان دربارهٔ دولت اسرائیل برای سایت شما",
-  "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "نمودارها و شمارش معکوس مهلت‌ها که خودکار به‌روز می‌مانند. برای گذاشتن آن‌ها در صفحهٔ خود یک خط کد کپی کنید."
+  "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "نمودارها و شمارش معکوس مهلت‌ها که خودکار به‌روز می‌مانند. برای گذاشتن آن‌ها در صفحهٔ خود یک خط کد کپی کنید.",
+  "Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "هر سایتی، از جمله سایت روزنامه‌ها، می‌تواند این‌ها را در صفحهٔ خود بگذارد. سطر ذکر منبع را زیر هر کدام نگه دارید. ارتفاع نوشته‌شده در کد برای تلفن است. در ستونی پهن‌تر از 750 پیکسل، 520 برای شمارش معکوس کافی است."
 }

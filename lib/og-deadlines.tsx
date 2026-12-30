@@ -7,7 +7,7 @@ import { visualOrder } from "./og-rtl";
 
 /** Lines are broken by hand: Satori cannot lay out Hebrew. */
 const WORDS = {
-  en: { head: ["Will Israel's", "government last?"], sub: "The dates that could end it", checked: (d: string) => `Checked ${d}`, titles: { raam: ["Ra'am's reported", "deadline"], "service-law": ["Law on military", "service due"], budget: ["Last day to pass", "the budget"] } },
+  en: { head: ["Will Israel's", "government last?"], sub: "The dates that could end it", checked: (d: string) => `Checked ${d}`, titles: { raam: ["Ra’am’s reported", "deadline"], "service-law": ["Law on military", "service due"], budget: ["Last day to pass", "the budget"] } },
   he: { head: ["האם הממשלה", "תחזיק מעמד?"], sub: "המועדים שעלולים לסיים את כהונתה", checked: (d: string) => `נבדק ב־${d}`, titles: { raam: ["המועד שרע״ם", "הציבה, לפי דיווח"], "service-law": ["המועד לחוק־יסוד:", "השירות"], budget: ["היום האחרון", "לאישור התקציב"] } },
 };
 
@@ -23,7 +23,7 @@ export async function deadlineCard(lang: "en" | "he", size: { width: number; hei
       <div style={{ display: "flex", flexDirection: row, justifyContent: "space-between", marginTop: 44 }}>
         {watched.map((w) => (
           <div key={w.id} style={{ display: "flex", flexDirection: "column", alignItems: align, width: 336, borderTop: `6px solid ${INK}`, paddingTop: 16 }}>
-            <div style={{ display: "flex", whiteSpace: "nowrap", fontWeight: 700, fontSize: 42, lineHeight: 1.1 }}>{say(`${w.step.approx ? `${lang === "en" ? "About" : about} ` : ""}${mediumDate(w.step.date, lang)}`)}</div>
+            <div style={{ display: "flex", whiteSpace: "nowrap", fontWeight: 700, fontSize: 38, lineHeight: 1.15 }}>{say(`${w.step.approx ? `${lang === "en" ? "About" : about} ` : ""}${mediumDate(w.step.date, lang)}`)}</div>
             {(t.titles[w.id as keyof typeof t.titles] ?? []).map((l) => <div key={l} style={{ display: "flex", whiteSpace: "nowrap", fontFamily: sans, fontWeight: he ? 400 : 500, fontSize: 25, lineHeight: 1.35, color: TEXT }}>{say(l)}</div>)}
           </div>
         ))}

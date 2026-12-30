@@ -1131,10 +1131,7 @@
   "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day.": "Les dates qui pourraient mettre fin au gouvernement, avec les jours restants et ce qui suit si chacune est manquée. Le décompte change tout seul chaque jour.",
   "Who sits where in the Knesset": "Qui siège où à la Knesset",
   "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides.": "Les 120 sièges : la coalition, ses soutiens extérieurs et l'opposition. Si un parti change de camp, le graphique le suit.",
-  "Coalition Builder": "Simulateur de coalition",
-  "Readers start from today's Knesset and try to reach 61 seats. It suits a full-width page.": "Les lecteurs partent de la Knesset d'aujourd'hui et tentent d'atteindre 61 sièges. Convient à une page pleine largeur.",
   "Using them": "Mode d'emploi",
-  "Any site may embed these, newspapers included. Keep the credit line under each one. If your site needs a different size, change the height number in the code.": "Tout site peut intégrer ces widgets, y compris les journaux. Gardez la ligne de crédit sous chacun d'eux. Si votre site a besoin d'une autre taille, modifiez la hauteur indiquée dans le code.",
   "Israel's government explained: who governs, and will it last?": "Le gouvernement israélien expliqué : qui gouverne, et va-t-il durer ?",
   "Who governs Israel now, what holds the coalition together, the deadlines it faces and what could end it. Every number dated and sourced.": "Qui gouverne Israël aujourd'hui, ce qui tient la coalition, les échéances qui l'attendent et ce qui pourrait y mettre fin. Chaque chiffre est daté et sourcé.",
   "Israel's government: Eisenkot's coalition, parties and seats": "Gouvernement israélien : la coalition d'Eisenkot, ses partis et ses sièges",
@@ -1146,5 +1143,6 @@
   "Israel Coalition Builder: can you reach 61 seats?": "Simulateur de coalition israélienne : atteindrez-vous 61 sièges ?",
   "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break.": "Partez de la Knesset d'aujourd'hui, ajoutez ou retirez des partis, et voyez s'ils atteignent 61 sièges sur 120 et quelles promesses de campagne ils trahiraient.",
   "Free widgets on Israel's government for your site": "Des widgets gratuits sur le gouvernement israélien pour votre site",
-  "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "Des graphiques et un compte à rebours qui se tiennent à jour tout seuls. Copiez une ligne de code pour les mettre sur votre page."
+  "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "Des graphiques et un compte à rebours qui se tiennent à jour tout seuls. Copiez une ligne de code pour les mettre sur votre page.",
+  "Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "Tout site peut intégrer ces widgets, y compris les journaux. Gardez la ligne de crédit sous chacun d'eux. La hauteur du code convient à un téléphone. Dans une colonne de plus de 750 pixels, 520 suffit pour le compte à rebours."
 }

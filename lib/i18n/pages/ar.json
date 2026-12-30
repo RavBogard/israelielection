@@ -1131,10 +1131,7 @@
   "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day.": "المواعيد التي قد تنهي الحكومة، مع الأيام المتبقية وما يترتب على تفويت كل منها. يتغير العدّ تلقائيًا كل يوم.",
   "Who sits where in the Knesset": "من يجلس أين في الكنيست",
   "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides.": "المقاعد الـ120 كلها: الائتلاف وداعموه من الخارج والمعارضة. ويتحدّث الرسم عندما ينتقل حزب من جانب إلى آخر.",
-  "Coalition Builder": "أداة تشكيل الائتلاف",
-  "Readers start from today's Knesset and try to reach 61 seats. It suits a full-width page.": "يبدأ القراء من كنيست اليوم ويحاولون بلوغ 61 مقعدًا. تناسب صفحة بعرض كامل.",
   "Using them": "طريقة الاستخدام",
-  "Any site may embed these, newspapers included. Keep the credit line under each one. If your site needs a different size, change the height number in the code.": "يجوز لأي موقع تضمين هذه الأدوات، بما في ذلك مواقع الصحف. أبقِ سطر المصدر أسفل كل منها. وإذا احتاج موقعك إلى حجم مختلف، فغيّر رقم الارتفاع في الشيفرة.",
   "Israel's government explained: who governs, and will it last?": "شرح حكومة إسرائيل: من يحكم، وهل ستصمد؟",
   "Who governs Israel now, what holds the coalition together, the deadlines it faces and what could end it. Every number dated and sourced.": "من يحكم إسرائيل الآن، وما الذي يبقي الائتلاف متماسكًا، والمواعيد التي يواجهها، وما الذي قد ينهيه. لكل رقم تاريخ ومصدر.",
   "Israel's government: Eisenkot's coalition, parties and seats": "حكومة إسرائيل: ائتلاف آيزنكوت وأحزابه ومقاعده",
@@ -1146,5 +1143,6 @@
   "Israel Coalition Builder: can you reach 61 seats?": "أداة تشكيل الائتلاف في إسرائيل: هل تستطيع بلوغ 61 مقعدًا؟",
   "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break.": "ابدأ من كنيست اليوم، وأضف أحزابًا أو احذفها، وانظر هل تبلغ 61 من 120 مقعدًا وأي وعود انتخابية ستخلفها.",
   "Free widgets on Israel's government for your site": "أدوات مجانية عن حكومة إسرائيل لموقعك",
-  "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "رسوم وعدّاد للمواعيد تتحدّث تلقائيًا. انسخ سطرًا واحدًا من الشيفرة لوضعها على صفحتك."
+  "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "رسوم وعدّاد للمواعيد تتحدّث تلقائيًا. انسخ سطرًا واحدًا من الشيفرة لوضعها على صفحتك.",
+  "Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "يجوز لأي موقع تضمين هذه الأدوات، بما في ذلك مواقع الصحف. أبقِ سطر المصدر أسفل كل منها. الارتفاع المذكور في الشيفرة يناسب الهاتف. وفي عمود أعرض من 750 بكسل يكفي 520 للعدّاد."
 }

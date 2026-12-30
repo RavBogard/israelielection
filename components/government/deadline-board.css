@@ -17,3 +17,6 @@
   .db .db-cards { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .db .db-left { font-size: 38px; }
 }
+.db > .fig-src { margin-top: 16px; }
+/* In a widget the frame gives the space around it. */
+.embed-page .db { margin: 0; }
