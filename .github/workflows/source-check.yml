@@ -16,4 +16,5 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm install --no-audit --no-fund  # not `npm ci`: lockfiles written on Windows drop Linux-only optional deps (npm bug)
+      - run: npx tsx scripts/source-check/tmp.mts
       - run: npx tsx scripts/source-check/run.mts
