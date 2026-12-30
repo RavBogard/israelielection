@@ -1568,5 +1568,8 @@
   "These are the real rules and the real result.": "این‌ها قواعد واقعی و نتیجهٔ واقعی است.",
   "Back to the real rules": "بازگشت به قواعد واقعی",
   "Seats: {0}": "کرسی‌ها: {0}",
-  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "این ابزار فقط محاسبه را تغییر می‌دهد. با قاعده‌ای دیگر شاید احزاب ادغام می‌شدند و مردم رأی دیگری می‌دادند."
+  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "این ابزار فقط محاسبه را تغییر می‌دهد. با قاعده‌ای دیگر شاید احزاب ادغام می‌شدند و مردم رأی دیگری می‌دادند.",
+  "New": "تازه",
+  "New since your last visit on {0}: {1}": "تازه از بازدید پیشین شما در {0}: {1}",
+  "Only this browser remembers your visit.": "فقط همین مرورگر بازدید شما را به یاد دارد."
 }

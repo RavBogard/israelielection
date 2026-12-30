@@ -1568,5 +1568,8 @@
   "These are the real rules and the real result.": "Das sind die echten Regeln und das echte Ergebnis.",
   "Back to the real rules": "Zurück zu den echten Regeln",
   "Seats: {0}": "Sitze: {0}",
-  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "Das ändert nur die Rechnung. Unter einer anderen Regel hätten Parteien vielleicht fusioniert und Menschen anders gewählt."
+  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "Das ändert nur die Rechnung. Unter einer anderen Regel hätten Parteien vielleicht fusioniert und Menschen anders gewählt.",
+  "New": "Neu",
+  "New since your last visit on {0}: {1}": "Neu seit Ihrem letzten Besuch am {0}: {1}",
+  "Only this browser remembers your visit.": "Ihr Besuch wird nur in diesem Browser gespeichert."
 }

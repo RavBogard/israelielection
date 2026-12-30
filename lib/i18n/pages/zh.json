@@ -1568,5 +1568,8 @@
   "These are the real rules and the real result.": "这是真实的规则和真实的结果。",
   "Back to the real rules": "回到真实规则",
   "Seats: {0}": "议席：{0}",
-  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "这里改变的只是计算。如果规则不同，政党可能会合并，选民也可能会作出不同选择。"
+  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "这里改变的只是计算。如果规则不同，政党可能会合并，选民也可能会作出不同选择。",
+  "New": "新",
+  "New since your last visit on {0}: {1}": "自您{0}上次访问以来的新内容：{1}条",
+  "Only this browser remembers your visit.": "只有这个浏览器记得您的访问。"
 }

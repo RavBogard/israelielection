@@ -1584,5 +1584,8 @@
   "These are the real rules and the real result.": "هذه هي القواعد الفعلية والنتيجة الفعلية.",
   "Back to the real rules": "العودة إلى القواعد الفعلية",
   "Seats: {0}": "المقاعد: {0}",
-  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "تغيّر هذه الأداة الحساب فقط. ففي ظل قاعدة أخرى ربما اندمجت أحزاب وربما صوّت الناس بشكل مختلف."
+  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "تغيّر هذه الأداة الحساب فقط. ففي ظل قاعدة أخرى ربما اندمجت أحزاب وربما صوّت الناس بشكل مختلف.",
+  "New": "جديد",
+  "New since your last visit on {0}: {1}": "الجديد منذ زيارتك الأخيرة في {0}: {1}",
+  "Only this browser remembers your visit.": "هذا المتصفح وحده يتذكر زيارتك."
 }
