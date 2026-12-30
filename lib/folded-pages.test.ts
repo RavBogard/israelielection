@@ -12,7 +12,7 @@ describe("pages folded or archived (Daniel, 2026-12-30)", () => {
     const raw = nextConfig as unknown as Config | ((phase: string, ctx: unknown) => Promise<Config>);
     const config = typeof raw === "function" ? await raw("phase-production-build", { defaultConfig: {} }) : raw;
     const rules = (await config.redirects?.()) ?? [];
-    for (const [from, to] of [["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/resources"]]) {
+    for (const [from, to] of [["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/resources"], ["/elections", "/results"]]) {
       expect(rules).toContainEqual({ source: from, destination: to, permanent: false });
       expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to}`, permanent: false });
       expect(NAV.map((n) => n.href)).not.toContain(from);

@@ -34,6 +34,7 @@ import PhaseStrip from "@/components/results/PhaseStrip";
 import ExitPollBars from "@/components/results/ExitPollBars";
 import ExitPollTable from "@/components/results/ExitPollTable";
 import { EXIT_TABLE } from "@/lib/i18n/exit-table";
+import ElectionRecords from "@/components/results/ElectionRecords";
 import FinalResult, { finalStandfirst } from "@/components/results/FinalResult";
 import { isFinal } from "@/lib/final-result";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
@@ -403,6 +404,7 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
           <summary>{PLATFORM_COPY[lang].countLog}</summary>
           {await CountLog({ lang })}
         </details>
+        <ElectionRecords lang={lang} />
         <ExportLinks lang={lang} />
       </div>
     </div>
@@ -457,6 +459,7 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
           </details>
         )}
         {await CountLog({ lang })}
+        <ElectionRecords lang={lang} />
         <ExportLinks lang={lang} />
       </div>
     </div>

@@ -32,7 +32,7 @@ function Label({n,text,lang}:{n:NavItem;text:string;lang:Lang}){
  return lang!=="en"&&n.hrefLang==="en"?<>{words} {chrome[lang].inEnglish}</>:<>{words}</>;
 }
 
-export default function SiteNav({facts={},pollsClose,closedAtRender=false,groups=NAV_GROUPS,utilities=NAV_UTILITIES,bar=NAV_BAR,home="/",governing=false}:{facts?:Record<string,string>;pollsClose:string;closedAtRender?:boolean;/** A government is in office: Government leads the menus and the count's status line goes. */governing?:boolean;groups?:readonly NavGroup[];utilities?:readonly NavItem[];bar?:readonly string[];home?:string}){
+export default function SiteNav({facts={},pollsClose,closedAtRender=false,groups=NAV_GROUPS,utilities=NAV_UTILITIES,bar=NAV_BAR,home="/",governing=false,email=false}:{/** The weekly email is open for signup; until then no menu offers it. */email?:boolean;facts?:Record<string,string>;pollsClose:string;closedAtRender?:boolean;/** A government is in office: Government leads the menus and the count's status line goes. */governing?:boolean;groups?:readonly NavGroup[];utilities?:readonly NavItem[];bar?:readonly string[];home?:string}){
  const lang=useLang(),t=chrome[lang];
  const path=usePathname(),navRef=useRef<HTMLElement>(null),menuRef=useRef<HTMLButtonElement>(null),triggerRefs=useRef<Record<string,HTMLButtonElement|null>>({});
  const [mobileOpen,setMobileOpen]=useState(false),[expanded,setExpanded]=useState<string|null>(null);
@@ -61,7 +61,7 @@ export default function SiteNav({facts={},pollsClose,closedAtRender=false,groups
  // "Suggested reading" is gone, and with it the control that erased its history: erase any this browser still holds.
  useEffect(()=>{try{localStorage.removeItem("israel-votes-reading-v1");}catch{}},[]);
  const link=(n:NavItem)=><Link href={n.href} hrefLang={n.hrefLang} aria-current={currentNavPage(n.href,path)?"page":undefined} onClick={follow}><Label n={n} text={navLabel(n)} lang={lang}/></Link>;
- const displayUtilities=[...utilities.filter(n=>!n.href.includes("/subscriptions")),{href:editionPath("/subscriptions",lang)!,label:subscriptionText(lang).title,description:subscriptionText(lang).intro}];
+ const displayUtilities=[...utilities.filter(n=>!n.href.includes("/subscriptions")),...(email?[{href:editionPath("/subscriptions",lang)!,label:subscriptionText(lang).title,description:subscriptionText(lang).intro}]:[])];
  const more=displayUtilities.filter(n=>!bar.includes(n.href));
  return <nav ref={navRef} className="site-nav" aria-label={t.navLabel} data-home={path===home?"":undefined} data-closed={closed?"":undefined} onBlur={(e)=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget as Node)){setExpanded(null);setMobileOpen(false);}}} onKeyDown={(e)=>{if(e.key!=="Escape")return;if(expanded){e.preventDefault();setExpanded(null);triggerRefs.current[expanded]?.focus();}else if(mobileOpen){e.preventDefault();setMobileOpen(false);menuRef.current?.focus();}}}>
   <button ref={menuRef} type="button" className="nav-mobile-toggle" aria-label={mobileOpen?t.closeMenu:t.openMenu} aria-expanded={mobileOpen} aria-controls="primary-navigation" onClick={()=>{setMobileOpen(v=>!v);setExpanded(mobileOpen?null:active);}}>{mobileOpen?t.close:t.menu}</button>

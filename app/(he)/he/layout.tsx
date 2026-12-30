@@ -24,6 +24,7 @@ import { HebrewProvider } from "@/lib/i18n/HebrewProvider";
 import { HE_PUBLIC } from "@/lib/i18n";
 import { partyText } from "@/lib/i18n/overlays";
 import { weeklies } from "@/lib/weekly";
+import { emailOpen } from "@/lib/weekly-email";
 import { allPolls, parties } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { visibleNavItems } from "@/lib/navigation";
@@ -102,7 +103,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             <div className="row">
               <Logo lang="he" />
               {!government && <Countdown lang="he" />}
-              <SiteNav facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} groups={GROUPS} utilities={HE_NAV_UTILITIES} bar={HE_NAV_BAR} home="/he" />
+              <SiteNav email={emailOpen()} facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} groups={GROUPS} utilities={HE_NAV_UTILITIES} bar={HE_NAV_BAR} home="/he" />
             </div>
             {government ? <GovernmentLine government={government} lang="he" /> : <ExitBlocLine lang="he" />}
           </header>

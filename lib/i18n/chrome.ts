@@ -144,7 +144,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/polls", label: "סקרים", menu: "campaign", description: "כל סקרי המנדטים של מערכת הבחירות וממוצע הסקרים העדכני." },
       { href: "/he/forecast", label: "התחזית", menu: "campaign", description: "תחזית המנדטים של האתר, איך חישבנו אותה ואיך היא תיבחן." },
       { href: "/he/ballot", label: "כל הרשימות שהוגשו", menu: "campaign", description: "כל הרשימות שהגישו מועמדות, גם הקטנות, ומצב כל אחת." },
-      { href: "/he/elections", label: "מערכות הבחירות", description: "דף קבוע לכל מערכת בחירות, עם הנתונים שנשמרו." },
     ],
   },
   {

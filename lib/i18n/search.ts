@@ -2,7 +2,7 @@ import type { Lang } from "./index";
 const copy = {
   en: [
     "Search",
-    "Find parties, names, reference summaries and current evidence.",
+    "Find a party, a person, an issue or a term.",
     "Search the site",
     "Party, leader, issue or unfamiliar word",
     "Look in",
@@ -37,7 +37,7 @@ const copy = {
   ],
   he: [
     "חיפוש",
-    "מפלגות, שמות, תקצירי מקורות וראיות עדכניות.",
+    "חפשו מפלגה, אדם, סוגיה או מונח.",
     "חיפוש באתר",
     "מפלגה, מנהיג, סוגיה או מונח",
     "חיפוש בתוך",
@@ -72,7 +72,7 @@ const copy = {
   ],
   ar: [
     "بحث",
-    "الأحزاب والأسماء وملخصات المراجع والأدلة الحالية.",
+    "ابحث عن حزب أو شخص أو قضية أو مصطلح.",
     "البحث في الموقع",
     "حزب أو قائد أو قضية أو مصطلح",
     "البحث ضمن",
@@ -107,7 +107,7 @@ const copy = {
   ],
   fa: [
     "جستجو",
-    "احزاب، نام‌ها، خلاصه منابع و شواهد کنونی.",
+    "یک حزب، شخص، موضوع یا اصطلاح را پیدا کنید.",
     "جستجو در سایت",
     "حزب، رهبر، موضوع یا واژه",
     "جستجو در",
@@ -142,7 +142,7 @@ const copy = {
   ],
   de: [
     "Suche",
-    "Parteien, Namen, Referenzzusammenfassungen und aktuelle Belege finden.",
+    "Finden Sie eine Partei, eine Person, ein Thema oder einen Begriff.",
     "Website durchsuchen",
     "Partei, Person, Thema oder Begriff",
     "Suchen in",
@@ -177,7 +177,7 @@ const copy = {
   ],
   fr: [
     "Recherche",
-    "Partis, noms, résumés de référence et preuves actuelles.",
+    "Trouvez un parti, une personne, un enjeu ou un terme.",
     "Rechercher sur le site",
     "Parti, dirigeant, sujet ou terme",
     "Chercher dans",
@@ -212,7 +212,7 @@ const copy = {
   ],
   zh: [
     "搜索",
-    "查找政党、姓名、参考摘要和当前证据。",
+    "查找政党、人物、议题或术语。",
     "搜索本站",
     "政党、领导人、议题或术语",
     "搜索范围",

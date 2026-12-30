@@ -26,7 +26,6 @@ import { memberPath, nameIn, officesOf } from "@/lib/knesset-people";
 import { factionName } from "@/components/gov-graphics/names";
 import { currentSeatFigure, type SearchEntry } from "@/lib/search";
 import SiteSearch from "@/components/SiteSearch";
-import SeatBasis from "@/components/seat-context/SeatBasis";
 import PageHead from "@/components/PageHead";
 import "@/components/interactives.css";
 export default async function SearchPage({ lang }: { lang: Lang }) {
@@ -184,7 +183,6 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
         )
       : undefined;
   const special: Record<string, string> = {
-    "/elections": r.elections,
     "/parliament": r.parliament,
     "/search": t.title,
   };
@@ -206,7 +204,6 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
   return (
     <div className="wrap ix">
       <PageHead title={t.title} standfirst={t.intro} />
-      <SeatBasis context={context} lang={lang} />
       <Suspense fallback={<p>{t.browse}</p>}>
         <SiteSearch
           entries={entries}

@@ -103,7 +103,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COMMUNITIES.map((s) => `/communities/${s}`),
     ...GUIDES.map((s) => `/how-it-works/${s}`),
     // Every edition id (the current election and the archive), in every language.
-    "/elections",
     ...[...ELECTIONS.map((e) => e.id), ...ARCHIVE_EDITION_IDS].map((id) => `/elections/${id}`),
   ];
   const paths = canonicalNavPaths([...statics, ...dynamic]);

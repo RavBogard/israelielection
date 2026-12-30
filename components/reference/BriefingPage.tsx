@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import briefingsJson from "@/data/briefings/_index.json";
 import suppressedJson from "@/data/briefings/_suppressed.json";
 import type { Briefing } from "@/lib/briefing";
+import { longDate } from "@/lib/format";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { briefingCopy, briefingSuppressed } from "@/lib/i18n/briefing";
 import WeeklyIssue from "@/components/weekly/WeeklyIssue";
@@ -56,18 +57,20 @@ export default function BriefingPage({
       ) : (
         !missed && <p>{t.empty}</p>
       )}
-      <h2>{t.archive}</h2>
+      <details>
+      <summary>{t.archive}</summary>
       <ul>
         {briefings
           .filter((b) => b.date !== selected?.date)
           .map((b) => (
             <li key={b.date}>
               <Link href={`${editionPath("/news", lang)}/${b.date}`}>
-                {b.date}
+                {longDate(b.date, lang)}
               </Link>
             </li>
           ))}
       </ul>
+      </details>
     </div>
   );
 }

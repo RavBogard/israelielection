@@ -2,16 +2,16 @@ import type { Lang } from "./index";
 
 /**
  * The newest events of data/timeline-26.json as lines in each edition, keyed by the event's source address, with the
- * part of the home page and of the government page each one bears on. An event with no entry here shows in English,
+ * part of the home page each one bears on. An event with no entry here shows in English,
  * marked as English. Events only: never "stronger" or "weaker". Hebrew written fresh, not translated.
  */
 export const WHAT_CHANGED: Record<Lang, string> = {
   en: "What changed", he: "מה השתנה", ar: "ما الذي تغيّر", fa: "چه چیزی تغییر کرد", de: "Was sich geändert hat", fr: "Ce qui a changé", zh: "最新变化",
 };
 
-export const EVENT_LINES: Record<string, { home: string; government: string; text: Partial<Record<Lang, string>> }> = {
+export const EVENT_LINES: Record<string, { home: string; text: Partial<Record<Lang, string>> }> = {
   "https://www.theyeshivaworld.com/news/israel-news/2639728/motions-rejected-knesset-turns-back-first-opposition-bids-to-topple-eisenkot-government.html": {
-    home: "#gh-ends", government: "#gio-end",
+    home: "#gh-ends",
     text: {
       he: "שתי הצעות אי־אמון של האופוזיציה קיבלו 40 ו־41 קולות, ונדרשו להן 61. בנט נמנע בשתיהן.",
       ar: "حصل اقتراحان من المعارضة لحجب الثقة على 40 و41 صوتًا، وكان المطلوب 61. امتنع بينيت في المرتين.",
@@ -22,7 +22,7 @@ export const EVENT_LINES: Record<string, { home: string; government: string; tex
     },
   },
   "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151": {
-    home: "#gh-who", government: "#gio-who",
+    home: "#gh-who",
     text: {
       en: "The Knesset approved its committees by 61 to 44. Ahmad Tibi of the Joint List became chair of the Health Committee, one of three Arab members to lead a committee.",
       he: "הכנסת אישרה את הרכב הוועדות ברוב של 61 מול 44. אחמד טיבי מהרשימה המשותפת התמנה ליו״ר ועדת הבריאות, אחד משלושה חברי כנסת ערבים בראש ועדות.",
@@ -34,7 +34,7 @@ export const EVENT_LINES: Record<string, { home: string; government: string; tex
     },
   },
   "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/": {
-    home: "#gh-holds", government: "#gio-dates",
+    home: "#gh-holds",
     text: {
       he: "ערוץ 12 דיווח שמנסור עבאס נתן לאיזנקוט חודש כדי לצרף את רע״ם לקואליציה.",
       ar: "أفادت القناة 12 بأن منصور عباس أمهل آيزنكوت شهرًا لضم القائمة الموحدة إلى الائتلاف.",

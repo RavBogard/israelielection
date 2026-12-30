@@ -16,6 +16,7 @@ import { resultsConfig } from "@/lib/results-live";
 import Countdown from "@/components/Countdown";
 import { DESCRIPTION, NAV_GROUPS, NAV_UTILITIES } from "@/lib/site";
 import { weeklies } from "@/lib/weekly";
+import { emailOpen } from "@/lib/weekly-email";
 import { allPolls } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { visibleNavItems } from "@/lib/navigation";
@@ -68,7 +69,7 @@ export default function EnglishShell({ children, seatContext = null, government 
           <div className="row">
             <Logo />
             {!government && <Countdown />}
-            <SiteNav facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
+            <SiteNav email={emailOpen()} facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
           </div>
           {government ? <GovernmentLine government={government} /> : <ExitBlocLine />}
         </header>
@@ -87,7 +88,7 @@ export default function EnglishShell({ children, seatContext = null, government 
               </p>
               <FootSupport />
               <ul className="foot-links">
-                {NAV_UTILITIES.map((n) => (
+                {NAV_UTILITIES.filter((n) => n.href !== "/subscriptions" || emailOpen()).map((n) => (
                   <li key={n.href}>
                     <Link href={n.href}>{n.label}</Link>
                   </li>

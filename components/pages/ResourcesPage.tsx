@@ -190,7 +190,6 @@ function words(n: NavItem, lang: Lang) {
     "/subscriptions": subscriptionText(lang).title,
     "/glossary": glossaryText(lang).title,
     "/corrections": correctionText(lang).title,
-    "/elections": reference.elections,
     "/parliament": reference.parliament,
   };
   const he = [

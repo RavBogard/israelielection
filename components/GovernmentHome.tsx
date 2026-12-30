@@ -72,7 +72,7 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
           <p>{t.sworn(longDate(g.sworn, lang), longDate(g.checked, lang))}</p>
           <ul className="gh-links"><To lang={lang} path="/government#gio-who">{t.links.who}</To><To lang={lang} path="/opposition">{t.links.opposition}</To></ul>
         </div>
-        <WhatChanged lang={lang} page="home" today={today} />
+        <WhatChanged lang={lang} today={today} />
       </section>
 
       <section className="gh-part" aria-labelledby="gh-holds" data-testid="gh-holds">

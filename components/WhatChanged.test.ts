@@ -7,7 +7,7 @@ import { personName } from "@/lib/i18n/standing-home";
 import { recent } from "@/lib/timeline-26";
 import WhatChanged from "./WhatChanged";
 
-const render = (lang: Lang, today = "2026-12-30") => renderToStaticMarkup(createElement(WhatChanged, { lang, page: "home", today }));
+const render = (lang: Lang, today = "2026-12-30") => renderToStaticMarkup(createElement(WhatChanged, { lang, today }));
 
 describe("what changed", () => {
   it("shows the newest three events, newest first, and none from the future", () => {

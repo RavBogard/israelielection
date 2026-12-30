@@ -9,7 +9,6 @@ import { longDate } from "@/lib/format";
 import { FEEDS, fetchNews } from "@/lib/news";
 import { electionVocabulary, groupNews, splitHeadlines, type NewsGroup } from "@/lib/news-grouping";
 import { parties } from "@/lib/data";
-import NewsBlocs from "./NewsBlocs";
 import Sentences from "./Sentences";
 import { AccessLabels, paywalledOutlets } from "./access";
 import PageHead from "@/components/PageHead";
@@ -35,7 +34,7 @@ const vocabulary = electionVocabulary(parties);
 function Headlines({ groups }: { groups: NewsGroup[] }) {
   return (
     <ol className="nw-list">
-      {groups.map(({item:it,sources,basis}) => (
+      {groups.map(({item:it,sources}) => (
         <li key={`${it.url}-${it.published}`}>
           <span className="nw-meta">
             <b>{it.outlet}</b>
@@ -47,7 +46,7 @@ function Headlines({ groups }: { groups: NewsGroup[] }) {
             {it.title}
           </a>
           {it.summary && <span className="nw-sum">{it.summary}</span>}
-          {sources.length > 1 && <details className="nw-group"><summary>{sources.length} source links, grouped by {basis === "same-url" ? "article URL" : basis === "same-title" ? "identical title" : "URL / identical title"}</summary><ul>{sources.map((s,i)=><li key={`${s.url}-${i}`}><a href={s.url} target="_blank" rel="noopener">{s.outlet}: {s.title}</a>, <time dateTime={s.published}>{IL.format(new Date(s.published))}</time><AccessLabels url={s.url} /></li>)}</ul></details>}
+          {sources.length > 1 && <details className="nw-group"><summary>{sources.length} outlets ran this headline</summary><ul>{sources.map((s,i)=><li key={`${s.url}-${i}`}><a href={s.url} target="_blank" rel="noopener">{s.outlet}: {s.title}</a>, <time dateTime={s.published}>{IL.format(new Date(s.published))}</time><AccessLabels url={s.url} /></li>)}</ul></details>}
           </div>
         </li>
       ))}
@@ -73,8 +72,6 @@ export default async function Page() {
           <p className="ph-meta">{outlets.join(", ")}.</p>
         </PageHead>
 
-        <NewsBlocs />
-
         <div className="nw-layout">
           <section className="nw-brief" id={issue ? undefined : latest?.date} aria-labelledby="brief-h">
             {issue ? (
@@ -92,7 +89,7 @@ export default async function Page() {
                 <div className="nw-sentences">
                   <Sentences b={latest} topics />
                 </div>
-                <p className="fig-src">{latest.evidenceVersion === 2 ? `Written by ${latest.model} from captured article bodies, with independent claim review.` : `Written by ${latest.model} from headlines and summaries, not verified against full articles.`}</p>
+                <p className="fig-src">{latest.evidenceVersion === 2 ? `Written by ${latest.model} from the full articles, then checked against them.` : `Written by ${latest.model} from headlines and summaries, not verified against full articles.`}</p>
               </>
             )}
             {weeklies.length > 1 && (
@@ -112,7 +109,7 @@ export default async function Page() {
           <section aria-labelledby="head-h">
             <h2 id="head-h" className="nw-h">Latest headlines</h2>
             <p className="fig-src">
-              Last 72 hours, newest first, up to 120 headline groups. Exact article URLs or identical long titles within 36 hours are grouped; similar reporting stays separate. Every grouped source link is retained. Times are Israel time. Refreshed every 15 minutes; last fetched {IL.format(new Date(news.fetchedAt))}.
+              From the last three days, newest first, in Israel time. Updated {IL.format(new Date(news.fetchedAt))}.
               {news.indexed.length > 0 && ` ${news.indexed.join(" and ")} via Bing News, because ${news.indexed.length > 1 ? "their own feeds block" : "its own feed blocks"} our server.`}
               {news.failed.length > 0 && ` Not reachable on this refresh: ${news.failed.join(", ")}.`}
             </p>
@@ -124,8 +121,8 @@ export default async function Page() {
                 <Headlines groups={other} />
               </details>
             )}
-            {grouped.length === 0 && <p>No headlines were retrieved for this window. Feed failures above describe source access; this is not evidence that no news occurred.</p>}
-            <p className="fig-src">{paywalled.length > 0 && `Some ${paywalled.join(" and ")} links may require a subscription. `}Language labels use known publisher paths. Subscription notes cover only known premium patterns; an outlet not named may still charge.</p>
+            {grouped.length === 0 && <p>No headlines could be loaded just now. Please try again in a few minutes.</p>}
+            {paywalled.length > 0 && <p className="fig-src">Some {paywalled.join(" and ")} links may require a subscription. Other outlets may also charge.</p>}
           </section>
         </div>
         <EmailSignup lang="en" />

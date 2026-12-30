@@ -22,14 +22,12 @@ import { currentElection } from "@/lib/political-record/registry";
 import ArchiveEditionView from "./ArchiveEditionView";
 import ExportLinks from "../ExportLinks";
 import PartnerVoters from "../communities/PartnerVoters";
-import { ARCHIVE_EDITION_IDS, archiveEdition, canonicalEditionId } from "@/lib/archive-editions";
+import { archiveEdition, canonicalEditionId } from "@/lib/archive-editions";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
 import "../article/article.css";
 import "./reference.css";
-const archiveElections = () => ARCHIVE_EDITION_IDS.map((id) => archiveEdition(id)).filter((e): e is NonNullable<typeof e> => !!e);
 export const longDay = (iso: string, lang: Lang) => new Intl.DateTimeFormat(locale(lang), { dateStyle: "long", timeZone: "Asia/Jerusalem" }).format(new Date(`${iso}T12:00:00Z`));
 export type ReferenceKind =
-  | "elections"
   | "edition"
   | "parliament"
   | "reference";
@@ -77,32 +75,17 @@ export default async function ReferenceHub({
       <header className="page-head">
         <h1 className="ph-title">{title}</h1>
         <nav aria-label={t.reference}>
-          <Link href={href("/elections")}>{t.elections}</Link>
+          <Link href={href("/results") + "#elections"}>{t.elections}</Link>
           {", "}
           <Link href={href("/parliament")}>{t.parliament}</Link>
           {", "}
           <Link href={href("/government")}>{FORMATION[lang].title}</Link>
         </nav>
       </header>
-      {(kind === "elections" || kind === "edition") && (
+      {kind === "edition" && (
         <>
           {archived ? <CampaignArchive lang={lang} /> : <p>{t.editionNote}</p>}
-          {kind === "elections" ? (
-            <ul>
-              {[...model.elections.map((e) => ({ id: e.id, termNumber: e.termNumber, electionDay: e.electionDay })), ...archiveElections()].sort((a, b) => b.termNumber - a.termNumber).map((e) => (
-                <li key={e.id}>
-                  <Link href={href(`/elections/${e.id}`)}>
-                    {t.term} {e.termNumber}
-                  </Link>
-                  .{" "}
-                  {new Intl.DateTimeFormat(locale(lang), {
-                    dateStyle: "long",
-                    timeZone: "Asia/Jerusalem",
-                  }).format(new Date(e.electionDay + "T12:00:00Z"))}
-                </li>
-              ))}
-            </ul>
-          ) : archive ? (
+          {archive ? (
             <ArchiveEditionView edition={archive} lang={lang} />
           ) : (
             <>
