@@ -57,6 +57,10 @@
 .gg-row .gg-bar { background: var(--ink-3); }
 .gg-row.open .gg-bar { background: var(--ink); }
 .gg-row.open .gg-lab { color: var(--ink); }
+/* Only if the law is still missing: an outline until the slider passes the day. */
+.gg-row.released .gg-bar { background: var(--sheet); border: 1.5px solid var(--ink-2); }
+.gg-row.released.on .gg-bar { background: var(--ink-3); border: 0; }
+.gg-left small { font: 600 15px/1.4 var(--body); margin-top: 3px; }
 /* Hatched means cannot. */
 .gg-row.blocked .gg-bar { background: repeating-linear-gradient(135deg, var(--ink-2) 0 1.5px, transparent 1.5px 6px), var(--cell); border: 1px solid var(--ink-2); }
 .gg-track .gg-end, .gg-track .gg-now { position: absolute; inset-block: -9px; inline-size: 0; margin-inline-start: -.5px; border-inline-start: 1px solid var(--ink); }

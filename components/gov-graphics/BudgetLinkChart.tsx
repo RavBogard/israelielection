@@ -8,10 +8,10 @@ import { useToday } from "./useToday";
 
 type Props = {
   lang: Lang; rendered: string; heading: boolean; children: ReactNode;
-  sworn: string; framework: string; committee: string; submit: string; law: string; lawPassed: boolean; budget: string; budgetPassed: boolean; dissolves: string; billFirst: string; billLast: string; window: number;
+  sworn: string; framework: string; committee: string; submit: string; law: string; lawPassed: boolean; budget: string; budgetPassed: boolean; dissolves: string; released: string; billFirst: string; billLast: string; window: number;
 };
 
-export default function BudgetLinkChart({ lang, rendered, heading, children, sworn, framework, committee, law, lawPassed, budget, dissolves, billFirst, billLast, window: agreed }: Props) {
+export default function BudgetLinkChart({ lang, rendered, heading, children, sworn, framework, committee, law, lawPassed, budget, dissolves, released, billFirst, billLast, window: agreed }: Props) {
   const t = GOV_GRAPHICS[lang].link, n = (x: number) => x.toLocaleString(locale(lang)), d = (iso: string) => shortDate(iso, lang);
   const today = useToday(rendered), id = useId();
   // A law that is late cannot pass on a day already gone, so the slider starts at the later of the deadline and today.
@@ -19,27 +19,30 @@ export default function BudgetLinkChart({ lang, rendered, heading, children, swo
   const [slip, setSlip] = useState(0);
   const pass = plusDays(first, Math.min(slip, span)), left = Math.max(0, daysBetween(pass, budget));
   const total = daysBetween(sworn, billLast), at = (iso: string) => `${(Math.min(total, Math.max(0, daysBetween(sworn, iso))) / total) * 100}%`;
+  // UTJ's release only happens if the law is still missing on that day, so its bar is an outline until the slider gets there.
+  const isReleased = !lawPassed && pass >= released;
   const rows = [
     { key: "committee", label: t.committee, from: framework, to: committee },
     { key: "blocked", label: t.blocked, from: sworn, to: pass },
     { key: "open", label: t.open, from: pass, to: budget },
+    ...(lawPassed ? [] : [{ key: isReleased ? "released on" : "released", label: t.released, from: released, to: budget, when: t.since(d(released)) }]),
     { key: "bill", label: t.bill, from: billFirst, to: billLast },
   ];
-  const outcome = left > 0 ? t.left(left, n(left)) : t.none;
+  const outcome = left > 0 ? t.left(left, n(left)) : t.none, also = isReleased && left > 0 ? t.releasedToo : null;
   return (
     <figure className="gg gg-link" data-testid="gg-link">
       {heading && <figcaption className="gg-h">{lawPassed ? t.passed : t.title(n(agreed))}</figcaption>}
       {!lawPassed && span > 0 && (
         <div className="gg-slide">
           <label htmlFor={id}>{t.slider}{t.slider.endsWith("־") ? "" : " "}<b>{d(pass)}</b>{pass === law && <span>, {t.due}</span>}</label>
-          <input id={id} type="range" min={0} max={span} step={1} value={Math.min(slip, span)} onChange={(e) => setSlip(Number(e.target.value))} aria-valuetext={`${d(pass)}, ${outcome}`} />
-          <output htmlFor={id} className="gg-left">{outcome}</output>
+          <input id={id} type="range" min={0} max={span} step={1} value={Math.min(slip, span)} onChange={(e) => setSlip(Number(e.target.value))} aria-valuetext={`${d(pass)}, ${outcome}${also ? `, ${also}` : ""}`} />
+          <output htmlFor={id} className="gg-left">{outcome}{also && <small>{also}</small>}</output>
         </div>
       )}
       <ol className="gg-rows">
         {rows.map((r) => (
           <li key={r.key} className={`gg-row ${r.key}`}>
-            <span className="gg-lab">{r.label}<small>{t.from(d(r.from), d(r.to))}</small></span>
+            <span className="gg-lab">{r.label}<small>{"when" in r ? r.when : t.from(d(r.from), d(r.to))}</small></span>
             <span className="gg-track" aria-hidden="true">
               {r.from < r.to && <span className="gg-bar" style={{ insetInlineStart: at(r.from), inlineSize: `calc(${at(r.to)} - ${at(r.from)})` }} />}
               <i className="gg-end" style={{ insetInlineStart: at(dissolves) }} />

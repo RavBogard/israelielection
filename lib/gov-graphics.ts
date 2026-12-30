@@ -30,13 +30,22 @@ const step = (id: string, g: GovernmentInOffice) => {
   return s;
 };
 
+/** The published Hebrew agreements behind the budget figure, as read by automated translation. */
+const AGREEMENTS: GovSource[] = [
+  { name: "Main coalition agreement, clause 12 (Hebrew)", date: "2026-12-09", url: "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf" },
+  { name: "UTJ agreement, clause 7 (Hebrew)", date: "2026-12-09", url: "https://img.mako.co.il/2026/12/09/tora.pdf" },
+];
+/** UTJ agreement, clause 7: 14 days to repair a missed service law, then 30 more, after which UTJ need not vote for the budget. */
+const UTJ_RELEASE_DAYS = 44;
+
 /** The dates that tie the service law to the budget. The draft bill's last vote may fall 60 days after its first. */
 export function budgetLink(g: GovernmentInOffice = governmentInOffice) {
   const law = step("service-law", g), budget = step("budget", g), bill = step("draft-bill", g), committee = step("committee", g), framework = step("framework", g), submit = step("budget-submit", g);
   return {
     sworn: g.sworn, framework: framework.date, committee: committee.date, submit: submit.date, law: law.date, lawPassed: law.status === "done", budget: budget.date, budgetPassed: budget.status === "done", dissolves: addDays(budget.date, 1),
+    released: addDays(law.date, UTJ_RELEASE_DAYS),
     billFirst: bill.date, billLast: addDays(bill.date, 60), window: daysBetween(law.date, budget.date),
-    sources: [...new Map([law, budget, framework, committee, submit].map((s) => [s.source.url, s.source])).values()],
+    sources: [...new Map([...AGREEMENTS, ...[law, budget, framework, committee, submit].map((s) => s.source)].map((s) => [s.url, s])).values()],
   };
 }
 
