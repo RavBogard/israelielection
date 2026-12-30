@@ -5,13 +5,16 @@ import {join} from "node:path";
 const EN="app/(en)";
 import {NAV,NAV_BAR,NAV_GROUPS,NAV_TOOLS,NAV_UTILITIES} from "./site";
 import {HE_NAV_GROUPS,HE_NAV_UTILITIES} from "./i18n/chrome";
-import {enPath} from "./i18n";
+import {editionPath,enPath} from "./i18n";
 import {resourceGroups} from "./i18n/resources";
 import {activeNavGroup,canonicalNavPaths,currentNavPage,visibleNavItems,withinNavPage} from "./navigation";
 describe("visitor navigation catalog",()=>{
  it("covers each actual first-level public page once with meaningful labels/descriptions",()=>{
   const pages=readdirSync(EN,{withFileTypes:true}).filter(d=>d.isDirectory()&&existsSync(join(EN,d.name,"page.tsx"))&&d.name!=="match"/* retired, redirects to /parties (Daniel, 2026-10-28) */).map(d=>`/${d.name}`);
-  expect(new Set(NAV.map(n=>n.href))).toEqual(new Set(pages));expect(NAV).toHaveLength(pages.length);
+  // Every first-level page is listed; a page below one (/government/…) may be listed too, if it exists.
+  const nested=NAV.map(n=>n.href).filter(h=>h.split("/").length>2);
+  for(const h of nested)expect(existsSync(join(EN,h,"page.tsx"))).toBe(true);
+  expect(new Set(NAV.map(n=>n.href))).toEqual(new Set([...pages,...nested]));expect(NAV).toHaveLength(pages.length+nested.length);
   expect(NAV_GROUPS.map(g=>g.label)).toEqual(["Government","Parties","Issues and voters","Elections and polls","How it works"]);
   expect(NAV_UTILITIES.map(n=>n.href)).toEqual(["/subscriptions","/start","/search","/resources","/about","/corrections"]);
   expect(NAV_TOOLS.map(n=>n.href)).toEqual(["/government","/parties","/coalition-builder","/results","/polls","/vote-map","/news"]);
@@ -43,10 +46,11 @@ describe("visitor navigation catalog",()=>{
   expect(hrefs(false,"/results")).toContain("/results");
   expect(NAV_GROUPS[0].items[0].href).toBe("/government");expect(NAV_GROUPS[0].items[0].afterClose).toBeUndefined();
  });
- it("keeps the Hebrew menus on the same groups, pages and order as the English ones, all in Hebrew",()=>{
+ it("keeps the Hebrew menus on the same groups, pages and order as the English ones, in Hebrew where the page is",()=>{
   const shape=(gs:readonly{id:string;items:readonly{href:string}[]}[])=>gs.map(g=>[g.id,g.items.map(n=>enPath(n.href))]);
   expect(shape(HE_NAV_GROUPS.filter(g=>g.id!=="lists"))).toEqual(shape(NAV_GROUPS));
-  for(const n of [...HE_NAV_GROUPS.flatMap(g=>g.items),...HE_NAV_UTILITIES])expect(n.href).toMatch(/^\/he(\/|$)/);
+  // A page written only in English keeps its English address and says so.
+  for(const n of [...HE_NAV_GROUPS.flatMap(g=>g.items),...HE_NAV_UTILITIES])if(n.hrefLang==="en")expect(editionPath(n.href,"he")).toBeNull();else expect(n.href).toMatch(/^\/he(\/|$)/);
  });
  it("has a directory heading for every group in every language",()=>{
   for(const labels of Object.values(resourceGroups))expect(labels).toHaveLength(NAV_GROUPS.length);
