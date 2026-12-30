@@ -1,0 +1,74 @@
+/* Get to May 9: one decision at a time, the vote it leaves you with, and a result to share. Party colours are the only colour. */
+.m9 { max-width: 860px; margin-top: 20px; color: var(--ink); }
+.m9-stage { scroll-margin-top: 16px; outline: none; }
+.m9 h2, .m9 h3 { font-family: var(--display); font-weight: 700; margin: 0; }
+.m9 ul, .m9 ol { list-style: none; margin: 0; padding: 0; }
+.m9-track { display: flex; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.m9-track li { flex: 1; border-top: 6px solid var(--cell); padding-top: 5px; }
+.m9-track .past { border-color: var(--ink-3); }
+.m9-track .now { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.m9-track .goal { flex: 0 0 auto; padding-inline-start: 4px; font-weight: 700; color: var(--ink); }
+.m9-step { padding-top: 22px; }
+.m9-count { margin: 0 0 4px; font-size: 14px; color: var(--ink-2); }
+.m9-step h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.08; text-wrap: balance; }
+.m9-text { font: 400 18px/1.5 var(--display); margin: 12px 0 0; max-width: 66ch; color: var(--text); }
+.m9-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 18px 0 10px; }
+.m9-options button { font: inherit; text-align: start; display: flex; flex-direction: column; gap: 5px; min-height: 76px; padding: 14px 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 4px; cursor: pointer; }
+.m9-options b { font: 700 19px/1.2 var(--display); }
+.m9-options span { font-size: 14.5px; line-height: 1.4; }
+.m9-options button:hover { background: var(--ink); color: var(--bg); }
+.m9-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 0; }
+.m9-act .btn { min-height: 46px; padding-inline: 18px; font-size: 16px; }
+.m9-act span { font-size: 14px; overflow-wrap: anywhere; }
+.m9-meter, .m9-law { margin: 26px 0 0; border-top: 1px solid var(--ink); padding-top: 12px; }
+.m9-law { margin-top: 18px; }
+.m9 figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 700 18px/1.25 var(--display); }
+.m9 figcaption b { font: 700 14px/1.2 var(--body); padding: 3px 8px; border: 1px solid var(--ink); }
+.m9 figcaption .yes { background: var(--ink); color: var(--bg); }
+.m9-bars { margin: 14px 0 0; display: grid; gap: 14px; }
+.m9-row { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0 10px; }
+.m9-row dt { font-size: 14.5px; line-height: 1.2; }
+.m9-row dt b { display: block; font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+.m9-row dd { margin: 0; min-width: 0; }
+.m9-bar { display: flex; height: 38px; }
+.m9-bar > i { display: flex; align-items: center; padding-inline-start: 6px; min-width: 0; font-style: normal; background: var(--pc); box-shadow: inset 0 0 0 1px var(--psx), inset -1.5px 0 0 var(--bg); transition: inline-size .35s ease; }
+.m9-bar span { font: 700 16px/1 var(--display); font-variant-numeric: tabular-nums; }
+.m9-row.abstain .m9-bar { height: 18px; }
+.m9-row.abstain .m9-bar > i { background: color-mix(in srgb, var(--pc) 32%, var(--sheet)); }
+.m9-row.abstain .m9-bar span { display: none; }
+.m9-row.abstain dt b { font-size: 22px; }
+.m9-names { display: block; margin-top: 5px; font-size: 13px; line-height: 1.55; color: var(--text); }
+.m9-n { white-space: nowrap; }
+.m9-n i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 4px; background: var(--pc); box-shadow: inset 0 0 0 1px var(--psx); }
+.m9-shared { margin: 0 0 8px; font-size: 15px; color: var(--ink-2); }
+.m9-result h2 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+.m9-score { font: 400 20px/1.45 var(--display); margin: 14px 0 0; max-width: 60ch; }
+.m9-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 40px; margin-top: 28px; }
+.m9-two h3 { font-size: var(--fs-sec3); margin-bottom: 6px; }
+.m9-two li { padding: 8px 0; border-top: 1px solid var(--line); }
+.m9-two li:first-child { border-top: 0; padding-top: 0; }
+.m9-two p, .m9-two li { font-size: 16px; line-height: 1.45; margin-top: 0; }
+.m9 details { margin-top: 26px; }
+.m9 summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.m9-why li { padding: 10px 0; border-top: 1px solid var(--line); }
+.m9-why em { font-style: normal; font-size: 13px; color: var(--ink-2); margin-inline-start: 6px; }
+.m9-why p { margin: 3px 0 0; }
+.m9-next { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 26px 0 0; font-weight: 600; }
+.m9-log { margin-top: 34px; }
+.m9-log h2 { font-size: var(--fs-sec3); border-top: 1px solid var(--ink); padding-top: 12px; }
+.m9-log ol { margin: 8px 0 6px; }
+.m9-log li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); font-size: 15px; }
+.m9-log li:first-child { border-top: 0; }
+.m9-log li > span { color: var(--ink-2); }
+.m9-log button { font: 600 14px/1 var(--body); min-height: 44px; padding: 0 6px; background: none; border: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; cursor: pointer; }
+.m9-log button:hover { text-decoration-color: currentColor; }
+.m9 .m9-limits ul { list-style: disc; padding-inline-start: 20px; max-width: 72ch; }
+.m9-limits li { margin: 7px 0; font-size: 15px; line-height: 1.5; }
+.m9-checked { font-size: 13px; color: var(--ink-2); margin: 14px 0 0; }
+@media (max-width: 600px) {
+  .m9-row { grid-template-columns: minmax(0, 1fr); }
+  .m9-row dt { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .m9-row dt b { font-size: 26px; }
+  .m9-bar > i { padding-inline-start: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .m9-bar > i { transition: none; } }
