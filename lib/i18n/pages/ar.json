@@ -1571,8 +1571,5 @@
   "All {0}": "الكل: {0}",
   "Due in the next 30 days: {0}": "تستحق خلال 30 يومًا: {0}",
   "Copy the link": "نسخ الرابط",
-  "Link copied": "تم نسخ الرابط",
-  "New": "جديد",
-  "New since your last visit on {0}: {1}": "الجديد منذ زيارتك الأخيرة في {0}: {1}",
-  "Nothing new here since your last visit on {0}.": "لا جديد هنا منذ زيارتك الأخيرة في {0}."
+  "Link copied": "تم نسخ الرابط"
 }
