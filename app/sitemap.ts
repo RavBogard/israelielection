@@ -26,7 +26,7 @@ import timelineJson from "@/data/timeline.json";
 import { COMMUNITIES, GUIDES, ISSUES } from "@/lib/articles";
 import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
 import { NAV } from "@/lib/site";
-import { HE_PUBLIC, LANGS, editionPath } from "@/lib/i18n";
+import { languages } from "@/lib/canonical";
 import { ELECTIONS } from "@/lib/political-record/elections";
 import { members } from "@/lib/knesset";
 import { posts } from "@/lib/knesset-posts";
@@ -105,13 +105,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const paths = canonicalNavPaths([...statics, ...dynamic]);
   const url = (p: string) => (p === "/" ? BASE : `${BASE}${p}`);
-  // Pages with a Hebrew edition (HE_PATHS in lib/i18n) list both editions, each carrying the same hreflang set.
-  const languages = (en: string) => ({ languages: { ...Object.fromEntries(LANGS.map(lang => [lang, url(editionPath(en, lang)!)])), "x-default": url(en) } });
   return paths.flatMap((path) => {
-    const he = HE_PUBLIC ? editionPath(path, "he") : null;
-    const entry = { url: url(path), lastModified: lastModified(path) };
-    if (!he) return [entry];
-    const alternates = languages(path);
-    return LANGS.map(lang => ({ url: url(editionPath(path, lang)!), lastModified: entry.lastModified, alternates }));
+    const modified = lastModified(path);
+    // The editions the page itself links to with hreflang, so one still waiting for its translation is left out.
+    const editions = languages(path);
+    if (!editions) return [{ url: url(path), lastModified: modified }];
+    const alternates = { languages: Object.fromEntries(Object.entries(editions).map(([lang, p]) => [lang, url(p)])) };
+    return Object.entries(editions).filter(([lang]) => lang !== "x-default").map(([, p]) => ({ url: url(p), lastModified: modified, alternates }));
   });
 }
