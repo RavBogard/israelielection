@@ -1074,7 +1074,7 @@
   "A dissolution law needs 61 members. The Netanyahu bloc has 46, so it would need at least 15 more, from the Joint List, Ra'am, Bennett or the coalition itself.": "Une loi de dissolution exige 61 députés. Le bloc Netanyahou en a 46 ; il lui en faudrait donc au moins 15 de plus, venus de la Liste commune, de Ra'am, de Bennett ou de la coalition elle-même.",
   "The Knesset replaces the government": "La Knesset remplace le gouvernement",
   "61 votes for a named alternative": "61 voix pour un autre gouvernement désigné",
-  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes.": "Une motion de censure n'aboutit que si 61 députés soutiennent en même temps un autre gouvernement. Les deux premières motions, le 21 décembre, ont recueilli 40 et 41 voix.",
+  "A no-confidence motion succeeds only if 61 members back another government at the same time. The first two motions, on December 21, drew 40 and 41 votes. Two more, on December 28, drew 38 and 36.": "Une motion de censure n'aboutit que si 61 députés soutiennent en même temps un autre gouvernement. Les deux premières motions, le 21 décembre, ont recueilli 40 et 41 voix. Deux autres, le 28 décembre, ont obtenu 38 et 36 voix.",
   "Basic Law: The Government, art. 28": "Loi fondamentale : le gouvernement, art. 28",
   "A partner walks out": "Un partenaire s'en va",
   "No election by itself": "Pas d'élections à elle seule",
@@ -1582,5 +1582,7 @@
   "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "Procédure : {0} ; un bulletin portant une inscription, un bulletin déchiré ou une enveloppe contenant plus d'un bulletin est nul. Bulletins : les {1} listes publiées par la Commission électorale centrale, dans l'ordre de publication ({2}). Doubles enveloppes : {3}, calcul.",
   "Ynet, Oct 31, 2022": "Ynet, 31 octobre 2022",
   "the ballot directory": "le répertoire des bulletins",
-  "Central Elections Committee, results by locality (computed)": "Commission électorale centrale, résultats par localité (calcul)"
+  "Central Elections Committee, results by locality (computed)": "Commission électorale centrale, résultats par localité (calcul)",
+  "Second no-confidence votes fail": "Nouvel échec de deux motions de censure",
+  "Two more opposition motions got 38 and 36 votes. They needed 61.": "Deux autres motions de l'opposition ont obtenu 38 et 36 voix. Il en fallait 61."
 }

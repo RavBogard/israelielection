@@ -295,6 +295,17 @@
     },
     {
       "date": "2026-12-28",
+      "title": "Second no-confidence votes fail",
+      "text": "Two more opposition motions got 38 and 36 votes. They needed 61.",
+      "kind": "politics",
+      "source": {
+        "name": "Kikar HaShabbat",
+        "date": "2026-12-28",
+        "url": "https://www.kikar.co.il/news/knesset-second-no-confidence-vote-rejected"
+      }
+    },
+    {
+      "date": "2026-12-28",
       "title": "Ra'am's reported deadline",
       "text": "Channel 12 reported that Mansour Abbas had given Eisenkot one month to bring Ra'am into the coalition.",
       "kind": "politics",
