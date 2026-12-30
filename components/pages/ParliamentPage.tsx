@@ -38,6 +38,11 @@ export default function ParliamentPage({ lang }: { lang: Lang }) {
       <PageHead title={t.title} standfirst={t.standfirst(since)} />
       <VoteBars lang={lang} />
 
+      <section aria-labelledby="kn-counted">
+        <h2 id="kn-counted">{t.counted.title}</h2>
+        <ul className="kn-gaps">{t.counted.items(n(votes.length), since).map((x) => <li key={x}>{x}</li>)}</ul>
+      </section>
+
       <section aria-labelledby="kn-broke">
         <h2 id="kn-broke">{rebels.length ? t.broke.title(n(rebels.length)) : t.broke.none}</h2>
         {rebels.length > 0 && (
