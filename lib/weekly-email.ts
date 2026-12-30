@@ -1,13 +1,15 @@
 /**
  * Email signup and sending for the weekly summary, through Resend. There is no database here: a signed link carries the
- * address until the reader confirms it, and Resend keeps the list. Server only. Off until RESEND_API_KEY is set.
+ * address until the reader confirms it, and Resend keeps the list. Server only. Off until
+ * lib/weekly-switch.ts turns it on and RESEND_API_KEY is set.
  */
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { sharedLimit } from "./political-record/rate-limit";
 import { SITE, weeklyHtml, weeklyText, type Weekly } from "./weekly";
+import { EMAIL_ON } from "./weekly-switch";
 
 const FROM = "Israel Votes <updates@israelvotes.org>", SEGMENT = "Weekly summary", API = "https://api.resend.com";
-export const emailOpen = () => !!process.env.RESEND_API_KEY;
+export const emailOpen = () => EMAIL_ON && !!process.env.RESEND_API_KEY;
 /** One purpose, one derived secret, so a signature here is never valid anywhere else. */
 export const derived = (purpose: string) => createHash("sha256").update(`israel-votes:${purpose}:${process.env.RESEND_API_KEY ?? ""}`).digest("hex");
 
