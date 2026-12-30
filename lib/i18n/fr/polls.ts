@@ -64,7 +64,7 @@ const en: PollsText = {
         range: "Fourchette",
         passes: "Passe",
         passesIn: "Passe dans",
-        altLabel: "Autre moyenne",
+        altLabel: "Autre moy.",
         near: (avg: string) => `Pr\u00E8s du seuil : ${avg} si\u00E8ges dans les sondages o\u00F9 elle le passe`,
         passesWithout: (k: number, n: number, who: string[]) => `Passe dans ${k} des ${n} sondages sans ${who.join(" et ")}`,
         na: "n. d.",
