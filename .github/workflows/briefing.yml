@@ -4,7 +4,7 @@ name: Daily briefing
 # run stops at the end of the count window in data/election.json (Daniel, 2026-10-28). 06:00 UTC is 9:00 Israel; the old
 # 10:30 start also ran late. Publishes without review (plan ruling);
 # Daniel gets it by GitHub notification (an issue assigned to him) and can kill it by
-# deleting the day's file.
+# deleting the day's file. After the count window the 15:00 run is a second try for a day with no briefing yet.
 on:
   schedule:
     - cron: "0 6 * * *"
@@ -69,7 +69,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  # The 15:00 run is only for the count window; the end date is read from the one election config.
+  # After the count window (end date from the one election config) the 15:00 run goes ahead only when today has no briefing.
   gate:
     runs-on: ubuntu-latest
     outputs:
@@ -77,14 +77,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          sparse-checkout: data/election.json
+          sparse-checkout: |
+            data/election.json
+            data/briefings
           sparse-checkout-cone-mode: false
       - id: g
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           run=true
-          if [ "$SCHEDULE" = "0 15 * * *" ] && [ "$(date -u +%s)" -ge "$(date -u -d "$(jq -r .countWindowEnd data/election.json)" +%s)" ]; then run=false; fi
+          if [ "$SCHEDULE" = "0 15 * * *" ] && [ "$(date -u +%s)" -ge "$(date -u -d "$(jq -r .countWindowEnd data/election.json)" +%s)" ] && [ -f "data/briefings/$(date -u +%Y-%m-%d).json" ]; then run=false; fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
 
   brief:
@@ -114,7 +116,8 @@ jobs:
 
       - name: Gate (build with the new file)
         if: github.ref == 'refs/heads/main' && !inputs.dry_run && steps.job.outputs.published == '1'
-        run: npm run build
+        run: |  # next build downloads Google Fonts; a failed download cost four briefings (Nov 16, Nov 21, Dec 16 twice)
+          for try in 1 2 3; do npm run build && exit 0; echo "build attempt $try failed"; sleep $((try * 30)); done; exit 1
 
       - name: Commit
         if: github.ref == 'refs/heads/main' && !inputs.dry_run && (steps.job.outputs.published == '1' || steps.job.outputs.suppressed == '1')

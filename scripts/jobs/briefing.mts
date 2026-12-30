@@ -17,7 +17,7 @@ import { GEMINI_MODEL } from "../../lib/ai";
 import { generateJson } from "../../lib/gemini";
 import type { Briefing } from "../../lib/briefing";
 import { fetchNews } from "../../lib/news";
-import { captureArticle } from "../../lib/briefing-acquisition";
+import { captureAcrossOutlets } from "../../lib/briefing-acquisition";
 import {
   atomicBriefingPrompt,
   reviewAtomicPrompt,
@@ -31,7 +31,6 @@ import {
   REVIEW_SCHEMA,
   type AtomicClaim,
   type ClaimReview,
-  type CapturedArticle,
 } from "../../lib/briefing-verified";
 import { TOOL_LANGS } from "../../lib/i18n";
 import { numericTokens } from "../../lib/reference/numeric.mjs";
@@ -65,20 +64,15 @@ if (existsSync(file) && !args.includes("--force")) {
   process.exit(0);
 }
 const news = await fetchNews({ sinceHours: 36 });
-const articles: CapturedArticle[] = [];
-let attempted = 0;
 // Discovery titles never become evidence. Body access failures remain explicit omissions.
-for (const item of news.items.slice(0, 16)) {
-  attempted++;
-  const article = await captureArticle(item);
-  if (article) articles.push(article);
-  if (articles.length >= 8) break;
-}
+const { articles, attempted, outlets } = await captureAcrossOutlets(news.items);
 console.log(
   JSON.stringify({
     attempted,
     captured: articles.length,
     unavailable: attempted - articles.length,
+    outlets,
+    feedsFailed: news.failed,
   }),
 );
 let briefing: Briefing | null = null,
