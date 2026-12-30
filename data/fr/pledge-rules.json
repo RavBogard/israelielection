@@ -1,119 +1,119 @@
 {
   "zionist-opp-no-arab-parties": {
     "message": {
-      "text": "Partis sélectionnés avec des engagements enregistrés à gouverner sans partis arabes : {comma:noArabPledge}. Cette coalition comprend {and:arab}.",
+      "text": "Partis choisis ayant promis de gouverner sans les partis arabes : {comma:noArabPledge}. Cette coalition comprend {and:arab}.",
       "src": "a75b44d5",
       "machine": true
     }
   },
   "eisenkot-no-raam": {
     "message": {
-      "text": "Eisenkot a déclaré le 26 septembre que Mansour Abbas « ne ferait pas partie de mon prochain gouvernement ».",
+      "text": "Eisenkot a dit le 26 septembre que Mansour Abbas « ne fera pas partie de mon prochain gouvernement ».",
       "src": "47407bf9",
       "machine": true
     }
   },
   "byachad-zionist-only": {
     "message": {
-      "text": "B'Yachad de Bennett s'est engagé à gouverner uniquement avec des partis sionistes et à ne compter que sur eux : pas de partis arabes ou haredi, donc leur soutien extérieur compte aussi. Cette coalition comprend {and:haredi,arab}.",
+      "text": "B'Yachad de Bennett a promis de ne gouverner qu'avec des partis sionistes et de ne s'appuyer que sur eux : ni partis arabes ni partis haredim, si bien que leur soutien sans participation compte aussi. Cette coalition comprend {and:haredi,arab}.",
       "src": "a4b5f9e2",
       "machine": true
     }
   },
   "lieberman-no-arab-no-haredi": {
     "message": {
-      "text": "Liberman : « ni pour les partis arabes, ni pour les partis ultra-orthodoxes ». Cette coalition comprend {and:haredi,arab}.",
+      "text": "Liberman : « ni pour les partis arabes ni pour les partis haredim ». Cette coalition comprend {and:haredi,arab}.",
       "src": "12835c45",
       "machine": true
     }
   },
   "joint-list-no-netanyahu": {
     "message": {
-      "text": "La Liste arabe unie dit qu’elle ne rejoindra pas Netanyahu ; le soutien extérieur qu’il a offert est destiné à un gouvernement minoritaire qui « renverrait Netanyahu et Smotrich chez eux ». Le Likoud au sein du cabinet est interprété ici comme étant dirigé par Netanyahu.",
+      "text": "La Liste commune dit qu'elle ne rejoindra pas Netanyahou ; le soutien sans participation qu'elle a proposé vaut pour un gouvernement minoritaire qui « renverrait Netanyahou et Smotrich chez eux ». Le Likoud au gouvernement est compris ici comme mené par Netanyahou.",
       "src": "9ef6508e",
       "machine": true
     }
   },
   "yashar-no-netanyahu": {
     "message": {
-      "text": "Eisenkot déclare que Netanyahu est « inapte à diriger » et a exclu une rotation gouvernementale avec lui ; son objectif, dit-il, est la retraite de Netanyahu. Son numéro 2, Yoram Cohen, a dit Yashar ! considérerait un Likoud qui ne serait plus dirigé par Netanyahu. Le Likoud au sein du cabinet est interprété ici comme étant dirigé par Netanyahu.",
+      "text": "Eisenkot dit que Netanyahou est « inapte à diriger » et a exclu un gouvernement de rotation avec lui ; son but, dit-il, est le retrait de Netanyahou. Son numéro 2, Yoram Cohen, a dit que Yashar! envisagerait un Likoud que Netanyahou ne mènerait plus. Le Likoud au gouvernement est compris ici comme mené par Netanyahou.",
       "src": "97a130c7",
       "machine": true
     }
   },
   "byachad-no-netanyahu": {
     "message": {
-      "text": "Lorsqu'on lui a demandé s'il pourrait former un gouvernement avec Netanyahu, Bennett a répondu : \"Clairement non. Je vais le remplacer.\" Il n’a pas dit la même chose d’un Likoud dirigé par quelqu’un d’autre. Le Likoud au sein du cabinet est interprété ici comme étant dirigé par Netanyahu.",
+      "text": "À la question de savoir s'il pourrait former un gouvernement avec Netanyahou, Bennett a répondu : « Clairement non. Je vais le remplacer. » Il n'a pas dit la même chose d'un Likoud mené par quelqu'un d'autre. Le Likoud au gouvernement est compris ici comme mené par Netanyahou.",
       "src": "d50214ec",
       "machine": true
     }
   },
   "dem-no-likud-rz-otzma": {
     "message": {
-      "text": "Golan : Le Likoud, le sionisme religieux et Otzma Yehudit sont « fondamentalement et résolument inacceptables pour moi ». Interrogé sur un Likoud dirigé par un autre dirigeant, il a répondu « non ». Lisez ici comme excluant également leur soutien extérieur.",
+      "text": "Golan : le Likoud, Sionisme religieux et Otzma Yehudit sont « fondamentalement et résolument inacceptables pour moi ». Interrogé sur un Likoud sous un autre dirigeant, il a dit « Non ». Compris ici comme excluant aussi leur soutien sans participation.",
       "src": "92230ba4",
       "machine": true
     }
   },
   "dem-no-haredi": {
     "message": {
-      "text": "Golan : « les Haredim seront en dehors [du gouvernement], c’est une garantie. » Il a déclaré cela après une fuite d’un clip dans lequel il voterait pour un gouvernement qui aurait besoin d’un parti Haredi « à condition que le Likoud, Smotrich et Ben Gvir ne soient pas là ». Cette coalition comprend {and:haredi}.",
+      "text": "Golan : « les haredim seront dehors [hors du gouvernement], c'est une garantie ». Il l'a dit après la fuite d'un enregistrement où il voterait pour un gouvernement ayant besoin d'un parti haredi « à condition que le Likoud, Smotrich et Ben Gvir n'y soient pas ». Cette coalition comprend {and:haredi}.",
       "src": "29494330",
       "machine": true
     }
   },
   "yb-no-netanyahu": {
     "message": {
-      "text": "Liberman à propos de Netanyahu : « L’enfer gèlera avant que nous nous asseyions avec lui » et « il doit rentrer chez lui ». Il a déclaré qu'il ne rejetterait pas un Likoud qui ne serait plus dirigé par Netanyahu et qui accepterait les principes de son parti. Le Likoud au sein du cabinet est interprété ici comme étant dirigé par Netanyahu.",
+      "text": "Liberman sur Netanyahou : « L'enfer gèlera avant que nous siégions avec lui » et « il doit rentrer chez lui ». Il a dit qu'il ne refuserait pas un Likoud que Netanyahou ne mènerait plus et qui accepterait les principes de son parti. Le Likoud au gouvernement est compris ici comme mené par Netanyahou.",
       "src": "cc830af2",
       "machine": true
     }
   },
   "bw-no-netanyahu": {
     "message": {
-      "text": "Gantz : « Netanyahu ne devrait pas rester Premier ministre, et je ne lui donnerai pas sa 61ère voix. » Le Likoud au sein du cabinet est interprété ici comme étant dirigé par Netanyahu.",
+      "text": "Gantz : « Netanyahou ne devrait pas rester premier ministre, et je ne lui donnerai pas sa 61e voix. » Le Likoud au gouvernement est compris ici comme mené par Netanyahou.",
       "src": "5253a71c",
       "machine": true
     }
   },
   "res-zionist-unity-only": {
     "message": {
-      "text": "Hendel souhaite un « gouvernement d’unité sioniste sans partis arabes ou haredi ». Netanyahu n’est « pas ma ligne rouge », dit-il. Cette coalition comprend {and:haredi,arab}.",
+      "text": "Hendel veut un « gouvernement d'unité sioniste sans partis arabes ni haredim ». Netanyahou n'est « pas ma ligne rouge », dit-il. Cette coalition comprend {and:haredi,arab}.",
       "src": "d94ce0f6",
       "machine": true
     }
   },
   "rz-no-arab-parties": {
     "message": {
-      "text": "Smotrich a exclu de s'appuyer sur les partis arabes ; il a qualifié le gouvernement 2021 avec Ra'am de « mille fois pire » que les échecs 7 d'octobre. Cette coalition comprend {and:arab}.",
+      "text": "Smotrich a exclu de s'appuyer sur les partis arabes ; il a dit le gouvernement de 2021 avec Ra'am « mille fois pire » que les défaillances du 7 octobre. Cette coalition comprend {and:arab}.",
       "src": "94ad4577",
       "machine": true
     }
   },
   "otzma-no-eisenkot": {
     "message": {
-      "text": "Ben-Gvir à Netanyahu : \"Je ferai tout pour que vous ne formiez pas un gouvernement avec Eisenkot ! Seulement un gouvernement de droite !!!\"",
+      "text": "Ben-Gvir à Netanyahou : « Je ferai tout pour que tu ne formes pas un gouvernement avec Eisenkot ! Seulement un gouvernement de droite !!! »",
       "src": "e01ec0b5",
       "machine": true
     }
   },
   "utj-yeshiva-status-law": {
     "message": {
-      "text": "UTJ déclare qu’il ne soutiendra ni n’entrera dans un gouvernement qui ne réglemente pas d’abord le statut des apprenants de la Torah (une loi sur le statut de yeshiva), quel que soit celui qui le dirige.",
+      "text": "UTJ dit qu'il ne soutiendra ni ne rejoindra aucun gouvernement qui ne règle pas d'abord le statut de ceux qui étudient la Torah (une loi sur le statut des étudiants de yeshiva), quel que soit son chef.",
       "src": "aa0aa057",
       "machine": true
     }
   },
   "poi-draft-law-first": {
     "message": {
-      "text": "Ofer Winter affirme que le peuple d’Israël ne rejoindra pas un gouvernement qui n’adoptera pas, avant sa formation, une loi mettant fin à l’évasion fiscale et exigeant que chacun se présente au service.",
+      "text": "Ofer Winter dit qu'Amcha Yisrael n'entrera pas dans un gouvernement qui n'adopte pas, avant sa formation, une loi mettant fin à l'insoumission et obligeant chacun à se présenter au service.",
       "src": "bc7c8da3",
       "machine": true
     }
   },
   "otzma-no-raam": {
     "message": {
-      "text": "Ben-Gvir n'a pris aucun engagement formel concernant Raam, mais son parti a déposé une pétition pour l'exclure des élections, qualifiant Mansour Abbas et son parti de « terroristes soutenant le Hamas » et de « loups déguisés en mouton ». Lire ici comme l'excluant.",
+      "text": "Ben-Gvir n'a pas fait de promesse formelle sur Ra'am, mais son parti a demandé son exclusion de l'élection, qualifiant Mansour Abbas et son parti de « terroristes qui soutiennent le Hamas » et de « loups déguisés en agneaux ». Compris ici comme une exclusion.",
       "src": "74c66eb6",
       "machine": true
     }

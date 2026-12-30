@@ -107,7 +107,7 @@ const en: ProfileText = {
     links: {
         map: "Parteien im \u00DCberblick",
         tree: "Stammbaum der Parteien",
-        ballot: "Offizieller Eintrag im Wahlverzeichnis",
+        ballot: "Amtlicher Eintrag der Liste",
         builder: "Koalitionsrechner",
     },
     tiles: {

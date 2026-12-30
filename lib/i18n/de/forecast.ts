@@ -75,7 +75,7 @@ const en: ForecastText = {
     },
     wrong: {
         h: "Was stimmen m\u00FCsste, damit dies ganz falsch ist",
-        text: (chance: number) => `Kanal 14 hat mit 62 recht. Dann m\u00FCsste das Feld den Netanjahu-Block um 8 bis 10 Sitze verfehlen, mehr als das Doppelte seines gr\u00F6\u00DFten Fehlers seit 2015, oder es g\u00E4be einen sp\u00E4ten Umschwung. Das Modell gibt 61 oder mehr eine Chance von ${chance}%; tritt es ein, lautet die Lehre, dass rechte W\u00E4hler nach dem Krieg Umfragen schneller verweigerten, als sechs fr\u00FChere Wahlen zeigen konnten, und dass die Neigung des n\u00E4chsten Modells allein aus 2026 gesch\u00E4tzt werden sollte. Falsch l\u00E4ge es auch, wenn eine erstmals antretende Liste es schafft: Beide haben etwa eine Chance von eins zu vier oder f\u00FCnf, und jede solche Liste seit 2013 ist gescheitert.`,
+        text: (chance: number) => `Kanal 14 hat mit 62 recht. Dann m\u00FCsste das Feld den Netanjahu-Block um 8 bis 10 Sitze verfehlen, mehr als das Doppelte seines gr\u00F6\u00DFten Fehlers seit 2015, oder es g\u00E4be einen sp\u00E4ten Umschwung. Das Modell gibt 61 oder mehr eine Chance von ${chance}%; tritt es ein, lautet die Lehre, dass die Weigerung rechter W\u00E4hler, an Umfragen teilzunehmen, nach dem Krieg schneller zunahm, als sechs fr\u00FChere Wahlen zeigen konnten, und dass die Neigung des n\u00E4chsten Modells allein aus 2026 gesch\u00E4tzt werden sollte. Falsch l\u00E4ge es auch, wenn eine erstmals antretende Liste es schafft: Beide haben etwa eine von vier oder f\u00FCnf Chancen, und jede solche Liste seit 2013 ist gescheitert.`,
     },
     sources: {
         lead: "Nachvollziehbar: ",

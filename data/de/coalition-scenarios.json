@@ -1,113 +1,113 @@
 {
   "opposition-support": {
     "title": {
-      "text": "Kernopposition mit Unterstützung von außen",
+      "text": "Kern der Opposition, mit Unterstützung von außen",
       "src": "f3c786be",
       "machine": true
     },
     "agenda": {
-      "text": "Erkunden Sie den Entwurf und die Untersuchung vom Oktober 7 als mögliche Gemeinsamkeiten. Diese Rollen sind hypothetisch; es wird keine Einigung geltend gemacht.",
+      "text": "Prüfen Sie Wehrpflicht und Untersuchung zum 7. Oktober als mögliche gemeinsame Grundlage. Diese Rollen sind angenommen; eine Vereinbarung wird nicht behauptet.",
       "src": "d27eaea9",
       "machine": true
     },
     "obstacles.0": {
-      "text": "Der allgemeine Wehr- oder Zivildienst wird in den Kernantworten der Opposition unterstützt, während Ra'am sich dagegen ausspricht, von arabischen Bürgern zu verlangen, dass sie beide leisten. Welche Servicerichtlinien würde ein externer Unterstützer akzeptieren?",
+      "text": "Die Antworten aus dem Kern der Opposition befürworten einen Wehr- oder Zivildienst für alle, während Ra'am ablehnt, arabische Bürger zu einem von beiden zu verpflichten. Welche Regelung zum Dienst würde ein Unterstützer von außen mittragen?",
       "src": "225e8cd6",
       "machine": true
     },
     "obstacles.1": {
-      "text": "Aufgezeichnete Partnerzusagen schränken einige Kabinettkombinationen ein. Eine Beitrittsverweigerung ist nicht automatisch ein Versprechen, sich zu enthalten oder externe Unterstützung zu leisten.",
+      "text": "Verzeichnete Zusagen über Partner schränken manche Kombinationen im Kabinett ein. Wer den Eintritt ablehnt, verspricht damit nicht automatisch Enthaltung oder Unterstützung von außen.",
       "src": "c05083b2",
       "machine": true
     },
     "leadership": {
-      "text": "Ein Premier- und jeder Rotationsvertrag bräuchte eine Einigung. Der Wahlrang ernennt gesetzlich keinen Premierminister, und dieses Szenario sieht keine vereinbarte Rotation vor.",
+      "text": "Ein Ministerpräsident und jede Rotation bräuchten eine Vereinbarung. Der Platz in den Umfragen ernennt rechtlich keinen Ministerpräsidenten, und dieses Szenario enthält keine vereinbarte Rotation.",
       "src": "6188390c",
       "machine": true
     },
     "source": {
-      "text": "Party-Antworten, Ynet, Sep 16, 2026; Die aufgezeichneten Zusagen sind unten aufgeführt",
+      "text": "Antworten der Parteien, Ynet, 16. September 2026; verzeichnete Zusagen stehen unten",
       "src": "e4c612ae",
       "machine": true
     }
   },
   "opposition-haredi": {
     "title": {
-      "text": "Kerngegner mit einem Haredi-Partner",
+      "text": "Kern der Opposition, mit einem haredischen Partner",
       "src": "2841e9c4",
       "machine": true
     },
     "agenda": {
-      "text": "Testen Sie, ob ein zusätzlicher Kabinettspartner die Sitzlücke schließt und wie sich seine politischen Anforderungen auf die Vereinbarung auswirken. Dies ist eine hypothetische Kombination.",
+      "text": "Prüfen Sie, ob ein weiterer Partner im Kabinett die fehlenden Sitze bringt und wie seine politischen Forderungen die Verhandlung verändern. Das ist eine angenommene Kombination.",
       "src": "9cde0a80",
       "machine": true
     },
     "obstacles.0": {
-      "text": "Kernantworten der Opposition befürworten Militär- oder Zivildienst für alle; Shas unterscheidet Schüler, die in der Jeschiwa bleiben, von denen, die sie verlassen. Ein gemeinsamer Gesetzentwurf müsste diesen Unterschied beheben.",
+      "text": "Die Antworten aus dem Kern der Opposition befürworten einen Wehr- oder Zivildienst für alle; Shas unterscheidet zwischen Schülern, die in der Jeschiwa bleiben, und jenen, die sie verlassen. Ein gemeinsames Wehrpflichtgesetz müsste diesen Unterschied auflösen.",
       "src": "c4ee594e",
       "machine": true
     },
     "obstacles.1": {
-      "text": "Die standesamtliche Trauung wird in den aufgezeichneten Positionen der Kernparteien unterstützt, während die Quellenzusammenfassung besagt, dass Shas zivile Alternativen ablehnt. Das erfordert einen konkreten Kompromiss und nicht den Anspruch, dass alle Religionspolitiken übereinstimmen.",
+      "text": "Die Zivilehe wird in den verzeichneten Positionen der Kernparteien befürwortet, während Shas laut der Zusammenfassung der Quelle zivile Alternativen ablehnt. Das verlangt einen konkreten Kompromiss, nicht die Behauptung, in der Religionspolitik sei man sich ganz einig.",
       "src": "08b621d4",
       "machine": true
     },
     "leadership": {
-      "text": "Die Führung, die Zuteilung der Ministerien und die Reihenfolge der Verabschiedung erforderlicher Gesetze bleiben unvereinbar. Durch das Hinzufügen von Sitzen werden diese Bedingungen nicht geregelt.",
+      "text": "Führung, Verteilung der Ministerien und die Reihenfolge, in der ein vorab nötiges Gesetz beschlossen würde, sind weiter nicht vereinbart. Mehr Sitze klären diese Bedingungen nicht.",
       "src": "c6348254",
       "machine": true
     },
     "source": {
-      "text": "Ynet-Fragebogenentwurf, Sep 16, 2026; Zusammenfassung der Religion/des Staates der Jerusalem Post, September 10, 2026",
+      "text": "Ynet-Fragebogen zur Wehrpflicht, 16. September 2026; Zusammenfassung der Jerusalem Post zu Religion und Staat, 10. September 2026",
       "src": "925fc043",
       "machine": true
     }
   },
   "netanyahu-arrangement": {
     "title": {
-      "text": "Von Netanyahu geführte Parteien",
+      "text": "Parteien unter Führung Netanjahus",
       "src": "cd939fe2",
       "machine": true
     },
     "agenda": {
-      "text": "Prüfen Sie, ob die aktuelle Sitzverteilung eine Mehrheit ergibt, und sehen Sie sich dann die aufgezeichneten Bedingungen der Parteien an. Dies ist eine hypothetische Vereinbarung nach der Wahl, keine Koalitionsvereinbarung.",
+      "text": "Prüfen Sie, ob die aktuelle Sitzverteilung eine Mehrheit ergibt, und sehen Sie sich dann die verzeichneten Bedingungen der Parteien an. Das ist eine angenommene Zusammenstellung nach der Wahl, keine Koalitionsvereinbarung.",
       "src": "fd431c6a",
       "machine": true
     },
     "obstacles.0": {
-      "text": "Shas akzeptiert die Aufnahme von Studenten, die die Jeschiwa verlassen; Die gemeldete Antwort von UTJ lehnt ihre Einstellung weiterhin ab. Die Koalitionsmitgliedschaft beseitigt diesen Gesetzesentwurfsstreit nicht.",
+      "text": "Shas akzeptiert den Wehrdienst von Schülern, die die Jeschiwa verlassen; UTJ lehnt ihn laut der berichteten Antwort weiter ab. Die Mitgliedschaft in einer Koalition beseitigt diesen Streit um das Wehrpflichtgesetz nicht.",
       "src": "8fa8987e",
       "machine": true
     },
     "obstacles.1": {
-      "text": "Die Gerichtsantwort des religiösen Zionismus beinhaltet eine Aufhebung der 61-Stimme; Otzma gab im selben Fragebogen keine detaillierte Gerichtsplattform an. Fehlende Beweise können keine koalitionsweite Einigung über diesen Mechanismus herbeiführen.",
+      "text": "Die Antwort von Religiöser Zionismus zu den Gerichten enthält ein Überstimmen mit 61 Stimmen; Otzma nannte im selben Fragebogen kein ausführliches Programm zur Justiz. Fehlende Belege können keine Einigkeit der ganzen Koalition über dieses Verfahren belegen.",
       "src": "de0dc57b",
       "machine": true
     },
     "leadership": {
-      "text": "Netanyahu ist der vorgeschlagene Ministerpräsident des Szenarios. Für die Ernennung sind noch das rechtliche Gründungsverfahren und eine erste Vertrauensabstimmung erforderlich. Ministerien und schriftliche Bedingungen werden hier nicht angegeben.",
+      "text": "Netanjahu ist in diesem Szenario als Ministerpräsident vorgesehen. Für die Ernennung braucht es weiterhin das gesetzliche Verfahren zur Regierungsbildung und eine erste Vertrauensabstimmung; Ministerien und schriftliche Bedingungen sind hier nicht enthalten.",
       "src": "23c1735e",
       "machine": true
     },
     "source": {
-      "text": "Ynet-Fragebogenentwurf, Sep 16, 2026; Gerichtsfragebogen, Sep 22, 2026",
+      "text": "Ynet-Fragebogen zur Wehrpflicht, 16. September 2026; Fragebogen zu den Gerichten, 22. September 2026",
       "src": "7585e36c",
       "machine": true
     }
   },
   "historical": {
     "title": {
-      "text": "Externe Unterstützung hat eine Geschichte",
+      "text": "Unterstützung von außen hat eine Geschichte",
       "src": "d69a9d3c",
       "machine": true
     },
     "text": {
-      "text": "Rabins 1992 Koalition begann mit 62 Sitzen. Nachdem Shas im September 1993 abreiste, hatte es 56 und war auf die Unterstützung arabischer Fraktionen von außen angewiesen. Kabinettssitze und parlamentarische Unterstützung waren unterschiedlich groß.",
+      "text": "Rabins Koalition von 1992 begann mit 62 Sitzen. Nachdem Shas im September 1993 ausgetreten war, hatte sie 56 und war auf Unterstützung von außen durch arabische Fraktionen angewiesen. Sitze im Kabinett und Rückhalt im Parlament waren zwei verschiedene Größen.",
       "src": "ca236030",
       "machine": true
     },
     "source": {
-      "text": "IDI, Assaf Shapira, Nov. 12, 2019",
+      "text": "IDI, Assaf Shapira, 12. November 2019",
       "src": "7e206d89",
       "machine": true
     }

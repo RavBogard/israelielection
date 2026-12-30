@@ -68,14 +68,14 @@ const en: ForecastText = {
         h: "Comment elle sera not\u00E9e",
         intro: "Fix\u00E9 avant le r\u00E9sultat. Sur le d\u00E9compte officiel, pour la pr\u00E9vision et pour les deux moyennes du site :",
         r1: "Erreur absolue moyenne en si\u00E8ges par liste, sur les listes ci-dessus (pour les moyennes : leurs chiffres ramen\u00E9s \u00E0 120).",
-        r2: "Indicateur secondaire : l'erreur absolue de chaque m\u00E9diane simul\u00E9e de bloc, conserv\u00E9 selon la r\u00E8gle de notation consign\u00E9e pour la version 3.",
+        r2: "Indicateur secondaire : l'erreur absolue de chaque m\u00E9diane simul\u00E9e de bloc, conserv\u00E9e selon la r\u00E8gle de notation consign\u00E9e pour la version 3.",
         r3: "Verdicts sur le seuil : une liste est dite au-dessus \u00E0 partir de 50 % des simulations (pour les moyennes : selon leur r\u00E8gle \u00AB k sondages sur n \u00BB).",
         r4: "Si l'issue \u00E0 laquelle la plus forte probabilit\u00E9 \u00E9tait donn\u00E9e ci-dessus s'est produite.",
         r5: "Les derniers chiffres de chaque sondage actuel, not\u00E9s de la m\u00EAme fa\u00E7on, pour le bilan des instituts.",
     },
     wrong: {
         h: "Ce qui devrait \u00EAtre vrai pour que cela soit tr\u00E8s faux",
-        text: (chance: number) => `La Cha\u00EEne 14 a raison avec 62. Il faudrait que le champ se trompe de 8 \u00E0 10 si\u00E8ges sur le bloc Netanyahou, plus du double de sa pire erreur depuis 2015, ou un revirement tardif. Le mod\u00E8le donne ${chance} % de chances \u00E0 61 ou plus ; si cela arrive, la le\u00E7on est que l'\u00E9lectorat de droite a refus\u00E9 de r\u00E9pondre apr\u00E8s la guerre plus vite que six \u00E9lections pass\u00E9es ne pouvaient le montrer, et que la tendance du prochain mod\u00E8le devrait \u00EAtre estim\u00E9e sur 2026 seulement. L'autre fa\u00E7on de se tromper est qu'une liste nouvelle passe le seuil : les deux ont environ une chance sur quatre ou cinq, et toutes ces listes depuis 2013 ont \u00E9chou\u00E9.`,
+        text: (chance: number) => `La Cha\u00EEne 14 a raison avec 62. Il faudrait que le champ se trompe de 8 \u00E0 10 si\u00E8ges sur le bloc Netanyahou, plus du double de sa pire erreur depuis 2015, ou un revirement tardif. Le mod\u00E8le donne ${chance} % de chances \u00E0 61 ou plus ; si cela arrive, la le\u00E7on est que la non-r\u00E9ponse de l'\u00E9lectorat de droite a augment\u00E9 apr\u00E8s la guerre plus vite que six \u00E9lections pass\u00E9es ne pouvaient le montrer, et que la tendance du prochain mod\u00E8le devrait \u00EAtre estim\u00E9e sur 2026 seulement. L'autre fa\u00E7on de se tromper est qu'une liste nouvelle passe le seuil : les deux ont environ une chance sur quatre ou cinq, et toutes ces listes depuis 2013 ont \u00E9chou\u00E9.`,
     },
     sources: {
         lead: "V\u00E9rifiable : ",
