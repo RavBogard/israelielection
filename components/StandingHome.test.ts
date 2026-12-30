@@ -67,7 +67,7 @@ describe("home page trigger", () => {
     lifecycle.current = formingSnapshot();
     expect(await render("2026-12-09T12:00:00+02:00")).not.toContain('data-testid="standing-home"');
     const html = await render("2026-12-30T12:00:00+02:00");
-    expect(html).toContain('data-testid="standing-home"');
+    expect(html).toContain('data-testid="government-home"');
     expect(html).toContain("Gadi Eisenkot");
   });
   it("switches to the standing reference once the record shows a government sworn in", async () => {
