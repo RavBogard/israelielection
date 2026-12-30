@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import "./article.css";
 import type { ArticleMeta } from "@/lib/articles";
+import { articleData } from "@/lib/article-search";
 import CorrectionLink from "../CorrectionLink";
 import { Chart } from "./Article";
 import { LEAD_CHARTS, LEAD_FIGURES } from "./leads";
@@ -45,8 +46,10 @@ export default function ArticleShell({
   // The lead moves to the top, so the body leaves it out where the copy places it.
   const hidden = Object.fromEntries((leadFigure?.hides ?? []).map((name) => [name, () => null]));
   const components = leadChart ? { Chart: ({ id }: { id: string }) => (id === leadChart ? null : <Chart id={id} />) } : leadFigure?.hides ? hidden : undefined;
+  const data = current ? articleData(current, meta, section) : null;
   return (
     <div className="wrap article-page">
+      {data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: data }} />}
       <div className={`article-grid${siblings.length ? "" : " solo"}`}>
         <article className="article">
           <h1>{meta.title}</h1>

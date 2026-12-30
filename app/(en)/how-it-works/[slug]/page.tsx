@@ -3,6 +3,7 @@ import SeatBasis from "@/components/seat-context/SeatBasis";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import { ARTICLE_SEARCH_TITLES } from "@/lib/article-search";
 import { notFound } from "next/navigation";
 import ArticleShell from "@/components/article/ArticleShell";
 import { governmentInOffice } from "@/lib/government-in-office";
@@ -22,7 +23,7 @@ export async function generateMetadata(props: PageProps<"/how-it-works/[slug]">)
   const { slug } = await props.params;
   if (!known(slug)) return {};
   const { meta } = await loadGuide(slug);
-  return { title: meta.title, description: meta.dek, alternates: alternates(`/how-it-works/${slug}`) };
+  return { title: ARTICLE_SEARCH_TITLES[`/how-it-works/${slug}`], description: meta.dek, alternates: alternates(`/how-it-works/${slug}`) };
 }
 
 export default async function Page(props: PageProps<"/how-it-works/[slug]">) {

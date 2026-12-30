@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import { ARTICLE_SEARCH_TITLES } from "@/lib/article-search";
 import { notFound } from "next/navigation";
 import ArticleShell from "@/components/article/ArticleShell";
 import CommunityGovernment from "@/components/communities/CommunityGovernment";
@@ -21,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/communities/[slug]">):
   const { slug } = await props.params;
   if (!known(slug)) return {};
   const { meta } = await loadCommunity(slug);
-  return { title: meta.title, description: meta.dek, alternates: alternates(`/communities/${slug}`) };
+  return { title: ARTICLE_SEARCH_TITLES[`/communities/${slug}`], description: meta.dek, alternates: alternates(`/communities/${slug}`) };
 }
 
 export default async function Page(props: PageProps<"/communities/[slug]">) {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import { ARTICLE_SEARCH_TITLES } from "@/lib/article-search";
 import { notFound } from "next/navigation";
 import ArticleShell from "@/components/article/ArticleShell";
 import { PositionsLead } from "@/components/article/Article";
@@ -20,7 +21,7 @@ export async function generateMetadata(props: PageProps<"/issues/[slug]">): Prom
   const { slug } = await props.params;
   if (!known(slug)) return {};
   const { meta } = await loadIssue(slug);
-  return { title: meta.title, description: meta.dek, alternates: alternates(`/issues/${slug}`) };
+  return { title: ARTICLE_SEARCH_TITLES[`/issues/${slug}`], description: meta.dek, alternates: alternates(`/issues/${slug}`) };
 }
 
 export default async function Page(props: PageProps<"/issues/[slug]">) {
