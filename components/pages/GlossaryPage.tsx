@@ -34,7 +34,7 @@ export default async function GlossaryPage({ lang = "en" }: { lang?: Lang }) {
       "/vote-map": "Vote map",
       "/results": "Results",
       "/polls": "Polls",
-      "/parties": "Party Map",
+      "/parties": "The parties",
       "/american-lens": "The American lens",
       "/timeline": "Timeline",
     }).map(([href, label]) => {
