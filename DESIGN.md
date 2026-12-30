@@ -385,6 +385,10 @@ Four figures about the sworn-in government, all read from data/government-in-off
 - **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched (cannot), allowed votes ink. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
 - **KeyDates:** days left as bars on one scale. The fill says who set the date: law ink, coalition agreement ink-3, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
 
+### Members and votes (components/knesset, /parliament)
+- **VoteBars:** one pair of bars per contested vote, for over against on one scale. For is split by role with the government figures' fills; Bennett's single vote is hatched. The heading counts the votes the coalition's own members would not have carried.
+- **MemberTable:** members by party against numbered votes. For is a solid square, against open, abstained a bar, present a dot, no vote recorded a dotted outline, not yet a member hatched. A vote against the member's own party sits on warn-bg. Never colour a blank: the record gives no reason for one.
+
 ### Sources
 - A native disclosure at the page foot: 48px above, 1px ink top rule, summary "Sources" in Frank Ruhl 700 20px with the count in Public Sans 14px ink-3 and an open/close hint pushed right. Numbered list (citations are a reference sequence), 13.5px ink-2, 110ch. Open by default on single-subject pages.
 
