@@ -120,11 +120,11 @@
     },
     {
       "id": "rz",
-      "name": "Religious Zionism–Zehut",
-      "seats": 6,
+      "name": "Religious Zionism",
+      "seats": 5,
       "role": "opposition",
       "leader": "Bezalel Smotrich",
-      "note": "Ran as a joint list with Moshe Feiglin's Zehut.",
+      "note": "Won six seats on a joint list with Zehut, which has since split off.",
       "partyId": "rz",
       "bloc": "net"
     },
@@ -137,9 +137,24 @@
       "note": "Said on December 15 that it will not join. Eisenkot is holding the interior and religious services ministries, which could go to Shas if it changes its mind.",
       "partyId": "shas",
       "bloc": "net"
+    },
+    {
+      "id": "zehut",
+      "name": "Zehut",
+      "seats": 1,
+      "role": "opposition",
+      "leader": "Moshe Feiglin",
+      "note": "Elected with Religious Zionism, now its own faction since early December.",
+      "partyId": "rz",
+      "bloc": "net"
     }
   ],
   "factionsSources": [
+    {
+      "name": "Jerusalem Post",
+      "date": "2026-12-03",
+      "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916920"
+    },
     {
       "name": "Times of Israel",
       "date": "2026-12-11",
@@ -240,7 +255,7 @@
       "id": "rebels",
       "title": "Members who break ranks",
       "between": "The coalition and four of its own members",
-      "text": "Two UTJ members, one from Yashar! and one from Yisrael Beiteinu voted against the government on its first day. The coalition and Ra'am hold 62 seats together, and that day they produced 58 votes.",
+      "text": "Two UTJ members, one from Yashar! and one from Yisrael Beiteinu voted against the government on its first day. The coalition and Ra'am hold 62 seats together, and that day they produced 58 votes. Ynet reported on December 29 that the two UTJ members, Porush and Stark, have acted largely on their own since then.",
       "sources": [
         {
           "name": "Times of Israel",
@@ -251,6 +266,11 @@
           "name": "Jerusalem Post, via Yahoo News",
           "date": "2026-12-13",
           "url": "https://www.yahoo.com/news/politics/articles/netanyahu-vows-topple-eisenkot-rebel-190352576.html"
+        },
+        {
+          "name": "Ynet",
+          "date": "2026-12-29",
+          "url": "https://www.ynetnews.com/article/by6e8811z7l"
         }
       ]
     },

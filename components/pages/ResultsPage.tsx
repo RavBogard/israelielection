@@ -34,6 +34,9 @@ import PhaseStrip from "@/components/results/PhaseStrip";
 import ExitPollBars from "@/components/results/ExitPollBars";
 import ExitPollTable from "@/components/results/ExitPollTable";
 import { EXIT_TABLE } from "@/lib/i18n/exit-table";
+import FinalResult, { finalStandfirst } from "@/components/results/FinalResult";
+import { isFinal } from "@/lib/final-result";
+import { israelDate } from "@/lib/home-since";
 import ElectionNight from "@/components/ElectionNight";
 import { locale, type Lang } from "@/lib/i18n";
 import { partyText } from "@/lib/i18n/overlays";
@@ -380,6 +383,24 @@ function noCount(n: Night, at: string, lang: Lang): string {
 export default async function ResultsPage({ lang, revalidate }: { lang: Lang; revalidate: number }) {
   const t = resultsText[lang];
   const now = resultsNow();
+  // Once the committee has approved the result, the page is that result: no count, estimate or refresh.
+  if (isFinal(israelDate(now))) return (
+    <div className="ix rs">
+      <div className="wrap">
+        <PageHead title={t.title} standfirst={finalStandfirst(lang)} />
+        <FinalResult lang={lang} />
+        <Letters lang={lang} />
+        <Method lang={lang} />
+        {exitPolls.length > 0 && (
+          <details className="rs-exit-record" id="exit-record" data-testid="exit-record">
+            <summary>{EXIT_TABLE[lang].record}</summary>
+            <ExitPollTable polls={allPolls} pollsConfig={pollsData.config} config={cfg} lang={lang} lists={null} coverage={null} />
+          </details>
+        )}
+        <ExportLinks lang={lang} />
+      </div>
+    </div>
+  );
   const [live, liveForecast, context, forecastSnapshot] = await Promise.all([fetchCount(revalidate, { now }), renderLiveForecast({ lang }), seatContextForRender(), getLiveForecast().catch(() => null)]);
   const coverage = forecastSnapshot?.countEstimate?.coverage.votes ?? null;
   if(!context)return <CurrentUnavailable lang={lang} {...forecastPresentation(lang)}/>;
