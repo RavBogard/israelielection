@@ -37,7 +37,7 @@ export default function EmbedFooter({
       >
         israelvotes.org
       </a>
-      . {dateLine}. CC BY-NC 4.0.
+      . {dateLine}. CC BY-NC 4.0. {EMBEDS[lang].newspapers}
     </p>
   );
 }
