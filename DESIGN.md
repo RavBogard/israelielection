@@ -382,7 +382,7 @@ Four figures about the sworn-in government, all read from data/government-in-off
 - **Roles, one set of fills everywhere:** in the coalition ink, outside support ink-3, abstained line-2, opposition an outlined empty square (sheet, ink-2 edge). Always keyed in words.
 - **SeatsByRole:** the 120-seat grid filled by role, factions listed under their role beside it. The heading is computed: a majority alone, one only with outside support, or neither. **RoleBar** is the same on one SeatBar, for cards and page heads.
 - **TensionMap:** a table of disputes by party. A filled 26px square is one side, an open one the other, a dash no clear position; members who broke ranks are counted. Under 760px each dispute sits above its six marks and party names turn vertical. `only` draws one dispute.
-- **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched (cannot), allowed votes ink. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
+- **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched (cannot), allowed votes ink. UTJ's release from backing the budget is an outline until the slider passes its day, because it happens only if the law is still missing. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
 - **KeyDates:** days left as bars on one scale. The fill says who set the date: law ink, coalition agreement ink-3, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
 
 ### Members and votes (components/knesset, /parliament)
