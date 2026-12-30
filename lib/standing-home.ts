@@ -99,9 +99,13 @@ const hebrewParts = (d: Date) => {
   return { month: parts.find((x) => x.type === "month")!.value, year: Number(parts.find((x) => x.type === "year")!.value) };
 };
 
+/** Seven years in every nineteen have a thirteenth month. */
+export const isHebrewLeapYear = (year: number) => (7 * year + 1) % 19 < 7;
+
 /**
  * When the next Knesset election falls due if the Knesset serves its full term (Basic Law: The Knesset, sections 8
- * and 9): a four-year term, and the election on the third Tuesday of Heshvan in the Hebrew year that term ends.
+ * and 9): a four-year term, and the election on the third Tuesday of Heshvan in the Hebrew year that term ends, or on
+ * the first Tuesday if the Hebrew year before it was a leap year.
  * `electionDay` is the date the current Knesset was elected (YYYY-MM-DD). A dissolution brings it forward.
  */
 export function nextElectionDue(electionDay: string, termYears = 4): string {
@@ -109,13 +113,14 @@ export function nextElectionDue(electionDay: string, termYears = 4): string {
   const termEnds = new Date(elected);
   termEnds.setUTCFullYear(termEnds.getUTCFullYear() + termYears);
   const year = hebrewParts(termEnds).year;
-  // Heshvan falls in October or November; walk from the start of September and take the third Tuesday.
+  const nth = isHebrewLeapYear(year - 1) ? 1 : 3;
+  // Heshvan falls in October or November; walk from the start of September and take that Tuesday.
   let tuesdays = 0;
   for (let d = new Date(Date.UTC(termEnds.getUTCFullYear(), 8, 1, 12)); d.getUTCFullYear() <= termEnds.getUTCFullYear(); d = new Date(+d + 86400000)) {
     const h = hebrewParts(d);
-    if (h.year === year && h.month === "Heshvan" && d.getUTCDay() === 2 && ++tuesdays === 3) return d.toISOString().slice(0, 10);
+    if (h.year === year && h.month === "Heshvan" && d.getUTCDay() === 2 && ++tuesdays === nth) return d.toISOString().slice(0, 10);
   }
-  throw new Error(`No third Tuesday of Heshvan ${year}`);
+  throw new Error(`No Tuesday ${nth} of Heshvan ${year}`);
 }
 
 /** The Basic Law: The Knesset, as published (English by the Knesset; Hebrew on Wikisource). */

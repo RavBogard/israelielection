@@ -6,64 +6,64 @@
       "machine": true
     },
     "source": {
-      "text": "IDI，Jun 28，2026",
+      "text": "以色列民主研究所（IDI），2026年6月28日",
       "src": "73142d8c",
       "machine": true
     },
     "groups.0.label": {
-      "text": "传统的",
+      "text": "传统派",
       "src": "6b31b8c2",
       "machine": true
     },
     "groups.1.label": {
-      "text": "世俗的",
+      "text": "世俗派",
       "src": "79f5cd44",
       "machine": true
     },
     "groups.2.label": {
-      "text": "民族宗教",
+      "text": "民族宗教派",
       "src": "1acb30c9",
       "machine": true
     },
     "groups.3.label": {
-      "text": "正统派",
+      "text": "哈雷迪",
       "src": "e31c2348",
       "machine": true
     },
     "won.0.label": {
-      "text": "传统选民",
+      "text": "传统派选民",
       "src": "6f7ab491",
       "machine": true
     },
     "won.1.label": {
-      "text": "世俗选民",
+      "text": "世俗派选民",
       "src": "6ef8559f",
       "machine": true
     }
   },
   "byachad": {
     "listName": {
-      "text": "耶什·阿提德 (2022)",
+      "text": "Yesh Atid（2022年）",
       "src": "cc00207d",
       "machine": true
     },
     "source": {
-      "text": "IDI，Jun 28，2026",
+      "text": "以色列民主研究所（IDI），2026年6月28日",
       "src": "73142d8c",
       "machine": true
     },
     "groups.0.label": {
-      "text": "世俗的",
+      "text": "世俗派",
       "src": "79f5cd44",
       "machine": true
     },
     "groups.1.label": {
-      "text": "传统的",
+      "text": "传统派",
       "src": "6b31b8c2",
       "machine": true
     },
     "won.0.label": {
-      "text": "世俗选民",
+      "text": "世俗派选民",
       "src": "6ef8559f",
       "machine": true
     }
