@@ -296,4 +296,9 @@ export const STANDING: Record<Lang, StandingText> = { en, he, ar, fa, de, fr, zh
 export const PERSON_NAMES: Record<string, Partial<Record<Lang, string>>> = {
   "Gadi Eisenkot": { he: "גדי איזנקוט", ar: "غادي آيزنكوت", fa: "گادی آیزنکوت", zh: "加迪·艾森科特" },
 };
+/** A person's name in an edition, from its English or its Hebrew form: the Knesset's own record names them in Hebrew. */
+export function personName(person: string, lang: Lang): string {
+  const english = Object.keys(PERSON_NAMES).find((en) => en === person || PERSON_NAMES[en].he === person);
+  return english ? (PERSON_NAMES[english][lang] ?? english) : person;
+}
 export { FACTION_NAMES } from "./faction-names";

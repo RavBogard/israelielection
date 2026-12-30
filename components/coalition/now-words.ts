@@ -9,4 +9,8 @@ export const NOW_WORDS = {
   fall: "See how it could fall",
   factions: "The factions, by where they stand today",
   presets: ["The government in office", "If Ra'am joins", "If Shas joins", "If UTJ leaves"],
+  /** What a faction the reader moved does today. */
+  roles: { cabinet: "in the cabinet", support: "supports from outside", abstain: "abstained", opposition: "in opposition" },
+  /** One faction moved, then several: {0} is how many, {1} names them. */
+  changed: ["One faction is not where it stands today: {1}. A dotted outline marks it below.", "{0} factions are not where they stand today: {1}. A dotted outline marks each one below."],
 };

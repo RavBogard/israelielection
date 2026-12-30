@@ -35,6 +35,8 @@ colors:
   role-abstained-ink: "#ffffff"
   role-opposition: "#2c62b5"
   role-opposition-ink: "#ffffff"
+  role-split: "#2f363d"
+  role-split-ink: "#ffffff"
   stance-pomegranate: "#8a1c3c"
   stance-coral: "#e2694f"
   stance-sand: "#f4cf7e"
@@ -71,6 +73,8 @@ colors:
   dark-role-abstained-ink: "#ffffff"
   dark-role-opposition: "#5d8fe0"
   dark-role-opposition-ink: "#000000"
+  dark-role-split: "#e4e7ea"
+  dark-role-split-ink: "#000000"
 typography:
   display-hero:
     fontFamily: "Frank Ruhl Libre, Georgia, Times New Roman, serif"
@@ -261,7 +265,7 @@ Paper and two inks, with colour reserved for data.
 
 - **Side pair** (side-a blue, side-b orange; `--side-a`, `--side-b`, lighter in dark mode): the two answers to a dispute inside the government, allowed against blocked, and law against agreement. Chosen on Daniel's ruling that government figures carry colour (2026-12-30). Blue and orange stay apart in the common forms of colour blindness and both reach 3:1 on their paper; a fill, an outline or hatching always repeats the difference. The pair is keyed in words in every figure and names no party or bloc.
 
-- **Role colours** (`--role-coalition` orange, `--role-support` green, `--role-abstained` plum, `--role-opposition` blue, each with an `-ink`): what a party does for the government, only where one colour must stand for a whole role, such as a map. Where parties are shown, use party colours and the role's fill instead. The coalition is orange and the opposition blue so that neither reverses the campaign's navy and amber. Checked for colour blindness as a set of four in both modes; still key them in words.
+- **Role colours** (`--role-coalition` orange, `--role-support` green, `--role-abstained` plum, `--role-opposition` blue, each with an `-ink`): what a party does for the government, only where one colour must stand for a whole role, such as a map. Where parties are shown, use party colours and the role's fill instead. The coalition is orange and the opposition blue so that neither reverses the campaign's navy and amber. Checked for colour blindness as a set of four in both modes; still key them in words. `--role-split` (near-black, near-white in dark) is for B'Yachad's 2026 votes only: its members have since split between the coalition and the opposition, so its ballots belong to neither colour.
 
 ### Neutral
 - **Cool Paper** (paper): page ground; also the drawer ground.
@@ -408,6 +412,12 @@ Four figures about the sworn-in government, all read from data/government-in-off
 - **TensionMap:** a table of disputes by party. A filled side-a square is one side, an open side-b square the other (26px), a dash no clear position; members who broke ranks are counted. Under 760px each dispute sits above its six marks and party names turn vertical. `only` draws one dispute.
 - **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched in side-b (cannot), allowed votes solid side-a, drafting work grey. UTJ's release from backing the budget is in its party stroke, an outline until the slider passes its day, because it happens only if the law is still missing. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
 - **KeyDates:** days left as bars on one scale. The fill says who set the date: law side-a, coalition agreement side-b, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
+
+### Path of ways it could end (components/government/EndPath.tsx, end-path.css)
+Boxes on a grid with 2px ink arrows, one weight throughout, because weight would read as likelihood. Questions are sheet boxes, the start is on cell, the government carrying on is `--role-coalition`, and dissolution is ink. Dates come from data/government-in-office.json; once the service law is marked done, the steps before the final votes drop out. Under 700px the arrows go and each question says in words where its answers lead. Those words are always there for screen readers.
+
+### Changed from today (Coalition Builder)
+On today's Knesset, a faction the reader has moved gets a 3px dotted ink outline 3px outside its card, and the words "Changed. Today: …" on it.
 
 ### Promises by grade (components/government/Agreements.tsx, /government/agreements)
 - One 44px square per dated promise, in a row under its grade, with the count, the grade's name and the rule it was counted by. Done is full side-a with a tick, partly half full on the diagonal, begun a 28% tint, not begun empty with an ink-3 edge, missed an open side-b square with a cross, and one that fell due after the last check dashed with a question mark. The heading gives done out of the total; the caption gives the date checked.

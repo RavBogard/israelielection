@@ -4,6 +4,7 @@ import PageHead from "@/components/PageHead";
 import VoteMapGuide from "./VoteMapGuide";
 import VoteMapGuideHe from "./VoteMapGuideHe";
 import { mapText } from "@/lib/i18n/vote-map";
+import { governmentMapText } from "@/lib/i18n/vote-map-government";
 import { referenceText } from "@/lib/i18n/reference";
 import type { Lang } from "@/lib/i18n";
 import "@/components/article/article.css";
@@ -12,7 +13,7 @@ export default function VoteMapPage({ lang = "en" }: { lang?: Lang }) {
     reference = referenceText(lang);
   return (
     <div className="wrap article-page vote-map-page">
-      <PageHead title={t.title} standfirst={t.intro} />
+      <PageHead title={t.title} standfirst={governmentMapText(lang).intro} />
       <VoteMap />
       {lang === "en" ? (
         <VoteMapGuide />

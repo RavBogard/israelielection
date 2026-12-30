@@ -29,7 +29,7 @@ import { arrangement, arrangementWarnings, initialVoteDependence, restoreRoles, 
 import { outcomeLabel, pledgeOutcomes, profileIdOf, rosterOf, SITTING_ID, sittingCabinet, sittingGroups, sittingPoll, sittingRoles, sittingRules } from "@/lib/sitting-house";
 import { governmentInOffice } from "@/lib/government-in-office";
 import PledgeRecord from "./coalition/PledgeRecord";
-import { textFrom, type PageDict } from "@/lib/i18n/page-text-client";
+import { comma, textFrom, type PageDict } from "@/lib/i18n/page-text-client";
 import { NOW_WORDS } from "./coalition/now-words";
 import scenarioData from "@/data/coalition-scenarios.json";
 import { fmt, mediumDate, shortDate } from "@/lib/format";
@@ -109,7 +109,7 @@ function PollNote({ poll, lang, dict }: { poll: Poll; lang: Lang; dict: PageDict
 }
 
 /** A party card drawn as its ballot slip: the letters a voter picks, the name, the seats. */
-function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, context, dict }: { dict: PageDict; p: Party; poll: Poll; on: boolean; onToggle: () => void; onProfile: (el: HTMLButtonElement) => void; role: SupportRole; onRole: (role: SupportRole) => void; conflict: boolean; lang: Lang;context?:SharedSeatContext|null }) {
+function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, context, changedFrom, dict }: { dict: PageDict; /** The part this faction plays today, when the reader has given it another. */ changedFrom?: SupportRole; p: Party; poll: Poll; on: boolean; onToggle: () => void; onProfile: (el: HTMLButtonElement) => void; role: SupportRole; onRole: (role: SupportRole) => void; conflict: boolean; lang: Lang;context?:SharedSeatContext|null }) {
   const T = builder[lang];
   const letters = lettersOf[p.id];
   const name = nameIn(p, lang);
@@ -139,7 +139,7 @@ function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, 
   const tip0 = s.na ? T.tipNA(poll.pollster, name, src) : s.below ? T.tipBelow(src) : T.tipSeats(s.txt, src);
   const tip = conflict ? T.tipConflict(tip0) : tip0;
   return (
-    <div className={`slip${on ? " on" : ""}${role !== "cabinet" && role !== "opposition" ? " outside" : ""}`} style={fillVars(p)}>
+    <div className={`slip${on ? " on" : ""}${role !== "cabinet" && role !== "opposition" ? " outside" : ""}${changedFrom ? " changed" : ""}`} style={fillVars(p)}>
       <button type="button" className="face" aria-pressed={on} onClick={onToggle} title={tip}>
         {letters && <span className="letters" lang="he" dir="rtl">{letters}</span>}
         {nm}
@@ -153,6 +153,7 @@ function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, 
         {profile}
         {conflict && <span className="pmark">{T.pledgeMark}</span>}
       </div>
+      {changedFrom && <p className="changed-from">{textFrom(dict)("Changed. Today: {0}", textFrom(dict)(NOW_WORDS.roles[changedFrom]))}</p>}
       {role !== "opposition" && (
         <label className="role-picker">{T.roleFor(name)}
           <select value={role} onChange={(e) => onRole(e.target.value as SupportRole)}>
@@ -235,6 +236,8 @@ const NOW_PRESETS: { label: string; cabinet: string[]; roles: RoleOverrides }[] 
   { label: NOW_WORDS.presets[2], cabinet: [...sittingCabinet, "shas"], roles: sittingRoles },
   { label: NOW_WORDS.presets[3], cabinet: sittingCabinet.filter((id) => id !== "utj"), roles: sittingRoles },
 ];
+
+const SITTING_SET = new Set(sittingCabinet);
 
 /** How the current poll is named in a sentence. */
 const pollPhrase = (poll: Poll, T: BuilderText, lang: Lang, dict: PageDict) =>
@@ -398,9 +401,13 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
   // The preset loads only slips that can be selected in this poll; a list without a figure is named in its note instead.
   const presetIds = preset ? preset.ids.filter((id) => cardsFor(poll).some((p) => p.id === id && (p.coalitionCard === "active" || (poll.results[id]?.seats ?? 0) > 0))) : [];
   const presetOn = preset ? presetIds.length > 0 && sel.size === presetIds.length && presetIds.every((id) => sel.has(id)) : false;
-  const presetLabel = preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
+  // On today's seats the government that lost the election has already gone.
+  const presetLabel = isNow ? "The previous government" : preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
   const isGovernment = arrangementKey("", sel, roles) === arrangementKey("", new Set(sittingCabinet), sittingRoles);
   const atRest = !sel.size && !Object.keys(roles).length;
+  // What the reader has changed from today's arrangement, faction by faction. Only on today's seats: other sources have no such starting point.
+  const changedFrom = (id: string): SupportRole | undefined => { const today = roleOf(id, SITTING_SET, sittingRoles); return isNow && !atRest && roleOf(id, sel, roles) !== today ? today : undefined; };
+  const changes = cardsFor(poll).filter((p) => changedFrom(p.id));
   // Lists outside the cabinet that hold seats here: the ones a reader may give outside support or an abstention.
   const outside = cardsFor(poll).filter((p) => !sel.has(p.id) && (p.coalitionCard !== "out" || (poll.id==="current"||poll.id===RESULTS_ID)&&(poll.results[p.id]?.seats??0)>0) && !seatLabel(p, poll).na && !seatLabel(p, poll).below);
   const keyColor = cabSegs[0]?.color ?? "var(--ink)";
@@ -445,6 +452,11 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>
           </div>
         )}
+        {changes.length > 0 && (
+          <div className="scenario-reading">
+            <p className="changed-key"><i aria-hidden="true" />{textFrom(dict)(changes.length === 1 ? NOW_WORDS.changed[0] : NOW_WORDS.changed[1], changes.length, changes.map((p) => nameIn(p, lang)).join(comma(lang)))}</p>
+          </div>
+        )}
         {preset && presetOn && (
           <div className="scenario-reading">
             <p className="thennow">
@@ -473,7 +485,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
               <h3>{group.head}</h3>
               <div className="slips">
                 {cardsFor(poll).filter(group.has).map((p) => (
-                  <div key={p.id} className={selectedContext && shared.changes.some((change) => change.id === p.id) ? "seat-changed" : undefined}><Slip dict={dict} context={selectedContext} p={p} poll={poll} on={sel.has(p.id)} onToggle={() => toggle(p.id)}
+                  <div key={p.id} className={selectedContext && shared.changes.some((change) => change.id === p.id) ? "seat-changed" : undefined}><Slip dict={dict} context={selectedContext} p={p} poll={poll} on={sel.has(p.id)} onToggle={() => toggle(p.id)} changedFrom={changedFrom(p.id)}
                     role={roleOf(p.id, sel, roles)} onRole={(role) => assignRole(p.id, role)} conflict={conflictIds.has(p.id)}
                     onProfile={(el) => { opener.current = el; setProfile(p.id); }} lang={lang} /></div>
                 ))}
@@ -521,7 +533,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
                 {outside.map((p) => {
                   const r = roleOf(p.id, sel, roles);
                   return (
-                    <button key={p.id} type="button" className={`pchip r-${r}`} style={fillVars(p)} onClick={() => assignRole(p.id, OUTSIDE_NEXT[r])}>
+                    <button key={p.id} type="button" className={`pchip r-${r}${changedFrom(p.id) ? " changed" : ""}`} style={fillVars(p)} onClick={() => assignRole(p.id, OUTSIDE_NEXT[r])}>
                       <i className="k" style={{ background: r === "support" ? supportFill(partyColor(p.id)) : r === "abstain" ? "transparent" : AGAINST }} aria-hidden="true" />
                       <span><Loc v={partyText(p, "name", lang)} page={lang} /></span>
                       <small>{T.outsideWord[r]}</small>

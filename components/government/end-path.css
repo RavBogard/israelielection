@@ -1,0 +1,55 @@
+/* The path of ways the government could end. Seven boxes on a grid with arrows between them, all one weight, since weight
+   would read as likelihood. Offsets are logical, so it mirrors right to left. On phones the arrows go and each question
+   says in words where its answers lead. */
+.ep { margin: 24px 0 44px; color: var(--ink); }
+.gio .ep h2 { margin: 0; padding: 0; border: 0; text-wrap: balance; }
+.gio .ep .ep-lead { margin: 6px 0 20px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.ep-map { --gap: 40px; --mid: 88px; display: grid; grid-template-columns: minmax(0, 1fr) var(--mid) minmax(0, 1fr); grid-template-rows: auto var(--gap) auto var(--gap) auto var(--gap) auto var(--gap) auto; max-width: 860px; }
+.ep-map.short { grid-template-rows: 0 0 0 0 auto var(--gap) auto var(--gap) auto; }
+.ep-map ol { display: contents; list-style: none; }
+.ep-n { grid-column: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 76px; margin: 0; padding: 11px 16px; text-align: center; background: var(--sheet); border: 1.5px solid var(--ink); }
+.ep-n b { font-size: 16.5px; line-height: 1.25; }
+.ep-n span { font-size: 14.5px; line-height: 1.35; }
+.ep-n em { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); font-style: normal; }
+.ep-n.now { grid-row: 1; background: var(--cell); }
+.ep-n.law { grid-row: 3; }
+.ep-n.lift { grid-row: 3; grid-column: 3; }
+.ep-n.open { grid-row: 5; }
+.ep-n.budget { grid-row: 7; }
+.ep-n.on { grid-row: 9; background: var(--role-coalition); color: var(--role-coalition-ink); }
+.ep-n.end { grid-row: 7; grid-column: 3; background: var(--ink); color: var(--bg); }
+
+.ep-w { position: relative; display: block; box-sizing: border-box; font-style: normal; }
+.ep-w span { position: absolute; font-size: 14.5px; font-weight: 600; line-height: 1; }
+.ep-w::before { content: ""; position: absolute; box-sizing: border-box; border: 0 solid var(--ink); }
+.ep-w::after { content: ""; position: absolute; border: 7px solid transparent; }
+/* Down. --x is where along the column the line falls. */
+.now-law, .law-open, .open-budget, .budget-on, .lift-end { --x: 50%; grid-column: 1; }
+.now-law { grid-row: 2; } .law-open { grid-row: 4; } .open-budget { grid-row: 6; } .budget-on { grid-row: 8; }
+.lift-end { --x: 72%; grid-column: 3; grid-row: 4 / 7; }
+.now-law::before, .law-open::before, .open-budget::before, .budget-on::before, .lift-end::before { inset-block: 0 8px; inset-inline-start: var(--x); margin-inline-start: -1px; border-inline-start-width: 2px; }
+.now-law::after, .law-open::after, .open-budget::after, .budget-on::after, .lift-end::after { inset-block-end: 0; inset-inline-start: var(--x); margin-inline-start: -7px; border-block-start: 10px solid var(--ink); border-block-end: 0; }
+.law-open span, .budget-on span, .lift-end span { inset-block-start: 10px; inset-inline-start: calc(var(--x) + 12px); }
+/* Across. */
+.law-lift, .budget-end { grid-column: 2; }
+.law-lift { grid-row: 3; } .budget-end { grid-row: 7; }
+.law-lift::before, .budget-end::before { inset-inline: 0 8px; inset-block-start: 50%; margin-block-start: -1px; border-block-start-width: 2px; }
+.law-lift::after, .budget-end::after { inset-inline-end: 0; inset-block-start: 50%; margin-block-start: -7px; border-inline-start: 10px solid var(--ink); border-inline-end: 0; }
+.law-lift span, .budget-end span { inset-inline: 0 8px; text-align: center; inset-block-end: calc(50% + 9px); }
+/* Down from the partners' question, then back to the final votes. */
+.lift-open { grid-column: 2 / 4; grid-row: 4 / 6; }
+.lift-open::before { inset-inline: 8px auto; inline-size: calc(28% + .72 * var(--mid) - 8px); inset-block-start: 0; block-size: calc(50% + var(--gap) / 2); border-inline-end-width: 2px; border-block-end-width: 2px; }
+.lift-open::after { inset-inline-start: 0; inset-block-start: calc(50% + var(--gap) / 2); margin-block-start: -8px; border-inline-end: 10px solid var(--ink); border-inline-start: 0; }
+.lift-open span { inset-block-start: 10px; inset-inline-start: calc(28% + .72 * var(--mid) + 12px); }
+
+.gio .ep h3 { margin: 28px 0 6px; }
+.ep-any { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.ep-any li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+@media (max-width: 700px) {
+  .ep-map, .ep-map.short { display: block; }
+  .ep-map ol { display: grid; gap: 10px; margin: 0; padding: 0; }
+  .ep-map .ep-n { grid-area: auto; text-align: start; min-height: 0; }
+  .ep-n em { position: static; inline-size: auto; block-size: auto; clip-path: none; margin-top: 5px; padding-top: 7px; border-top: 1px solid var(--line-2); font-size: 14.5px; line-height: 1.4; }
+  .ep-w { display: none; }
+}
+@media print { .ep, .ep * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

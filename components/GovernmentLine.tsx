@@ -3,7 +3,7 @@ import { listName } from "@/components/results/names";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { governmentLink } from "@/lib/government-links";
 import chrome from "@/lib/i18n/chrome";
-import { FACTION_NAMES, PERSON_NAMES, STANDING } from "@/lib/i18n/standing-home";
+import { FACTION_NAMES, personName, STANDING } from "@/lib/i18n/standing-home";
 import type { StandingGovernment } from "@/lib/standing-home";
 
 /**
@@ -24,7 +24,7 @@ export default function GovernmentLine({ government, lang = "en" }: { government
       <Link href={href} hrefLang={english ? "en" : undefined} className="row">
         <span className="el-lead">{t.heading}{english && ` ${chrome[lang].inEnglish}`}</span>
         <ul>
-          <li><bdi>{PERSON_NAMES[government.person]?.[lang] ?? government.person}</bdi></li>
+          <li><bdi>{personName(government.person, lang)}</bdi></li>
           <li>{t.coalition} <b>{t.seatsOf(n(seats("coalition")), n(total))}</b></li>
           {support.length > 0 && <li>{t.support} <b>{t.withSeats(support.map(name).join(", "), n(seats("support")))}</b></li>}
         </ul>

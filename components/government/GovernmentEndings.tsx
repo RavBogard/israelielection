@@ -8,6 +8,7 @@ import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { voteTestStrings } from "./vote-test-strings";
 import PageHead from "../PageHead";
+import EndPath from "./EndPath";
 import VoteTest from "./VoteTest";
 import "./government-in-office.css";
 import "./government-endings.css";
@@ -63,6 +64,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
     <div className="wrap article-page gov">
       <PageHead title={t(endings.title)} standfirst={t(endings.standfirst)} />
       <div className="gio ge" data-testid="government-endings">
+        <EndPath lang={lang} />
         <VoteTest dict={pageDict(lang, voteTestStrings())} lang={lang} />
 
         <section aria-labelledby="ge-routes">

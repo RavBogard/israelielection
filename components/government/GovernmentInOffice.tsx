@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SeatsByRole } from "@/components/gov-graphics";
+import WhatChanged from "@/components/WhatChanged";
 import { MAJORITY } from "@/lib/coalition";
 import SourceList, { SourceItems } from "@/components/SourceList";
 import { mediumDate } from "@/lib/format";
@@ -9,27 +11,20 @@ import { pageText } from "@/lib/i18n/page-text";
 import { comma } from "@/lib/i18n/page-text-client";
 import "./government-in-office.css";
 
-const TOTAL = 120;
 const ROLE: Record<Role, string> = { coalition: "In the coalition", support: "Outside support", abstained: "Abstained", opposition: "Opposition" };
 const STATE = { done: "Done", missed: "Deadline missed", ahead: "Ahead", passed: "Date passed, not yet checked" } as const;
 const BASIS = { law: "Set by law", agreement: "Coalition agreement", reported: "Press reports" } as const;
 
-/** The house as 120 seats on one line, in the order that answers the question: coalition, outside support, abstainers, opposition. */
+/** The 120 seats by party and role (components/gov-graphics), with how the vote went. */
 function House({ lang }: { lang: Lang }) {
   const t = pageText(lang);
-  const summary = ROLES.map((r) => `${t(ROLE[r])} ${seatsOf(r)}`).join(comma(lang));
   return (
-    <figure className="gio-house" data-testid="gio-house">
-      <div className="gio-bar" role="img" aria-label={t("The Knesset's 120 seats: {0}. A majority is {1}.", summary, MAJORITY)}>
-        {ROLES.map((r) => <span key={r} className={`gio-part ${r}`} style={{ inlineSize: `${(seatsOf(r) / TOTAL) * 100}%` }}><b>{seatsOf(r)}</b></span>)}
-        <i className="gio-maj" style={{ insetInlineStart: `${(MAJORITY / TOTAL) * 100}%` }}><span>{MAJORITY}</span></i>
-      </div>
-      <ul className="gio-key">{ROLES.map((r) => <li key={r}><span className={`gio-sw ${r}`} aria-hidden="true" />{t(ROLE[r])} <b>{seatsOf(r)}</b></li>)}</ul>
-      <figcaption>
+    <div className="gio-house" data-testid="gio-house">
+      <SeatsByRole lang={lang} heading={false} />
+      <p className="gio-vote">
         {t("The coalition is {0} seats short of {1}. It won its confidence vote {2} to {3}, with {4} abstaining and {5} absent.", shortOfMajority(), MAJORITY, g.vote.for, g.vote.against, g.vote.abstained, g.vote.absent)} {t(g.vote.note)} {t("Seats are the factions as they sit now, after B'Yachad and Religious Zionism–Zehut split.")}
-      </figcaption>
-      <SourceList list={[g.vote.source]} lang={lang} />
-    </figure>
+      </p>
+    </div>
   );
 }
 
@@ -40,6 +35,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
   return (
     <div className="gio" data-testid="government-in-office">
       <House lang={lang} />
+      <WhatChanged lang={lang} page="government" today={today} />
 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">{t("How it could end")}</h2>

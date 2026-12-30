@@ -1,15 +1,6 @@
 import { COMMUNITY_TOWNS } from "@/lib/communities-2026";
+import { TOWN_GROUP_TITLES } from "@/lib/town-group-titles";
 
-export const TOWN_GROUP_TITLES: Record<string, string> = {
-  haredim: "Haredi cities",
-  "palestinian-citizens": "Arab cities",
-  druze: "Druze villages",
-  "russian-speakers": "Cities with many Russian speakers",
-  masorti: "Development towns",
-  "religious-zionists": "Religious Zionist towns",
-  settlers: "The largest West Bank settlements",
-  secular: "Mostly secular cities",
-};
 /** Every string TownGroups can show, for the dictionary the server hands it. */
 export const townGroupStrings = (): string[] => [
   ...Object.values(TOWN_GROUP_TITLES), ...Object.values(COMMUNITY_TOWNS).flatMap((g) => g.towns.map((t) => t.name)),

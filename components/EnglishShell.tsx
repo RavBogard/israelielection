@@ -67,7 +67,7 @@ export default function EnglishShell({ children, seatContext = null, government 
         <header className="masthead">
           <div className="row">
             <Logo />
-            <Countdown />
+            {!government && <Countdown />}
             <SiteNav facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
           </div>
           {government ? <GovernmentLine government={government} /> : <ExitBlocLine />}
