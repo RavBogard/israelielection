@@ -1,0 +1,48 @@
+/* The government in office: one 120-seat bar against 61, then exits, dates, tensions, factions and promises. */
+.gio { max-width: 960px; margin-bottom: 44px; }
+.gio section { margin-top: 44px; }
+.gio h2 { font: 700 var(--fs-sec)/1.1 var(--display); letter-spacing: -.01em; margin: 0 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.gio h3 { font: 700 var(--fs-sec3)/1.2 var(--display); margin: 0 0 4px; color: var(--ink); }
+.gio p, .gio dd { font-size: 15.5px; line-height: 1.5; margin: 0; color: var(--text); max-width: 66ch; }
+.gio .gio-lead { font: 400 18px/1.5 var(--display); margin-bottom: 18px; }
+.gio .fig-src, .gio .fig-src a, .gio .gio-tags, .gio .gio-tags a, .gio .gio-checked { font-size: 13px; color: var(--ink-2); }
+.gio .fig-src { margin-top: 6px; }
+.gio-house { margin: 28px 0 0; }
+.gio-house figcaption { font-size: 14.5px; line-height: 1.5; color: var(--text); margin-top: 12px; max-width: 74ch; }
+.gio-bar { position: relative; display: flex; height: 64px; background: var(--cell); margin-top: 26px; }
+.gio-part { display: flex; align-items: center; padding-inline-start: 10px; min-width: 0; }
+.gio-part b { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; }
+.gio-part.coalition, .gio-sw.coalition { background: var(--ink); color: var(--bg); }
+.gio-part.support, .gio-sw.support { background: var(--ink-3); color: var(--bg); }
+.gio-part.abstained, .gio-sw.abstained { background: var(--cell); color: var(--ink); }
+.gio-part.opposition, .gio-sw.opposition { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.gio-maj { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-inline-start: -1.5px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); }
+.gio-maj span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 700 15px/1.3 var(--display); color: var(--ink); } /* physical: chart geometry */
+.gio-key { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
+.gio-key li { display: flex; align-items: center; gap: 7px; }
+.gio-sw { width: 12px; height: 12px; }
+.gio-exits, .gio-tensions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 26px 40px; }
+.gio .gio-need { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.gio-dates { list-style: none; margin: 0; padding: 0; }
+.gio-dates li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.gio-dates li:first-child { border-top: 0; }
+.gio-dates time { font-weight: 600; font-size: 15px; color: var(--ink); padding-top: 2px; }
+.gio-dates .done time, .gio-dates .done h3 { color: var(--ink-2); }
+.gio .gio-tags { margin-top: 4px; }
+.gio-tags b { color: var(--ink); }
+.gio-dates .missed .gio-tags b, .gio-dates .passed .gio-tags b { background: var(--warn-bg); color: var(--warn-ink); padding: 1px 6px; }
+.gio-scroll { overflow-x: auto; }
+.gio table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+.gio th, .gio td { text-align: start; vertical-align: top; padding: 9px 14px 9px 0; border-top: 1px solid var(--line); }
+.gio thead th { border-top: 0; font-size: 13px; color: var(--ink-2); }
+.gio td.n { font: 700 18px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.gio .gio-group th { border-top: 1px solid var(--ink); padding-top: 14px; font: 700 17px/1.2 var(--display); }
+.gio-promises { margin: 0; }
+.gio-promises div { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 0 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+.gio-promises dt { font-weight: 600; color: var(--ink); }
+.gio .gio-checked { margin-top: 24px; }
+@media (max-width: 600px) {
+  .gio-dates li, .gio-promises div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .gio-part { padding-inline-start: 5px; }
+  .gio-part b { font-size: 20px; }
+}

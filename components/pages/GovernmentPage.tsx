@@ -9,6 +9,10 @@ import { forecastPresentation } from "../live-forecast/LiveForecast";
 import type { Lang } from "@/lib/i18n";
 import { referenceReadModel } from "@/lib/reference/read-model";
 import QualifiedRecords from "../reference/QualifiedRecords";
+import GovernmentInOffice from "../government/GovernmentInOffice";
+import { governmentInOffice } from "@/lib/government-in-office";
+import { currentElection } from "@/lib/political-record/elections";
+import { resultsNow } from "@/lib/results-live";
 import NextSteps from "../government/NextSteps";
 import { ELECTION_NIGHT } from "@/lib/i18n/election-night";
 import "../article/article.css";
@@ -17,11 +21,12 @@ export default async function GovernmentPage({ lang }: { lang: Lang }) {
   const snapshot = await lifecycleForRender();
   const model = await referenceReadModel();
   const t = FORMATION[lang];
-  return (
-    <div className="wrap article-page gov">
-      <PageHead title={t.title} standfirst={t.intro} />
-      {snapshot && <NextSteps snapshot={snapshot} lang={lang} reliable={snapshot.politics.status !== "source_unavailable"} />}
-      <ul className="gl-next-fallback">{ELECTION_NIGHT[lang].formation.slice(3).map((line) => <li key={line}>{line}</li>)}</ul>
+  // A hand-checked record of the sworn-in government retires the "what happens next" steps in every edition; the
+  // section itself is English until its translations are written.
+  const inOffice = governmentInOffice.electionId === currentElection().id;
+  const lead = inOffice && lang === "en";
+  const automatic = (
+    <>
       <QualifiedRecords global={model.global} lang={lang} view="government" />
       {!snapshot && <SeatBasis context={null} lang={lang} />}
       {snapshot && (
@@ -31,10 +36,25 @@ export default async function GovernmentPage({ lang }: { lang: Lang }) {
           {...forecastPresentation(lang)}
         />
       )}
+    </>
+  );
+  return (
+    <div className="wrap article-page gov">
+      <PageHead title={lead ? governmentInOffice.title : t.title} standfirst={lead ? governmentInOffice.standfirst : t.intro} />
+      {lead && <GovernmentInOffice now={resultsNow()} />}
+      {!inOffice && snapshot && <NextSteps snapshot={snapshot} lang={lang} reliable={snapshot.politics.status !== "source_unavailable"} />}
+      {!inOffice && <ul className="gl-next-fallback">{ELECTION_NIGHT[lang].formation.slice(3).map((line) => <li key={line}>{line}</li>)}</ul>}
+      {lead ? (
+        <details>
+          <summary>Automatic record of the count and the talks</summary>
+          <p className="gov-context">A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.</p>
+          {automatic}
+        </details>
+      ) : automatic}
       {lang === "en" && (
         <details>
           <summary>Outgoing government · historical record</summary>
-          <OutgoingGovernmentSection />
+          <OutgoingGovernmentSection ended={inOffice ? governmentInOffice.sworn : undefined} />
         </details>
       )}
     </div>
