@@ -44,7 +44,7 @@
       "list": "Yashar!",
       "seats": 21
     },
-    "turnout": 77.9,
+    "turnout": 78.0,
     "outcome": "Gadi Eisenkot formed a minority government of five parties with 54 seats. Ra'am's votes helped it win approval 58 to 50.",
     "source": {
       "name": "Times of Israel",
@@ -106,7 +106,7 @@
     {
       "date": "2026-11-08",
       "title": "Eisenkot gets the mandate",
-      "text": "Herzog asked Eisenkot to form a government. Eisenkot said he would lead a “national emergency government” and invited Likud members who accept his principles.",
+      "text": "Herzog asked Eisenkot to form a government. Eisenkot said he would lead a “national emergency government” and invited members of Likud and Religious Zionism who accept his principles.",
       "kind": "politics",
       "source": {
         "name": "Times of Israel",
@@ -140,12 +140,23 @@
     {
       "date": "2026-11-24",
       "title": "A first coalition deal",
-      "text": "Yashar! and Yisrael Beiteinu said they had agreed on terms, which they kept confidential. A deal with the Democrats was announced two days later.",
+      "text": "Yashar! and Yisrael Beiteinu said they had agreed on terms, which they kept confidential. Talks with the Democrats were suspended that evening.",
       "kind": "politics",
       "source": {
         "name": "Ynet",
         "date": "2026-11-24",
         "url": "https://www.ynetnews.com/article/r1k4gdxy7e"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "title": "The Democrats agree too",
+      "text": "Yashar! and the Democrats announced a coalition deal in a joint statement. Talks with B'Yachad and United Torah Judaism went on.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-11-26",
+        "url": "https://www.timesofisrael.com/eisenkot-edges-closer-to-government-as-his-party-announces-coalition-deal-with-democrats/"
       }
     },
     {
@@ -165,9 +176,9 @@
       "text": "Naftali Bennett said he would not back a minority government that relies on the Joint List. The next day the six other members of his party said they would negotiate without him.",
       "kind": "politics",
       "source": {
-        "name": "Times of Israel",
+        "name": "JNS",
         "date": "2026-12-03",
-        "url": "https://www.timesofisrael.com/bennett-rules-out-minority-govt-reliant-on-joint-list-sets-demands-for-enlistment-opposed-by-utj/"
+        "url": "https://www.jns.org/news/israel-news/byachad-splits-as-6-mks-defy-bennett-to-back-eisenkot"
       }
     },
     {
