@@ -1,4 +1,5 @@
 "use client";
+import { countShare } from "@/lib/usage";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -36,7 +37,7 @@ export default function PollSensitivity({ polls, parties, blocs, config }: Props
   async function share() {
     const q = writeSensitivityView(new URLSearchParams(params),settings);
     const path = `${he ? `/${lang}/polls` : "/polls"}?${q}#sensitivity`; const url = `https://www.israelvotes.org${path}`; setShareUrl(url); router.push(path, { scroll: false });
-    try { await navigator.clipboard.writeText(url); setShareStatus(t.copied); } catch { setShareStatus(t.copyFailed); }
+    try { await navigator.clipboard.writeText(url); setShareStatus(t.copied); countShare("link"); } catch { setShareStatus(t.copyFailed); }
   }
   return <section id="sensitivity" className="poll-sensitivity" aria-labelledby="sensitivity-h"><h2 id="sensitivity-h" className="sec-h">{t.title}</h2><p>{t.intro}</p>
     <div className="poll-presets">{blocs.map((bloc) => <button type="button" key={bloc.id} onClick={() => setSettings({ ...settings, selected: parties.filter((p) => p.bloc === bloc.id && polls.some((poll) => poll.results[p.id] || poll.combined.some((g) => g.parties.includes(p.id)))).map((p) => p.id) })}>{he ? t.preset(bloc.label) : <>{bloc.label} (reported lists)</>}</button>)}<button type="button" onClick={() => setSettings({ ...settings, selected: [] })}>{t.clearLists}</button></div>

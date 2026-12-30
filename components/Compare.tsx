@@ -260,7 +260,7 @@ function CompareView({ context, sitting, unavailable, parties, blocs, rows, pres
   const gapAt = (i: number) => i > 0 && shown[i - 1].bloc !== shown[i].bloc;
 
   return (
-    <div className="cmp">
+    <div className="cmp" data-usage="compare">
       {!sitting&&context&&Object.entries(context.pointSeats).some(([id,seats])=>seats>0&&!parties.some(p=>p.id===id))&&<p className="fig-note">{LIFECYCLE[ed.lang].unknown}: {Object.entries(context.pointSeats).filter(([id,seats])=>seats>0&&!parties.some(p=>p.id===id)).map(([id,seats])=>`${context.parties.find(p=>p.id===id)?.label??id} (${seats})`).join(" · ")}</p>}
       <div className="mx-show" role="group" aria-label={T.showGroup}>
         <label className="lbl" htmlFor="mx-showsel">{T.show}</label>
