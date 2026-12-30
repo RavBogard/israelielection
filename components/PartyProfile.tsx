@@ -15,7 +15,6 @@ import { editionPath, locale, type Lang } from "@/lib/i18n";
 import type { Localized } from "@/lib/i18n/localize";
 import { overlays, blocText, overlayText, partyText, pollsterText } from "@/lib/i18n/overlays";
 import profileText from "@/lib/i18n/profile";
-import { referenceText } from "@/lib/i18n/reference";
 import { seatFigure } from "@/lib/polls";
 import { lettersOf } from "@/lib/letters";
 import type { Party } from "@/lib/types";
@@ -36,9 +35,6 @@ import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
 import { currentElection } from "@/lib/political-record/elections";
 import ListStatusChip from "./list-status/ListStatusChip";
 import { shareOf, type ListShares } from "@/lib/list-status";
-
-/** Editions whose first translation of the stance records was poor. The section points to the English until the new one is checked. */
-const STANCES_HELD: Lang[] = ["ar", "fa", "de", "fr", "zh"];
 
 /** Quotation marks for a quote printed in the edition's own language. */
 const QUOTES: Partial<Record<Lang, [string, string]>> = { ar: ["«", "»"], fa: ["«", "»"], de: ["„", "“"], fr: ["« ", " »"] };
@@ -307,11 +303,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
           <div className="pp-col pp-col-t">
             <section className="pp-text o4">
               <h2>{P.text.stand}</h2>
-              {STANCES_HELD.includes(lang) ? (
-                <p>{referenceText(lang).pending}. <a href={`/parties/${p.id}?original=en`} hrefLang="en">{referenceText(lang).original}</a></p>
-              ) : (
-                <StanceTiles tiles={stand} partyName={plain(name)} />
-              )}
+              <StanceTiles tiles={stand} partyName={plain(name)} />
             </section>
 
             {/* Shares order 4 with the stances, so on phones it follows them, as it does here. */}
