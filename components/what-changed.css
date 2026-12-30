@@ -8,3 +8,5 @@
 .what-changed p a { color: inherit; text-decoration-color: var(--line-2); }
 .what-changed .wc-src { font-size: 13px; color: var(--ink-3); }
 @media (max-width: 860px) { .what-changed ol { grid-template-columns: minmax(0, 1fr); } }
+.what-changed .wc-since { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
+.what-changed .wc-new { margin-inline-end: 8px; color: var(--role-coalition); font-size: 13px; font-weight: 700; }
