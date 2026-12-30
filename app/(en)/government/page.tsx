@@ -1,5 +1,4 @@
 import GovernmentPage from "@/components/pages/GovernmentPage";
-import { governmentInOffice } from "@/lib/government-in-office";
-import { localizedAlternates } from "@/lib/canonical";
-export const metadata={title:governmentInOffice.title,description:governmentInOffice.standfirst,alternates:localizedAlternates("/government")};
+import { pageMeta } from "@/lib/page-meta";
+export const metadata = pageMeta("/government");
 export default function Page(){return <GovernmentPage lang="en"/>;}

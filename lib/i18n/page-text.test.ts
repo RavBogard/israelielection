@@ -7,9 +7,12 @@ import "./de/register";
 import "./fa/register";
 import "./fr/register";
 import "./zh/register";
+import MemberPage from "@/components/pages/MemberPage";
 import AgreementsPage from "@/components/pages/AgreementsPage";
 import PollsNowPage, { POLLS_NOW_META } from "@/components/pages/PollsNowPage";
 import ThisWeekPage, { thisWeekStrings } from "@/components/pages/ThisWeekPage";
+import { members } from "@/lib/knesset";
+import { COMMITTEES, HOUSE_WORDS, MINISTRIES, OFFICE_WORDS, SEAT_WORDS } from "./knesset-posts";
 import { communityStrings, partnerTownStrings } from "@/components/communities/block-strings";
 import CommunityGovernment from "@/components/communities/CommunityGovernment";
 import PartnerVoters from "@/components/communities/PartnerVoters";
@@ -24,6 +27,8 @@ import AfterTheVote from "@/components/history/AfterTheVote";
 import OppositionPage from "@/components/opposition/OppositionPage";
 import PartiesNow from "@/components/parties/PartiesNow";
 import PartyNow from "@/components/profile/PartyNow";
+import WidgetsPage from "@/components/pages/WidgetsPage";
+import { PAGE_META } from "@/lib/page-meta";
 import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
 import { ISSUES } from "@/lib/articles";
 import agreementsJson from "@/data/coalition-agreements.json";
@@ -42,7 +47,9 @@ import { PAGES, pageDict, pageText, sourceName, untranslated } from "./page-text
 const BY_STATE = [
   "Done", "Missed", "Deadline missed", "Ahead", "Date passed, not yet checked", "Kept", "Partly kept", "Dropped", "Did not happen", "Not settled",
   "seats now, in separate factions", "seat now", "seats now", "About {0}", "After {0}", "From {0}", "undated", VOTERS_DESCRIPTION,
-  "Automatic record of the count and the talks", "The parties", "Israel Democracy Institute party guide", "B'Yachad website", "Amit Segal", "Kan News",
+  "Automatic record of the count and the talks", "{0}: votes, offices and committees", "{0} of {1}: government and Knesset offices, committee seats, and every recorded vote since the government took office.",
+  ...[MINISTRIES, COMMITTEES, OFFICE_WORDS, HOUSE_WORDS, SEAT_WORDS].flatMap((x) => Object.values(x)),
+  "The parties", "Israel Democracy Institute party guide", "B'Yachad website", "Amit Segal", "Kan News",
   "A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.",
   "Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges.",
   "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote.", "Since 1977",
@@ -55,12 +62,12 @@ function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
     createElement(OppositionPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
-    createElement(PollsNowPage, { lang }), createElement(ThisWeekPage, { lang, now }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
+    createElement(PollsNowPage, { lang }), createElement(ThisWeekPage, { lang, now }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
-  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }

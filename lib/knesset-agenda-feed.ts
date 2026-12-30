@@ -1,5 +1,5 @@
 /** Reads the Knesset's announced committee meetings from its open data feed. Pure apart from the injected fetcher and translator; run by scripts/jobs/knesset-agenda.mts. */
-import { all } from "./knesset-feed";
+import { readAll } from "./knesset-feed";
 import type { Meeting } from "./knesset-agenda";
 
 const CANCELLED = 193, CLOSED = "חסויה";
@@ -12,13 +12,13 @@ export function israelMinute(v: string): string {
 
 /** Every meeting from the given day on that has not been cancelled, earliest first. English titles already known are kept. */
 export async function readAgenda(knesset: number, from: string, known: Meeting[], fetcher: typeof fetch = fetch): Promise<Meeting[]> {
-  const rows = await all("KNS_CommitteeSession", { $filter: `KnessetNum eq ${knesset} and StartDate ge ${from}T00:00:00Z`, $orderby: "Id" }, fetcher);
+  const rows = await readAll("KNS_CommitteeSession", { $filter: `KnessetNum eq ${knesset} and StartDate ge ${from}T00:00:00Z`, $orderby: "Id" }, fetcher);
   const english = new Map(known.flatMap((m) => m.items.flatMap((i) => (i.en ? [[i.he, i.en] as const] : []))));
   const out: Meeting[] = [];
   for (const r of rows.filter((x) => Number(x.StatusID) !== CANCELLED)) {
     const id = Number(r.Id), committee = Number(r.CommitteeID), at = typeof r.StartDate === "string" ? israelMinute(r.StartDate) : "";
     if (!id || !committee || !/^\d{4}(-\d\d){2}T\d\d:\d\d$/.test(at)) throw new Error(`Knesset feed: meeting ${id} has no committee or time`);
-    const items = await all("KNS_CmtSessionItem", { $filter: `CommitteeSessionID eq ${id}`, $orderby: "Id" }, fetcher);
+    const items = await readAll("KNS_CmtSessionItem", { $filter: `CommitteeSessionID eq ${id}`, $orderby: "Id" }, fetcher);
     const titles = [...new Set(items.sort((a, b) => Number(a.Ordinal ?? 0) - Number(b.Ordinal ?? 0)).map((i) => tidy(i.Name)).filter(Boolean))];
     out.push({ id, committee, at, ...(r.TypeDesc === CLOSED && { closed: true as const }), items: titles.map((he) => ({ he, ...(english.has(he) && { en: english.get(he)! }) })) });
   }

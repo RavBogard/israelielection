@@ -2,6 +2,7 @@ import { builderCardSelection } from "@/lib/builder-metadata";
 // Register this edition before reading its interface dictionary.
 import "@/lib/i18n/zh/register";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { localizedAlternates } from "@/lib/canonical";
 import BuilderPage from "@/components/pages/BuilderPage";
 import builder from "@/lib/i18n/builder";
@@ -15,7 +16,7 @@ const T = builder.zh;
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const q = await searchParams;
   const {ids,names,card}=await builderCardSelection(q,"zh");
-  if (!ids.length) return { title: T.title, description: T.description, alternates: localizedAlternates("/zh/coalition-builder") };
+  if (!ids.length) return pageMeta("/coalition-builder", "zh");
   return {
     title: `${T.title}: ${names.join(", ")}`,
     alternates: localizedAlternates("/zh/coalition-builder"),

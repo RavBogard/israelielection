@@ -4,6 +4,7 @@ import { KeyDates, PartnerLeaves, SeatsByRole, TensionMap } from "@/components/g
 import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
+import DeadlineBoard from "@/components/government/DeadlineBoard";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
@@ -35,7 +36,8 @@ function To({ path, lang, children }: { path: string; lang: Lang; children: Reac
 const Head = ({ id, q, children }: { id: string; q: string; children?: ReactNode }) => <div className="gh-head"><h2 id={id}>{q}</h2>{children && <p className="gh-answer">{children}</p>}</div>;
 
 /**
- * The home page while the hand-checked government is in office: the way in to understanding it. Five questions, each
+ * The home page while the hand-checked government is in office. It opens on "Will this government last?" and the dates
+ * that could end it (Daniel, 2026-12-30), then five questions, each
  * with a one-sentence answer, one graphic and links to the pages behind it (Daniel, 2026-12-30). Everything is read
  * from data/government-in-office.json; the words are in lib/i18n/government-home.ts. No odds, and no order of likelihood.
  */
@@ -54,8 +56,15 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
   const shown = [...new Set([...past.slice(-2), ...ahead.slice(0, 4), ...ahead.filter((d) => d.id === "budget")].map((d) => d.id))];
   return (
     <div className="gov-home" data-testid="government-home">
+      <section className="gh-lasts" aria-labelledby="gh-lasts" data-testid="gh-lasts">
+        <h1 id="gh-lasts">{t.lasts.q}</h1>
+        <p className="gh-answer">{house.coalition < MAJORITY ? t.lasts.answer(pm, n(house.coalition), n(TOTAL)) : t.lasts.plain}</p>
+        <DeadlineBoard lang={lang} today={today} />
+        <ul className="gh-links"><To lang={lang} path="/government/how-it-could-end">{t.lasts.link}</To></ul>
+      </section>
+
       <section className="gh-who" aria-labelledby="gh-who" data-testid="gh-who">
-        <h1 id="gh-who">{t.title(pm, n(house.coalition), n(TOTAL))}</h1>
+        <h2 id="gh-who">{t.title(pm, n(house.coalition), n(TOTAL))}</h2>
         <p className="gh-answer">{house.state === "withSupport" ? h.withSupport(n(house.coalition), n(house.support), list(support.map((f) => f.id)), n(MAJORITY)) : h[house.state](n(house.coalition), n(MAJORITY))}{lang === "zh" ? "。" : "."}</p>
         <SeatsByRole lang={lang} heading={false} />
         <div className="gh-foot">

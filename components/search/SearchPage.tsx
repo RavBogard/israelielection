@@ -21,6 +21,9 @@ import { BLOC_ORDER } from "@/lib/polls";
 import { anchorOf, type Glossary } from "@/lib/glossary";
 import glossaryJson from "@/data/glossary.json";
 import aliasesJson from "@/data/search-aliases.json";
+import { members } from "@/lib/knesset";
+import { memberPath, nameIn, officesOf } from "@/lib/knesset-people";
+import { factionName } from "@/components/gov-graphics/names";
 import { currentSeatFigure, type SearchEntry } from "@/lib/search";
 import SiteSearch from "@/components/SiteSearch";
 import SeatBasis from "@/components/seat-context/SeatBasis";
@@ -77,6 +80,14 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
         t.seats,
         t.unknown,
       ),
+    });
+  for (const m of members)
+    entries.push({
+      href: href(memberPath(m)),
+      title: nameIn(m, lang).text,
+      description: [factionName(m.faction, lang), ...officesOf(m.id, lang).map((o) => o.kind ? `${o.kind}: ${o.text.text}` : o.text.text)].join(". "),
+      kind: "member",
+      aliases: [m.name, m.he],
     });
   for (const id of BLOC_ORDER) {
     const bloc = blocs.find((b) => b.id === id)!,
