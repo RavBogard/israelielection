@@ -148,5 +148,22 @@
   "poll": "Umfrage",
   "polls": "Umfragen",
   "below": "unter",
-  "Pledges to be tested in coalition talks": "Versprechen, die sich in den Koalitionsgesprächen bewähren müssen"
+  "Pledges to be tested in coalition talks": "Versprechen, die sich in den Koalitionsgesprächen bewähren müssen",
+  "Seven questions the site puts to every list. Tap a tile for the party’s words and source.": "Sieben Fragen, die die Website an jede Liste stellt. Tippen Sie auf eine Kachel, um den Wortlaut der Partei und die Quelle zu sehen.",
+  "Declined to answer": "Antwort abgelehnt",
+  "No 2026 position found": "Keine Position von 2026 gefunden",
+  "On the record": "Aktenkundig",
+  "Not said publicly": "Nicht öffentlich gesagt",
+  "From its answers": "Aus den eigenen Antworten",
+  "What it said instead": "Was stattdessen gesagt wurde",
+  "Bar colour: the stance’s place in the issue’s range of answers, from dark red at one end of the debate to dark green at the other, shared across all lists. The economy’s options coexist, so its bar is a pale tint with an ink outline, not a step on that range. Squares: one slot per answer, in the same order, with the party’s square in its own; a square in the last slot means no answer. ": "Balkenfarbe: der Platz der Position in der Spanne der Antworten zum Thema, von Dunkelrot am einen Ende der Debatte bis Dunkelgrün am anderen, für alle Listen gleich. Die Optionen zur Wirtschaft schließen einander nicht aus, deshalb ist ihr Balken blass getönt mit dunklem Umriss und keine Stufe dieser Spanne. Quadrate: ein Feld je Antwort, in derselben Reihenfolge, das Quadrat der Partei in ihrem Feld; ein Quadrat im letzten Feld bedeutet keine Antwort. ",
+  "Dotted inner border: not said publicly, from the record; open the tile to see why.": "Gepunkteter innerer Rand: nicht öffentlich gesagt, sondern aus dem bisherigen Verhalten abgelesen; öffnen Sie die Kachel, um den Grund zu sehen.",
+  "No position recorded in the site’s sources.": "In den Quellen der Website ist keine Position verzeichnet.",
+  "On the record, because the party did not answer the questionnaire. ": "Nach Aktenlage, weil die Partei den Fragebogen nicht beantwortet hat. ",
+  "Not said publicly: read from the party’s record, which the words above name. ": "Nicht öffentlich gesagt: aus dem bisherigen Verhalten der Partei abgelesen, das der Text oben nennt. ",
+  "Not said publicly: ": "Nicht öffentlich gesagt: ",
+  "Same recorded stance:": "Gleiche verzeichnete Position:",
+  "Compare every list on this question": "Alle Listen bei dieser Frage vergleichen",
+  "ZXPH0XZ: seven issues; choose a tile to read the party’s words and source.": "ZXPH0XZ: sieben Themen; wählen Sie eine Kachel, um den Wortlaut der Partei und die Quelle zu lesen.",
+  "ZXPH0XZ’s": "ZXPH0XZ"
 }

@@ -382,5 +382,21 @@
   "poll": "استطلاع",
   "polls": "استطلاعات",
   "below": "دون",
-  "Pledges to be tested in coalition talks": "وعود ستختبرها محادثات الائتلاف"
+  "Pledges to be tested in coalition talks": "وعود ستختبرها محادثات الائتلاف",
+  "Seven questions the site puts to every list. Tap a tile for the party’s words and source.": "سبعة أسئلة يطرحها الموقع على كل قائمة. المسوا مربعًا لقراءة كلام الحزب ومصدره.",
+  "Declined to answer": "رفض الإجابة",
+  "No 2026 position found": "لم يُعثر على موقف من 2026",
+  "On the record": "مسجّل عنه",
+  "Not said publicly": "لم يُعلن الموقف",
+  "From its answers": "من أجوبته",
+  "What it said instead": "ما قاله بدلًا من ذلك",
+  "Bar colour: the stance’s place in the issue’s range of answers, from dark red at one end of the debate to dark green at the other, shared across all lists. The economy’s options coexist, so its bar is a pale tint with an ink outline, not a step on that range. Squares: one slot per answer, in the same order, with the party’s square in its own; a square in the last slot means no answer. ": "لون الشريط: موقع الموقف ضمن نطاق الإجابات عن القضية، من الأحمر الداكن في أحد طرفي النقاش إلى الأخضر الداكن في الطرف الآخر، وهو واحد لجميع القوائم. خيارات الاقتصاد يمكن أن تجتمع معًا، لذا فشريطها لون باهت بإطار داكن، لا درجة ضمن هذا النطاق. المربعات: خانة لكل إجابة، بالترتيب نفسه، ومربع الحزب في خانته؛ والمربع في الخانة الأخيرة يعني عدم وجود إجابة. ",
+  "Dotted inner border: not said publicly, from the record; open the tile to see why.": "إطار داخلي منقّط: لم يُعلن الموقف، وهو مأخوذ من السجل؛ افتحوا المربع لمعرفة السبب.",
+  "No position recorded in the site’s sources.": "لا يوجد موقف مسجّل في مصادر الموقع.",
+  "On the record, because the party did not answer the questionnaire. ": "من السجل، لأن الحزب لم يُجب عن الاستبيان. ",
+  "Not said publicly: read from the party’s record, which the words above name. ": "لم يُعلن الموقف: استُخلص من سجل الحزب، المذكور في النص أعلاه. ",
+  "Not said publicly: ": "لم يُعلن الموقف: ",
+  "Same recorded stance:": "الموقف المسجّل نفسه:",
+  "Compare every list on this question": "قارنوا كل القوائم في هذا السؤال",
+  "ZXPH0XZ: seven issues; choose a tile to read the party’s words and source.": "ZXPH0XZ: سبع قضايا؛ اختاروا مربعًا لقراءة كلام الحزب ومصدره."
 }

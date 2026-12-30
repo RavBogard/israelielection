@@ -121,5 +121,21 @@
   "poll": "sondage",
   "polls": "sondages",
   "below": "sous",
-  "Pledges to be tested in coalition talks": "Promesses que les négociations de coalition mettront à l'épreuve"
+  "Pledges to be tested in coalition talks": "Promesses que les négociations de coalition mettront à l'épreuve",
+  "Seven questions the site puts to every list. Tap a tile for the party’s words and source.": "Sept questions que le site pose à chaque liste. Touchez une case pour lire les mots du parti et la source.",
+  "Declined to answer": "A refusé de répondre",
+  "No 2026 position found": "Aucune position de 2026 trouvée",
+  "On the record": "Au dossier",
+  "Not said publicly": "Pas dit publiquement",
+  "From its answers": "D’après ses réponses",
+  "What it said instead": "Ce qu’il a dit à la place",
+  "Bar colour: the stance’s place in the issue’s range of answers, from dark red at one end of the debate to dark green at the other, shared across all lists. The economy’s options coexist, so its bar is a pale tint with an ink outline, not a step on that range. Squares: one slot per answer, in the same order, with the party’s square in its own; a square in the last slot means no answer. ": "Couleur de la barre : la place de la position dans l’éventail des réponses sur le sujet, du rouge foncé à un bout du débat au vert foncé à l’autre, la même pour toutes les listes. Les options sur l’économie peuvent coexister ; leur barre est donc une teinte pâle à contour foncé, et non un degré de cet éventail. Carrés : une case par réponse, dans le même ordre, le carré du parti étant dans la sienne ; un carré dans la dernière case signifie aucune réponse. ",
+  "Dotted inner border: not said publicly, from the record; open the tile to see why.": "Bordure intérieure en pointillé : position pas dite publiquement, tirée du dossier ; ouvrez la case pour voir pourquoi.",
+  "No position recorded in the site’s sources.": "Aucune position consignée dans les sources du site.",
+  "On the record, because the party did not answer the questionnaire. ": "D’après le dossier, car le parti n’a pas répondu au questionnaire. ",
+  "Not said publicly: read from the party’s record, which the words above name. ": "Pas dit publiquement : déduit du dossier du parti, que le texte ci-dessus précise. ",
+  "Not said publicly: ": "Pas dit publiquement : ",
+  "Same recorded stance:": "Même position consignée :",
+  "Compare every list on this question": "Comparer toutes les listes sur cette question",
+  "ZXPH0XZ: seven issues; choose a tile to read the party’s words and source.": "ZXPH0XZ : sept sujets ; choisissez une case pour lire les mots du parti et la source."
 }
