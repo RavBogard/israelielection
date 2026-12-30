@@ -5,13 +5,13 @@ import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-ser
 import type { Metadata } from "next";
 import type { ComponentType, ReactNode } from "react";
 import Link from "next/link";
-import { Noto_Sans_Arabic } from "next/font/google";
 import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import { editionPath, isRtl } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
 import { ui } from "@/lib/i18n/ui";
 import { partyText } from "@/lib/i18n/overlays";
 import { frank, sans } from "@/lib/fonts";
+import { arabic } from "@/lib/fonts-arabic";
 import { GA_ID } from "@/lib/analytics";
 import { NAV_GROUPS, NAV_UTILITIES, type NavGroup, type NavItem } from "@/lib/site";
 import { visibleNavItems } from "@/lib/navigation";
@@ -33,7 +33,6 @@ import "@/app/globals.css";
 import "./site-nav.css";
 import "./he-chrome.css";
 
-const arabic = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"], weight: ["400", "500", "600", "700"] });
 type Edition = "ar" | "fa" | "de" | "fr" | "zh";
 
 export function toolMetadata(lang: Edition): Metadata {
