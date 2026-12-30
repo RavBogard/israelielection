@@ -17,7 +17,7 @@ const render = (lang: (typeof LANGS)[number], today = "2026-12-30") => renderToS
 describe.each(LANGS)("%s government home", (lang) => {
   it("answers the five questions, each with its graphic and a way to its page", () => {
     const html = render(lang);
-    for (const id of ["gh-who", "gh-holds", "gh-strains", "gh-next", "gh-ends", "gg-seats", "gh-loss", "gg-tensions", "gg-dates", "gh-meter"]) expect(html).toContain(`data-testid="${id}"`);
+    for (const id of ["gh-who", "gh-holds", "gh-strains", "gh-next", "gh-ends", "gg-seats", "gg-leaves", "gg-tensions", "gg-dates", "gh-meter"]) expect(html).toContain(`data-testid="${id}"`);
     expect(html.match(/<h1/g)).toHaveLength(1);
     const original = lang === "en" ? "" : "?original=en";
     for (const page of ["/government/agreements", "/government/how-it-could-end", "/opposition"]) expect(html).toContain(`href="${page}${original}"`);
