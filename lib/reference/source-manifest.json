@@ -5,7 +5,7 @@
       "id": "about",
       "path": "/about",
       "file": "content/about.mdx",
-      "revision": "c4463137d0da09ea63015e33001b5c8678b14c05f15c3a64ee1c45ef327d6fc2",
+      "revision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
       "title": "About this site",
       "checked": "2026-10-05",
       "blocks": [
@@ -220,8 +220,8 @@
         },
         {
           "kind": "text",
-          "text": "This site uses Google Analytics to understand visits and page use. Google Analytics uses cookies and collects information about page visits, browsers and devices, and approximate location. We also count when a visitor uses a tool, copies a link, citation or embed code, or asks for email updates. We send Google the kind of action, not what was chosen, typed or searched for. Read [how Google collects and processes this information](https://support.google.com/analytics/answer/6004245). Google also offers an [Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) for supported browsers.",
-          "id": "block-20-bfba4cbe7f5b",
+          "text": "This site uses Google Analytics to understand visits and page use. Google Analytics uses cookies and collects information about page visits, browsers and devices, and approximate location. We also count when a visitor uses a tool, copies a link, citation or embed code, or asks for email updates. We send Google the kind of action, not what was chosen, typed or searched for. Read [how Google collects and processes this information](https://support.google.com/analytics/answer/6004245). Google also offers an [Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) for supported browsers. The home page remembers the date of your last visit and the news items you were shown, to mark what is new. That record stays in your browser and is not sent to us.",
+          "id": "block-20-c0504c0642d2",
           "numbers": [
             "6004245"
           ],

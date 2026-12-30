@@ -9,10 +9,10 @@ vi.mock("./i18n", async (orig) => ({
 }));
 
 describe("alternates", () => {
-  it("does not advertise pending source-prose translations as reviewed editions", () => {
+  it("advertises source-prose pages in every language that has a checked translation", () => {
     expect(alternates("/party-history")).toEqual({ canonical: "/party-history", types: RSS });
-    // The courts page is checked in Hebrew only so far; /about has all six.
-    expect(Object.keys((alternates("/issues/courts") as { languages?: object }).languages ?? {}).sort()).toEqual(["en", "he", "x-default"]);
+    // Pending translations are covered in lib/reference/pending-edition.test.ts.
+    expect(Object.keys((alternates("/issues/courts") as { languages?: object }).languages ?? {}).sort()).toEqual([...LANGS, "x-default"].sort());
     expect(Object.keys((alternates("/about") as { languages?: object }).languages ?? {}).sort()).toEqual([...LANGS, "x-default"].sort());
   });
   it("announces both implemented party-directory tools in all seven locales", () => {
