@@ -15,6 +15,7 @@ import partyRolesJson from "@/data/party-roles.json";
 import oppositionJson from "@/data/opposition.json";
 import recentJson from "@/data/timeline-26.json";
 import pollsJson from "@/data/polls.json";
+import nextPollsJson from "@/data/next-election-polls.json";
 import endingsJson from "@/data/government-endings.json";
 import forecastJson from "@/data/forecast.json";
 import resultsJson from "@/data/results.json";
@@ -46,7 +47,7 @@ const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
-  "/": polls, "/polls": polls, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": polls,
+  "/": polls, "/polls": polls, "/polls-now": nextPollsJson.updated, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": polls,
   "/news": briefingDates.at(-1),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/glossary": glossaryJson.checked,

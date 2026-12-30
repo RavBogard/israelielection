@@ -36,7 +36,7 @@ export function validatePolls(
     if (!config.pollsters.includes(p.pollster)) bad("pollster", `"${p.pollster}" is not on the pollster whitelist.`);
 
     if (!ISO.test(p.published) || Number.isNaN(Date.parse(p.published))) bad("date", `Publication date "${p.published}" is not an ISO date.`);
-    else if (p.published < config.dissolved) bad("date", `Published before the Knesset dissolved (${config.dissolved}).`);
+    else if (p.published < config.dissolved) bad("date", `Published before this file's first day (${config.dissolved}).`);
     else if (p.published > today) bad("date", "Publication date is in the future.");
     if (!p.fieldwork) bad("fieldwork", "Fieldwork date is missing.");
     if (p.url !== null && !/^https?:\/\//i.test(p.url)) bad("url", `Source link "${p.url}" is not an http(s) URL.`);
