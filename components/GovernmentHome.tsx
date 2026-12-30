@@ -14,6 +14,7 @@ import { governmentLink } from "@/lib/government-links";
 import { locale, type Lang } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
 import { GOVERNMENT_HOME } from "@/lib/i18n/government-home";
+import { pageText } from "@/lib/i18n/page-text";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
 import { personName, STANDING } from "@/lib/i18n/standing-home";
 import { currentElection } from "@/lib/political-record/elections";
@@ -88,7 +89,7 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
         <Head id="gh-next" q={t.next.q}>{budgetAhead ? t.next.answer(budgetAhead) : t.next.plain}</Head>
         <KeyDates lang={lang} today={today} ids={shown} heading={false} />
         <div className="gh-text">
-          <ul className="gh-links"><To lang={lang} path="/government#gio-dates">{t.links.dates}</To><To lang={lang} path="/timeline">{t.links.timeline}</To></ul>
+          <ul className="gh-links"><To lang={lang} path="/this-week">{pageText(lang)("This week in the Knesset")}</To><To lang={lang} path="/government#gio-dates">{t.links.dates}</To><To lang={lang} path="/timeline">{t.links.timeline}</To></ul>
           {news && <div className="gh-news">{news}</div>}
         </div>
       </section>

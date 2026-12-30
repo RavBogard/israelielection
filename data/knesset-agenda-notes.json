@@ -1,0 +1,40 @@
+{
+  "committees": {
+    "4289": "Foreign Affairs and Defense Committee",
+    "4290": "Finance Committee",
+    "4291": "Joint committee on the defense budget",
+    "4292": "Intelligence subcommittee",
+    "4296": "Economic Affairs Committee",
+    "4303": "Ethics Committee",
+    "4304": "Health Committee",
+    "4305": "Constitution, Law and Justice Committee",
+    "4306": "Education, Culture and Sports Committee",
+    "4308": "House Committee",
+    "4309": "Science and Technology Committee",
+    "4310": "Committee on the Rights of the Child",
+    "4311": "Committee on Drug and Alcohol Abuse",
+    "4312": "Committee on Foreign Workers",
+    "4313": "Public Petitions Committee",
+    "4314": "Labor and Welfare Committee",
+    "4315": "Immigration, Absorption and Diaspora Committee",
+    "4316": "Interior and Environment Committee",
+    "4317": "National Security Committee",
+    "4318": "Public Projects Committee",
+    "4319": "State Control Committee",
+    "4320": "Committee on the Israel Citizens' Fund",
+    "4321": "Committee on the Status of Women and Gender Equality",
+    "4325": "Committee on the Knesset's budget"
+  },
+  "notes": [
+    {"id": 2248824, "topic": "inquiry", "title": "Aid for victims of October 7", "short": "Aid for October 7 victims", "why": "The committee considers a change to the agreement that sets what the state gives people harmed in the October 7, 2023 attack.", "sources": []},
+    {"id": 2248953, "topic": "courts", "title": "Who investigates the police", "short": "Who investigates police", "why": "In June 2026 the last Knesset took the unit that investigates police misconduct out of the State Attorney's Office. This bill undoes that. It passed its preliminary vote 62 to 48 on November 25. The committee can only take it up formally once the Knesset sends it the bill.", "sources": [{"name": "JNS", "date": "2026-11-26", "url": "https://www.jns.org/news/israel-news/3-eisenkot-bloc-led-bills-advance-through-preliminary-knesset-reading"}, {"name": "JNS", "date": "2026-06-11", "url": "https://www.jns.org/news/israel-news/israel-passes-law-redrawing-lines-of-authority-over-police-misconduct-cases"}]},
+    {"id": 2248956, "topic": "courts", "title": "Who investigates the police, second session", "short": "Who investigates police", "why": "The committee continues with the same bill the next morning, preparing it for the first of its three remaining votes.", "sources": [{"name": "JNS", "date": "2026-11-26", "url": "https://www.jns.org/news/israel-news/3-eisenkot-bloc-led-bills-advance-through-preliminary-knesset-reading"}]},
+    {"id": 2248959, "topic": "government", "title": "Who may serve as prime minister", "short": "Limits on the prime minister", "why": "This session turns to when a prime minister can be declared unfit to serve. Changing a Basic Law needs the consent of every party in the coalition. A separate bill on term limits passed its preliminary vote 65 to 48 on November 25.", "sources": [{"name": "JNS", "date": "2026-11-26", "url": "https://www.jns.org/news/israel-news/3-eisenkot-bloc-led-bills-advance-through-preliminary-knesset-reading"}]},
+    {"id": 2248943, "topic": "courts", "title": "Courts short of judges and staff", "short": "Shortages in the courts", "why": "The committee that writes the laws on the courts looks at what they are missing: judges and staff in post, funded positions, and time for each case.", "sources": []},
+    {"id": 2248991, "topic": "police", "title": "The committee visits the Tel Aviv protests", "short": "Tour of the protest sites", "why": "Members of the committee that oversees the police go to see the protests for themselves. On December 28 Itamar Ben Gvir was removed from the committee's hearing on the police and the protests. The tour still needs the Knesset's approval.", "sources": [{"name": "Times of Israel", "date": "2026-12-28", "url": "https://www.timesofisrael.com/liveblog_entry/ben-gvir-ejected-from-knesset-hearing-on-police-response-to-protests/"}]},
+    {"id": 2248902, "topic": "police", "title": "Minors arrested at demonstrations", "short": "Minors at protests", "why": "The committee on children's rights hears about violence against minors at demonstrations, arrests, and violations of their civil rights.", "sources": []},
+    {"id": 2248937, "topic": "police", "title": "Police violence at demonstrations", "short": "Police violence at protests", "why": "The State Control Committee takes up how the police and their investigators handled complaints against officers, from the annual report for 2023, before this government and these protests.", "sources": []},
+    {"id": 2248892, "topic": "diaspora", "title": "The Jews of France", "short": "The Jews of France", "why": "The committee on aliyah and the diaspora hears about the state of the French Jewish community, in public. A closed session on the same subject comes first.", "sources": []},
+    {"id": 2248962, "topic": "diaspora", "title": "The Bnei Menashe", "short": "The Bnei Menashe", "why": "The committee checks how members of this community from northeast India are settling in Israel, and what is planned for those still waiting to come.", "sources": []}
+  ]
+}

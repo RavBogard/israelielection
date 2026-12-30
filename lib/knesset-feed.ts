@@ -17,7 +17,7 @@ export function kindOf(title: string, forOption: string): VoteKind {
   return /הצעת חוק/.test(title) ? "first" : "other";
 }
 
-async function all(path: string, query: Record<string, string>, fetcher: typeof fetch): Promise<Row[]> {
+export async function all(path: string, query: Record<string, string>, fetcher: typeof fetch): Promise<Row[]> {
   const q = Object.entries({ ...query, $count: "true" }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
   const rows: Row[] = [];
   let total = Infinity;

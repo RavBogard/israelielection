@@ -9,6 +9,7 @@ import "./fr/register";
 import "./zh/register";
 import AgreementsPage from "@/components/pages/AgreementsPage";
 import PollsNowPage, { POLLS_NOW_META } from "@/components/pages/PollsNowPage";
+import ThisWeekPage, { thisWeekStrings } from "@/components/pages/ThisWeekPage";
 import { communityStrings, partnerTownStrings } from "@/components/communities/block-strings";
 import CommunityGovernment from "@/components/communities/CommunityGovernment";
 import PartnerVoters from "@/components/communities/PartnerVoters";
@@ -54,12 +55,12 @@ function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
     createElement(OppositionPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
-    createElement(PollsNowPage, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
+    createElement(PollsNowPage, { lang }), createElement(ThisWeekPage, { lang, now }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
-  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }

@@ -1,10 +1,12 @@
-name: Knesset members and votes
+name: Knesset members, votes and meetings
 
 # Once a day, after the previous day's sitting is published: members who joined or left, and every new vote on a whole
-# item, from the Knesset's open data feed. A failed check writes nothing and fails the run.
+# item, from the Knesset's open data feed. The committee meetings it has announced are read then and again at midday; that
+# step stands alone, so a problem with the votes never holds up the week's schedule, or the other way round. A failed check writes nothing and fails the run.
 on:
   schedule:
     - cron: "30 5 * * *"
+    - cron: "0 12 * * *"
   workflow_dispatch:
 concurrency:
   group: knesset-votes
@@ -21,6 +23,29 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm install --no-audit --no-fund  # not `npm ci`: lockfiles written on Windows drop Linux-only optional deps (npm bug)
+      - name: Read the announced meetings
+        id: agenda
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npx tsx scripts/jobs/knesset-agenda.mts
+      - name: Verify the meetings
+        id: agendacheck
+        if: steps.agenda.outputs.changed == 'true'
+        continue-on-error: true
+        run: npx vitest run lib/knesset-agenda.test.ts
+      - name: Commit the meetings
+        if: steps.agendacheck.outcome == 'success' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/knesset-agenda.json
+          git commit -m 'knesset: refresh the week in committees'
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+      - name: Discard meetings that did not pass
+        if: steps.agendacheck.outcome != 'success'
+        run: git checkout -- data/knesset-agenda.json
       - name: Read the feed
         id: job
         run: npx tsx scripts/jobs/knesset-votes.mts
@@ -28,7 +53,7 @@ jobs:
         if: steps.job.outputs.changed == 'true'
         run: npx vitest run lib/knesset.test.ts lib/knesset-feed.test.ts
       - name: Commit
-        if: steps.job.outputs.changed == 'true'
+        if: steps.job.outputs.changed == 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -36,3 +61,6 @@ jobs:
           git commit -m 'knesset: refresh members and votes'
           git pull --rebase --autostash origin main
           git push origin HEAD:main
+      - name: Report a failed schedule
+        if: steps.agenda.outcome == 'failure' || steps.agendacheck.outcome == 'failure'
+        run: echo '::error::The committee meetings could not be refreshed.' && exit 1
