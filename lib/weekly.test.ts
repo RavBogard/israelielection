@@ -7,6 +7,8 @@ import { confirmToken, CONFIRM_HOURS, issueName, readToken, sendable, sendIssue,
 
 const limit = vi.hoisted(() => ({ allowed: true }));
 vi.mock("./political-record/rate-limit", () => ({ sharedLimit: async () => ({ allowed: limit.allowed }), requestLimit: async () => ({ allowed: limit.allowed }) }));
+const email = vi.hoisted(() => ({ on: true }));
+vi.mock("./weekly-switch", () => ({ get EMAIL_ON() { return email.on; } }));
 const issues = vi.hoisted(() => ({ list: [] as unknown[] }));
 vi.mock("@/data/weekly/_index.json", () => ({ default: issues.list }));
 
@@ -29,7 +31,7 @@ function resend(answers: Record<string, [number, unknown]>) {
 }
 const SEGMENTS = { "GET /segments?limit=100": [200, { data: [{ id: "s1", name: "Weekly summary" }] }] } as Record<string, [number, unknown]>;
 
-beforeEach(() => { vi.stubEnv("RESEND_API_KEY", "test-key"); limit.allowed = true; });
+beforeEach(() => { vi.stubEnv("RESEND_API_KEY", "test-key"); limit.allowed = true; email.on = true; });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 describe("every issue on file", () => {
@@ -114,6 +116,12 @@ describe("the route", () => {
     return [res.status, ((await res.json()) as { state: string }).state];
   };
   it("is closed until there is a key", async () => { vi.stubEnv("RESEND_API_KEY", ""); expect(await call("subscribe", { email: "a@b.org" })).toEqual([503, "closed"]); });
+  it("sends nothing while the switch is off, even with a key", async () => {
+    email.on = false;
+    const calls = resend({});
+    for (const action of ["subscribe", "confirm", "send"]) expect(await call(action, { email: "a@b.org" })).toEqual([503, "closed"]);
+    expect(calls).toEqual([]);
+  });
   it("emails a link and adds nobody", async () => {
     const calls = resend({ "POST /emails": [200, { id: "e" }] });
     expect(await call("subscribe", { email: " a@b.org ", lang: "he" })).toEqual([200, "sent"]);

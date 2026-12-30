@@ -8,7 +8,7 @@ import "./what-changed.css";
  * The three newest events of the government's record, newest first, each dated, sourced and linked to the part of the
  * page it bears on (Daniel, 2026-12-30). They come from data/timeline-26.json, so adding an event there updates this.
  */
-export default function WhatChanged({ lang = "en", page, today }: { lang?: Lang; page: "home" | "government"; /** YYYY-MM-DD in Israel. */ today: string }) {
+export default function WhatChanged({ lang = "en", today }: { lang?: Lang; /** YYYY-MM-DD in Israel. */ today: string }) {
   const events = recent.events.filter((e) => e.date <= today).slice(-3).reverse();
   if (!events.length) return null;
   return (
@@ -20,7 +20,7 @@ export default function WhatChanged({ lang = "en", page, today }: { lang?: Lang;
           return (
             <li key={e.source.url}>
               <time dateTime={e.date}>{mediumDate(e.date, lang)}</time>
-              <p {...attrs}>{line ? <a href={line[page]}>{own ?? english}</a> : own ?? english}</p>
+              <p {...attrs}>{line ? <a href={line.home}>{own ?? english}</a> : own ?? english}</p>
               <a className="wc-src" href={e.source.url} hrefLang={lang === "en" ? undefined : "en"}><bdi lang="en">{e.source.name}</bdi></a>
             </li>
           );

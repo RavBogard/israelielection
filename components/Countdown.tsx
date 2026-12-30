@@ -23,7 +23,7 @@ export default function Countdown({
   if (!context && refreshFailed)
     return (
       <p className={`countdown${className ? ` ${className}` : ""}`}>
-        <Link href={editionPath("/elections", lang) ?? "/elections"}>
+        <Link href={editionPath("/results", lang) ?? "/results"}>
           {editionCopy(lang).unavailable}
         </Link>
       </p>
@@ -31,7 +31,7 @@ export default function Countdown({
   if (context && !isCurrentElectionRef(context.election))
     return (
       <p className={`countdown${className ? ` ${className}` : ""}`}>
-        <Link href={editionPath("/elections", lang) ?? "/elections"}>
+        <Link href={editionPath("/results", lang) ?? "/results"}>
           {LIFECYCLE[lang][context.basis]}
         </Link>
       </p>

@@ -87,7 +87,7 @@ const nextConfig: NextConfig = {
       { source: "/match", destination: "/parties", permanent: false },
       { source: "/:lang(he|ar|fa|de|fr|zh)/match", destination: "/:lang/parties", permanent: false },
       // Three thin pages were folded into fuller ones (Daniel, 2026-12-30). A link's #event- or #revision- anchor carries over.
-      ...[["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/resources"]].flatMap(([source, destination]) => [
+      ...[["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/resources"], ["/elections", "/results"]].flatMap(([source, destination]) => [
         { source, destination, permanent: false },
         { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: false },
       ]),
