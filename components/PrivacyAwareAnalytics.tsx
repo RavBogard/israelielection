@@ -1,4 +1,5 @@
 "use client";
+import UsageCounter from "./UsageCounter";
 import { usePathname } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useCallback, useSyncExternalStore } from "react";
@@ -24,6 +25,9 @@ export default function PrivacyAwareAnalytics({ gaId }: { gaId: string }) {
   );
   const allowed = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   return !allowed || privateAnalyticsPath(pathname ?? "") ? null : (
-    <GoogleAnalytics gaId={gaId} />
+    <>
+      <GoogleAnalytics gaId={gaId} />
+      <UsageCounter />
+    </>
   );
 }

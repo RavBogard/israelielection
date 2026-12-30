@@ -64,7 +64,7 @@ export default function SiteSearch({
       router.push(`${path}${next.size ? "?" + next : ""}`, { scroll: false });
   }
   return (
-    <div className="site-search">
+    <div className="site-search" data-usage="search">
       <form
         className="search-controls"
         role="search"

@@ -1,5 +1,6 @@
 "use client";
 
+import { countShare } from "@/lib/usage";
 import SeatBasis from "./seat-context/SeatBasis";
 import { useSeatContext } from "./seat-context/SeatContextProvider";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
@@ -44,6 +45,7 @@ import { useLang } from "@/lib/i18n/lang";
 import { blocText, partyText, pledgeText, pollsterText, scenarioText } from "@/lib/i18n/overlay-text";
 
 const POLL_KEY = "cb-poll";
+const MAY_9 = "/coalition-builder/get-to-may-9";
 /** The history note under the panel, keyed "historical" in data/he/coalition-scenarios.json. */
 const HISTORY = { id: "historical", ...scenarioData.historical };
 /** The picker: election results once counting starts, then the current average, then each current poll. */
@@ -392,6 +394,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
       const url = new URL(window.location.href);
       if (selectedContext) { url.searchParams.set("context", selectedContext.revision); url.searchParams.set("poll", "current"); }
       await navigator.clipboard.writeText(url.href);
+      countShare("link");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {}
@@ -414,7 +417,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
 
   if(!context&&pollId==="current")return <SeatBasis context={null} lang={lang} pinned={pinned}/>;
   return (
-    <div className="cb">
+    <div className="cb" data-usage="builder">
       <PageHead as={embedded ? "h2" : "h1"} title={T.title} standfirst={<>{rich(T.standfirst(MAJORITY, KNESSET))}</>}
         aside={
         <label className="poll-pick">{T.pickLabel}
@@ -447,6 +450,8 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             {T.startOver}
           </button>
         </div>
+        {/* English only until its words are approved and translated. */}
+        {isNow && !embedded && lang === "en" && <div className="scenario-reading"><p><Link href={MAY_9}><b>Play “Get to May 9”</b></Link>. You are Eisenkot, and you need a budget before the Knesset dissolves.</p></div>}
         {isNow && isGovernment && (
           <div className="scenario-reading">
             <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>
