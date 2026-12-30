@@ -36,21 +36,21 @@
   },
   "Zman Yisrael": {
     "name": {
-      "text": "زمان اسرائیل",
+      "text": "زمان یسرائیل",
       "src": "fa401430",
       "machine": true
     }
   },
   "Israel Hayom": {
     "name": {
-      "text": "اسرائیل هیوم",
+      "text": "یسرائیل هیوم",
       "src": "cfd45c27",
       "machine": true
     }
   },
   "i24NEWS": {
     "name": {
-      "text": "i24اخبار",
+      "text": "i24NEWS",
       "src": "051febed",
       "machine": true
     }
@@ -127,7 +127,7 @@
   },
   "Next Data / Filber": {
     "name": {
-      "text": "بعدی داده / فیلبر",
+      "text": "Next Data / فیلبر",
       "src": "d0f4179b",
       "machine": true
     }
@@ -141,7 +141,7 @@
   },
   "Direct Polls": {
     "name": {
-      "text": "نظرسنجی مستقیم",
+      "text": "دایرکت پولز",
       "src": "029321fe",
       "machine": true
     }

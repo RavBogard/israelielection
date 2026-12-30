@@ -50,7 +50,7 @@
   },
   "i24NEWS": {
     "name": {
-      "text": "je24ACTUALITÉS",
+      "text": "i24NEWS",
       "src": "051febed",
       "machine": true
     }
@@ -92,7 +92,7 @@
   },
   "Lazar": {
     "name": {
-      "text": "Lazare",
+      "text": "Lazar",
       "src": "71f90e3f",
       "machine": true
     }
@@ -127,7 +127,7 @@
   },
   "Next Data / Filber": {
     "name": {
-      "text": "Données suivantes / Filber",
+      "text": "Next Data / Filber",
       "src": "d0f4179b",
       "machine": true
     }
@@ -141,7 +141,7 @@
   },
   "Direct Polls": {
     "name": {
-      "text": "Sondages directs",
+      "text": "Direct Polls",
       "src": "029321fe",
       "machine": true
     }

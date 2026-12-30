@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { referenceText } from "@/lib/i18n/reference";
-import { sourceForPath, translatedReference } from "@/lib/reference/catalog";
+import { sourceForPath } from "@/lib/reference/catalog";
+import { referenceTitle } from "@/lib/reference/title";
 import { RELATED_PAGES } from "@/lib/related-pages";
 import { sectionTitle } from "./ReferenceList";
 import "./reference.css";
@@ -15,11 +16,11 @@ export default function RelatedLinks({ path, lang }: { path: string; lang: Lang 
       <h2 id="related-h">{t.related}</h2>
       <ul>
         {paths.map((to) => {
-          const article = sourceForPath(to), edition = article && translatedReference(to, lang);
+          const article = sourceForPath(to);
           return (
             <li key={to}>
               <Link href={editionPath(to, lang) ?? to}>
-                {!article ? sectionTitle(to, lang) : edition?.state === "ready" ? edition.translation.blocks[0].text : <span lang="en" dir="ltr">{article.title}</span>}
+                {article ? referenceTitle(article, lang) : sectionTitle(to, lang)}
               </Link>
             </li>
           );

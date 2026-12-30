@@ -23,7 +23,7 @@
 .pn-bars .pn-joint b { background: var(--sheet); padding: 2px 4px; }
 .pn-bars .pn-spare b { display: none; }
 
-.pn-scroll { overflow-x: auto; margin-top: 14px; }
+.pn-scroll { position: relative; overflow-x: auto; margin-top: 14px; }
 .pn table { inline-size: 100%; border-collapse: collapse; font-size: 15px; }
 .pn th, .pn td { padding: 8px 10px 8px 0; border-top: 1px solid var(--line); text-align: end; vertical-align: baseline; font-variant-numeric: tabular-nums; font-weight: 400; }
 .pn th:first-child { text-align: start; }
