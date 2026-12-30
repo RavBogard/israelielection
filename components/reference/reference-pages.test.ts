@@ -83,6 +83,7 @@ describe("lasting reference surfaces", () => {
   it("marks pending reference translations noindex without announcing them as ready alternates", () => {
     const metadata = referenceMetadata("/issues/courts", "fa");
     expect(metadata.robots).toEqual({ index: false, follow: true });
-    expect(metadata.alternates?.languages).toBeUndefined();
+    // The Hebrew is checked and published; the Persian is still being redone.
+    expect(Object.keys(metadata.alternates?.languages ?? {}).sort()).toEqual(["en", "he", "x-default"]);
   });
 });

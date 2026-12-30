@@ -21,23 +21,60 @@ import BallotLead from "../article/BallotLead";
 /** A small text renderer, never MDX/eval. Links must already match the source invariants. */
 function inline(text: string): ReactNode[] {
   const result: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)|\*\*([^*]+)\*\*/g;
+  const re =
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)|\*\*((?:[^*]|\*(?!\*))+)\*\*|(?<![\w*])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?![\w*])/g;
   let cursor = 0;
   for (const m of text.matchAll(re)) {
     result.push(text.slice(cursor, m.index));
     result.push(
       m[1] ? (
         <a key={m.index} href={m[2]}>
-          {m[1]}
+          {inline(m[1])}
         </a>
+      ) : m[3] ? (
+        <strong key={m.index}>{inline(m[3])}</strong>
       ) : (
-        <strong key={m.index}>{m[3]}</strong>
+        <em key={m.index}>{m[4]}</em>
       ),
     );
     cursor = m.index! + m[0].length;
   }
   result.push(text.slice(cursor));
   return result;
+}
+/** A paragraph, or a list when every line of the block is a list item, as in the English source. */
+function Prose({ text }: { text: string }) {
+  const lines = text.split("\n").filter((l) => l.trim());
+  for (const [Tag, mark] of [
+    ["ul", /^- /],
+    ["ol", /^\d+\. /],
+  ] as const)
+    if (lines.length > 1 && lines.every((l) => mark.test(l)))
+      return (
+        <Tag>
+          {lines.map((l) => (
+            <li key={l}>{inline(l.replace(mark, ""))}</li>
+          ))}
+        </Tag>
+      );
+  return <p style={{ whiteSpace: "pre-line" }}>{inline(text)}</p>;
+}
+/** "Name. Role. Outlet. https://… . Date", as the source blocks join a quotation's credit, with the outlet as the link. */
+function Credit({ text, lang }: { text: string; lang: Lang }) {
+  const m = /^(.+)\. (https?:\/\/\S+)\. (.+)$/.exec(text);
+  if (!m) return <>{inline(text)}</>;
+  const cut = m[1].lastIndexOf(". ") + 2;
+  const iso = /^\d{4}-\d\d-\d\d$/.test(m[3]);
+  return (
+    <>
+      {cut > 1 && m[1].slice(0, cut)}
+      <a href={m[2]}>
+        <bdi>{m[1].slice(cut > 1 ? cut : 0)}</bdi>
+      </a>
+      {lang === "zh" ? "，" : lang === "ar" || lang === "fa" ? "، " : ", "}
+      {iso ? longDate(m[3], lang) : m[3]}.{" "}
+    </>
+  );
 }
 export default function TranslatedBody({
   source,
@@ -96,17 +133,18 @@ export default function TranslatedBody({
               );
             if (block.kind === "quote")
               return (
-                <figure key={block.id}>
+                <figure className="quote" key={block.id}>
                   <blockquote>{inline(text)}</blockquote>
-                  <figcaption>{quotationNotice(lang)}</figcaption>
+                  <figcaption>
+                    {source.blocks[i - 1]?.kind === "attribution" && (
+                      <Credit text={translation.blocks[i - 1].text} lang={lang} />
+                    )}
+                    {quotationNotice(lang)}
+                  </figcaption>
                 </figure>
               );
-            if (block.kind === "attribution")
-              return (
-                <p className="fig-src" key={block.id}>
-                  {inline(text)}
-                </p>
-              );
+            // Set under its quotation, which always follows it.
+            if (block.kind === "attribution") return null;
             if (block.kind === "widget") {
               const w = block.widget!;
               const chart =
@@ -150,9 +188,7 @@ export default function TranslatedBody({
               );
             }
             return (
-              <p key={block.id} style={{ whiteSpace: "pre-line" }}>
-                {inline(text)}
-              </p>
+              <Prose key={block.id} text={text} />
             );
           })}
         </div>

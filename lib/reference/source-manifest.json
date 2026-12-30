@@ -13832,7 +13832,7 @@
           "names": [
             "Netanyahu"
           ],
-          "negated": true
+          "negated": false
         },
         {
           "kind": "text",
@@ -20386,7 +20386,7 @@
             "https://www.timesofisrael.com/restrictions-on-palestinian-movement-in-west-bank-allegedly-at-levels-not-seen-in-decades/."
           ],
           "names": [],
-          "negated": true
+          "negated": false
         },
         {
           "kind": "quote",
