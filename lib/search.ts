@@ -1,5 +1,5 @@
 export type SearchKind =
-  "party" | "bloc" | "issue" | "community" | "guide" | "glossary" | "resource";
+  "party" | "member" | "bloc" | "issue" | "community" | "guide" | "glossary" | "resource";
 /** `figure` is a dated seat line ("Likud: 22.1 seats, polling average (before the election), Oct 5") shown before the description. */
 export type SearchEntry = {
   href: string;

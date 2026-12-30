@@ -28,6 +28,9 @@ import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
 import { NAV } from "@/lib/site";
 import { languages } from "@/lib/canonical";
 import { ELECTIONS } from "@/lib/political-record/elections";
+import { members } from "@/lib/knesset";
+import { posts } from "@/lib/knesset-posts";
+import { memberPath } from "@/lib/knesset-people";
 import { ARCHIVE_EDITION_IDS } from "@/lib/archive-editions";
 
 const BASE = "https://www.israelvotes.org";
@@ -58,6 +61,7 @@ const DATED: Record<string, string | undefined> = {
   "/results/voters": votersJson.checked,
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
   "/issues": latest(...Object.values(issues)), "/communities": latest(...Object.values(communities)), "/how-it-works": latest(...Object.values(guides)),
+  "/parliament": posts.checked, ...Object.fromEntries(members.map((m) => [memberPath(m), posts.checked])),
   ...issues, ...communities, ...guides,
   ...Object.fromEntries(briefingDates.map((d) => [`/news/${d}`, d])),
   ...Object.fromEntries(partiesJson.parties.map((p) => [`/parties/${p.id}`, profiles])),
@@ -91,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const dynamic = [
     ...briefingDates.map(date=>`/news/${date}`),
     ...partiesJson.parties.map((p) => `/parties/${p.id}`),
+    ...members.map(memberPath),
     ...ISSUES.map((s) => `/issues/${s}`),
     ...COMMUNITIES.map((s) => `/communities/${s}`),
     ...GUIDES.map((s) => `/how-it-works/${s}`),
