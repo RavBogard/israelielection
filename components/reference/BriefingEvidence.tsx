@@ -2,7 +2,6 @@ import type { Briefing } from "@/lib/briefing";
 import type { Lang } from "@/lib/i18n";
 import {
   briefingCopy,
-  briefingEvidenceLabel,
   briefingCoverageNote,
 } from "@/lib/i18n/briefing";
 import { briefingSentence } from "@/lib/briefing-locale";
@@ -21,25 +20,12 @@ export default function BriefingEvidence({
       {briefing.coverage?.state === "limited" && (
         <p className="note">{briefingCoverageNote(lang)}</p>
       )}
-      <p>
-        <strong>
-          {briefing.evidenceVersion === 2 ? t.verified : t.legacy}
-        </strong>
-        . {briefing.evidenceVersion === 2 ? t.verifiedNote : t.legacyNote}
-      </p>
+      <p className="note">{briefing.evidenceVersion === 2 ? t.verifiedNote : t.legacyNote}</p>
       {ready ? (
         <>
           {lang !== "en" && <p>{t.machine}</p>}
           {briefing.sentences.map((s, i) => (
             <p key={s.claimId ?? i}>
-              {s.evidenceClass && (
-                <>
-                  <strong>
-                    {briefingEvidenceLabel(lang, s.evidenceClass)}
-                  </strong>
-                  {". "}
-                </>
-              )}
               {sentences[i].text}{" "}
               {s.sources.map((source, index) => (
                 <span key={source.url}>

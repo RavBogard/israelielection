@@ -20,6 +20,7 @@ import { navFacts } from "@/lib/nav-facts";
 import { isExit } from "@/lib/polls";
 import { resultsConfig, resultsNow } from "@/lib/results-live";
 import { weeklies } from "@/lib/weekly";
+import { emailOpen } from "@/lib/weekly-email";
 import Logo from "./Logo";
 import EditionDescription from "./EditionDescription";
 import Countdown from "./Countdown";
@@ -60,7 +61,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
     const name = partyText(p, "name", lang), leader = partyText(p, "leader", lang);
     return { href: `/${lang}/parties/${p.id}`, label: name.text, lang: name.lang, description: leader.text };
   }) });
-  const utilities: NavItem[] = [{ href: `/${lang}`, label: ui(lang, "Home"), description: "" }, ...NAV_UTILITIES.map(translateItem)];
+  const utilities: NavItem[] = [{ href: `/${lang}`, label: ui(lang, "Home"), description: "" }, ...NAV_UTILITIES.filter(n => n.href !== "/subscriptions" || emailOpen()).map(translateItem)];
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   const closed = closedBy(pollsClose);
   const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestSummary: weeklies[0]?.date }, lang);
@@ -70,7 +71,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
       <Provider><SeatContextProvider initial={seatContext}>
         <ChromeGate><a href="#main" className="skip">{t.skip}</a>
         <header className="masthead he-masthead">
-          <div className="row"><Logo lang={lang} />{!government && <Countdown lang={lang} />}<SiteNav facts={facts} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
+          <div className="row"><Logo lang={lang} />{!government && <Countdown lang={lang} />}<SiteNav email={emailOpen()} facts={facts} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
           {government ? <GovernmentLine government={government} lang={lang} /> : <ExitBlocLine lang={lang} />}
         </header></ChromeGate>
         <main id="main" className="flex-1">{children}</main>

@@ -9,7 +9,7 @@ vi.mock("@/lib/reference/read-model", async (original) => ({
 }));
 vi.mock("@/lib/count-log", () => ({ countLogRows: async () => [] }));
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/elections",
+  usePathname: () => "/elections/il-knesset-26",
   useRouter: () => ({ refresh() {} }),
   notFound: () => {
     throw Error("not_found");
@@ -19,6 +19,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 import ReferenceHub from "./ReferenceHub";
+import ElectionRecords from "@/components/results/ElectionRecords";
 const context = (over: Record<string, unknown> = {}) => ({
   schemaVersion: 1,
   election: ELECTIONS[0].id,
@@ -98,9 +99,8 @@ describe("edition pages", () => {
       expect(html).toContain("/vote-map?election=");
     }
   });
-  it("lists the archive editions beside the current one", async () => {
-    data.model = model(context());
-    const html = renderToStaticMarkup(await ReferenceHub({ kind: "elections", lang: "en" }));
+  it("lists every election's page at the foot of Results", () => {
+    const html = renderToStaticMarkup(ElectionRecords({ lang: "en" }));
     for (const term of [21, 22, 23, 24, 25, 26]) expect(html).toContain(`/elections/il-knesset-${term}`);
   });
 });

@@ -47,7 +47,6 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/polls",label:"Polls",menu:"campaign",description:"Every seat poll of the campaign and the current average."},
   {href:"/forecast",label:"Forecast",menu:"campaign",description:"The site's seat forecast, how it is made and how it is scored."},
   {href:"/ballot",label:"Every ballot list",menu:"campaign",aliases:["Submitted ballot lists"],description:"All submitted lists, minor ones included, with their status."},
-  {href:"/elections",label:"Election editions",description:"Permanent election records with current and saved evidence."},
  ]},
  {id:"how",label:"How it works",items:[
   {href:"/how-it-works",label:"Guides",aliases:["How elections work"],description:"The ballot, who can vote, seats and forming a government."},
@@ -67,7 +66,7 @@ export const NAV_UTILITIES: readonly NavItem[] = [
 /** Canonical page entries only: section anchors must not leak into XML or search. */
 export const NAV: readonly NavItem[] = [...NAV_GROUPS.flatMap(g=>g.items.filter(n=>!n.href.includes("#"))),...NAV_UTILITIES];
 /** The main tools, listed on the search page while browsing. The masthead reaches them through its group menus. */
-export const NAV_TOOLS: readonly NavItem[] = ["/government","/parties","/coalition-builder","/results","/polls","/vote-map","/news"].map(h=>NAV.find(n=>n.href===h)!);
+export const NAV_TOOLS: readonly NavItem[] = ["/government","/parties","/coalition-builder","/results","/polls-now","/vote-map","/news"].map(h=>NAV.find(n=>n.href===h)!);
 /** The utilities set in the masthead bar itself; the rest sit at the foot of every open menu panel, in the phone menu and the footer. */
 export const NAV_BAR: readonly string[] = ["/search","/about"];
 export const navLabel=(n:NavItem)=>n.short??n.label;

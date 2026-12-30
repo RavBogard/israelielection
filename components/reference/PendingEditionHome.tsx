@@ -36,7 +36,7 @@ export default function PendingEditionHome({
               </p>
             )}
             <p>
-              <Link href={href("/elections")}>{t.previous}</Link>
+              <Link href={href("/results") + "#elections"}>{t.previous}</Link>
             </p>
           </div>
         </section>

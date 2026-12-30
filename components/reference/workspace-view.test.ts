@@ -23,7 +23,7 @@ describe("future edition home boundary", () => {
     );
     expect(acquisition).not.toHaveBeenCalled();
     expect(markup).toContain("/elections/il-knesset-27");
-    expect(markup).toContain("/elections");
+    expect(markup).toContain("/results#elections");
     expect(markup).not.toContain("race-pick");
     expect(markup).not.toContain("chance");
   });
@@ -47,7 +47,7 @@ describe("future edition home boundary", () => {
         createElement(PendingEditionHome, { lang, id: null }),
       );
       expect(html.match(/aria-hidden="true"/g)).toHaveLength(120);
-      expect(html).toContain("/elections");
+      expect(html).toContain("/results#elections");
       expect(html).toContain("<h1");
     }
   });
