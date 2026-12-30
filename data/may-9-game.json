@@ -1,0 +1,122 @@
+{
+  "checked": "2026-12-30",
+  "electionId": "il-knesset-26",
+  "title": "Get to May 9",
+  "standfirst": "You are Gadi Eisenkot. Pass a law on military service and a budget by May 9, 2027, or the Knesset dissolves.",
+  "intro": "You have four decisions to make. A budget passes with more votes for than against, and abstentions do not count.",
+  "sources": {
+    "main": { "name": "Main coalition agreement (Hebrew)", "date": "2026-12-09", "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf" },
+    "utj": { "name": "UTJ agreement (Hebrew)", "date": "2026-12-09", "url": "https://img.mako.co.il/2026/12/09/tora.pdf" },
+    "dem": { "name": "The Democrats' agreement (Hebrew)", "date": "2026-12-09", "url": "https://img.mako.co.il/2026/12/09/demokratim.pdf" },
+    "vote": { "name": "Times of Israel", "date": "2026-12-11", "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/" },
+    "abbas": { "name": "Times of Israel", "date": "2026-12-29", "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/" },
+    "demands": { "name": "Jerusalem Post, via Yahoo News", "date": "2026-12-29", "url": "https://www.yahoo.com/news/politics/articles/eisenkots-two-budget-plan-could-114225256.html" },
+    "arab": { "name": "Arab Center Washington DC", "date": "2026-12-10", "url": "https://arabcenterdc.org/resource/kingmakers-without-power-palestinian-parties-and-the-eisenkot-coalition/" },
+    "mec": { "name": "Middle East Council on Global Affairs", "date": null, "url": "https://mecouncil.org/publication/eisenkot-government-israel-coalition-challenges/" },
+    "rebels": { "name": "Times of Israel", "date": null, "url": "https://www.timesofisrael.com/yashar-mk-no-plans-to-declare-lawmakers-who-voted-against-government-as-defectors/" },
+    "utjrebels": { "name": "Ynet", "date": "2026-12-29", "url": "https://www.ynetnews.com/article/by6e8811z7l" },
+    "deri": { "name": "Yeshiva World News", "date": "2026-12-29", "url": "https://www.theyeshivaworld.com/news/israel-news/2642629/dramatic-development-deri-pledges-to-back-eisenkots-yeshiva-draft-law-vows-to-pressure-netanyahu-and-likud.html" },
+    "bennett": { "name": "Jerusalem Post", "date": "2026-12-10", "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917737" },
+    "cap": { "name": "Ynet", "date": "2026-09-16", "url": "https://www.ynetnews.com/article/sjph72wyzx" },
+    "target": { "name": "Yeshiva World News", "date": "2026-12-28", "url": "https://www.theyeshivaworld.com/news/israel-news/2642086/budget-deadline-prime-minister-eisenkot-orders-push-to-pass-two-year-budget-before-pesach.html" },
+    "deadline": { "name": "Israel National News", "date": "2026-12-16", "url": "https://www.israelnationalnews.com/news/438815" }
+  },
+  "steps": [
+    {
+      "id": "raam",
+      "when": "January",
+      "title": "Ra'am wants in",
+      "text": "Mansour Abbas has reportedly given you a month to bring Ra'am into the coalition. Its eight votes put you in office. But you promised UTJ that no party would join unless every founding partner agreed.",
+      "sources": ["abbas", "utj"],
+      "options": [
+        { "id": "a", "label": "Bring Ra'am in", "sub": "If your partners agree", "result": "Ra'am votes with you. UTJ can block its entry alone, and we assume it gives way only if it gets the service law it signed for." },
+        { "id": "b", "label": "Keep it outside, but deliver", "sub": "Freeze demolitions in the Negev, and fund the plans Abbas wants on crime and development", "result": "Ra'am keeps voting for you from outside, as it did on December 10." },
+        { "id": "c", "label": "Let the month run out", "sub": "Right-wing protests against relying on Ra'am are loud", "result": "Ra'am stops voting for you. We assume it abstains. It could do worse: before the government was formed, Abbas was reported as saying he would vote against one that ignored his demands." }
+      ]
+    },
+    {
+      "id": "couples",
+      "when": "February",
+      "title": "Registering same-sex couples",
+      "text": "The Democrats bring a bill to let same-sex couples register as couples, as their agreement with you promises. Your agreement with UTJ says nothing changes on personal status without its written consent. Both are signed. The timing of this bill is our invention.",
+      "sources": ["dem", "utj"],
+      "options": [
+        { "id": "a", "label": "Hold the bill back", "sub": "The Democrats' agreement gives way to the main one", "result": "The Democrats stay. The main agreement, which they signed, keeps religion and state as they were." },
+        { "id": "b", "label": "Let it move forward", "sub": "Keep your promise to the Democrats", "result": "UTJ calls it a breach. Its agreement says that breaking a basic clause frees it from every commitment, including its vote for the budget." }
+      ]
+    },
+    {
+      "id": "law",
+      "when": "March",
+      "title": "What does the service law say?",
+      "text": "The Basic Law: Service is due by March 10. You promised not to hold the final budget votes until it passes.",
+      "sources": ["main", "utj"],
+      "options": [
+        { "id": "a", "label": "What you signed", "sub": "Men in full-time Torah study are deferred, then exempted at a set age. No targets", "result": "The law is the one UTJ was promised, so the final budget votes can open." },
+        { "id": "b", "label": "Targets and penalties", "sub": "Closer to your campaign promise of deferrals for no more than 3% of each year's group", "result": "The final budget votes can open. But UTJ did not agree to this law, so we treat it as a breach that frees UTJ from the budget vote." },
+        { "id": "c", "label": "Put the law off", "sub": "Get the other partners to open the budget votes without it", "result": "The partners rewrite the main agreement and open the budget votes. Whether they can is unclear, because the published text does not list the clauses that may not be changed. UTJ counts this clause among them, so we treat it as a breach." }
+      ]
+    },
+    {
+      "id": "last",
+      "when": "April",
+      "title": "The last votes",
+      "text": "You can hold the final budget vote on your target date, April 21, the eve of Passover. Or you can use the last weeks for one more deal and vote on May 9.",
+      "sources": ["target", "deadline"],
+      "options": [
+        { "id": "a", "label": "Vote on April 21", "sub": "Go with the votes you have", "result": "You call the vote early." },
+        { "id": "b", "label": "Win back Porush and Stark", "sub": "The two UTJ members who voted against you", "result": "" },
+        { "id": "c", "label": "Win back Peretz and Sharabi", "sub": "Your own party's rebel, and Yisrael Beiteinu's", "result": "" },
+        { "id": "d", "label": "Meet the Joint List's demands", "sub": "A development plan for Arab communities, and an end to home demolitions", "result": "The Joint List votes for the budget. A published analysis says Avigdor Liberman is unlikely to accept its demands, so we assume Yisrael Beiteinu walks out and votes against." }
+      ]
+    }
+  ],
+  "deals": {
+    "porush-yes": "They voted against you because no draft law had passed yet. Now UTJ's law has, and we assume they come back.",
+    "porush-no": "They want the law UTJ was promised, and they do not have it. They still vote against you.",
+    "peretz-yes": "They objected to the draft deal with UTJ and to relying on Arab parties. You have answered at least one of the two, and we assume that is enough.",
+    "peretz-no": "They objected to the draft deal with UTJ and to relying on Arab parties. Neither objection has gone away, so they still vote against you."
+  },
+  "bases": { "signed": "Signed", "record": "As on December 10", "assumed": "Our assumption" },
+  "why": {
+    "partner": { "basis": "signed", "text": "Signed the main agreement, which promises the budget.", "sources": ["main"] },
+    "yb-out": { "basis": "assumed", "text": "Walked out over the Joint List's demands.", "sources": ["mec"] },
+    "utj-bound": { "basis": "signed", "text": "Its agreement ties it to the budget as long as its own terms are kept.", "sources": ["utj"] },
+    "utj-freed": { "basis": "assumed", "text": "Freed from its commitments by a breach. That is in its agreement. That it then votes against is our assumption.", "sources": ["utj"] },
+    "raam-in": { "basis": "assumed", "text": "It is in the coalition, as it asked to be.", "sources": ["abbas"] },
+    "raam-paid": { "basis": "assumed", "text": "Its reported demands were met.", "sources": ["demands"] },
+    "raam-gone": { "basis": "assumed", "text": "Its month ran out with nothing to show.", "sources": ["abbas", "arab"] },
+    "raam-start": { "basis": "record", "text": "Voted for the government on December 10.", "sources": ["vote"] },
+    "jl-abstain": { "basis": "record", "text": "Abstained on December 10. It says its support is not a blank check.", "sources": ["vote", "arab"] },
+    "jl-paid": { "basis": "assumed", "text": "Its demands on development and demolitions were met.", "sources": ["mec"] },
+    "against": { "basis": "record", "text": "Voted against the government on December 10. Nir Barkat of Likud was absent and is counted here.", "sources": ["vote"] },
+    "bennett-no": { "basis": "record", "text": "Voted against the government on December 10.", "sources": ["vote"] },
+    "bennett-yes": { "basis": "assumed", "text": "Opposed a draft law with no numerical limits, and said he would back the government “when it does good things for Israel.”", "sources": ["bennett"] },
+    "porush-no": { "basis": "record", "text": "Voted against the government on December 10.", "sources": ["utjrebels"] },
+    "porush-yes": { "basis": "assumed", "text": "Came back once UTJ's law had passed.", "sources": ["rebels", "utjrebels"] },
+    "rebel-no": { "basis": "record", "text": "Voted against the government on December 10, over the draft deal and its reliance on Arab parties.", "sources": ["rebels"] },
+    "rebel-yes": { "basis": "assumed", "text": "Came back once at least one of their two objections was answered.", "sources": ["rebels"] }
+  },
+  "lawNotes": {
+    "a": "Aryeh Deri said on December 29 that Shas would support this law and press its allies to do the same. We count Shas for it and the rest of the opposition against. UTJ's two rebels have said they will back a law exempting yeshiva students.",
+    "b": "We found no party that has said how it would vote on such a law. We count UTJ, Shas and the rest of Netanyahu's bloc against it, and Bennett, Peretz and Sharabi for it."
+  },
+  "costs": {
+    "raam-in": "Your campaign promise that Mansour Abbas “won't be part of my next government.”",
+    "raam-gone": "Ra'am's support, which put you in office.",
+    "couples-held": "The Democrats' clause on registering same-sex couples, on hold.",
+    "couples-moved": "Your promise to UTJ that religion and state would stay as they were.",
+    "law-signed": "Your campaign promise to cap deferrals at 3% of each year's group.",
+    "law-tough": "The draft terms you signed with UTJ, and the rule that every partner must agree to a Basic Law.",
+    "law-off": "The March 10 date for the service law, and the rule that it comes before the budget.",
+    "yb-out": "Yisrael Beiteinu and your defense minister, Avigdor Liberman."
+  },
+  "limits": [
+    "Members vote as blocks, except for Naftali Bennett and the four coalition members who voted against the government. In real votes, members break ranks, stay away or trade votes.",
+    "Real life has more choices, and a lost vote can be held again before the deadline. Here a failed service law ends the game.",
+    "A breach of UTJ's agreement would start talks and short periods for repair. Here UTJ is freed at once and stays free.",
+    "Budget sums are left out. Every partner was promised money, and those promises may not fit together.",
+    "We read the Hebrew agreements through automated translation. No Hebrew-reading lawyer has reviewed them.",
+    "The game gives no odds. Reaching May 9 here does not mean the government will."
+  ]
+}

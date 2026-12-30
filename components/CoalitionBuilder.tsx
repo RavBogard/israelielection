@@ -44,6 +44,7 @@ import { useLang } from "@/lib/i18n/lang";
 import { blocText, partyText, pledgeText, pollsterText, scenarioText } from "@/lib/i18n/overlay-text";
 
 const POLL_KEY = "cb-poll";
+const MAY_9 = "/coalition-builder/get-to-may-9";
 /** The history note under the panel, keyed "historical" in data/he/coalition-scenarios.json. */
 const HISTORY = { id: "historical", ...scenarioData.historical };
 /** The picker: election results once counting starts, then the current average, then each current poll. */
@@ -447,6 +448,8 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             {T.startOver}
           </button>
         </div>
+        {/* English only until its words are approved and translated. */}
+        {isNow && !embedded && lang === "en" && <div className="scenario-reading"><p><Link href={MAY_9}><b>Play “Get to May 9”</b></Link>. You are Eisenkot, and you need a budget before the Knesset dissolves.</p></div>}
         {isNow && isGovernment && (
           <div className="scenario-reading">
             <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>
