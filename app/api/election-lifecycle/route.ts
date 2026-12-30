@@ -1,6 +1,6 @@
 import { getWorkspaceRegistry } from "@/lib/political-record/workspace-server";
 import { currentElection } from "@/lib/political-record/registry";
-import { getElectionLifecycle } from "@/lib/election-lifecycle/server";
+import { publicLifecycle } from "@/lib/seat-context-server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     workspaceState: workspace.state,
   };
   const electionId = q.get("election") ?? undefined;
-  const snapshot = await getElectionLifecycle({ revision, electionId });
+  const snapshot = await publicLifecycle({ revision, electionId });
   if (!snapshot)
     return Response.json(
       {

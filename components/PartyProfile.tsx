@@ -270,7 +270,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
               {reported.length < 2 ? (
                 <p className="pp-nopolls">{reported.length === 0 ? P.spark.noPolls : P.spark.onePoll}</p>
               ) : (
-                <SeatSparkline series={series} result={r22} id={p.id} name={plain(name)} avg={g.avg !== null && !g.below ? g.avg : null} projection={g.projection} lang={lang} pollsterName={pollster} />
+                <SeatSparkline series={series} result={r22} id={p.id} name={plain(name)} avg={g.avg !== null && !g.below ? g.avg : null} projection={g.projection} official={official} lang={lang} pollsterName={pollster} />
               )}
               <p className="fig-src">
                 {reported.length === 0

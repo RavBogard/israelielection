@@ -21,7 +21,7 @@ const at = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / 
  * labels do not); the readings also ship as a table for assistive technology. The time axis runs left to right in
  * both editions; `pollsterName` gives the outlet as the page's edition names it.
  */
-export default function SeatSparkline({ series, result, id, name, avg, projection = null, lang = "en", pollsterName = (p) => p }: { series: Reading[]; result: Result2022 | null; id: string; name: string; avg: number | null; projection?: number | null; lang?: Lang; pollsterName?: (pollster: string) => string }) {
+export default function SeatSparkline({ series, result, id, name, avg, projection = null, official = false, lang = "en", pollsterName = (p) => p }: { series: Reading[]; result: Result2022 | null; id: string; name: string; avg: number | null; projection?: number | null; /** The projection is the certified result. */ official?: boolean; lang?: Lang; pollsterName?: (pollster: string) => string }) {
   const P = profileText[lang].spark;
   const G = profileText[lang].glance;
   const W2 = POST_COUNT[lang];
@@ -101,7 +101,7 @@ export default function SeatSparkline({ series, result, id, name, avg, projectio
       </div>
       <p className="fig-key pp-key pstroke" style={strokeVars(id)}>
         {avg !== null && <span className="k"><i className="avg" /> {avgLabel}, {seatFigure(avg)}</span>}
-        {projection !== null && <span className="k"><i className="proj" /> {W2.projection}, {projection}</span>}
+        {projection !== null && <span className="k"><i className="proj" /> {official ? W2.seatsWon : W2.projection}, {projection}</span>}
         <span className="k"><i className="solid" style={{ background: "var(--psx)" }} /> {hollow ? P.othersJoined(mainPollsters) : P.joined(mainPollsters)}</span>
         {hollow && <span className="k"><i className="ring" style={{ borderColor: "var(--psx)" }} /> {hollowNames.map(pollsterName).join(G.and)}{P.hollowNote}</span>}
         {ref !== null && <span className="k"><i className="dash" />{` ${P.result2022}`}</span>}

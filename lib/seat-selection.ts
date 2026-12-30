@@ -1,6 +1,6 @@
 import { averagePoll, exitPolls, mainPolls } from "./data";
 import { forecastPoll } from "./forecast";
-import { getSharedSeatContext } from "./election-lifecycle/server";
+import { seatContextForRender } from "./seat-context-server";
 import { SITTING_ID, sittingPoll } from "./sitting-house";
 import { contextToPoll } from "./seat-context";
 import { fetchCount, resultsConfig } from "./results-live";
@@ -10,9 +10,8 @@ export async function resolveSeatSelection(q: URLSearchParams) {
   const revision = q.get("context"),
     requested = q.get("poll");
   if (revision || !requested || requested === "current") {
-    const result = await getSharedSeatContext(revision ? { revision } : {});
-    if (result.state !== "ready") return null;
-    return { poll: contextToPoll(result.context), context: result.context };
+    const context = await seatContextForRender(revision ?? undefined);
+    return context ? { poll: contextToPoll(context), context } : null;
   }
   if (requested === RESULTS_ID) {
     const live = await fetchCount(60);
