@@ -3,6 +3,7 @@
 .gv h2 { font: 700 var(--fs-sec3)/1.15 var(--display); color: var(--ink); margin: 0; }
 .gv .gv-dek { font: 400 17px/1.5 var(--display); color: var(--text); margin: 6px 0 14px; }
 .gv-coalition { background: var(--role-coalition); color: var(--role-coalition-ink); }
+.gv-byachad { background: var(--role-split); color: var(--role-split-ink); }
 .gv-raam { background: var(--role-support); color: var(--role-support-ink); }
 .gv-jl { background: var(--role-abstained); color: var(--role-abstained-ink); }
 .gv-opposition { background: var(--role-opposition); color: var(--role-opposition-ink); }

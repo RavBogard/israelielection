@@ -4,7 +4,7 @@ import type { TownGroup } from "@/lib/voters";
 import { useTowns } from "./useTowns";
 import "./government-voters.css";
 
-export const SIDE: Record<Camp, string> = { coalition: "Coalition parties", raam: "Ra'am", jl: "Joint List", opposition: "Opposition parties" };
+export const SIDE: Record<Camp, string> = { coalition: "Coalition parties", byachad: "B'Yachad", raam: "Ra'am", jl: "Joint List", opposition: "Opposition parties" };
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 export function SideKey() {
@@ -20,7 +20,7 @@ export function Bars({ g }: { g: TownGroup }) {
         return (
           <div key={year} className="gv-row">
             <span>{year}</span>
-            <div className="gv-bar" role="img" aria-label={`${year}: ${CAMPS.map((c) => `${SIDE[c]} ${pct(v[c])}`).join(", ")}`}>
+            <div className="gv-bar" role="img" aria-label={`${year}: ${CAMPS.filter((c) => v[c] > 0).map((c) => `${SIDE[c]} ${pct(v[c])}`).join(", ")}`}>
               {CAMPS.map((c) => v[c] > 0 && <i key={c} className={`gv-${c}`} style={{ width: `${v[c] * 100}%` }}>{v[c] >= 0.1 && pct(v[c])}</i>)}
             </div>
           </div>

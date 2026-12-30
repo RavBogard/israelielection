@@ -8,9 +8,10 @@ import { useLang } from "@/lib/i18n/lang";
 import { mapText, mapMessage, mapDate } from "@/lib/i18n/vote-map";
 import type { Lang } from "@/lib/i18n";
 import LocalityHistory from "./LocalityHistory";
+import ChangeMap from "./ChangeMap";
 import SideMaps from "./SideMaps";
 import { campElection, readMapState, mapHref } from "@/lib/locality-history";
-import { CAMPS, campLead, campRow, campVotes, type Camp, type CampVotes } from "@/lib/camps";
+import { CAMPS, campLead, campRow, campVotes, changeVotes, type Camp, type CampVotes } from "@/lib/camps";
 import { governmentMapText, type GovernmentMapText } from "@/lib/i18n/vote-map-government";
 import {
   BINS,
@@ -146,12 +147,12 @@ function CampBar({ v, label, g }: { v: CampVotes | null; label: string; g: Gover
   );
 }
 
-/** The 30 largest towns by valid votes, ordered by how far the coalition parties' share moved. */
+/** The 30 largest towns by valid votes, ordered by how far the share for the coalition parties and B'Yachad moved. */
 function Moves({ then, now, places, g, town, onPick }: { then: VoteMapElection; now: VoteMapElection; places: Places; g: GovernmentMapText; town: string; onPick: (code: number) => void }) {
   const before = new Map(then.rows.map((r) => [r[0], r]));
   const rows = [...now.rows].sort((a, b) => b[3] - a[3]).slice(0, 30).flatMap((r) => {
     const a = campRow(then, before.get(r[0])), b = campRow(now, r);
-    return a && b ? [{ code: r[0], then: a.coalition / a.valid, now: b.coalition / b.valid }] : [];
+    return a && b ? [{ code: r[0], then: changeVotes(a, "government") / a.valid, now: changeVotes(b, "government") / b.valid }] : [];
   }).sort((a, b) => b.now - b.then - (a.now - a.then));
   return (
     <details className="vm-table">
@@ -1242,6 +1243,7 @@ export default function VoteMap() {
         />
       )}
       {mode === "government" && campYears.length === 2 && home && <SideMaps then={campYears[0]} now={campYears[1]} places={places} g={g} view={home} westBank={context.wb} land={shapes.map((s) => s.d).join("")} onPick={focus} />}
+      {mode === "government" && campYears.length === 2 && home && <ChangeMap then={campYears[0]} now={campYears[1]} places={places} g={g} town={t.locality} view={home} westBank={context.wb} land={shapes.map((s) => s.d).join("")} onPick={focus} />}
       {mode === "government" && campYears.length === 2 && <Moves then={campYears[0]} now={campYears[1]} places={places} g={g} town={t.locality} onPick={focus} />}
       {mode !== "government" && <details className="vm-table">
         <summary>{t.top}</summary>

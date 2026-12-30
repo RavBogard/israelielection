@@ -114,8 +114,9 @@
 
 /* The government view: each side in its role colour (app/globals.css), three shades by share. The bars take the full colour. */
 .vm {
-  --vm-coalition-2: var(--role-coalition); --vm-raam-2: var(--role-support); --vm-jl-2: var(--role-abstained); --vm-opposition-2: var(--role-opposition);
+  --vm-coalition-2: var(--role-coalition); --vm-byachad-2: var(--role-split); --vm-raam-2: var(--role-support); --vm-jl-2: var(--role-abstained); --vm-opposition-2: var(--role-opposition);
   --vm-coalition-1: color-mix(in oklab, var(--role-coalition) 68%, var(--vm-low)); --vm-coalition-0: color-mix(in oklab, var(--role-coalition) 38%, var(--vm-low));
+  --vm-byachad-1: color-mix(in oklab, var(--role-split) 68%, var(--vm-low)); --vm-byachad-0: color-mix(in oklab, var(--role-split) 38%, var(--vm-low));
   --vm-raam-1: color-mix(in oklab, var(--role-support) 68%, var(--vm-low)); --vm-raam-0: color-mix(in oklab, var(--role-support) 38%, var(--vm-low));
   --vm-jl-1: color-mix(in oklab, var(--role-abstained) 68%, var(--vm-low)); --vm-jl-0: color-mix(in oklab, var(--role-abstained) 38%, var(--vm-low));
   --vm-opposition-1: color-mix(in oklab, var(--role-opposition) 68%, var(--vm-low)); --vm-opposition-0: color-mix(in oklab, var(--role-opposition) 38%, var(--vm-low));
@@ -127,7 +128,7 @@
 .vm-camp b { font-size: 13px; color: var(--ink); }
 .vm-camp p { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .vm-campbar { display: flex; gap: 1px; height: 18px; margin-top: 3px; }
-.vm-c-coalition { background: var(--role-coalition); } .vm-c-raam { background: var(--role-support); } .vm-c-jl { background: var(--role-abstained); } .vm-c-opposition { background: var(--role-opposition); } .vm-c-none { background: var(--ink-3); }
+.vm-c-coalition { background: var(--role-coalition); } .vm-c-byachad { background: var(--role-split); } .vm-c-raam { background: var(--role-support); } .vm-c-jl { background: var(--role-abstained); } .vm-c-opposition { background: var(--role-opposition); } .vm-c-none { background: var(--line-2); }
 .vm-towns circle { stroke: var(--sheet); stroke-width: 1px; vector-effect: non-scaling-stroke; fill-opacity: .92; cursor: pointer; }
 .vm-towns circle:hover, .vm-towns .on { stroke: var(--ink); stroke-width: 2.5px; }
 .vm-sides { margin: 30px 0 18px; padding-top: 14px; border-top: 1px solid var(--ink); }
@@ -135,18 +136,40 @@
 .vm-toggle { display: flex; flex-wrap: wrap; margin: 10px 0; }
 .vm-toggle button { font: 600 14px var(--body); min-height: 44px; padding: 0 14px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); margin-inline-end: -1px; cursor: pointer; }
 .vm-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.vm-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 14px; }
+.vm-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 14px; }
 .vm-panel { margin: 0; min-width: 0; --side: var(--role-coalition); }
-.vm-p-raam { --side: var(--role-support); } .vm-p-jl { --side: var(--role-abstained); } .vm-p-opposition { --side: var(--role-opposition); }
+.vm-p-byachad { --side: var(--role-split); } .vm-p-raam { --side: var(--role-support); } .vm-p-jl { --side: var(--role-abstained); } .vm-p-opposition { --side: var(--role-opposition); }
 .vm-panel figcaption { font: 700 17px/1.2 var(--display); color: var(--ink); border-top: 4px solid var(--side); padding-top: 6px; min-height: 2.8em; }
 .vm-panel svg { display: block; width: 100%; height: 420px; }
 .vm-panel .land { fill: var(--vm-land); }
 .vm-panel .wb { fill: none; stroke: var(--ink-3); stroke-width: 1px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
 .vm-panel circle { fill: var(--side); fill-opacity: .7; stroke: var(--sheet); stroke-width: .75px; vector-effect: non-scaling-stroke; }
-.vm-panel circle.lost { fill: none; stroke: var(--side); stroke-width: 1.5px; }
 .vm-panel ol { list-style: none; margin: 0; padding: 0; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--ink); }
 .vm-panel li { padding: 3px 0; }
 .vm-panel li button { font: 600 13.5px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: start; }
-.vm-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-2); box-sizing: border-box; }
-.vm-dot.lost { background: none; border: 1.5px solid var(--ink-2); }
+/* Change since 2022: an arrow per town, up or down, in the chosen side's colour. The drawing height is HEIGHT in ChangeMap.tsx. */
+.vm-change { margin: 30px 0 18px; padding-top: 14px; border-top: 1px solid var(--ink); --side: var(--role-coalition); }
+.vm-change.vm-p-raam { --side: var(--role-support); } .vm-change.vm-p-jl { --side: var(--role-abstained); } .vm-change.vm-p-opposition { --side: var(--role-opposition); } .vm-change.vm-p-all { --side: var(--ink); }
+.vm-change h2 { font: 700 var(--fs-sec3)/1.2 var(--display); margin: 0; }
+.vm-change .vm-toggle { margin: 0; }
+.vm-arrow { display: inline-block; width: 0; height: 0; border-inline: 6px solid transparent; }
+.vm-arrow.up { border-bottom: 11px solid var(--side); } .vm-arrow.down { border-top: 11px solid var(--ink-3); }
+.vm-arrow-maps { display: grid; grid-template-columns: 280px 373px minmax(270px, 1fr); gap: 24px; align-items: start; margin-top: 14px; }
+.vm-arrow-map { margin: 0; min-width: 0; }
+.vm-arrow-map figcaption { font: 600 14px/1.3 var(--body); color: var(--ink-2); margin-bottom: 6px; }
+.vm-arrow-map svg { display: block; height: auto; width: min(100%, calc(560px * var(--ratio))); }
+.vm-arrow-map .land { fill: var(--vm-land); }
+.vm-arrow-map .wb { fill: none; stroke: var(--ink-3); stroke-width: 1px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.vm-arrow-map g { cursor: pointer; }
+.vm-arrow-map g path { fill: none; stroke: var(--side); stroke-width: 1.75px; vector-effect: non-scaling-stroke; }
+.vm-arrow-map g .head { fill: var(--side); stroke: none; }
+.vm-arrow-map g.down path { stroke: var(--ink-3); } .vm-arrow-map g.down .head { fill: var(--ink-3); stroke: none; }
+.vm-arrow-map text { font-family: var(--body); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-linejoin: round; pointer-events: none; }
+.vm-change-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vm-change-table caption { text-align: start; font-size: 14px; font-weight: 600; color: var(--ink-2); padding-bottom: 6px; }
+.vm-change-table th, .vm-change-table td { text-align: start; padding: 7px 0; padding-inline-end: 8px; border-bottom: 1px solid var(--line); }
+.vm-change-table thead th { font-size: 13px; color: var(--ink-2); border-bottom-color: var(--ink); }
+.vm-change-table button { font: 600 14px var(--body); color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: start; }
+@media (max-width: 1100px) { .vm-arrow-maps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .vm-arrow-maps > .vm-tw { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .vm-arrow-maps { grid-template-columns: minmax(0, 1fr); } .vm-change-table button { min-height: 32px; } }
 @media (max-width: 760px) { .vm-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vm-panel svg { height: 340px; } .vm-panel li button { min-height: 32px; } }
