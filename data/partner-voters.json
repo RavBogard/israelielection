@@ -1,0 +1,39 @@
+{
+  "checked": "2026-12-30",
+  "note": "What each partner told voters before the election (data/positions) and what the agreements of December 9, 2026 give it (data/coalition-agreements.json). Paraphrased; lib/partner-voters.test.ts checks that every party, position and clause exists.",
+  "partners": [
+    { "id": "yashar", "name": "Yashar!", "topics": {
+      "draft": { "asked": "National service for all, with deferrals for at most 3% of each year's cohort.", "got": "An outline that defers service for full-time Torah students and sets no numerical targets.", "clause": "service-terms" },
+      "religion": { "asked": "Civil marriage and divorce, with Shabbat rules left to cities.", "got": "A freeze on changes to religion and state unless it and UTJ both consent in writing.", "clause": "status-quo" },
+      "budget": { "asked": "Develop the periphery and narrow social gaps.", "got": "The finance ministry, and a promise to approve two budgets by May 4.", "clause": "budget-date" } } },
+    { "id": "byachad", "name": "Yesh Atid and B'Yachad", "topics": {
+      "draft": { "asked": "Every citizen serves, without exemptions.", "got": "The same outline, with no numerical targets.", "clause": "service-terms" },
+      "religion": { "asked": "A civil marriage option for anyone who wants it.", "got": "The same freeze, which binds every partner.", "clause": "status-quo" },
+      "budget": { "asked": "Cut food prices by 30% within three years.", "got": null, "clause": null } } },
+    { "id": "dem", "name": "The Democrats", "topics": {
+      "draft": { "asked": "The duty to serve applies to all citizens equally.", "got": "The same outline, with no numerical targets.", "clause": "service-terms" },
+      "religion": { "asked": "Civil marriage, limited Shabbat transport and recognition of non-Orthodox conversion.", "got": "Civil registration for same-sex couples, which needs UTJ's consent, and money for non-Orthodox communities.", "clause": "pluralism" },
+      "budget": { "asked": "Lower the cost of living and improve social services.", "got": "NIS 1.25 billion more for welfare in 2027 and NIS 2.5 billion more in 2028.", "clause": "other-money" } } },
+    { "id": "yb", "name": "Yisrael Beiteinu", "topics": {
+      "draft": { "asked": "Military or civilian service for everyone at 18, with no exemptions.", "got": "The same outline, with no numerical targets.", "clause": "service-terms" },
+      "religion": { "asked": "Civil marriage and divorce inside Israel.", "got": "The same freeze, which binds every partner.", "clause": "status-quo" },
+      "budget": { "asked": "Private enterprise and right-wing fiscal policy.", "got": "A base defense budget of at least NIS 185 billion in 2027.", "clause": "other-money" } } },
+    { "id": "utj", "name": "United Torah Judaism", "topics": {
+      "draft": { "asked": "No draft of yeshiva students, and a law to settle their status.", "got": "Deferral for full-time students, and no final budget votes until the Basic Law on service passes.", "clause": "budget-bar" },
+      "religion": { "asked": "Keep Orthodox control of marriage and conversion.", "got": "A veto on changes to religion and state.", "clause": "status-quo" },
+      "budget": { "asked": "Haredi education and welfare.", "got": "NIS 1.4 billion a year for yeshivas in 2027 and 2028.", "clause": "yeshiva-money" } } },
+    { "id": "raam", "name": "Ra'am", "topics": {
+      "draft": { "asked": "No military or civilian service requirement for young Arab citizens.", "got": null, "clause": null },
+      "religion": { "asked": null, "got": null, "clause": null },
+      "budget": { "asked": "Crime, housing and economic development in Arab society.", "got": "It signed no agreement. The partners promised a five-year plan against crime in Arab society within 60 days.", "clause": "arab-crime" } } }
+  ],
+  "communities": {
+    "haredim": ["service-terms", "budget-bar", "status-quo", "yeshiva-money"],
+    "secular": ["service-terms", "status-quo", "pluralism"],
+    "masorti": ["status-quo", "other-money"],
+    "religious-zionists": ["service-terms", "settlement-admin", "settlement-policy"],
+    "russian-speakers": ["status-quo", "service-terms"],
+    "palestinian-citizens": ["arab-crime", "new-partners"],
+    "settlers": ["settlement-admin", "settlement-policy", "settler-violence"]
+  }
+}

@@ -1,18 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { TOWN_GROUP_TITLES } from "@/lib/town-group-titles";
 import type { TownGroup, VoterBloc, VoterTownsResponse } from "@/lib/voters";
 
-const TITLES: Record<string, string> = {
-  haredim: "Haredi cities",
-  "palestinian-citizens": "Arab cities",
-  druze: "Druze villages",
-  "russian-speakers": "Cities with many Russian speakers",
-  masorti: "Development towns",
-  "religious-zionists": "Religious Zionist towns",
-  settlers: "The largest West Bank settlements",
-  secular: "Mostly secular cities",
-};
 const BLOCS: [VoterBloc, string][] = [["net", "Netanyahu bloc"], ["opp", "Anti-Netanyahu bloc"], ["arab", "Arab-led lists"]];
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
@@ -44,9 +35,9 @@ export default function TownGroups({ names }: { names: Record<string, string> })
     return <p role="status" className="fig-note">The town results are not available right now. Each <Link href="/communities">community page</Link> shows how its towns voted from 2019 to 2022.</p>;
   return (
     <div className="vt-groups">
-      {Object.keys(TITLES).map((slug) => data.groups.find((g) => g.slug === slug)).filter((g): g is TownGroup => !!g).map((g) => (
+      {Object.keys(TOWN_GROUP_TITLES).map((slug) => data.groups.find((g) => g.slug === slug)).filter((g): g is TownGroup => !!g).map((g) => (
         <section key={g.slug} className="vt-group">
-          <h3 className="sec-h3"><Link href={`/communities/${g.slug}`}>{TITLES[g.slug]}</Link></h3>
+          <h3 className="sec-h3"><Link href={`/communities/${g.slug}`}>{TOWN_GROUP_TITLES[g.slug]}</Link></h3>
           <div className="vt-bar-head" aria-hidden="true"><span>Share of the vote</span><span>Turnout</span></div>
           <Bar year={2022} g={g} i={0} />
           <Bar year={2026} g={g} i={1} />

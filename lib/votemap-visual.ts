@@ -1,14 +1,20 @@
 import { project, type Places, type VoteMapElection } from "./votemap";
 import { partyColor, PARTY_FALLBACK } from "./party-colors";
-export type MapMode = "single" | "mix" | "leader";
-export const mapMode = (raw: string | null): MapMode => raw === "mix" || raw === "leader" ? raw : "single";
-export const MODE_LABELS = {single:"One list's share",mix:"Vote mix",leader:"Leading list"};
+/** "government": the lists grouped by where they stand on the government in office (lib/camps.ts), for 2022 and 2026 only. */
+export type MapMode = "government" | "single" | "mix" | "leader";
+export const mapMode = (raw: string | null): MapMode => raw === "government" || raw === "mix" || raw === "leader" ? raw : "single";
 export const OTHER_COLOR = PARTY_FALLBACK;
 /** Historical list names that run on, under the same party, in 2026: these take the 2026 list's colour. Only clear continuations; mergers and renamed alliances keep a historical colour. */
 export const CONTINUES: Record<string,string> = {
   "Likud":"likud", "Shas":"shas", "United Torah Judaism":"utj", "Yisrael Beiteinu":"yb", "Ra'am (United Arab List)":"raam",
   "Hadash–Ta'al":"jl", "Otzma Yehudit":"otzma", "Religious Zionism":"rz",
 };
+/** The 2026 lists' English names on the map, by profile id; a list that ran under the same name before keeps it, so a chosen list carries across elections. */
+export const CURRENT_LIST_NAMES: Record<string,string> = {
+  likud:"Likud",yashar:"Yashar!",byachad:"B'Yachad",jl:"Joint List",dem:"The Democrats",raam:"Ra'am (United Arab List)",yb:"Yisrael Beiteinu",
+  otzma:"Otzma Yehudit",utj:"United Torah Judaism",shas:"Shas",rz:"Religious Zionism–Zehut",res:"The Reservists–Economic",poi:"Amcha Yisrael",
+};
+const CURRENT_IDS: Record<string,string> = Object.fromEntries(Object.entries(CURRENT_LIST_NAMES).map(([id,name])=>[name,id]));
 // Other editorial colors identify exact historical list names, never current blocs or inferred party continuity.
 const COLORS: Record<string,string> = {
   "Likud":"#2166ac", "Yesh Atid":"#f4a340", "Religious Zionism–Otzma Yehudit":"#8c510a", "National Unity":"#63b5cf",
@@ -19,7 +25,7 @@ const COLORS: Record<string,string> = {
   "New Hope":"#8c88c9", "New Right":"#e879ae", "Otzma Yehudit":"#b79b3b", "Ra'am–Balad":"#ff6f00",
   "Religious Zionism":"#8c510a", "Union of Right-Wing Parties":"#8c510a", "Yamina":"#e879ae", "Zehut":"#c1a83d",
 };
-export function listColor(name:string):string {return CONTINUES[name] ? partyColor(CONTINUES[name]) : COLORS[name] ?? OTHER_COLOR;}
+export function listColor(name:string):string {const id=CONTINUES[name] ?? CURRENT_IDS[name];return id ? partyColor(id) : COLORS[name] ?? OTHER_COLOR;}
 /** Seven ramp steps from the low end to the list's own colour (CSS color-mix percentages of the list colour). */
 export const RAMP_STEPS = [6, 20, 36, 52, 68, 84, 100];
 /** The share ramp per theme, kept equal to components/votemap.css: low end, how much of the list colour the top keeps (the rest white), and the plain fill of land outside any voting locality. */

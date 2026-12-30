@@ -28,8 +28,8 @@ const when = (iso: string, lang: Lang) => {
 export default function CommunityCount2026({ slug, lang, names, combinedOnly }: { slug: string; lang: Lang; names: CommunityNames; combinedOnly: boolean }) {
   const T = POST_RECORDS[lang];
   const { context } = useSeatContext();
-  const official = context?.seatStatus === "official";
   const [data, setData] = useState<CommunityCountResponse | "loading">("loading");
+  const official = context?.seatStatus === "official" || (data !== "loading" && data.state === "ready" && data.certified);
   useEffect(() => {
     const controller = new AbortController();
     fetch(`/api/community-count?slug=${encodeURIComponent(slug)}`, { signal: controller.signal })

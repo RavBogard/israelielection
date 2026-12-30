@@ -1,16 +1,17 @@
 "use client";
 
-import { geographyToElection } from "@/lib/geography-view";
 import { currentElection } from "@/lib/political-record/elections";
-import type { GeographySnapshot } from "@/lib/election-lifecycle/types";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./votemap.css";
 import { editionPath } from "@/lib/i18n";
 import { useLang } from "@/lib/i18n/lang";
 import { mapText, mapMessage, mapDate } from "@/lib/i18n/vote-map";
-import { locale, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import LocalityHistory from "./LocalityHistory";
-import { readMapState, mapHref } from "@/lib/locality-history";
+import SideMaps from "./SideMaps";
+import { campElection, readMapState, mapHref } from "@/lib/locality-history";
+import { CAMPS, campLead, campRow, campVotes, type Camp, type CampVotes } from "@/lib/camps";
+import { governmentMapText, type GovernmentMapText } from "@/lib/i18n/vote-map-government";
 import {
   BINS,
   binOf,
@@ -53,9 +54,6 @@ export const ELECTIONS = [
 ] as const;
 /** The gated layer for the current election: its map id is the registry id; ?election=2026 is an alias (readMapState). */
 const GEO_ID = currentElection().id;
-const monthYearLabel = (iso: string, lang: Lang) =>
-  new Intl.DateTimeFormat(locale(lang), { month: "short", year: "numeric", timeZone: "Asia/Jerusalem" }).format(new Date(`${iso}T12:00:00Z`));
-
 type Shape = { code: number; d: string; box: [number, number, number, number] };
 type Context = { westBank: number[][][]; gaza: number[][][] };
 type View = { x: number; y: number; w: number; h: number };
@@ -111,8 +109,8 @@ function MixBar({
   );
 }
 
-async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json() as Promise<T>;
 }
@@ -132,11 +130,59 @@ function boxOf(rings: [number, number][][]): [number, number, number, number] {
   return [x0, y0, x1, y1];
 }
 
+/** A town's circle: area by valid votes, growing slowly as the reader zooms in so neighbours separate. */
+const townRadius = (valid: number, max: number, unit: number, scale: number) => Math.max(1.5 * unit, markerRadius(valid, max, unit) * Math.min(2, scale ** -0.35));
+
+/** One year's votes as a bar of camps, with the shares written under it: colour never carries them alone. */
+function CampBar({ v, label, g }: { v: CampVotes | null; label: string; g: GovernmentMapText }) {
+  if (!v) return null;
+  const parts = [...CAMPS, "none" as const].map((c) => ({ c, share: v[c] / v.valid })).filter((p) => p.share > 0);
+  return (
+    <div className="vm-camp">
+      <b>{label}</b>
+      <div className="vm-campbar" aria-hidden="true">{parts.map((p) => <i key={p.c} className={`vm-c-${p.c}`} style={{ width: `${p.share * 100}%` }} />)}</div>
+      <p>{parts.filter((p) => p.share >= 0.0005).map((p, i) => <span key={p.c}>{i > 0 && ", "}{g[p.c as Camp | "none"]} {pct(p.share)}</span>)}</p>
+    </div>
+  );
+}
+
+/** The 30 largest towns by valid votes, ordered by how far the coalition parties' share moved. */
+function Moves({ then, now, places, g, town, onPick }: { then: VoteMapElection; now: VoteMapElection; places: Places; g: GovernmentMapText; town: string; onPick: (code: number) => void }) {
+  const before = new Map(then.rows.map((r) => [r[0], r]));
+  const rows = [...now.rows].sort((a, b) => b[3] - a[3]).slice(0, 30).flatMap((r) => {
+    const a = campRow(then, before.get(r[0])), b = campRow(now, r);
+    return a && b ? [{ code: r[0], then: a.coalition / a.valid, now: b.coalition / b.valid }] : [];
+  }).sort((a, b) => b.now - b.then - (a.now - a.then));
+  return (
+    <details className="vm-table">
+      <summary>{g.moves}</summary>
+      <div className="vm-tw" role="region" tabIndex={0} aria-label={g.moves}>
+        <table>
+          <thead><tr><th scope="col">{town}</th><th scope="col">{then.date.slice(0, 4)}</th><th scope="col">{now.date.slice(0, 4)}</th><th scope="col">{g.change}</th></tr></thead>
+          <tbody>
+            {rows.map((r) => {
+              const d = (r.now - r.then) * 100;
+              return (
+                <tr key={r.code}>
+                  <th scope="row"><button type="button" onClick={() => onPick(r.code)}>{places[r.code]?.[0] || r.code}</button></th>
+                  <td>{pct(r.then)}</td><td>{pct(r.now)}</td><td><bdi dir="ltr">{mapMessage(g.points, `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}`)}</bdi></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="fig-note">{g.movesNote}</p>
+    </details>
+  );
+}
+
 export default function VoteMap() {
   const lang = useLang(),
     t = mapText(lang),
     m = mapMessage,
-    MODE_LABELS = { single: t.single, mix: t.mix, leader: t.leader };
+    g = governmentMapText(lang),
+    MODE_LABELS: Record<MapMode, string> = { government: g.view, single: t.single, mix: t.mix, leader: t.leader };
   const href = (path: string) => editionPath(path, lang) ?? path;
   const BIN_LABELS = [
     `< 2%`,
@@ -146,21 +192,17 @@ export default function VoteMap() {
         : `≥ ${b * 100}%`,
     ),
   ];
-  const [geography, setGeography] = useState<{
-    revision: string;
-    election: VoteMapElection;
-  } | null>(null);
+  const [geography, setGeography] = useState<VoteMapElection | null>(null);
   const [geographyFailed, setGeographyFailed] = useState(false);
-  const [geographyChecked, setGeographyChecked] = useState(false);
   const [shapes, setShapes] = useState<Shape[] | null>(null);
   const [context, setContext] = useState<{ wb: string; gaza: string } | null>(
     null,
   );
   const [places, setPlaces] = useState<Places | null>(null);
   const [cache, setCache] = useState<Record<string, VoteMapElection>>({});
-  const [electionId, setElectionId] = useState<string>("2022");
+  const [electionId, setElectionId] = useState<string>(GEO_ID);
   const [listName, setListName] = useState<string>("Likud");
-  const [mode, setMode] = useState<MapMode>("single");
+  const [mode, setMode] = useState<MapMode>("government");
   const [mapSize, setMapSize] = useState({ w: 600, h: 700 });
   const [selected, setSelected] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
@@ -191,64 +233,19 @@ export default function VoteMap() {
   const active = useRef(false);
 
   useEffect(() => {
-    let disposed = false;
-    let controller: AbortController | null = null,
-      timer: ReturnType<typeof setTimeout> | undefined;
-    const pin = new URLSearchParams(window.location.search).get("geography");
-    const load = async () => {
-      if (disposed || document.visibilityState === "hidden") return;
-      controller?.abort();
-      const request = new AbortController();
-      controller = request;
-      const timeout = setTimeout(() => request.abort(), 10000);
-      try {
-        const response = await fetch(
-          `/api/election-lifecycle/geography${pin ? `?revision=${encodeURIComponent(pin)}` : ""}`,
-          { signal: request.signal, cache: "no-store" },
-        );
-        if (!response.ok) throw new Error("unavailable");
-        const body = await response.json();
-        const snapshot = body.snapshot as GeographySnapshot;
-        if (!snapshot?.officialSeatRevision) throw new Error("unreconciled");
-        const seats = await fetch(
-          `/api/election-lifecycle?view=seats&revision=${snapshot.officialSeatRevision}`,
-          { signal: request.signal },
-        );
-        if (!seats.ok) throw new Error("seats unavailable");
-        const selected = await seats.json();
-        const election = geographyToElection(snapshot, selected.seatContext);
-        if (!election) throw new Error("unreconciled");
-        if (!disposed && !request.signal.aborted) {
-          setGeographyFailed(false);
-          setGeography({ revision: snapshot.revision, election });
-          setCache((c) => ({ ...c, [GEO_ID]: election }));
-          if (!new URLSearchParams(window.location.search).has("election"))
-            setElectionId(GEO_ID);
-          setGeographyChecked(true);
-        }
-      } catch {
-        if (!disposed) {
-          setGeographyChecked(true);
-          setGeographyFailed(true);
-        }
-      } finally {
-        clearTimeout(timeout);
-        if (!disposed && !pin) timer = setTimeout(load, 60000);
-      }
-    };
-    const visible = () => {
-      clearTimeout(timer);
-      if (document.visibilityState === "visible") void load();
-      else controller?.abort();
-    };
-    void load();
-    document.addEventListener("visibilitychange", visible);
-    return () => {
-      disposed = true;
-      clearTimeout(timer);
-      controller?.abort();
-      document.removeEventListener("visibilitychange", visible);
-    };
+    const controller = new AbortController();
+    getJson<VoteMapElection>("/api/vote-map/2026", controller.signal)
+      .then((e) => {
+        setGeography(e);
+        setCache((c) => ({ ...c, [GEO_ID]: e }));
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setGeographyFailed(true);
+        // A reader who asked for 2026 by link is told; everyone else gets the latest election there is.
+        if (!new URLSearchParams(window.location.search).has("election")) setElectionId("2022");
+      });
+    return () => controller.abort();
   }, []);
   useEffect(() => {
     const restore = () => {
@@ -269,13 +266,7 @@ export default function VoteMap() {
     code: number | null,
     nextMode = mode,
   ) {
-    let path = href(mapHref(id, name, code, nextMode));
-    if (
-      id === GEO_ID &&
-      geography &&
-      new URLSearchParams(window.location.search).has("geography")
-    )
-      path += `&geography=${geography.revision}`;
+    const path = href(mapHref(id, name, code, nextMode));
     if (`${location.pathname}${location.search}` !== path)
       history.pushState(history.state, "", path);
     setCopied(false);
@@ -324,11 +315,13 @@ export default function VoteMap() {
   }, []);
 
   useEffect(() => {
-    if (cache[electionId] || electionId === GEO_ID) return;
-    getJson<VoteMapElection>(`/vote-map/${electionId}.json`)
-      .then((e) => setCache((c) => ({ ...c, [electionId]: e })))
-      .catch(() => setError(true));
-  }, [electionId, cache]);
+    // The government view sets 2026 beside 2022, so it needs both files.
+    const want = electionId === GEO_ID ? (mode === "government" ? "2022" : null) : electionId;
+    if (!want || cache[want]) return;
+    getJson<VoteMapElection>(`/vote-map/${want}.json`)
+      .then((e) => setCache((c) => ({ ...c, [want]: e })))
+      .catch(() => want === electionId && setError(true));
+  }, [electionId, cache, mode]);
 
   const election = cache[electionId];
   const asked = election
@@ -402,6 +395,7 @@ export default function VoteMap() {
     return r[4 + listIdx] / r[3];
   };
   const fillOf = (code: number) => {
+    if (mode === "government") return "var(--vm-land)";
     if (mode === "mix")
       return rows.get(code)?.[3]
         ? "var(--vm-base)"
@@ -493,10 +487,10 @@ export default function VoteMap() {
   });
 
   if (error) return <p className="vm-msg">{t.error}</p>;
-  if (electionId === GEO_ID && !geography && geographyChecked)
+  if (electionId === GEO_ID && geographyFailed)
     return (
       <div className="vm-msg">
-        <p>{t.unavailable}</p>
+        <p>{g.unavailable}</p>
         <a href={href("/vote-map?election=2022")}>{t.historical}</a>
       </div>
     );
@@ -508,6 +502,7 @@ export default function VoteMap() {
   const scale = view.w / (home?.w ?? view.w);
   const unit = Math.max(view.w / mapSize.w, view.h / mapSize.h);
   const maxValid = Math.max(...election.rows.map((r) => r[3]));
+  const towns = mode !== "government" ? [] : [...markerData.markers].sort((a, b) => b.valid - a.valid).map((p) => ({ ...p, lead: campLead(campRow(election, rows.get(p.code))) }));
   const markers = visibleVoteMarkers(
     markerData.markers,
     view,
@@ -516,6 +511,8 @@ export default function VoteMap() {
     selected,
   );
   const infoMix = voteMix(election, infoRow);
+  const infoLead = campLead(campRow(election, infoRow));
+  const campYears = (electionId === GEO_ID ? [cache["2022"], election] : [election]).filter(Boolean);
   const localityMix = voteMix(election, [
     0,
     0,
@@ -566,19 +563,6 @@ export default function VoteMap() {
           : undefined
       }
     >
-      {geography && geographyFailed && (
-        <p className="fig-note" role="status">
-          {t.refreshFailed}
-        </p>
-      )}
-      <p className="fig-note">
-        {geography
-          ? `${t.verified} ${m(t.snapshot, geography.revision.slice(0, 12))}`
-          : geographyChecked
-            ? t.waiting
-            : t.checking}
-      </p>
-      <p className="fig-note">{t.originalNames}</p>
       <div className="vm-controls">
         <label>
           <span>{t.view}</span>
@@ -591,7 +575,7 @@ export default function VoteMap() {
               save(electionId, list.name, selected, next);
             }}
           >
-            {Object.entries(MODE_LABELS).map(([key, label]) => (
+            {Object.entries(MODE_LABELS).filter(([key]) => key !== "government" || campElection(electionId)).map(([key, label]) => (
               <option key={key} value={key}>
                 {label}
               </option>
@@ -605,26 +589,23 @@ export default function VoteMap() {
             value={electionId}
             onChange={(e) => {
               const id = e.target.value;
+              const next = mode === "government" && !campElection(id) ? "leader" : mode;
               setElectionId(id);
-              save(id, listName, selected);
+              setMode(next);
+              save(id, listName, selected, next);
             }}
           >
             {(geography
-              ? [{ id: GEO_ID, label: geography.election.label, date: geography.election.date }, ...ELECTIONS]
+              ? [{ id: GEO_ID, label: geography.label, date: geography.date }, ...ELECTIONS]
               : ELECTIONS
             ).map((e) => (
               <option key={e.id} value={e.id}>
                 {mapDate(e.date, lang)}
               </option>
             ))}
-            {!geography && (
-              <option disabled value="">
-                {monthYearLabel(currentElection().electionDay, lang)} ({t.pendingOfficial})
-              </option>
-            )}
           </select>
         </label>
-        <label>
+        {mode !== "government" && <label>
           <span>{mode === "single" ? t.list : t.secondary}</span>
           <select
             aria-label={mode === "single" ? t.list : t.secondary}
@@ -640,7 +621,7 @@ export default function VoteMap() {
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         <label className="vm-find">
           <span>{t.find}</span>
           <input
@@ -661,18 +642,14 @@ export default function VoteMap() {
       </div>
 
       <p className="vm-fallback" role="status">
-        {asked < 0 ? m(t.fallback, listName, list.name) : ""}
+        {mode !== "government" && asked < 0 ? m(t.fallback, listName, list.name) : ""}
       </p>
       <p className="vm-share">
         <button
           type="button"
           className="btn"
           onClick={async () => {
-            const path =
-              href(mapHref(electionId, list.name, selected, mode)) +
-              (electionId === GEO_ID && geography
-                ? `&geography=${geography.revision}`
-                : "");
+            const path = href(mapHref(electionId, list.name, selected, mode));
             try {
               await navigator.clipboard.writeText(
                 `https://www.israelvotes.org${path}`,
@@ -883,6 +860,17 @@ export default function VoteMap() {
               ))}
             </g>
             <path d={context.wb} className="vm-wb" />
+            {mode === "government" && (
+              <g className="vm-towns">
+                {towns.map((p) => (
+                  <circle
+                    key={p.code} cx={p.x} cy={p.y} r={townRadius(p.valid, maxValid, unit, scale)}
+                    fill={p.lead ? `var(--vm-${p.lead.camp}-${p.lead.step})` : "url(#vm-tie)"} className={p.code === selected ? "on" : undefined}
+                    onPointerEnter={() => setHover(p.code)} onClick={() => !moved.current && focus(p.code)}
+                  />
+                ))}
+              </g>
+            )}
             {mode === "mix" && (
               <g className="vm-pies">
                 {markers.shown.map((p) => {
@@ -986,11 +974,19 @@ export default function VoteMap() {
             {mode === "single" ? list.name : MODE_LABELS[mode]},{" "}
             {mapDate(election.date, lang)}
           </p>
+          {mode === "government" && <p className="fig-note vm-shades">{g.under}, {g.between}, {g.over}</p>}
           <ul
             className={`fig-key vm-legend${mode !== "single" ? " vm-category-legend" : ""}`}
-            aria-label={mode === "single" ? t.share : t.colors}
+            aria-label={mode === "government" ? g.colors : mode === "single" ? t.share : t.colors}
           >
-            {mode === "single"
+            {mode === "government"
+              ? CAMPS.map((c) => (
+                  <li key={c}>
+                    <span className="vm-steps">{[0, 1, 2].map((i) => <i key={i} style={{ background: `var(--vm-${c}-${i})` }} />)}</span>
+                    {g[c]}
+                  </li>
+                ))
+              : mode === "single"
               ? BIN_LABELS.map((l, i) => (
                   <li key={l}>
                     <span style={{ background: `var(--vm-${i})` }} />
@@ -1003,6 +999,12 @@ export default function VoteMap() {
                     {l.name}
                   </li>
                 ))}
+            {mode === "government" && (
+              <li>
+                <span className="vm-sw-tie" />
+                {g.tie}
+              </li>
+            )}
             {mode === "mix" && (
               <li>
                 <span style={{ background: OTHER_COLOR }} />
@@ -1060,7 +1062,9 @@ export default function VoteMap() {
                     <p className="vm-big">
                       {mode === "single"
                         ? pct(infoRow[4 + listIdx] / infoRow[3])
-                        : num(infoRow[3])}
+                        : mode === "government"
+                          ? infoLead ? m(g.lead, g[infoLead.camp], pct(infoLead.share)) : g.tie
+                          : num(infoRow[3])}
                     </p>
                     <p className="vm-sub">
                       {mode === "single"
@@ -1070,13 +1074,21 @@ export default function VoteMap() {
                             num(infoRow[4 + listIdx]),
                             num(infoRow[3]),
                           )
-                        : `${t.valid}. ${leaderText(infoMix, lang)}.`}{" "}
+                        : mode === "government"
+                          ? `${num(infoRow[3])} ${t.valid}.`
+                          : `${t.valid}. ${leaderText(infoMix, lang)}.`}{" "}
                       {t.turnout}:{" "}
                       {infoRow[1]
                         ? pct(infoRow[2] / infoRow[1])
                         : t.notAvailable}
                       .
                     </p>
+                    {mode === "government" && (
+                      <>
+                        <p className="vm-k">{g.here}</p>
+                        {campYears.map((e) => <CampBar key={e.id} v={campRow(e, e.rows.find((r) => r[0] === info))} label={e.date.slice(0, 4)} g={g} />)}
+                      </>
+                    )}
                     <p className="vm-k">{t.townVotes}</p>
                     <ol className="vm-tops">
                       {[...(infoMix ?? [])]
@@ -1107,7 +1119,12 @@ export default function VoteMap() {
 
           <div className="vm-nat">
             <p className="vm-k">{t.national}</p>
-            {mode !== "single" ? (
+            {mode === "government" ? (
+              <>
+                {campYears.map((e) => <CampBar key={e.id} v={campVotes(e, e.lists.map((l) => l.votes), e.national.valid)} label={e.date.slice(0, 4)} g={g} />)}
+                <p className="vm-sub">{m(t.envelopeNote, pct(election.envelopes.valid / nat.valid))}</p>
+              </>
+            ) : mode !== "single" ? (
               <>
                 <MixBar
                   lang={lang}
@@ -1205,7 +1222,9 @@ export default function VoteMap() {
         </details>
       )}
       <p className="fig-note vm-mode-note vm-method">
-        {mode === "single"
+        {mode === "government"
+          ? `${g.note} ${g.families}`
+          : mode === "single"
           ? t.modeSingle
           : mode === "leader"
             ? t.modeLeader
@@ -1219,11 +1238,12 @@ export default function VoteMap() {
           election={electionId}
           list={list.name}
           mode={mode}
-          current={geography?.election}
-          geographyRevision={geography?.revision}
+          current={geography ?? undefined}
         />
       )}
-      <details className="vm-table">
+      {mode === "government" && campYears.length === 2 && home && <SideMaps then={campYears[0]} now={campYears[1]} places={places} g={g} view={home} westBank={context.wb} land={shapes.map((s) => s.d).join("")} onPick={focus} />}
+      {mode === "government" && campYears.length === 2 && <Moves then={campYears[0]} now={campYears[1]} places={places} g={g} town={t.locality} onPick={focus} />}
+      {mode !== "government" && <details className="vm-table">
         <summary>{t.top}</summary>
         <div className="vm-tw" role="region" tabIndex={0} aria-label={t.top}>
           <table>
@@ -1251,7 +1271,10 @@ export default function VoteMap() {
             </tbody>
           </table>
         </div>
-      </details>
+      </details>}
+      {geographyFailed && <p className="fig-note" role="status">{g.failed}</p>}
+      {electionId === GEO_ID && <p className="fig-note">{g.ready}</p>}
+      <p className="fig-note">{t.originalNames}</p>
       <p className="fig-src vm-src">
         {t.source}: <a href={election.source.results}>{t.nationalSource}</a>.{" "}
         <a href={election.source.csv}>{t.localSource}</a> (

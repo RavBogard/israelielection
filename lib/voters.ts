@@ -6,6 +6,7 @@
 import final from "@/data/final-result.json";
 import data from "@/data/voters-2026.json";
 import v2022 from "@/public/vote-map/2022.json";
+import { CAMP_LETTERS, CAMPS, type Camp } from "./camps";
 import { COMMUNITY_TOWNS } from "./communities-2026";
 import type { GeographySnapshot } from "./election-lifecycle/types";
 import type { VoteMapElection } from "./votemap";
@@ -57,7 +58,11 @@ export const turnoutRows = [
   ...data.turnout.rows.map((r) => ({ label: r.label, then: localTurnout(prior.rows.filter((x) => x[0] === r.code)) * 100, now: r.now })),
 ].map((r) => ({ ...r, change: r.now - r.then }));
 
-export type TownGroup = { slug: string; towns: string[]; turnout: [number, number]; blocs: [Record<VoterBloc, number>, Record<VoterBloc, number>]; top: { id: string; share: number }[] };
+export type TownGroup = { slug: string; towns: string[]; turnout: [number, number]; blocs: [Record<VoterBloc, number>, Record<VoterBloc, number>]; top: { id: string; share: number }[];
+  /** Shares by side of the government in office, 2022 then 2026 (lib/camps.ts). */
+  camps: [Record<Camp, number>, Record<Camp, number>];
+  /** Every tracked list's 2026 share in these towns, by profile id. */
+  lists: Record<string, number> };
 export type VoterTownsResponse = { state: "ready"; groups: TownGroup[] } | { state: "unavailable" };
 /** The community town groups in both elections, or nothing unless the file is the certified count and holds every town. */
 export function townGroups(geo: Pick<GeographySnapshot, "lists" | "rows" | "totals">, total: { valid: number; voted: number } = certified): VoterTownsResponse {
@@ -76,7 +81,12 @@ export function townGroups(geo: Pick<GeographySnapshot, "lists" | "rows" | "tota
       return [sum(fs.flatMap((f) => f.letters2022.map(list22))) / valid22, sum(fs.flatMap((f) => f.ids2026.map(list26))) / valid26];
     };
     const [net, opp, arab] = [of("net"), of("opp"), of("arab")];
+    const side = (year: string, votes: (letters: string) => number, valid: number) =>
+      Object.fromEntries(CAMPS.map((c) => [c, sum(CAMP_LETTERS[year][c].map(votes)) / valid])) as Record<Camp, number>;
+    const byLetters = new Map(geo.lists.map((l) => [l.letters, l.id]));
     groups.push({
+      camps: [side(prior.date, list22, valid22), side(final.election, (l) => (byLetters.has(l) ? list26(byLetters.get(l)!) : 0), valid26)],
+      lists: Object.fromEntries(final.lists.map((l) => [l.id, list26(l.id) / valid26])),
       slug, towns: def.towns.map((t) => t.name),
       turnout: [localTurnout(rows22), sum(rows26.map((r) => r.voted)) / sum(rows26.map((r) => r.eligible))],
       blocs: [{ net: net[0], opp: opp[0], arab: arab[0] }, { net: net[1], opp: opp[1], arab: arab[1] }],

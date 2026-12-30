@@ -1,0 +1,45 @@
+/* Voters by side of the government: role colours for sides (app/globals.css), ink for a single list's share. */
+.gv { margin: 26px 0 34px; }
+.gv h2 { font: 700 var(--fs-sec3)/1.15 var(--display); color: var(--ink); margin: 0; }
+.gv .gv-dek { font: 400 17px/1.5 var(--display); color: var(--text); margin: 6px 0 14px; }
+.gv-coalition { background: var(--role-coalition); color: var(--role-coalition-ink); }
+.gv-raam { background: var(--role-support); color: var(--role-support-ink); }
+.gv-jl { background: var(--role-abstained); color: var(--role-abstained-ink); }
+.gv-opposition { background: var(--role-opposition); color: var(--role-opposition-ink); }
+.gv-sw { width: 13px; height: 13px; flex: none; }
+.gv-key { margin: 12px 0 10px; }
+.gv-bars { margin: 10px 0 4px; }
+.gv-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 4px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.gv-bar { display: flex; gap: 1px; height: 28px; background: var(--cell); }
+.gv-bar i { display: flex; align-items: center; padding-inline-start: 7px; box-sizing: border-box; overflow: hidden; font: 600 13px/1 var(--body); }
+.gv-bar i:empty { padding: 0; }
+.gv-partner { border-top: 1px solid var(--ink); padding: 16px 0 20px; }
+.gv-partner h3, .gv-community h3 { font: 700 20px/1.2 var(--display); color: var(--ink); margin: 0 0 8px; }
+.gv-partner h3 small { font: 400 14px/1.3 var(--body); color: var(--ink-2); margin-inline-start: 6px; }
+.gv-cap { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 4px; }
+.gv-towns ul { list-style: none; margin: 0; padding: 0; }
+.gv-towns li { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) 52px; gap: 12px; align-items: center; padding: 4px 0; font-size: 14px; color: var(--ink); }
+.gv-towns li a { color: var(--ink); }
+.gv-towns li b { text-align: end; font-variant-numeric: tabular-nums; }
+.gv-track { height: 14px; background: var(--cell); }
+.gv-track i { display: block; height: 100%; background: var(--ink); }
+.gv-towns .nat { color: var(--ink-2); }
+.gv-towns .nat .gv-track i { background: var(--ink-3); }
+.gv dl { margin: 14px 0 0; }
+.gv-partner dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+.gv dt { font-size: 14px; font-weight: 700; color: var(--ink); }
+.gv dt a { color: var(--ink); }
+.gv dd { margin: 5px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+.gv dd b { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.gv dd .fig-src { font-size: 12.5px; }
+.gv-community { padding: 16px 0 6px; border-block: 1px solid var(--ink); }
+.gv-community h3 { margin-top: 18px; }
+.gv-community dl > div { padding: 8px 0; border-top: 1px solid var(--line); }
+.gv-fig { margin: 0; }
+.gv-lists { font-size: 14.5px; line-height: 1.5; color: var(--text); margin: 10px 0 0; }
+@media (max-width: 640px) {
+  .gv-partner dl { grid-template-columns: minmax(0, 1fr); }
+  .gv-towns li { grid-template-columns: minmax(0, 1fr) 52px; gap: 2px 10px; }
+  .gv-towns .gv-track { grid-column: 1 / -1; grid-row: 2; }
+}
+.gv-none { background: var(--cell); }
