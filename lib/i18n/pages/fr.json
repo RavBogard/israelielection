@@ -1571,5 +1571,16 @@
   "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "Seul le calcul change ici. Avec une autre règle, des partis auraient pu fusionner et des électeurs voter autrement.",
   "New": "Nouveau",
   "New since your last visit on {0}: {1}": "Nouveautés depuis votre dernière visite le {0} : {1}",
-  "Only this browser remembers your visit.": "Votre visite n'est mémorisée que dans ce navigateur."
+  "Only this browser remembers your visit.": "Votre visite n'est mémorisée que dans ce navigateur.",
+  "Casting a vote: one slip, one envelope, one box": "Voter : un bulletin, une enveloppe, une urne",
+  "Behind the screen, take one slip for the chosen list": "Derrière le paravent, prendre un bulletin de la liste choisie",
+  "The {0} slips on the published roster, by their ballot letters": "Les {0} bulletins des listes publiées, selon leurs lettres",
+  "One slip, face down": "Un bulletin, face cachée",
+  "Seal it in the envelope": "Le glisser dans l'enveloppe et la fermer",
+  "Drop the envelope in the ballot box": "Déposer l'enveloppe dans l'urne",
+  "A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest.": "Un électeur éloigné de son bureau de vote place l'enveloppe fermée dans une seconde enveloppe, extérieure. En {0}, {1} des suffrages valides sont arrivés sous double enveloppe ; ils sont comptés après les autres.",
+  "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "Procédure : {0} ; un bulletin portant une inscription, un bulletin déchiré ou une enveloppe contenant plus d'un bulletin est nul. Bulletins : les {1} listes publiées par la Commission électorale centrale, dans l'ordre de publication ({2}). Doubles enveloppes : {3}, calcul.",
+  "Ynet, Oct 31, 2022": "Ynet, 31 octobre 2022",
+  "the ballot directory": "le répertoire des bulletins",
+  "Central Elections Committee, results by locality (computed)": "Commission électorale centrale, résultats par localité (calcul)"
 }

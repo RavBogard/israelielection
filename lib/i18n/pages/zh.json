@@ -1571,5 +1571,16 @@
   "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "这里改变的只是计算。如果规则不同，政党可能会合并，选民也可能会作出不同选择。",
   "New": "新",
   "New since your last visit on {0}: {1}": "自您{0}上次访问以来的新内容：{1}条",
-  "Only this browser remembers your visit.": "只有这个浏览器记得您的访问。"
+  "Only this browser remembers your visit.": "只有这个浏览器记得您的访问。",
+  "Casting a vote: one slip, one envelope, one box": "投票：一张选票，一个信封，一个票箱",
+  "Behind the screen, take one slip for the chosen list": "在遮挡屏后，取一张所选名单的选票",
+  "The {0} slips on the published roster, by their ballot letters": "已公布名单的{0}张选票，按选票字母显示",
+  "One slip, face down": "一张选票，正面朝下",
+  "Seal it in the envelope": "把选票封入信封",
+  "Drop the envelope in the ballot box": "把信封投入票箱",
+  "A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest.": "不在自己投票站投票的选民，要把信封再封入第二个外层信封。{0}年，{1}的有效票以双信封投出，在其他选票之后清点。",
+  "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "程序：{0}；写有字迹的选票、撕破的选票，或装有不止一张选票的信封均作废。选票：中央选举委员会公布的{1}份名单，按公布顺序排列（{2}）。双信封：{3}，经计算。",
+  "Ynet, Oct 31, 2022": "Ynet，2022年10月31日",
+  "the ballot directory": "选票目录",
+  "Central Elections Committee, results by locality (computed)": "中央选举委员会，分地结果（经计算）"
 }

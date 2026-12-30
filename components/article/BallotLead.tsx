@@ -1,7 +1,15 @@
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import "@/components/BallotDirectory.css";
 import { ballotLists } from "@/lib/ballot";
 import { allCharts } from "@/lib/articles";
+import { editionPath, isRtl, type Lang } from "@/lib/i18n";
+import { pageText } from "@/lib/i18n/page-text";
+import { percentText } from "@/lib/list-status";
+
+/** A translated sentence with its `{0}`, `{1}` holes filled by links or bold figures, in whatever order the language puts them. */
+const withParts = (text: string, parts: ReactNode[]) =>
+  text.split(/\{(\d)\}/).map((bit, i) => <Fragment key={i}>{i % 2 ? parts[Number(bit)] : bit}</Fragment>);
 
 const ENVELOPE = (
   <svg viewBox="0 0 120 80" aria-hidden="true">
@@ -35,32 +43,33 @@ const DOUBLE = (
  * as in the ballot directory), one slip lifted face down, sealed in an envelope, dropped in the box.
  * The double-envelope share is the guide's own figure for 2022.
  */
-export default function BallotLead() {
+export default function BallotLead({ lang = "en" }: { lang?: Lang }) {
+  const t = pageText(lang);
   const env = allCharts()["voting.envelopes"];
   const last = env?.rows.at(-1);
   return (
-    <figure className="ballot-lead">
-      <figcaption className="ct">Casting a vote: one slip, one envelope, one box</figcaption>
+    <figure className="ballot-lead" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
+      <figcaption className="ct">{t("Casting a vote: one slip, one envelope, one box")}</figcaption>
       <ol className="bl-steps">
         <li className="bl-s1">
-          <p className="bl-n"><b>1</b>Behind the screen, take one slip for the chosen list</p>
+          <p className="bl-n"><b>1</b>{t("Behind the screen, take one slip for the chosen list")}</p>
           <div className="bl-tray">
-            <ol className="ballot-directory bl-wall" aria-label={`The ${ballotLists.length} slips on the published roster, by their ballot letters`}>
+            <ol className="ballot-directory bl-wall" aria-label={t("The {0} slips on the published roster, by their ballot letters", ballotLists.length)}>
               {ballotLists.map((l) => (
                 <li key={l.id}>
-                  <span className="bd-slip" title={l.name}><span className="bd-letters" lang="he" dir="rtl">{l.letters}</span></span>
+                  <span className="bd-slip" title={lang === "en" ? l.name : l.hebrew}><span className="bd-letters" lang="he" dir="rtl">{l.letters}</span></span>
                 </li>
               ))}
             </ol>
-            <span className="bl-lift" aria-hidden="true"><span>One slip, face down</span></span>
+            <span className="bl-lift" aria-hidden="true"><span>{t("One slip, face down")}</span></span>
           </div>
         </li>
         <li>
-          <p className="bl-n"><b>2</b>Seal it in the envelope</p>
+          <p className="bl-n"><b>2</b>{t("Seal it in the envelope")}</p>
           {ENVELOPE}
         </li>
         <li>
-          <p className="bl-n"><b>3</b>Drop the envelope in the ballot box</p>
+          <p className="bl-n"><b>3</b>{t("Drop the envelope in the ballot box")}</p>
           {BOX}
         </li>
       </ol>
@@ -68,12 +77,17 @@ export default function BallotLead() {
         <div className="bl-double">
           {DOUBLE}
           <p>
-            A voter away from their own polling station seals the envelope inside a second, outer one. In {last.label.replace(/^\w+ /, "")}, <b>{last.value}%</b> of valid votes came in double envelopes, counted after the rest.
+            {withParts(t("A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest."), [last.label.replace(/^\w+ /, ""), <b key="share">{percentText(Number(last.value) / 100, lang, 2)}</b>])}
           </p>
         </div>
       )}
       <p className="fig-src cs">
-        Procedure: <a href="https://www.ynetnews.com/article/rjxzpztvo">Ynet, Oct 31, 2022</a>; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {ballotLists.length} lists on the Central Elections Committee&apos;s published roster, in roster order (<Link href="/ballot">the ballot directory</Link>). Double envelopes: {env ? <a href={env.url}>{env.source}</a> : null}, computed.
+        {withParts(t("Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed."), [
+          <a key="ynet" href="https://www.ynetnews.com/article/rjxzpztvo">{t("Ynet, Oct 31, 2022")}</a>,
+          ballotLists.length,
+          <Link key="slips" href={editionPath("/ballot", lang) ?? "/ballot"}>{t("the ballot directory")}</Link>,
+          env ? <a key="envelopes" href={env.url}>{t(env.source)}</a> : null,
+        ])}
       </p>
     </figure>
   );

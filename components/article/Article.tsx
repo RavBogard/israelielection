@@ -235,7 +235,7 @@ export function Chart({
           className={`bars${bars.refs.length ? " has-ref" : ""}`}
           style={
             {
-              "--bv": `${Math.max(4, ...bars.rows.map((r) => print(r).length)) + 0.5}ch`,
+              "--bv": `${Math.max(4, ...bars.rows.map((r) => print(r).replace(/[\u3000-\u9fff\uff00-\uffef]/g, "00").length)) + 0.5}ch`,
             } as CSSProperties
           }
         >

@@ -34,6 +34,6 @@ export function votesOf(ids: { party?: string | null; letters?: string | null },
 
 const LOCALE: Record<string, string> = { en: "en", he: "he", ar: "ar-u-nu-latn", fa: "fa-u-nu-latn", de: "de", fr: "fr", zh: "zh" };
 /** "1.6%" in the edition's own decimal and percent conventions. */
-export function percentText(pct: number, lang: string): string {
-  return new Intl.NumberFormat(LOCALE[lang] ?? "en", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(pct);
+export function percentText(pct: number, lang: string, digits = 1): string {
+  return new Intl.NumberFormat(LOCALE[lang] ?? "en", { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(pct);
 }

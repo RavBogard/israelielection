@@ -1571,5 +1571,16 @@
   "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "این ابزار فقط محاسبه را تغییر می‌دهد. با قاعده‌ای دیگر شاید احزاب ادغام می‌شدند و مردم رأی دیگری می‌دادند.",
   "New": "تازه",
   "New since your last visit on {0}: {1}": "تازه از بازدید پیشین شما در {0}: {1}",
-  "Only this browser remembers your visit.": "فقط همین مرورگر بازدید شما را به یاد دارد."
+  "Only this browser remembers your visit.": "فقط همین مرورگر بازدید شما را به یاد دارد.",
+  "Casting a vote: one slip, one envelope, one box": "رأی دادن: یک برگه، یک پاکت، یک صندوق",
+  "Behind the screen, take one slip for the chosen list": "پشت پرده، یک برگه برای فهرست دلخواه بردارید",
+  "The {0} slips on the published roster, by their ballot letters": "{0} برگهٔ فهرست رسمی، بر پایهٔ حروف هر برگه",
+  "One slip, face down": "یک برگه، پشت‌ورو",
+  "Seal it in the envelope": "آن را در پاکت بگذارید و درش را ببندید",
+  "Drop the envelope in the ballot box": "پاکت را در صندوق رأی بیندازید",
+  "A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest.": "رأی‌دهنده‌ای که از شعبهٔ خود دور است، پاکت را درون پاکت دوم و بیرونی می‌گذارد و می‌بندد. در {0}، {1} از آرای معتبر در پاکت دوگانه رسید که پس از بقیه شمرده می‌شود.",
+  "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "روند کار: {0}؛ برگه‌ای که رویش چیزی نوشته باشند، برگهٔ پاره یا پاکتی با بیش از یک برگه باطل است. برگه‌ها: {1} فهرستی که کمیتهٔ مرکزی انتخابات منتشر کرده، به همان ترتیب انتشار ({2}). پاکت‌های دوگانه: {3}، محاسبه‌شده.",
+  "Ynet, Oct 31, 2022": "Ynet، 31 اکتبر 2022",
+  "the ballot directory": "راهنمای برگه‌های رأی",
+  "Central Elections Committee, results by locality (computed)": "کمیتهٔ مرکزی انتخابات، نتایج محلی (محاسبه‌شده)"
 }

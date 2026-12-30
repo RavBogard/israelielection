@@ -1571,5 +1571,16 @@
   "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "Das ändert nur die Rechnung. Unter einer anderen Regel hätten Parteien vielleicht fusioniert und Menschen anders gewählt.",
   "New": "Neu",
   "New since your last visit on {0}: {1}": "Neu seit Ihrem letzten Besuch am {0}: {1}",
-  "Only this browser remembers your visit.": "Ihr Besuch wird nur in diesem Browser gespeichert."
+  "Only this browser remembers your visit.": "Ihr Besuch wird nur in diesem Browser gespeichert.",
+  "Casting a vote: one slip, one envelope, one box": "Die Stimmabgabe: ein Zettel, ein Umschlag, eine Urne",
+  "Behind the screen, take one slip for the chosen list": "Hinter dem Sichtschutz einen Zettel der gewählten Liste nehmen",
+  "The {0} slips on the published roster, by their ballot letters": "Die {0} Zettel der veröffentlichten Listen, nach ihren Buchstaben",
+  "One slip, face down": "Ein Zettel, verdeckt",
+  "Seal it in the envelope": "Im Umschlag verschließen",
+  "Drop the envelope in the ballot box": "Den Umschlag in die Urne werfen",
+  "A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest.": "Wer nicht im eigenen Wahllokal wählt, verschließt den Umschlag in einem zweiten, äußeren. {0} kamen {1} der gültigen Stimmen in doppelten Umschlägen; sie werden nach den übrigen gezählt.",
+  "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "Ablauf: {0}; ein beschriebener Zettel, ein zerrissener Zettel oder ein Umschlag mit mehr als einem Zettel ist ungültig. Zettel: die {1} vom Zentralen Wahlausschuss veröffentlichten Listen, in der Reihenfolge der Veröffentlichung ({2}). Doppelte Umschläge: {3}, berechnet.",
+  "Ynet, Oct 31, 2022": "Ynet, 31. Oktober 2022",
+  "the ballot directory": "das Stimmzettelverzeichnis",
+  "Central Elections Committee, results by locality (computed)": "Zentraler Wahlausschuss, Ergebnisse nach Orten (berechnet)"
 }

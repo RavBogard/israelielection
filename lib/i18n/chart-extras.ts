@@ -1,14 +1,19 @@
 import { allCharts, type Chart } from "@/lib/articles";
 import { barRefs, formOf, pairs, sparks } from "@/lib/chart-form";
 import type { Lang } from "./index";
+import ar from "./chart-extras/ar.json";
+import de from "./chart-extras/de.json";
+import fa from "./chart-extras/fa.json";
+import fr from "./chart-extras/fr.json";
 import he from "./chart-extras/he.json";
+import zh from "./chart-extras/zh.json";
 
 /**
  * Words a chart prints that are not among its labels in lib/reference/widget-manifest.json: its
  * source, date and sample lines, and the names the drawings take out of longer labels ("Likud" from
  * "Likud 26.5%"). Keyed by the exact English; chart-extras.test.ts lists what an edition lacks.
  */
-export const CHART_EXTRAS: Partial<Record<Lang, Record<string, string>>> = { he };
+export const CHART_EXTRAS: Partial<Record<Lang, Record<string, string>>> = { he, ar, fa, de, fr, zh };
 
 const words = (s: string | undefined): s is string => !!s && /\p{L}/u.test(s);
 
