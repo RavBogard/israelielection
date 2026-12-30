@@ -15,6 +15,10 @@
   --b-opp: #d98a1f; --b-opp-ink: #16120a;
   --b-mid: #3fb0a2; --b-mid-ink: #0b1a18;
   --b-arab: #8d4fae; --b-arab-ink: #ffffff;
+  /* The two sides of a dispute, and what is allowed or blocked, in government figures. Tell apart by blue and orange, and always by shape too. */
+  --side-a: #2c62b5; --side-b: #c2521c;
+  /* What a party does for the government, where one colour must stand for the whole role (a map, a bar with no party shown). */
+  --role-coalition: #c2521c; --role-coalition-ink: #ffffff; --role-support: #259b74; --role-support-ink: #000000; --role-abstained: #852b80; --role-abstained-ink: #ffffff; --role-opposition: #2c62b5; --role-opposition-ink: #ffffff;
   --scrim: rgb(0 0 0 / .45); --shadow: rgb(0 0 0 / .22);
   /* Fixed data endpoints, the same in light, dark and print (the Fixed Endpoints Rule), so the dark blocks do not redefine them:
      the stance scale's first stop and middle (RAMP_STOPS in components/compare/ramp.ts, kept equal), the light end of party-colour tints, and the grey for a list
@@ -41,7 +45,7 @@
     --line: #2f2e2a; --line-2: #45433d;
     --warn-bg: #3a300f; --warn-ink: #f1d98a; --warn-line: #6b5722;
     --info-bg: #23221e; --info-ink: #cfc8b8; --info-line: #45433d;
-    --b-net: #5072c9;
+    --b-net: #5072c9; --side-a: #5d8fe0; --side-b: #e2763f; --role-coalition: #e2763f; --role-coalition-ink: #000000; --role-support: #35b38c; --role-support-ink: #000000; --role-abstained: #b04a9a; --role-abstained-ink: #ffffff; --role-opposition: #5d8fe0; --role-opposition-ink: #000000;
     --scrim: rgb(0 0 0 / .6); --shadow: rgb(0 0 0 / .6);
     color-scheme: dark;
   }
@@ -52,7 +56,7 @@
   --line: #2f2e2a; --line-2: #45433d;
   --warn-bg: #3a300f; --warn-ink: #f1d98a; --warn-line: #6b5722;
   --info-bg: #23221e; --info-ink: #cfc8b8; --info-line: #45433d;
-  --b-net: #5072c9;
+  --b-net: #5072c9; --side-a: #5d8fe0; --side-b: #e2763f; --role-coalition: #e2763f; --role-coalition-ink: #000000; --role-support: #35b38c; --role-support-ink: #000000; --role-abstained: #b04a9a; --role-abstained-ink: #ffffff; --role-opposition: #5d8fe0; --role-opposition-ink: #000000;
   --scrim: rgb(0 0 0 / .6); --shadow: rgb(0 0 0 / .6);
   color-scheme: dark;
 }
@@ -222,7 +226,7 @@ a:hover { text-decoration-color: currentColor; }
 @media print {
   @page { margin: 16mm 14mm; }
   /* Paper even when the screen is in dark mode: matches the specificity of both dark-mode rules in globals.css. */
-  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --bg: #ffffff; --sheet: #ffffff; --cell: #e4e2db; --ink: #000000; --text: #000000; --ink-2: #333333; --ink-3: #555555; --line: #cccccc; --line-2: #999999; --b-net: #233f86; color-scheme: light; }
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --bg: #ffffff; --sheet: #ffffff; --cell: #e4e2db; --ink: #000000; --text: #000000; --ink-2: #333333; --ink-3: #555555; --line: #cccccc; --line-2: #999999; --side-a: #2c62b5; --side-b: #c2521c; --role-coalition: #c2521c; --role-coalition-ink: #ffffff; --role-support: #259b74; --role-support-ink: #000000; --role-abstained: #852b80; --role-abstained-ink: #ffffff; --role-opposition: #2c62b5; --role-opposition-ink: #ffffff; --b-net: #233f86; color-scheme: light; }
   html, body { background: #ffffff !important; color: #000000; }
   body { font-size: 11pt; line-height: 1.4; }
   .skip, .masthead, .site-foot, .menu-btn, .menu-sheet, .countdown, .rail { display: none !important; }

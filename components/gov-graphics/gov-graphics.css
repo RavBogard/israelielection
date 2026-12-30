@@ -1,5 +1,6 @@
 /* The government infographics (components/gov-graphics): seats by role, the tension map, the service law against the
-   budget, and days left. Ink and greys only (DESIGN.md, the Bloc Data Only Rule). Every offset is logical, so the
+   budget, and days left. Party colours name parties; the two side colours mark the two answers to a dispute, and what is
+   allowed or blocked. Bloc colours never appear, and a fill or outline always repeats what the colour says. Every offset is logical, so the
    figures mirror in Hebrew, Arabic and Persian without a second drawing. */
 .gg { margin: 28px 0 0; min-width: 0; color: var(--ink); }
 .gg .gg-h { border-top: 1px solid var(--ink); padding-top: 12px; margin: 0 0 16px; font: 700 var(--fs-sec3)/1.2 var(--display); text-wrap: balance; }
@@ -10,13 +11,22 @@
 .gg ul, .gg ol { list-style: none; margin: 0; padding: 0; }
 .gg-sw { display: inline-block; flex: none; inline-size: 12px; block-size: 12px; box-sizing: border-box; }
 
-/* Roles: a solid, a mid grey, a light grey, and an outlined empty square for the opposition. */
-.gg-sw.gg-coalition { background: var(--ink); }
-.gg-sw.gg-support { background: var(--ink-3); }
-.gg-sw.gg-abstained { background: var(--line-2); }
-.gg-sw.gg-opposition { background: var(--sheet); border: 1.5px solid var(--ink-2); }
-.gg-grid .c.gg-opposition { stroke: var(--ink-2); stroke-width: .8; }
-.gg-rolebar .sb-seg.gg-opposition { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+/* Roles by fill, in the party's colour or in ink on the key: full in the coalition, half from outside, a tint for
+   abstaining, empty in the opposition. */
+.gg-sw, .gg-rolebar .sb-seg { --fill: var(--pc, var(--ink)); --edge: var(--psx, var(--ink)); }
+.gg-sw.gg-coalition, .gg-rolebar .gg-coalition { background: var(--fill) !important; }
+.gg-sw.gg-support, .gg-rolebar .gg-support { background: linear-gradient(135deg, var(--fill) 50%, var(--sheet) 50%) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.gg-rolebar .gg-support { background-size: 22px 100% !important; } /* half squares in a row, as in the grid */
+.gg-rolebar .sb-s .gg-support { background-size: 10px 100% !important; }
+.gg-rolebar .sb-l .gg-support { background-size: 34px 100% !important; }
+.gg-sw.gg-abstained, .gg-rolebar .gg-abstained { background: color-mix(in srgb, var(--fill) 32%, var(--sheet)) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.gg-sw.gg-opposition, .gg-rolebar .gg-opposition { background: var(--sheet) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.gg-grid .c:not(.gg-coalition) { stroke: var(--psx); stroke-width: 1.2; }
+.gg-grid .c.gg-abstained { fill: color-mix(in srgb, var(--pc) 32%, var(--sheet)); }
+.gg-grid .c.gg-opposition { fill: var(--sheet); }
+.gg-grid .cm { fill: var(--ink); }
+.gg-grid .cm.gg-coalition { fill: var(--pc-ink); }
+.gg-grid .cm.gg-support { fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 1.6; }
 .gg-rolebar .fig-key { margin-top: 12px; }
 
 .gg-seats-body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px 44px; align-items: start; }
@@ -26,6 +36,7 @@
 .gg .gg-role { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 15px; font-weight: 600; }
 .gg-role b { font: 700 26px/1 var(--display); min-inline-size: 1.2em; }
 .gg .gg-factions { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 5px; padding-inline-start: 21px; font-size: 14px; color: var(--ink-2); }
+.gg-factions li { display: flex; align-items: center; gap: 6px; }
 .gg-factions b { color: var(--ink); }
 
 /* The tension map. Each row is a grid, so on phones the dispute sits above its six marks. */
@@ -41,8 +52,9 @@
 .gg-side { display: flex; align-items: baseline; gap: 7px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .gg-mark { display: inline-block; flex: none; box-sizing: border-box; inline-size: 26px; block-size: 26px; vertical-align: middle; }
 .gg-side .gg-mark { inline-size: 10px; block-size: 10px; }
-.gg-mark.a { background: var(--ink); }
-.gg-mark.b { background: var(--sheet); border: 2px solid var(--ink); }
+.gg-mark.a { background: var(--side-a); }
+.gg-mark.b { background: var(--sheet); border: 4px solid var(--side-b); }
+.gg-side .gg-mark.b { border-width: 2.5px; }
 .gg-count { font: 700 26px/1 var(--display); }
 .gg-none { color: var(--ink-3); font-weight: 400; }
 .gg-tensions .gg-outside { border-inline-start: 1px dashed var(--line-2); }
@@ -55,14 +67,14 @@
 .gg-row { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr); gap: 4px 20px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
 .gg-row:first-child { border-top: 0; }
 .gg-row .gg-bar { background: var(--ink-3); }
-.gg-row.open .gg-bar { background: var(--ink); }
+.gg-row.open .gg-bar { background: var(--side-a); }
 .gg-row.open .gg-lab { color: var(--ink); }
 /* Only if the law is still missing: an outline until the slider passes the day. */
-.gg-row.released .gg-bar { background: var(--sheet); border: 1.5px solid var(--ink-2); }
-.gg-row.released.on .gg-bar { background: var(--ink-3); border: 0; }
+.gg-row.released .gg-bar { background: var(--sheet); border: 1.5px solid var(--psx); }
+.gg-row.released.on .gg-bar { background: var(--psx); }
 .gg-left small { font: 600 15px/1.4 var(--body); margin-top: 3px; }
 /* Hatched means cannot. */
-.gg-row.blocked .gg-bar { background: repeating-linear-gradient(135deg, var(--ink-2) 0 1.5px, transparent 1.5px 6px), var(--cell); border: 1px solid var(--ink-2); }
+.gg-row.blocked .gg-bar { background: repeating-linear-gradient(135deg, var(--side-b) 0 2.5px, transparent 2.5px 6px), var(--sheet); border: 1.5px solid var(--side-b); }
 .gg-track .gg-end, .gg-track .gg-now { position: absolute; inset-block: -9px; inline-size: 0; margin-inline-start: -.5px; border-inline-start: 1px solid var(--ink); }
 .gg-track .gg-now { border-inline-start: 1px dashed var(--ink-2); }
 .gg-k { display: inline-block; flex: none; block-size: 16px; inline-size: 0; border-inline-start: 1px solid var(--ink); }
@@ -70,7 +82,7 @@
 .gg-slide { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr); gap: 6px 20px; align-items: center; background: var(--sheet); border: 1px solid var(--line-2); padding: 14px 16px; margin-bottom: 14px; }
 .gg-slide label { font-size: 15px; font-weight: 600; }
 .gg-slide label span { font-weight: 400; color: var(--ink-2); }
-.gg-slide input { inline-size: 100%; min-block-size: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.gg-slide input { inline-size: 100%; min-block-size: 44px; margin: 0; accent-color: var(--side-a); cursor: pointer; }
 .gg-left { grid-column: 2; font: 700 24px/1.15 var(--display); font-variant-numeric: tabular-nums; }
 
 .gg-count-rows { margin-top: 10px; }
@@ -78,8 +90,8 @@
 .gg-count-rows li { display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(0, 2fr) 6.5em; gap: 4px 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
 .gg-count-rows li:first-child { border-top: 0; }
 .gg-days { font: 700 18px/1.2 var(--display); text-align: end; }
-.gg-b-law { background: var(--ink); }
-.gg-b-agreement { background: var(--ink-3); }
+.gg-b-law { background: var(--side-a); }
+.gg-b-agreement { background: var(--side-b); }
 .gg-b-reported { background: var(--sheet); border: 1.5px solid var(--ink-2); }
 .gg-past { margin-top: 14px; }
 .gg .gg-past-h { margin: 0; padding-top: 10px; border-top: 1px solid var(--ink); font-size: 13px; font-weight: 600; }

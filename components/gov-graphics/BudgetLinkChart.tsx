@@ -4,6 +4,8 @@ import { shortDate } from "@/lib/format";
 import { daysBetween, plusDays } from "@/lib/gov-days";
 import { locale, type Lang } from "@/lib/i18n";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
+import { strokeVars } from "@/lib/party-colors";
+import "@/components/party-stroke.css";
 import { useToday } from "./useToday";
 
 type Props = {
@@ -41,7 +43,7 @@ export default function BudgetLinkChart({ lang, rendered, heading, children, swo
       )}
       <ol className="gg-rows">
         {rows.map((r) => (
-          <li key={r.key} className={`gg-row ${r.key}`}>
+          <li key={r.key} className={`gg-row ${r.key}${r.key.startsWith("released") ? " pstroke" : ""}`} style={r.key.startsWith("released") ? strokeVars("utj") : undefined}>
             <span className="gg-lab">{r.label}<small>{"when" in r ? r.when : t.from(d(r.from), d(r.to))}</small></span>
             <span className="gg-track" aria-hidden="true">
               {r.from < r.to && <span className="gg-bar" style={{ insetInlineStart: at(r.from), inlineSize: `calc(${at(r.to)} - ${at(r.from)})` }} />}

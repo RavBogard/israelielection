@@ -45,7 +45,7 @@ describe("government infographics", () => {
     for (const r of tensionRows) expect(t.tensions.rows[r.id]?.title, r.id).toBeTruthy();
     if (lang !== "en") for (const d of keyDates()) expect(t.dates.titles[d.id], d.id).toBeTruthy();
     const seats = renderToStaticMarkup(createElement(SeatsByRole, { lang }));
-    expect(seats.match(/class="c gg-/g)).toHaveLength(120);
+    expect(seats.match(/<rect class="c pstroke gg-/g)).toHaveLength(120);
     expect(renderToStaticMarkup(createElement(RoleBar, { lang }))).toContain("sb-maj");
     expect(renderToStaticMarkup(createElement(TensionMap, { lang })).match(/<td/g)).toHaveLength(tensionRows.length * tensionColumns.length);
     expect(renderToStaticMarkup(createElement(BudgetLink, { lang, today }))).toContain('type="range"');
