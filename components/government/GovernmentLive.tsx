@@ -20,6 +20,8 @@ type Props = {
   compact?: boolean;
   view?: "formation"|"chronology";
   hideSeats?: boolean;
+  /** Leaves out the list of election-night seat projections. */
+  hideHistory?: boolean;
   onlyWhenRelevant?: boolean;
   names: ForecastProps["names"];
   scenarios: ForecastProps["scenarios"];
@@ -33,6 +35,7 @@ export default function GovernmentLive({
   compact = false,
   view = "formation",
   hideSeats = false,
+  hideHistory = false,
   onlyWhenRelevant = false,
 }: Props) {
   const shared = useSeatContext(initial.seatContext);
@@ -285,7 +288,7 @@ export default function GovernmentLive({
         )}
       </section>
 
-      {!compact && (
+      {!compact && !hideHistory && (
         <section>
           <h2>{f.history}</h2>
           <ul>

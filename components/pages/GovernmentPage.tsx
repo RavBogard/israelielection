@@ -34,6 +34,8 @@ export default async function GovernmentPage({ lang }: { lang: Lang }) {
         <GovernmentLive
           initial={snapshot}
           lang={lang}
+          hideSeats={inOffice}
+          hideHistory={inOffice}
           {...forecastPresentation(lang)}
         />
       )}
