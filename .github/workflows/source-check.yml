@@ -22,3 +22,5 @@ jobs:
           cache: npm
       - run: npm install --no-audit --no-fund  # not `npm ci`: lockfiles written on Windows drop Linux-only optional deps (npm bug)
       - run: npx tsx scripts/source-check/run.mts ${{ github.event_name != 'pull_request' && '--live' || '' }}
+      - if: always() && github.ref != 'refs/heads/main'
+        run: npx tsx scripts/source-check/probe.mts
