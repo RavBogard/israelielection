@@ -471,6 +471,7 @@
     },
     {
       "date": "2027-05-09",
+      "id": "budget",
       "title": "Last day to pass the budget",
       "text": "If it has not passed, the Knesset dissolves on May 10. One report of the legal adviser's letter gives May 8.",
       "status": "ahead",

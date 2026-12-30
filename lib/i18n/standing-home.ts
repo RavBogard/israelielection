@@ -19,6 +19,15 @@ export type StandingText = {
   centreSub: (k: string) => string;
   aria: (n: string, k: string, summary: string) => string;
   note: string;
+  /** The note under the hall for the hand-checked record: who supports from outside (or null) and the day checked. */
+  noteChecked: (support: string | null, checked: string) => string;
+  support: string;
+  abstained: string;
+  /** Lists by name, with their seats together. */
+  withSeats: (names: string, n: string) => string;
+  /** The link to the English government page. */
+  more: string;
+  budget: (date: string) => string;
   listsLabel: string;
   nextH: string;
   nextDue: (date: string) => string;
@@ -48,6 +57,12 @@ const en: StandingText = {
   centreSub: (k) => `coalition seats of ${k}`,
   aria: (n, k, summary) => `The ${k}-seat Knesset. The coalition holds ${n} seats: ${summary}.`,
   note: "Coalition lists in full colour on the right, the opposition in outline on the left; each list is a shade of its bloc's colour. Official seats from the Central Elections Committee.",
+  noteChecked: (s, d) => `Coalition in full colour on the right${s ? `, then ${s}, which supports it from outside, in a tint` : ""}; everyone else in outline. Seats are the factions as they sit now, not as elected. Checked ${d}.`,
+  support: "Outside support",
+  abstained: "Abstained on the vote",
+  withSeats: (names, n) => `${names}, ${n} seats`,
+  more: "What the parties agreed, where they clash, and how it could end",
+  budget: (d) => `It could come sooner. If the 2027 budget has not passed by ${d}, the Knesset dissolves by law and an election follows.`,
   listsLabel: "Coalition lists",
   nextH: "Next election",
   nextDue: (d) => `Due ${d}`,
@@ -77,6 +92,12 @@ const he: StandingText = {
   centreSub: (k) => `מנדטים לקואליציה מתוך ${k}`,
   aria: (n, k, summary) => `מליאת הכנסת, ${k} מושבים. לקואליציה ${n} מנדטים: ${summary}.`,
   note: "סיעות הקואליציה בצבע מלא מימין, האופוזיציה בקו מתאר משמאל; כל רשימה בגוון של צבע הגוש שלה. המנדטים הרשמיים של ועדת הבחירות המרכזית.",
+  noteChecked: (s, d) => `הקואליציה בצבע מלא מימין${s ? `, לידה בגוון בהיר ${s}, התומכת מבחוץ` : ""}; כל השאר בקו מתאר. המושבים לפי הסיעות כיום, ולא לפי תוצאות הבחירות. נבדק ב־${d}.`,
+  support: "תמיכה מבחוץ",
+  abstained: "נמנעו בהצבעה",
+  withSeats: (names, n) => `${names}, ${n} מנדטים`,
+  more: "מה סוכם בין המפלגות, איפה הן חלוקות ואיך הממשלה עלולה ליפול",
+  budget: (d) => `הבחירות עשויות להיות מוקדמות יותר: אם תקציב 2027 לא יאושר עד ${d}, הכנסת תתפזר על פי חוק וייערכו בחירות.`,
   listsLabel: "סיעות הקואליציה",
   nextH: "הבחירות הבאות",
   nextDue: (d) => `המועד הקבוע: ${d}`,
@@ -106,6 +127,12 @@ const ar: StandingText = {
   centreSub: (k) => `مقاعد الائتلاف من ${k}`,
   aria: (n, k, summary) => `الكنيست بمقاعده الـ${k}. يملك الائتلاف ${n} مقعدًا: ${summary}.`,
   note: "قوائم الائتلاف بلون كامل على اليمين، والمعارضة بخط محيطي على اليسار؛ كل قائمة بدرجة من لون كتلتها. المقاعد الرسمية من لجنة الانتخابات المركزية.",
+  noteChecked: (s, d) => `الائتلاف بلون كامل على اليمين${s ? `، وإلى جانبه بلون أفتح ${s} الداعمة من الخارج` : ""}؛ والبقية بخط محيطي. المقاعد بحسب الكتل اليوم، لا بحسب نتائج الانتخابات. جرى التحقق في ${d}.`,
+  support: "دعم من الخارج",
+  abstained: "امتنعت عن التصويت",
+  withSeats: (names, n) => `${names}، عدد المقاعد: ${n}`,
+  more: "ما اتفقت عليه الأحزاب، وأين تختلف، وكيف قد تسقط الحكومة",
+  budget: (d) => `قد تأتي الانتخابات قبل ذلك: إذا لم تُقرّ ميزانية 2027 حتى ${d}، يُحلّ الكنيست بحكم القانون وتُجرى انتخابات.`,
   listsLabel: "قوائم الائتلاف",
   nextH: "الانتخابات المقبلة",
   nextDue: (d) => `موعدها القانوني ${d}`,
@@ -135,6 +162,12 @@ const fa: StandingText = {
   centreSub: (k) => `کرسی ائتلاف از ${k}`,
   aria: (n, k, summary) => `کنست ${k} کرسی. ائتلاف ${n} کرسی دارد: ${summary}.`,
   note: "فهرست‌های ائتلاف با رنگ کامل در سمت راست و اپوزیسیون با خط دور در سمت چپ؛ هر فهرست سایه‌ای از رنگ بلوک خود است. کرسی‌های رسمی از کمیتهٔ مرکزی انتخابات.",
+  noteChecked: (s, d) => `ائتلاف با رنگ کامل در سمت راست${s ? ` و در کنار آن ${s}، که از بیرون حمایت می‌کند، با رنگ روشن‌تر` : ""}؛ بقیه با خط دور. کرسی‌ها بر پایهٔ فراکسیون‌های امروز است، نه نتیجهٔ انتخابات. بررسی‌شده در ${d}.`,
+  support: "حمایت از بیرون",
+  abstained: "رأی ممتنع",
+  withSeats: (names, n) => `${names}، ${n} کرسی`,
+  more: "توافق احزاب، اختلاف‌هایشان و راه‌های پایان دولت",
+  budget: (d) => `انتخابات ممکن است زودتر برگزار شود: اگر بودجهٔ ۲۰۲۷ تا ${d} تصویب نشود، کنست طبق قانون منحل می‌شود و انتخابات برگزار می‌شود.`,
   listsLabel: "فهرست‌های ائتلاف",
   nextH: "انتخابات بعدی",
   nextDue: (d) => `موعد قانونی: ${d}`,
@@ -164,6 +197,12 @@ const de: StandingText = {
   centreSub: (k) => `Koalitionssitze von ${k}`,
   aria: (n, k, summary) => `Die Knesset mit ${k} Sitzen. Die Koalition hält ${n} Sitze: ${summary}.`,
   note: "Koalitionslisten in voller Farbe rechts, die Opposition als Umriss links; jede Liste ist ein Ton der Farbe ihres Blocks. Amtliche Sitze des Zentralen Wahlausschusses.",
+  noteChecked: (s, d) => `Koalition in voller Farbe rechts${s ? `, daneben heller ${s} als Unterstützung von außen` : ""}; alle anderen als Umriss. Sitze nach den heutigen Fraktionen, nicht nach dem Wahlergebnis. Geprüft am ${d}.`,
+  support: "Unterstützung von außen",
+  abstained: "Bei der Abstimmung enthalten",
+  withSeats: (names, n) => `${names}, ${n} Sitze`,
+  more: "Was die Parteien vereinbart haben, wo sie streiten und wie die Regierung enden könnte",
+  budget: (d) => `Sie könnte früher kommen: Ist der Haushalt 2027 bis zum ${d} nicht verabschiedet, löst sich die Knesset kraft Gesetzes auf und es wird gewählt.`,
   listsLabel: "Koalitionslisten",
   nextH: "Nächste Wahl",
   nextDue: (d) => `Fällig am ${d}`,
@@ -193,6 +232,12 @@ const fr: StandingText = {
   centreSub: (k) => `sièges de la coalition sur ${k}`,
   aria: (n, k, summary) => `La Knesset, ${k} sièges. La coalition en détient ${n} : ${summary}.`,
   note: "Listes de la coalition en couleur pleine à droite, l'opposition en contour à gauche ; chaque liste prend une nuance de la couleur de son bloc. Sièges officiels de la Commission électorale centrale.",
+  noteChecked: (s, d) => `Coalition en couleur pleine à droite${s ? `, puis en teinte claire ${s}, qui la soutient de l'extérieur` : ""} ; tous les autres en contour. Sièges selon les groupes actuels, et non selon le résultat du vote. Vérifié le ${d}.`,
+  support: "Soutien extérieur",
+  abstained: "Abstention lors du vote",
+  withSeats: (names, n) => `${names}, ${n} sièges`,
+  more: "Ce que les partis ont convenu, où ils s'opposent et comment le gouvernement pourrait tomber",
+  budget: (d) => `Elle pourrait avoir lieu plus tôt : si le budget 2027 n'est pas adopté au plus tard le ${d}, la Knesset est dissoute par la loi et une élection suit.`,
   listsLabel: "Listes de la coalition",
   nextH: "Prochaine élection",
   nextDue: (d) => `Prévue le ${d}`,
@@ -222,6 +267,12 @@ const zh: StandingText = {
   centreSub: (k) => `联盟席位（共${k}席）`,
   aria: (n, k, summary) => `议会共${k}席，执政联盟占${n}席：${summary}。`,
   note: "执政联盟各名单以实色显示在右侧，反对派以轮廓显示在左侧；每个名单使用其阵营颜色的一个色阶。席位为中央选举委员会公布的正式结果。",
+  noteChecked: (s, d) => `执政联盟以实色显示在右侧${s ? `，旁边浅色为在联盟外支持政府的${s}` : ""}；其余以轮廓显示。席位按目前的议会党团计算，而非选举结果。核对日期：${d}。`,
+  support: "联盟外支持",
+  abstained: "投票时弃权",
+  withSeats: (names, n) => `${names}，${n}席`,
+  more: "各党达成了什么协议、分歧在哪里、政府可能如何结束",
+  budget: (d) => `选举可能提前：如果2027年预算在${d}之前（含当日）未获通过，议会将依法解散并举行选举。`,
   listsLabel: "执政联盟名单",
   nextH: "下届选举",
   nextDue: (d) => `法定日期：${d}`,
@@ -240,3 +291,12 @@ const zh: StandingText = {
 };
 
 export const STANDING: Record<Lang, StandingText> = { en, he, ar, fa, de, fr, zh };
+
+/** Names the party overlays do not carry: the prime minister, and factions that split from the list they ran on. */
+export const PERSON_NAMES: Record<string, Partial<Record<Lang, string>>> = {
+  "Gadi Eisenkot": { he: "גדי איזנקוט", ar: "غادي آيزنكوت", fa: "گادی آیزنکوت", zh: "加迪·埃森科特" },
+};
+export const FACTION_NAMES: Record<string, Partial<Record<Lang, string>>> = {
+  "yesh-atid": { he: "יש עתיד", ar: "يش عتيد", fa: "یش آتید", de: "Yesh Atid", fr: "Yesh Atid", zh: "Yesh Atid" },
+  bennett: { he: "נפתלי בנט", ar: "نفتالي بينيت", fa: "نفتالی بنت", de: "Naftali Bennett", fr: "Naftali Bennett", zh: "纳夫塔利·贝内特" },
+};

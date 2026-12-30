@@ -59,7 +59,7 @@ const en: ChamberText = {
   short: (n, m) => `${n} short of ${m}`,
   majority: "majority",
   range: (lo, hi) => `range ${lo}–${hi}`,
-  centre: (m) => `${m} needs more than half`,
+  centre: (m) => `${m} is a majority`,
   seats: "seats",
   note: "Seated as in the hall: Netanyahu bloc on the right. Blocs are groupings of lists, not coalition agreements.",
   aria: (k, s) => `The Knesset's ${k} seats by bloc: ${s}.`,

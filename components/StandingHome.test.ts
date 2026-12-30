@@ -8,7 +8,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LANGS } from "@/lib/i18n";
 import { LangProvider } from "@/lib/i18n/lang";
-import { swornGovernment } from "@/lib/standing-home";
+import { fromHandRecord, standingGovernment } from "@/lib/standing-home";
+import { governmentInOffice, seatsOf } from "@/lib/government-in-office";
 import { formingSnapshot, governingSnapshot } from "@/lib/fixtures/standing-home";
 import type { ElectionLifecycleSnapshot } from "@/lib/election-lifecycle/types";
 import StandingHome from "./StandingHome";
@@ -23,8 +24,8 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe.each(LANGS)("%s standing-reference home", (lang) => {
   it("leads with the sworn-in government in the hall, then the facts, the next election and the reference links", () => {
-    const s = governingSnapshot(), g = swornGovernment(s)!;
-    const html = renderToStaticMarkup(createElement(StandingHome, { government: g, snapshot: s, lang }));
+    const g = standingGovernment(governingSnapshot(), Date.parse("2026-11-10T12:00:00Z"))!;
+    const html = renderToStaticMarkup(createElement(StandingHome, { government: g, lang }));
     expect(html).toContain('data-testid="standing-home"');
     // Graphic first: the chamber comes before any heading.
     expect(html.indexOf('data-testid="standing-chamber"')).toBeLessThan(html.indexOf("<h1"));
@@ -37,12 +38,20 @@ describe.each(LANGS)("%s standing-reference home", (lang) => {
     expect(html).toContain('data-testid="standing-links"');
     expect(html).toContain(`href="${lang === "en" ? "" : `/${lang}`}/elections/il-knesset-26"`);
   });
+  it("shows the hand-checked record with outside support and abstainers apart from the opposition", () => {
+    const html = renderToStaticMarkup(createElement(StandingHome, { government: fromHandRecord(governmentInOffice, "2026-12-30"), lang }));
+    for (const role of ["coalition", "support", "abstained", "opposition"] as const) expect(html.match(new RegExp(`data-side="${role}"`, "g")) ?? []).toHaveLength(seatsOf(role));
+    expect(html).toContain('class="sh-note sh-budget"');
+    expect(html).toContain('href="/government"');
+    // Yesh Atid split from its list, so it has no party page to link to.
+    expect(html).not.toContain("/parties/yesh-atid");
+  });
 });
 
 describe("home page trigger", () => {
-  const render = async () => {
+  const render = async (now = "2026-11-10T12:00:00+02:00") => {
     vi.stubEnv("NODE_ENV", "development"); vi.stubEnv("ELECTION_LIFECYCLE_ENABLED", "false");
-    vi.stubEnv("RESULTS_NOW", "2026-11-10T12:00:00+02:00");
+    vi.stubEnv("RESULTS_NOW", now);
     vi.resetModules();
     const { default: HomePage } = await import("./pages/HomePage");
     return renderToStaticMarkup(createElement(LangProvider, { lang: "en" }, await HomePage({ lang: "en", revalidate: 60 })));
@@ -52,6 +61,13 @@ describe("home page trigger", () => {
     const html = await render();
     expect(html).not.toContain('data-testid="standing-home"');
     expect(html).toContain('data-testid="chamber-hero"');
+  });
+  it("switches on the hand-checked record from the swearing-in, with no automatic record", async () => {
+    lifecycle.current = formingSnapshot();
+    expect(await render("2026-12-09T12:00:00+02:00")).not.toContain('data-testid="standing-home"');
+    const html = await render("2026-12-30T12:00:00+02:00");
+    expect(html).toContain('data-testid="standing-home"');
+    expect(html).toContain("Gadi Eisenkot");
   });
   it("switches to the standing reference once the record shows a government sworn in", async () => {
     lifecycle.current = governingSnapshot();

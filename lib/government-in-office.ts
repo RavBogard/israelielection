@@ -11,6 +11,8 @@ export type GovSource = { name: string; date: string | null; url: string };
 export type Role = "coalition" | "support" | "abstained" | "opposition";
 export type Faction = { id: string; name: string; seats: number; role: Role; leader: string; note: string; partyId: string | null; bloc: string };
 export type DatedStep = {
+  /** Set only on a step another page reads by name ("budget": the home page's deadline line). */
+  id?: string;
   date: string; title: string; text: string;
   /** "missed": the date passed without the step being reported done. */
   status: "done" | "missed" | "ahead";
