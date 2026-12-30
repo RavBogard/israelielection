@@ -29,6 +29,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
  {id:"voters",label:"Issues and voters",items:[
   {href:"/issues",label:"Issues",description:"The policy questions shaping the election."},
+  {href:"/results/voters",label:"How Israel voted",description:"Turnout, party gains and losses, and how towns voted in 2026."},
   {href:"/communities",label:"Communities",aliases:["Voter communities"],description:"Voter communities, their histories and political concerns."},
   {href:"/vote-map",label:"Vote map",aliases:["Historical vote map"],description:"Verified locality results and historical election comparisons."},
   {href:"/american-lens",label:"American lens",aliases:["The American lens"],description:"Where American political categories help or misread Israel."},

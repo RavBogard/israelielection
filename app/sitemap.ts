@@ -78,7 +78,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/coalition-builder",
   ];
   const dynamic = [
-    "/results/voters",
     ...briefingDates.map(date=>`/news/${date}`),
     ...partiesJson.parties.map((p) => `/parties/${p.id}`),
     ...ISSUES.map((s) => `/issues/${s}`),
