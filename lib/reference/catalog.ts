@@ -11,8 +11,18 @@ import type { Lang } from "@/lib/i18n";
 export const referenceDocuments = source.documents as SourceDocument[];
 export const sourceForPath = (path: string) =>
   referenceDocuments.find((s) => s.path === path) ?? null;
+/**
+ * The first translations of the guides, issue pages and community pages were
+ * poor in these editions, so readers get the pending page and the English link
+ * instead. Take a language off a path here once its new translation is checked.
+ */
+const REDOING: Lang[] = ["ar", "fa", "de", "fr", "zh"];
+export const heldForRedoing = (path: string, lang: Lang) =>
+  path !== "/about" && REDOING.includes(lang);
 export const translatedReference = (path: string, lang: Lang) => {
   const doc = sourceForPath(path);
+  if (doc && heldForRedoing(path, lang))
+    return { state: "pending" as const, source: doc };
   return doc
     ? selectTranslation(doc, lang, published.documents as TranslationDocument[])
     : null;

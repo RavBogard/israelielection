@@ -29,7 +29,7 @@
   },
   "issue:draft": {
     "label": {
-      "text": "Wehrpflicht für Ultraorthodoxe",
+      "text": "Wehrpflicht für Haredim",
       "src": "c771af2b",
       "machine": true
     }
@@ -86,62 +86,62 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Religiöser Zionismus (unterzeichnet Okt. 6; offiziell, CEC Gazette Okt. 19)",
+      "text": "Reststimmenabkommen: Religiöser Zionismus (unterzeichnet 6. Okt.; amtlich, Gesetzblatt 19. Okt.)",
       "src": "b5e9642f",
       "machine": true
     },
     "who.0.text": {
-      "text": "Gegründet im September 13, 1973 von Begin und Sharon; gewann die Macht in 1977 mit 43 Sitzen.",
+      "text": "Gegründet am 13. September 1973 von Begin und Sharon; kam 1977 mit 43 Sitzen an die Macht.",
       "src": "8a3738f4",
       "machine": true
     },
     "who.1.text": {
-      "text": "Netanyahu führt es seit 2005 (und 1993–99) an. Bei den Vorwahlen im August 17, 2026 stand Eli Cohen an erster Stelle; Netanyahu nutzte reservierte Plätze, um Hardliner nach unten zu bewegen.",
+      "text": "Netanjahu führt ihn seit 2005 (und 1993–99). Die Vorwahl vom 17. August 2026 setzte Eli Cohen an die Spitze; Netanjahu nutzte reservierte Plätze, um Hardliner nach hinten zu schieben.",
       "src": "39f71946",
       "machine": true
     },
     "who.2.text": {
-      "text": "Keine geschriebene 2026-Plattform; Likud „nimmt nicht an Fragebögen teil.“",
+      "text": "Kein schriftliches Programm für 2026; der Likud „nimmt nicht an Fragebögen teil“.",
       "src": "a98a3a5e",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: 1,115,336 Stimmen, 23.4 %, 32 Sitze.",
+      "text": "2022: 1.115.336 Stimmen, 23,4%, 32 Sitze.",
       "src": "f6f1a0d7",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Seine 2022 Wähler waren 57 % traditionell, 32 % säkular, 10 % national-religiös und 1 % Haredi. Es gewann 46.5 % der traditionellen Wähler und 20 % der säkularen Wähler.",
+      "text": "Seine Wähler von 2022 waren zu 57% traditionell, zu 32% säkular, zu 10% nationalreligiös und zu 1% Haredim. Er gewann 46,5% der traditionellen und 20% der säkularen Wähler.",
       "src": "28cabe18",
       "machine": true
     },
     "voters.2.text": {
-      "text": "Stark in Randstädten: Beerscheba 42 %, Eilat 42 %, Aschkelon 40 % in 2021.",
+      "text": "Stark in Städten der Peripherie: Be'er Scheva 42%, Eilat 42%, Aschkelon 40% im Jahr 2021.",
       "src": "434e5aba",
       "machine": true
     },
     "voters.3.text": {
-      "text": "Erstwähler (18–22): 14 %, hinter Yashars 16 %.",
+      "text": "Erstwähler (18–22): 14%, hinter den 16% von Yashar!",
       "src": "55d99711",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Netanyahu belebte das Haredi-Ausnahmegesetz wieder, als die Koalition auseinanderfiel; Likud-Abgeordneter Sharren Haskel versprach, dagegen anzukämpfen.",
+      "text": "Netanjahu belebte das Gesetz zur Befreiung der Haredim wieder, als die Koalition zerfiel; Sharren Haskel vom Likud gelobte, es zu bekämpfen.",
       "src": "91a46b57",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Levin enthüllt die Neugestaltung: „Wir gehen zur Wahl, stimmen ab, wählen, und immer wieder wählen Menschen, die wir nicht gewählt haben, für uns … Das ist keine Demokratie.“ Ausstrahlung im August 2026: „Wir werden auf die nächste Amtszeit warten, wenn zwei Drittel der Sitze der Richter des Obersten Gerichtshofs frei werden … Sie werden einfach aussterben.“ Berufsmitglieder verlieren nach dem neuen Richterauswahlgesetz ihr Vetorecht.",
+      "text": "Levin bei der Vorstellung des Justizumbaus: „Wir gehen zu den Urnen, stimmen ab, wählen, und jedes Mal entscheiden Leute für uns, die wir nicht gewählt haben… Das ist keine Demokratie.“ Ausgestrahlt im August 2026: „Wir warten auf die nächste Amtszeit, wenn zwei Drittel der Richterstellen am Obersten Gericht frei werden… Ihr werdet einfach aussterben.“ Nach dem neuen Gesetz zur Richterauswahl verlieren die Fachmitglieder ihr Veto.",
       "src": "f19f3857",
       "machine": true
     },
     "issues.war.text": {
-      "text": "Trumps 15-Punkte-Plan wurde abgelehnt; kein Rückzug, „bis die Hamas wirklich entwaffnet ist“.",
+      "text": "Lehnte Trumps 15-Punkte-Plan ab; kein Rückzug, „bis die Hamas wirklich entwaffnet ist“.",
       "src": "c20d12c2",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "„Solange ich Premierminister bin, wird kein palästinensischer Staat entstehen.“ (Im Juli 2025 forderten alle Likud-Minister die Anwendung der Souveränität.)",
+      "text": "„Solange ich Ministerpräsident bin, wird kein palästinensischer Staat entstehen.“ (Im Juli 2025 drängten alle Likud-Minister auf die Ausweitung der Souveränität.)",
       "src": "0b1144fc",
       "machine": true
     },
@@ -151,7 +151,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "gewann die Vorwahl",
+      "text": "Sieger der Vorwahl",
       "src": "67b9a45a",
       "machine": true
     },
@@ -161,7 +161,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "Mutter von Ran Gvili, der letzten zurückgekehrten Geisel",
+      "text": "Mutter von Ran Gvili, der letzten zurückgebrachten Geisel",
       "src": "da41d024",
       "machine": true
     },
@@ -171,7 +171,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "Kommentator des Kanals 14",
+      "text": "Kommentator bei Kanal 14",
       "src": "2595fac0",
       "machine": true
     },
@@ -181,17 +181,17 @@
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Antrag auf Ausschluss der Gemeinsamen Liste gestellt; Vertreter von Likud, Shas und UTJ stimmten dafür, die Gemeinsame Liste und Ra'am zu verbieten.",
+      "text": "Beantragte den Ausschluss der Gemeinsamen Liste; die Vertreter von Likud, Shas und UTJ stimmten für den Ausschluss der Gemeinsamen Liste und Ra'ams.",
       "src": "e2e51642",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Religiöser Zionismus (unterzeichnet Okt. 6).",
+      "text": "Religiöser Zionismus (unterzeichnet 6. Okt.).",
       "src": "fcd87358",
       "machine": true
     },
     "quote.text": {
-      "text": "Es gibt keine Gerade. Yashar ist ein Bluff. Es gibt entweder links oder rechts ... Wollen Sie einen palästinensischen Staat? (oder) wollen Sie einen jüdischen Staat?",
+      "text": "Es gibt kein Geradeaus. Yashar ist ein Bluff. Es gibt entweder links oder rechts… Wollt ihr einen palästinensischen Staat? (oder) wollt ihr einen jüdischen Staat?",
       "src": "644d5047",
       "machine": true,
       "translated": true
@@ -207,13 +207,18 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Geboren 1949. Premierminister 1996–99, 2009–21 und seit Dezember 2022 der dienstälteste in der Geschichte Israels. Der erste amtierende Premierminister, der vor Gericht strafrechtlich verfolgt wurde; sein Prozess begann im Mai 24, 2020, und er bat am November 30, 2025 um Begnadigung (Al Jazeera, Dez. 29, 2022; Mai 24, 2020; Nov. 30, 2025).",
+      "text": "Geboren 1949. Ministerpräsident 1996–99, 2009–21 und seit Dezember 2022, länger als jeder andere in Israels Geschichte. Der erste amtierende Ministerpräsident, der sich vor Gericht strafrechtlich verantworten muss; sein Prozess begann am 24. Mai 2020, und am 30. November 2025 bat er um Begnadigung (Al Jazeera, 29. Dez. 2022; 24. Mai 2020; 30. Nov. 2025).",
       "src": "03483223",
       "machine": true
     },
     "pledges.2.text": {
-      "text": "Ben-Gvir wird in der künftigen Regierung ein hochrangiger Minister sein.",
+      "text": "Ben-Gvir wird in der künftigen Regierung ein wichtiger Minister sein.",
       "src": "d535b233",
+      "machine": true
+    },
+    "pledges.3.text": {
+      "text": "Offen für eine „breite nationale Regierung“ unter seiner Führung mit jeder Partei, die „Terrorismus ablehnt“; beharrt aber darauf, seine rechtsextremen und ultraorthodoxen Partner nicht aufzugeben, und schließt Ra'am und die Gemeinsame Liste aus als „Parteien, die Terrorismus unterstützen und die Existenz des jüdischen Staates ablehnen“.",
+      "src": "12d35678",
       "machine": true
     }
   },
@@ -234,57 +239,57 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: keiner gefunden",
+      "text": "Reststimmenabkommen: keines gefunden",
       "src": "56aac96d",
       "machine": true
     },
     "who.0.text": {
-      "text": "Gegründet 2012. JTA beschreibt sie als eine Partei, „die den Grundsätzen des verbotenen Extremisten Kach und seines verstorbenen Anführers Meir Kahane folgt“; Israel verbot Kach im 1994.",
+      "text": "Gegründet 2012. Die JTA beschreibt sie als Partei, „die den Lehren der verbotenen extremistischen Kach und ihres verstorbenen Anführers Meir Kahane folgt“; Israel verbot Kach 1994.",
       "src": "84509b6e",
       "machine": true
     },
     "who.1.text": {
-      "text": "Unter der Leitung von Itamar Ben-Gvir. Es gewann 6 Sitze in 2022 innerhalb der gemeinsamen Liste „Religiöser Zionismus“. Sie verließ die Regierung im Januar 2025 wegen des Geisel-Waffenstillstandsabkommens; Ben-Gvir wurde im März 2025 wieder als nationaler Sicherheitsminister eingesetzt.",
+      "text": "Geführt von Itamar Ben-Gvir. Gewann 2022 innerhalb der gemeinsamen Liste Religiöser Zionismus 6 Sitze. Verließ im Januar 2025 die Regierung wegen des Geisel- und Waffenruheabkommens; im März 2025 wurde Ben-Gvir wieder Minister für nationale Sicherheit.",
       "src": "6c184566",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: 6 Sitze als Teil der gemeinsamen Liste „Religiöser Zionismus“ (516,470 Stimmen, 10.8 %, 14 Sitze insgesamt).",
+      "text": "2022: 6 Sitze als Teil der gemeinsamen Liste Religiöser Zionismus (516.470 Stimmen, 10,8%, insgesamt 14 Sitze).",
       "src": "192d8cb2",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Zieht „traditionelle Mizrahi-Wähler aus der Peripherie“ an (Finkelstein).",
+      "text": "Zieht „traditionelle Mizrachi-Wähler aus der Peripherie“ an (Finkelstein).",
       "src": "997a4b7f",
       "machine": true
     },
     "voters.2.text": {
-      "text": "13 % der Haredi-Erstwähler.",
+      "text": "13% der Haredi-Erstwähler.",
       "src": "288c387d",
       "machine": true
     },
     "voters.3.text": {
-      "text": "Die Werbung enttäuschte die Likud- und Shas-Wähler.",
+      "text": "Wirbt um enttäuschte Wähler von Likud und Shas.",
       "src": "2e77b134",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Unterstützte das Gesetz vom Juli 14, das die Verhaftung von Wehrdienstverweigerern verbietet; schlägt Haredi-Spuren bei Polizei und Grenzpolizei vor: „Als Haredi in den Dienst eintreten und ihn als Haredi verlassen.“",
+      "text": "Unterstützte das Gesetz vom 14. Juli, das die Festnahme von Wehrdienstentziehern verbietet; schlägt Haredi-Laufbahnen in Polizei und Grenzpolizei vor: „als Haredi in den Dienst eintreten und ihn als Haredi verlassen“.",
       "src": "d9f75eec",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Ben-Gvir „hat die Justizreform der Regierung im Jahr 2023 unterstützt und sich den Bemühungen zur Lockerung der Gesetzgebung widersetzt“; Otzma „strebte nach größerem politischen Einfluss auf die Ernennung von Richtern“ (Zusammenfassung von JPost).",
+      "text": "Ben-Gvir „hat die Justizreform der Regierung von 2023 unterstützt und Versuche, die Gesetzgebung abzuschwächen, abgelehnt“; Otzma „hat größeren politischen Einfluss auf Richterernennungen angestrebt“ (Zusammenfassung der Jerusalem Post).",
       "src": "ceebe670",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Abzugsplan 710“: ein Auswanderungsministerium und 250,000 Abzüge von Palästinensern aus Gaza pro Jahr, 10 Milliarden NIS. „Dies ist eine freie Entscheidung; wir zwingen niemanden, zu gehen, aber es gibt Ermutigung.“",
+      "text": "Plan „Disengagement 710“: ein Auswanderungsministerium und jährlich 250.000 Ausreisen von Palästinensern aus Gaza, für 10 Milliarden Schekel. „Das ist eine freie Entscheidung; wir zwingen niemanden zu gehen, aber es wird dazu ermutigt.“",
       "src": "cd124556",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "Widersetzt sich einem palästinensischen Staat und der Evakuierung von Siedlern. Zum Gebet auf dem Tempelberg: Juden „spüren, dass sie die rechtmäßigen Besitzer dieses Ortes sind.“",
+      "text": "Gegen einen palästinensischen Staat und gegen die Räumung von Siedlern. Zum Gebet auf dem Tempelberg: Juden „empfinden sich als die rechtmäßigen Eigentümer dieses Ortes“.",
       "src": "c40e1cd3",
       "machine": true
     },
@@ -309,28 +314,28 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "Hebron-Sprecher",
+      "text": "Sprecher der Siedler in Hebron",
       "src": "bd0bbe0c",
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Eine „völlig rechte Regierung“; keine Einheit mit der Mitte, keine arabischen Parteien; fordert das Verteidigungs- oder Justizministerium; keine Gespräche mit dem palästinensischen Staat.",
+      "text": "Eine „vollständig rechte Regierung“; keine Einheit mit Zentristen, keine arabischen Parteien; fordert das Verteidigungs- oder das Justizministerium; keine Gespräche über einen palästinensischen Staat.",
       "src": "368ffc35",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Keiner unterschrieben. Ynet berichtete, dass Ben-Gvir „kein Interesse“ daran habe, bei Ofer Winter zu unterschreiben.",
+      "text": "Keines unterzeichnet. Laut Ynet war Ben-Gvir an einer Unterschrift mit Ofer Winter „nicht interessiert“.",
       "src": "133daa6c",
       "machine": true
     },
     "quote.text": {
-      "text": "Wir haben Pharao überlebt, wir werden auch Keir Starmer überleben.",
+      "text": "Wir haben den Pharao überlebt, wir werden auch Keir Starmer überleben.",
       "src": "b2c83651",
       "machine": true,
       "translated": true
     },
     "quote.speaker": {
-      "text": "Itamar Ben-Gvir zu den britischen Sanktionen",
+      "text": "Itamar Ben-Gvir über die britischen Sanktionen",
       "src": "8d488e72",
       "machine": true
     },
@@ -340,7 +345,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Ein selbsternannter Schüler von Meir Kahane; im 2007 wegen Anstiftung zu Rassismus und Unterstützung einer terroristischen Organisation verurteilt. Nationaler Sicherheitsminister seit Dezember 2022; reisten im Januar 2025 aufgrund des Waffenstillstands in Gaza ab und kehrten im März 2025 zurück (Times of Israel, Sep 15, 2026; Al Jazeera, März 18, 2025).",
+      "text": "Bezeichnet sich selbst als Schüler Meir Kahanes; 2007 wegen Aufstachelung zum Rassismus und Unterstützung einer Terrororganisation verurteilt. Minister für nationale Sicherheit ab Dezember 2022; ging im Januar 2025 wegen der Waffenruhe in Gaza und kehrte im März 2025 zurück (Times of Israel, 15. Sept. 2026; Al Jazeera, 18. März 2025).",
       "src": "e2aa4956",
       "machine": true
     }
@@ -362,42 +367,42 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: UTJ (unterzeichnet Okt. 11; offiziell, CEC Gazette Okt. 19)",
+      "text": "Reststimmenabkommen: UTJ (unterzeichnet 11. Okt.; amtlich, Gesetzblatt 19. Okt.)",
       "src": "bda049c0",
       "machine": true
     },
     "who.0.text": {
-      "text": "Gegründet 1984 als „Shomrei Sefarad“ aus Protest gegen Agudat Yisraels dünne sephardische Vertretung unter Rav Ovadia Yosefs Rat der Tora-Weisen. Spitzenwert: 17 Sitze in 1999.",
+      "text": "Gegründet 1984 als „Shomrei Sefarad“ aus Protest gegen die schwache Vertretung der Sephardim in Agudat Yisrael, unter Rav Ovadia Yosefs Rat der Tora-Weisen. Höchststand: 17 Sitze im Jahr 1999.",
       "src": "fe5495ba",
       "machine": true
     },
     "who.1.text": {
-      "text": "Deri leitet es seit 2013 (und 1990–99). Der ehemalige Oberrabbiner Yitzhak Yosef wurde in 2026 zum „Führer“ gewählt.",
+      "text": "Deri führt sie seit 2013 (und 1990–99). Der frühere Oberrabbiner Yitzhak Yosef wurde 2026 ausgewählt, „um zu führen“.",
       "src": "6dd09177",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: 392,964 Stimmen, 8.2 %, 11 Sitze.",
+      "text": "2022: 392.964 Stimmen, 8,2%, 11 Sitze.",
       "src": "aa19b338",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Gewann 28 % der Haredi-Wähler und 10.5 % der national-religiösen Wähler im 2022.",
+      "text": "Gewann 2022 28% der Haredi-Wähler und 10,5% der nationalreligiösen Wähler.",
       "src": "00f23928",
       "machine": true
     },
     "voters.2.text": {
-      "text": "Malach von IDI: „Mindestens drei oder vier Knessetsitze von Wählern, die einfach keine Haredi sind.“",
+      "text": "Malach vom IDI: „mindestens drei oder vier Knesset-Sitze an Wählern, die schlicht nicht haredisch sind“.",
       "src": "d46509e7",
       "machine": true
     },
     "voters.3.text": {
-      "text": "Erstwähler: 3 % insgesamt, 20 % der Haredi-Erstwähler.",
+      "text": "Erstwähler: insgesamt 3%, unter Haredi-Erstwählern 20%.",
       "src": "327927c5",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Deri: „Die Armee will keine Haredi-Soldaten, denken Sie daran.“ Gesetzentwurf zur Verankerung des Thorastudiums als Grundwert.",
+      "text": "Deri: „Die Armee will keine Haredi-Soldaten, begreift das endlich.“ Gesetzentwurf, der das Torastudium als Grundwert verankern soll.",
       "src": "e9616271",
       "machine": true
     },
@@ -407,22 +412,22 @@
       "machine": true
     },
     "issues.war.text": {
-      "text": "Unterstützt die Auflösung der Hamas; lehnt eine unbefristete israelische Kontrolle ab (Zusammenfassung von JPost).",
+      "text": "Unterstützt die Zerschlagung der Hamas; gegen unbefristete israelische Kontrolle (Zusammenfassung der Jerusalem Post).",
       "src": "81827099",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "lehnt einen palästinensischen Staat ab; „nicht im Mittelpunkt“ seiner Kampagne.",
+      "text": "Gegen einen palästinensischen Staat; für ihren Wahlkampf „nicht zentral“.",
       "src": "7e2c2303",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "Orthodoxe Kontrolle von Ehe, Konversion und Kaschrut; lehnt die standesamtliche Trauung und die Ausweitung des nicht-orthodoxen Gebets im Kotel ab.",
+      "text": "Orthodoxe Kontrolle über Eheschließung, Übertritte und Kaschrut; gegen die Zivilehe und gegen mehr nichtorthodoxes Gebet an der Klagemauer.",
       "src": "6ba70233",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "Deri: „Es ist inakzeptabel, dass ein armes Haredi-Kind nicht die Mindestunterstützung erhält, die ein armes arabisches Kind erhält.“",
+      "text": "Deri: „Es ist nicht hinnehmbar, dass ein armes Haredi-Kind nicht die Mindestunterstützung bekommt, die ein armes arabisches Kind bekommt.“",
       "src": "47b9a6bc",
       "machine": true
     },
@@ -432,48 +437,48 @@
       "machine": true
     },
     "names.1.name": {
-      "text": "Oberstleutnant (res.) Dror Amos",
+      "text": "Oberstleutnant d. R. Dror Amos",
       "src": "3ee023ee",
       "machine": true
     },
     "names.1.note": {
-      "text": "Vorsitzender des Religionsrats von Haifa; 25 Jahre in der IDF",
+      "text": "Leiter des Religionsrats von Haifa; 25 Jahre in der israelischen Armee",
       "src": "c7eeb663",
       "machine": true
     },
     "names.2.name": {
-      "text": "Josef Alnathanow",
+      "text": "Yosef Alnathanov",
       "src": "74330109",
       "machine": true
     },
     "names.2.note": {
-      "text": "Buchara-Gemeinschaft",
+      "text": "bucharische Gemeinschaft",
       "src": "1e04b2ea",
       "machine": true
     },
     "pledges.0.text": {
-      "text": "„Wir unterstützen Netanyahu, Punkt.“",
+      "text": "„Wir unterstützen Netanjahu, Punkt.“",
       "src": "3af20131",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Berichteter Plan, in der Opposition zu bleiben, bis ein Gesetzesentwurf verabschiedet wird; anonyme Quelle, „keine formelle Entscheidung.“",
+      "text": "Laut Berichten der Plan, in der Opposition zu sitzen, bis ein Wehrpflichtgesetz verabschiedet ist; anonyme Quelle, „keine formelle Entscheidung“.",
       "src": "7949e009",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "UTJ, „erwartet.“ Signatur nicht gefunden.",
+      "text": "UTJ, „erwartet“. Unterzeichnung nicht gefunden.",
       "src": "3df4b6a9",
       "machine": true
     },
     "quote.text": {
-      "text": "Wird Bibi Netanjahu Buße tun? Keine Chance ... Eisenkot, vielleicht wird er es tun.",
+      "text": "Wird Bibi Netanjahu Buße tun? Keine Chance… Eisenkot, vielleicht wird er es.",
       "src": "b3d2635d",
       "machine": true,
       "translated": true
     },
     "quote.speaker": {
-      "text": "Rabbi Yitzhak Yosef",
+      "text": "Rabbiner Yitzhak Yosef",
       "src": "299e3d49",
       "machine": true
     },
@@ -483,13 +488,23 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "In 1999 wegen Bestechung verurteilt und 22 Monate verbüßt. Nach einem 2022 Vorwurf des Steuerbetrugs ordnete der Oberste Gerichtshof im Januar 2023 seine Absetzung als Minister an (Al Jazeera, Dez. 29, 2022 und Jan. 22, 2023; JTA, Feb. 14, 2018).",
+      "text": "1999 wegen Bestechlichkeit verurteilt, verbüßte 22 Monate. Nach einem Schuldbekenntnis wegen Steuerbetrugs 2022 ordnete der Hohe Gerichtshof im Januar 2023 seine Absetzung als Minister an (Al Jazeera, 29. Dez. 2022 und 22. Jan. 2023; JTA, 14. Feb. 2018).",
       "src": "afeee875",
       "machine": true
     },
     "pledges.2.text": {
-      "text": "„Es wird in Israel keine Regierung mit Unterstützung oder Beteiligung des Schas geben, solange der Status der Jeschiwa-Studenten nicht geregelt ist.“",
+      "text": "„Es wird in Israel keine Regierung mit Unterstützung oder Beteiligung von Shas geben, solange der Status der Jeschiwa-Studenten nicht geregelt ist.“",
       "src": "2e7197d6",
+      "machine": true
+    },
+    "pledges.3.text": {
+      "text": "Schloss aus, ohne den Likud einer Regierung des Oppositionsblocks beizutreten.",
+      "src": "13a9decc",
+      "machine": true
+    },
+    "pledges.4.text": {
+      "text": "Der geistliche Führer Rabbiner Yitzhak Yosef beharrte darauf, dass Shas der Regierung Eisenkot nicht beitreten dürfe; sie sei „auf Reformleute und Terrorunterstützer, Israelhasser, angewiesen“.",
+      "src": "ef68164f",
       "machine": true
     }
   },
@@ -505,67 +520,67 @@
       "machine": true
     },
     "leader": {
-      "text": "Yaakov Asher (Goldknopf auf Platz 2)",
+      "text": "Yaakov Asher (Goldknopf Nr. 2)",
       "src": "67b8e877",
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Shas (unterzeichnet Okt. 11; offiziell, CEC Gazette Okt. 19)",
+      "text": "Reststimmenabkommen: Shas (unterzeichnet 11. Okt.; amtlich, Gesetzblatt 19. Okt.)",
       "src": "c5d30a58",
       "machine": true
     },
     "who.0.text": {
-      "text": "Eine gemeinsame Liste von Agudat Yisrael (chassidisch) und Degel HaTorah (litauisch) seit 1992. Beide Fraktionen traten im Juli 2025 wegen des Entwurfs aus der Regierung aus.",
+      "text": "Seit 1992 eine gemeinsame Liste von Agudat Yisrael (chassidisch) und Degel HaTorah (litauisch). Beide Fraktionen verließen die Regierung im Juli 2025 wegen der Wehrpflicht.",
       "src": "b4234a81",
       "machine": true
     },
     "who.1.text": {
-      "text": "September 5, 2026: Rav Dov Landau entfernte Gafni und Maklev per Brief und ernannte Yaakov Asher zum Oberhaupt. September 8: Porush und Stark bildeten eine dritte Fraktion innerhalb der Liste, Homat Torat Yisrael, die erste seit 1992.",
+      "text": "5. September 2026: Rav Dov Landau setzte Gafni und Maklev per Brief ab und machte Yaakov Asher zum Vorsitzenden. 8. September: Porush und Stark bildeten innerhalb der Liste eine dritte Fraktion, Homat Torat Yisrael, die erste seit 1992.",
       "src": "ed0b6fa1",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: 280,194 Stimmen, 5.9 %, 7 Sitze.",
+      "text": "2022: 280.194 Stimmen, 5,9%, 7 Sitze.",
       "src": "7eeae54c",
       "machine": true
     },
     "voters.1.text": {
-      "text": "58 % der Haredim haben in 2022 für UTJ gestimmt; 86 % stimmten für UTJ oder Shas.",
+      "text": "58% der Haredim wählten 2022 UTJ; 86% wählten UTJ oder Shas.",
       "src": "f0bbb603",
       "machine": true
     },
     "voters.2.text": {
-      "text": "2021: 78 % in Modi'in Illit, 60.9 % in Bnei Berak.",
+      "text": "2021: 78% in Modi'in Illit, 60,9% in Bnei Brak.",
       "src": "ca5d350b",
       "machine": true
     },
     "voters.3.text": {
-      "text": "Erstwähler: 9 % insgesamt, 45 % der Haredi-Erstwähler.",
+      "text": "Erstwähler: insgesamt 9%, unter Haredi-Erstwählern 45%.",
       "src": "41ad4db0",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "„Das Vereinigte Tora-Judentum mit all seinen Komponenten wird keine Regierung unterstützen oder ihr beitreten, ohne den Status von Tora-Lernenden zu regeln.“",
+      "text": "„Vereinigtes Tora-Judentum mit all seinen Teilen wird keine Regierung unterstützen und in keine eintreten, ohne dass der Status der Tora-Lernenden geregelt ist.“",
       "src": "748d48bb",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "„Der Oberste Gerichtshof hat übermäßige Macht angesammelt.“",
+      "text": "„Das Oberste Gericht hat übermäßige Macht angesammelt.“",
       "src": "fc60a973",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Konzentriert sich hauptsächlich auf innenpolitische Themen.“",
+      "text": "„Konzentriert sich vor allem auf innenpolitische Themen.“",
       "src": "5428e36c",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "Keine einheitliche Richtlinie; Agudah lehnt sich nach rechts, Degel „gemäßigter“.",
+      "text": "Keine einheitliche Linie; Agudah neigt nach rechts, Degel ist „gemäßigter“.",
       "src": "38e93a4e",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "Dasselbe wie Shas: Orthodoxe Kontrolle über Ehe, Konvertierung und Kaschrut.",
+      "text": "Wie Shas: orthodoxe Kontrolle über Eheschließung, Übertritte und Kaschrut.",
       "src": "6b8a2f18",
       "machine": true
     },
@@ -600,33 +615,33 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Keine Regierung ohne ein Jeschiwa-Statusgesetz, wer auch immer sie führt.",
+      "text": "Keine Regierung ohne ein Gesetz zum Status der Jeschiwa-Studenten, wer immer sie führt.",
       "src": "26902cfe",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Porushs Fraktion erfordert separate Verhandlungen.",
+      "text": "Porushs Fraktion verlangt getrennte Verhandlungen.",
       "src": "1cbe0e49",
       "machine": true
     },
     "pledges.2.text": {
-      "text": "Rav Landau: „Wir haben kein Vertrauen mehr in Netanyahu.“",
+      "text": "Rav Landau: „Wir haben kein Vertrauen mehr in Netanjahu.“",
       "src": "97fa3752",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Shas, „erwartet“. Signatur nicht gefunden.",
+      "text": "Shas, „erwartet“. Unterzeichnung nicht gefunden.",
       "src": "190b2ef1",
       "machine": true
     },
     "quote.text": {
-      "text": "Viele Dinge sehen wie Etrogim aus – aber das ist kein Etrog.",
+      "text": "Vieles sieht wie ein Etrog aus – aber das hier ist kein Etrog.",
       "src": "8eb1ef91",
       "machine": true,
       "translated": true
     },
     "quote.speaker": {
-      "text": "Yaakov Asher darüber, wie Religiöser Zionismus und Otzma um Haredi-Wähler werben",
+      "text": "Yaakov Asher darüber, dass Religiöser Zionismus und Otzma um Haredi-Wähler werben",
       "src": "e6836b31",
       "machine": true
     },
@@ -636,7 +651,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Ersetzte Moshe Gafni als Vorsitzender von Degel HaTorah (Times of Israel, Sep 9, 2026).",
+      "text": "Löste Moshe Gafni als Vorsitzenden von Degel HaTorah ab (Times of Israel, 9. Sept. 2026).",
       "src": "bc64848d",
       "machine": true
     },
@@ -646,19 +661,24 @@
       "machine": true
     },
     "bios.1.text": {
-      "text": "Anführer der Agudat Yisrael-Fraktion der UTJ. Im Juni 2025 wegen der Einberufung von Jeschiwa-Studenten als Wohnungsbauminister zurückgetreten (Times of Israel, Sep 14, 2025; Sep 9, 2026).",
+      "text": "Führt die Fraktion Agudat Yisrael innerhalb von UTJ. Trat im Juni 2025 wegen der Einberufung von Jeschiwa-Studenten als Wohnungsbauminister zurück (Times of Israel, 14. Sept. 2025; 9. Sept. 2026).",
       "src": "d6c12d94",
+      "machine": true
+    },
+    "pledges.3.text": {
+      "text": "Rabbiner Dov Landau rief die Abgeordneten von Degel HaTorah auf, sich der Koalition der Opposition anzuschließen: „Wir gehören zu niemandes Block… Wir gehören zum Block der Tora-Welt.“",
+      "src": "792b87b9",
       "machine": true
     }
   },
   "rz": {
     "name": {
-      "text": "Religiöser Zionismus – Zehut",
+      "text": "Religiöser Zionismus–Zehut",
       "src": "0fd5dfe6",
       "machine": true
     },
     "short": {
-      "text": "RZ–Zehut",
+      "text": "Rel. Zion.–Zehut",
       "src": "e2acaaec",
       "machine": true
     },
@@ -668,67 +688,67 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Likud (unterzeichnet Okt. 6; offiziell, CEC Gazette Okt. 19)",
+      "text": "Reststimmenabkommen: Likud (unterzeichnet 6. Okt.; amtlich, Gesetzblatt 19. Okt.)",
       "src": "50fbbd28",
       "machine": true
     },
     "who.0.text": {
-      "text": "Die umbenannte National Union-Tkuma-Partei. Ben-Gvir lehnte eine erneute gemeinsame Kandidatur ab: „Smotrich muss in einer Partei kandidieren und wir müssen in einer anderen Partei kandidieren.“",
+      "text": "Die umbenannte Partei Nationale Union–Tkuma. Ben-Gvir lehnte eine neue gemeinsame Liste ab: „Smotrich muss in einer Partei antreten und wir in einer anderen.“",
       "src": "a7134a28",
       "machine": true
     },
     "who.1.text": {
-      "text": "Im September 1 bildete 2026 mit Moshe Feiglins Zehut einen „technischen Block“, der sich nach der Wahl trennen kann. Feiglin: „Wir sind eine völlig getrennte Partei.“",
+      "text": "Bildete am 1. September 2026 mit Moshe Feiglins Zehut einen „technischen Block“, der sich nach der Wahl trennen kann. Feiglin: „Wir sind eine völlig eigenständige Partei.“",
       "src": "65ae9e81",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022 (gemeinsame Liste mit Otzma und Noam): 516,470 Stimmen, 10.8 %, 14 Sitze; RZ hat 7 behalten.",
+      "text": "2022 (gemeinsame Liste mit Otzma und Noam): 516.470 Stimmen, 10,8%, 14 Sitze; Religiöser Zionismus behielt 7.",
       "src": "9fb9cb22",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Die gemeinsame Liste 2022 umfasste 45 % der national-religiösen Wähler (vorher 30 %) und 14 % der traditionellen Wähler.",
+      "text": "Die gemeinsame Liste von 2022 gewann 45% der nationalreligiösen Wähler (zuvor 30%) und 14% der traditionellen Wähler.",
       "src": "dc9e8e41",
       "machine": true
     },
     "voters.2.text": {
-      "text": "22 % in Siedlungen gewonnen, im Vergleich zu etwa 11 % landesweit.",
+      "text": "Gewann 22% in den Siedlungen gegenüber rund 11% landesweit.",
       "src": "572f642f",
       "machine": true
     },
     "voters.3.text": {
-      "text": "Siedler-Wut über den Entwurf: „Ich habe heute keine politische Heimat.“",
+      "text": "Wut von Siedlern über die Wehrpflicht: „Ich habe heute keine politische Heimat.“",
       "src": "561de38d",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Die meisten Abgeordneten der RZ stimmten für das Gesetz vom Juli 14, das die Verhaftung von Wehrdienstverweigerern verbietet. Smotrich: Verhaftungen „führen nur dazu, dass Juden gegeneinander kämpfen.“",
+      "text": "Die meisten Abgeordneten der Partei stimmten für das Gesetz vom 14. Juli, das die Festnahme von Wehrdienstentziehern verbietet. Smotrich: Festnahmen „bringen nur Juden dazu, einander zu bekämpfen“.",
       "src": "ea25e1f3",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "„Diese Wahlen betreffen die Justiz.“ Plan: Richter werden durch geheime Abstimmung aller Richter ausgewählt, AG-Rolle wird in zwei Teile geteilt, 61-Stimmenüberschreibung.",
+      "text": "„Bei dieser Wahl geht es um die Justiz.“ Plan: Wahl der Obersten Richter in geheimer Abstimmung aller Richter, Aufteilung des Amts des Generalstaatsanwalts, Überstimmungsklausel mit 61 Stimmen.",
       "src": "561aee65",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Kehren Sie im großen Stil zu ganz Gaza zurück“, mit Militärherrschaft vor Souveränität.",
+      "text": "„In großem Stil in ganz Gaza zurückkehren“, mit Militärherrschaft vor der Souveränität.",
       "src": "4f8ee4bb",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "E1-Genehmigung (~3,400 Einheiten) „löscht praktisch die Zwei-Staaten-Täuschung aus.“ 103 neue Siedlungen wurden während seiner Amtszeit genehmigt.",
+      "text": "Die Genehmigung von E1 (rund 3.400 Wohnungen) „löscht den Zweistaatenwahn praktisch aus“. In seiner Amtszeit wurden 103 neue Siedlungen genehmigt.",
       "src": "9d6b1912",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "„Jüdische Identität in staatlichen Institutionen und Bildung.“",
+      "text": "„Jüdische Identität in staatlichen Einrichtungen und im Bildungswesen.“",
       "src": "e83f4912",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "Die Plattform von Partner Zehut: eine Pauschalsteuer „so niedrig wie möglich“, öffentlich finanzierte Schulgutscheine, die von den Eltern kontrolliert werden, und eine „durchdachte Regulierung“ von Cannabis.",
+      "text": "Programm des Partners Zehut: eine Einheitssteuer, „so niedrig wie möglich“, staatlich finanzierte Bildungsgutscheine, über die Eltern bestimmen, und eine „durchdachte Regulierung“ von Cannabis.",
       "src": "45e61849",
       "machine": true
     },
@@ -738,7 +758,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Zehut-Anführer",
+      "text": "Vorsitzender von Zehut",
       "src": "7056eece",
       "machine": true
     },
@@ -753,12 +773,12 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Netanyahu wird Premierminister; schließt arabische Parteien aus.",
+      "text": "Netanjahu als Ministerpräsident; schließt arabische Parteien aus.",
       "src": "354b170b",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Likud (unterzeichnet Okt. 6).",
+      "text": "Likud (unterzeichnet 6. Okt.).",
       "src": "cb2d5a19",
       "machine": true
     },
@@ -779,24 +799,24 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Finanzminister und Minister im Verteidigungsministerium, der den jüdischen und palästinensischen Bau im Gebiet C des Westjordanlandes überwacht. Sagte am 1, 2023 März, dass Huwara „ausgelöscht werden muss“. Seit Juni 2025 von Großbritannien, Kanada, Australien, Neuseeland und Norwegen sanktioniert (Times of Israel, Dezember 29, 2022; Al Jazeera, März 1, 2023; Jun 10, 2025).",
+      "text": "Finanzminister und Minister im Verteidigungsministerium, zuständig für jüdisches und palästinensisches Bauen in der Zone C des Westjordanlands. Sagte am 1. März 2023, Huwara müsse „ausgelöscht werden“. Seit Juni 2025 von Großbritannien, Kanada, Australien, Neuseeland und Norwegen sanktioniert (Times of Israel, 29. Dez. 2022; Al Jazeera, 1. März 2023; 10. Juni 2025).",
       "src": "4418cf27",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Würde eine Regierungsbildung mit dem Premierministerkandidaten Gadi Eisenkot nicht ausschließen, allerdings nicht um den Preis eines Boykotts seiner Partner im rechten Block.",
+      "text": "Schloss eine Regierung mit Gadi Eisenkot, dem Kandidaten für das Amt des Ministerpräsidenten, nicht aus, aber nicht um den Preis, seine Partner im rechten Block zu boykottieren.",
       "src": "4e2a1888",
       "machine": true
     }
   },
   "poi": {
     "name": {
-      "text": "Volk Israels",
+      "text": "Amcha Yisrael",
       "src": "15f727e1",
       "machine": true
     },
     "short": {
-      "text": "Volk Israels",
+      "text": "Amcha Y.",
       "src": "3dd4c6f5",
       "machine": true
     },
@@ -806,57 +826,57 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: keiner gefunden",
+      "text": "Reststimmenabkommen: keines gefunden",
       "src": "56aac96d",
       "machine": true
     },
     "who.0.text": {
-      "text": "Amcha Yisrael. Gegründet im August 25, 2026 in Jerusalem von Ofer Winter, einem pensionierten Brigadegeneral, der einen Likud-Platz abgelehnt hatte.",
+      "text": "Amcha Yisrael („Dein Volk Israel“). Am 25. August 2026 in Jerusalem von Ofer Winter gegründet, einem Brigadegeneral a. D., der einen Platz auf der Likud-Liste abgelehnt hatte.",
       "src": "29d38b06",
       "machine": true
     },
     "who.1.text": {
-      "text": "Lehnte Smotrichs Fusionsangebot trotz des Drucks der Rabbiner ab. Winter: Die Öffentlichkeit will „neue Leute“.",
+      "text": "Lehnte Smotrichs Angebot einer Fusion trotz des Drucks von Rabbinern ab. Winter: Die Öffentlichkeit wolle „neue Leute“.",
       "src": "1f88ebca",
       "machine": true
     },
     "voters.0.text": {
-      "text": "Neue Liste, gestartet im August 25, 2026; kein 2022 Ergebnis.",
+      "text": "Neue Liste, gegründet am 25. August 2026; kein Ergebnis von 2022.",
       "src": "1b462d4c",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Zielgruppe sind jüngere Wähler, Reservisten und Rechte, die die aktuelle Regierung nicht unterstützen können.",
+      "text": "Zielt auf jüngere Wähler, Reservisten und Rechte, die die derzeitige Regierung nicht unterstützen können.",
       "src": "1008257d",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "„Wir werden keiner Regierung beitreten, die nicht vor ihrer Bildung ein Gesetz verabschiedet, das der Wehrdienstumgehung ein Ende setzt … Schluss damit.“",
+      "text": "„Wir werden keiner Regierung beitreten, die nicht vor ihrer Bildung ein Gesetz verabschiedet, das der Wehrdienstentziehung ein Ende setzt… Punkt.“",
       "src": "36ee3aaa",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Eine zusätzliche Gerichtsebene mit einem „ausgewogeneren“ Ernennungssystem; Vertreter der Anwaltskammer aus dem Richterauswahlausschuss entfernen; den Maßstab der „Angemessenheit“ einschränken.",
+      "text": "Eine zusätzliche Gerichtsebene mit einem „ausgewogeneren“ Ernennungssystem; Vertreter der Anwaltskammer aus dem Richterwahlausschuss entfernen; den Maßstab der „Angemessenheit“ enger fassen.",
       "src": "e88a1c4d",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„In Gaza gibt es eine Lösung: Migration.“",
+      "text": "„In Gaza gibt es eine Lösung: Auswanderung.“",
       "src": "555dc103",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "„Hier wird es nie einen palästinensischen Staat geben.“",
+      "text": "„Hier wird es niemals einen palästinensischen Staat geben.“",
       "src": "ea7c2679",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "Doppelter Soldatenlohn.",
+      "text": "Den Sold von Kampfsoldaten verdoppeln.",
       "src": "d79baba4",
       "machine": true
     },
     "names.0.name": {
-      "text": "Josef Haddad",
+      "text": "Yoseph Haddad",
       "src": "f4ddc575",
       "machine": true
     },
@@ -886,28 +906,28 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Empfiehlt nur Netanyahu; will das Verteidigungsministerium; wird nicht mit Bennett oder Eisenkot zusammenarbeiten (JPost meldet Konflikt).",
+      "text": "Empfiehlt nur Netanjahu; will das Verteidigungsministerium; keine Partnerschaft mit Bennett oder Eisenkot (Berichte der Jerusalem Post widersprechen sich).",
       "src": "6720aa36",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Würde an der Seite der Haredi-Parteien dienen, aber nicht bevor der Entwurf geklärt ist: „Ich werde keiner Regierung beitreten, bis diese Angelegenheit geklärt ist.“",
+      "text": "Würde neben Haredi-Parteien regieren, aber nicht, bevor die Wehrpflicht geregelt ist: „Ich trete [einer Regierung] nicht bei, bis diese Frage geklärt ist.“",
       "src": "c417676d",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Keiner unterschrieben. Ein hochrangiger Likud-Funktionär: „Wir werden nicht mit Winter unterschreiben, Punkt.“ Ynet berichtete, dass Ben-Gvir „kein Interesse“ an einem Deal mit Winter habe.",
+      "text": "Keines unterzeichnet. Ein hoher Likud-Vertreter: „Wir werden mit Winter nicht unterzeichnen, Punkt.“ Laut Ynet war Ben-Gvir an einem Abkommen mit Winter „nicht interessiert“.",
       "src": "0e55a038",
       "machine": true
     },
     "quote.text": {
-      "text": "Neue Leute, diejenigen, die nicht Teil der Ereignisse waren, die uns in den Oktober 7 führten.",
+      "text": "Neue Leute, die nicht Teil der Ereignisse waren, die uns zum 7. Oktober geführt haben.",
       "src": "c71b1d49",
       "machine": true,
       "translated": true
     },
     "quote.speaker": {
-      "text": "Ofer Winter, darüber, was die Öffentlichkeit will",
+      "text": "Ofer Winter darüber, was die Öffentlichkeit will",
       "src": "e581d5c8",
       "machine": true
     },
@@ -917,7 +937,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Kommandierte die Givati-Brigade, auch im 2014 Gaza-Krieg, und die 98-te Division; Militärsekretär des Verteidigungsministers Liberman. Verließ die IDF im 2024, nachdem er bei der Beförderung übergangen wurde (Times of Israel, August 27 und September 6, 2026).",
+      "text": "Befehligte die Givati-Brigade, auch im Gazakrieg 2014, und die 98. Division; Militärsekretär von Verteidigungsminister Liberman. Verließ die Armee 2024, nachdem er bei Beförderungen übergangen worden war (Times of Israel, 27. Aug. und 6. Sept. 2026).",
       "src": "2608aee5",
       "machine": true
     }
@@ -939,17 +959,17 @@
       "machine": true
     },
     "status": {
-      "text": "In der scheidenden Knesset (1 Sitz). In der bisherigen Auszählung unter dem Schwellenwert.",
+      "text": "In der scheidenden Knesset (1 Sitz). In der bisherigen Auszählung unter der Sperrklausel.",
       "src": "ac7993d8",
       "machine": true
     },
     "who.0.text": {
-      "text": "Avi Maozs Party. Gewann 1 Sitz in 2022 auf der gemeinsamen Liste mit Religious Zionism und Otzma Yehudit; hat eine eigene Liste in 2026 abgelegt.",
+      "text": "Avi Maoz' Partei. Gewann 2022 1 Sitz auf der gemeinsamen Liste mit Religiöser Zionismus und Otzma Yehudit; reichte 2026 eine eigene Liste ein.",
       "src": "9ebdbdea",
       "machine": true
     },
     "thin": {
-      "text": "Unsere Forschungsregister enthalten kein 2026-Profil, keine Umfrage oder Biografie für Noam oder Avi Maoz.",
+      "text": "Unsere Recherche enthält für Noam und Avi Maoz kein Profil für 2026, keine Umfragen und keine Biografie.",
       "src": "b91017c2",
       "machine": true
     }
@@ -971,72 +991,72 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Die Demokraten (unterzeichnet im September 10)",
+      "text": "Reststimmenabkommen: Die Demokraten (unterzeichnet 10. Sept.)",
       "src": "a9474322",
       "machine": true
     },
     "who.0.text": {
-      "text": "Gegründet im September 16, 2025 von Gadi Eisenkot mit etwa 120 Mitbegründern, nachdem er die Knesset verlassen hatte.",
+      "text": "Gegründet am 16. September 2025 von Gadi Eisenkot mit rund 120 Mitgründern, nachdem er die Knesset verlassen hatte.",
       "src": "cf471c39",
       "machine": true
     },
     "who.1.text": {
-      "text": "Benannt nach der Aussage der befreiten Geisel Eli Sharabi, dass es beim Heimbringen der Gefangenen „nicht um rechts oder links, sondern geradeaus (yashar)“ ging.",
+      "text": "Benannt nach einem Satz der freigelassenen Geisel Eli Sharabi: Die Gefangenen heimzuholen sei „keine Frage von rechts oder links, sondern von geradeaus (yashar)“.",
       "src": "fa3a4b7e",
       "machine": true
     },
     "who.2.text": {
-      "text": "Zu den Rekruten zählen der ehemalige Shin Bet-Chef Yoram Cohen (Nr. 2), Orit Farkash-Hacohen und Elazar Stern (Nr. 12).",
+      "text": "Zu den Neuzugängen zählen der frühere Schin-Bet-Chef Yoram Cohen (Nr. 2), Orit Farkash-Hacohen und Elazar Stern (Nr. 12).",
       "src": "4db30376",
       "machine": true
     },
     "voters.0.text": {
-      "text": "Neue Liste; kein 2022 Ergebnis. Eisenkot kandidierte in 2022 für National Unity, das 12 Sitze gewann.",
+      "text": "Neue Liste; kein Ergebnis von 2022. Eisenkot trat 2022 für Nationale Einheit an, die 12 Sitze gewann.",
       "src": "028f5f92",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Zielt auf Pendlervororte der „Route 4“: Petah Tikva, Kiryat Ono, Holon; wirbt auch um ehemalige Likud-Wähler.",
+      "text": "Zielt auf die Pendlervororte an der „Route 4“: Petach Tikwa, Kirjat Ono, Cholon; wirbt auch um frühere Likud-Wähler.",
       "src": "7300707e",
       "machine": true
     },
     "voters.2.text": {
-      "text": "„Sicherheitsorientiert, zentristisch oder gemäßigt rechts, säkular oder religiös traditionell.“",
+      "text": "„Sicherheitsbewusst, zentristisch oder gemäßigt rechts, säkular oder religiös-traditionell.“",
       "src": "79bfdbd0",
       "machine": true
     },
     "voters.3.text": {
-      "text": "Größter Anteil Erstwähler (18–22): 16%.",
+      "text": "Größter Anteil unter Erstwählern (18–22): 16%.",
       "src": "9e3525e9",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "„Nationaler Dienst für alle“; Aufschiebungen sind auf 3 % jeder Kohorte begrenzt, etwa 2,200 Personen; Hinterzieher verlieren Vorteile.",
+      "text": "„Nationaler Dienst für alle“; Aufschub höchstens für 3% jedes Jahrgangs, rund 2.200 Personen; wer sich entzieht, verliert Leistungen.",
       "src": "8ecc058c",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Aufhebung des Gerichtsauswahlgesetzes; lehnt eine Außerkraftsetzungsklausel ab; klarere Regeln für die gerichtliche Kontrolle in einem Grundgesetz.",
+      "text": "Das Gesetz zur Richterauswahl aufheben; gegen eine Überstimmungsklausel; klarere Regeln für die gerichtliche Kontrolle in einem Grundgesetz.",
       "src": "f532729c",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Der Staat Israel darf eine Realität nicht akzeptieren, in der die Hamas überlebt, aufrüstet und abwartet.“ Will eine staatliche Untersuchungskommission.",
+      "text": "„Der Staat Israel darf keine Wirklichkeit hinnehmen, in der die Hamas überlebt, sich neu bewaffnet und wartet.“ Will eine staatliche Untersuchungskommission.",
       "src": "b7ebd714",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "lehnt einen palästinensischen Staat ab; würde die Zivilverwaltung wieder der militärischen Koordination unterstellen.",
+      "text": "Gegen einen palästinensischen Staat; würde die Zivilverwaltung wieder der militärischen Koordinierung unterstellen.",
       "src": "0ffe42cc",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "„Eine säkulare Partei, aber nicht antireligiös“; unterstützt die standesamtliche und gleichgeschlechtliche Ehe (Zusammenfassung von JC).",
+      "text": "„Eine säkulare Partei, aber nicht antireligiös“; für die Zivilehe und die gleichgeschlechtliche Ehe (Zusammenfassung des JC).",
       "src": "fd3a26b2",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "15% Erhöhung für alle Wehrpflichtigen; Mieterschutz; Der Reservezoll ist auf 50 Tage im Jahr begrenzt.",
+      "text": "15% mehr Sold für alle Wehrpflichtigen; Mieterschutz; Reservedienst auf 50 Tage im Jahr begrenzt.",
       "src": "e09e1652",
       "machine": true
     },
@@ -1046,7 +1066,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "ehemaliger Chef von Shin Bet",
+      "text": "ehemaliger Chef des Schin Bet",
       "src": "113e693e",
       "machine": true
     },
@@ -1066,28 +1086,28 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Die Partner müssen vier Grundsätze akzeptieren, darunter den Dienst für alle und die „Demontage und Zerstörung der Hamas“. „Ich schließe keine zionistische Partei aus.“",
+      "text": "Partner müssen vier Grundsätze akzeptieren, darunter Dienst für alle und dass die Hamas „zerschlagen und vernichtet“ wird. „Ich schließe keine zionistische Partei aus.“",
       "src": "e6d3631b",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Zu Ra'am: Mansour Abbas „wird nicht Teil meiner nächsten Regierung sein.“ Derzeit erfüllt keine Haredi-Partei seine Kriterien.",
+      "text": "Über Ra'am: Mansour Abbas „wird nicht Teil meiner nächsten Regierung sein“. Keine Haredi-Partei erfüllt derzeit seine Kriterien.",
       "src": "f1cb671a",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Die Demokraten (unterzeichnet im September 10).",
+      "text": "Die Demokraten (unterzeichnet 10. Sept.).",
       "src": "6703081a",
       "machine": true
     },
     "quote.text": {
-      "text": "Netanjahu lehnte die Aufnahme dieses Ziels zunächst ab, und ich zwang es ihm am neunten Kriegstag auf.",
+      "text": "Netanjahu war zunächst dagegen, dieses Ziel aufzunehmen, und ich zwang es ihm am neunten Kriegstag auf.",
       "src": "95eb77b7",
       "machine": true,
       "translated": true
     },
     "quote.speaker": {
-      "text": "Gadi Eisenkot über die Geiseln als Kriegsziel",
+      "text": "Gadi Eisenkot darüber, die Geiseln zum Kriegsziel zu machen",
       "src": "2efdf6bf",
       "machine": true
     },
@@ -1097,12 +1117,12 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Sohn von Einwanderern aus Marokko; wuchs in Tiberias und Eilat auf. Aufstieg durch die Golani-Brigade; IDF-Stabschef bis 2019. Sein Sohn Gal wurde im Dezember 2023 in Gaza getötet. JTA: Er wäre Israels erster Mizrahi-Premierminister (JTA, Sep 9, 2026).",
+      "text": "Sohn von Einwanderern aus Marokko; aufgewachsen in Tiberias und Eilat. Stieg in der Golani-Brigade auf; Generalstabschef der israelischen Armee bis 2019. Sein Sohn Gal fiel im Dezember 2023 in Gaza. JTA: Er wäre Israels erster Mizrachi-Ministerpräsident (JTA, 9. Sept. 2026).",
       "src": "165524ad",
       "machine": true
     },
     "pledges.2.text": {
-      "text": "„Absolut nicht. Ich werde nicht unter Netanyahu dienen, nicht einmal im Rahmen einer Rotationsvereinbarung.“ (Jerusalem Post, Okt. 21, 2026)",
+      "text": "„Auf keinen Fall. Ich werde nicht unter Netanjahu dienen, nicht einmal in einem Rotationsabkommen.“ (Jerusalem Post, 21. Okt. 2026)",
       "src": "cecc44c7",
       "machine": true
     }
@@ -1124,27 +1144,27 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Yisrael Beiteinu (unterzeichnet im September 10)",
+      "text": "Reststimmenabkommen: Israel Beiteinu (unterzeichnet 10. Sept.)",
       "src": "325d814d",
       "machine": true
     },
     "who.0.text": {
-      "text": "„Gemeinsam – unter der Leitung von Bennett.“ Yesh Atid läuft in dieser Liste im Rahmen eines Vertrags, der im April 25–26, 2026 unterzeichnet wurde; Lapid ist nein. 2 und Yesh Atid hält 10 der obersten 24 Plätze. Keine formelle Fusion.",
+      "text": "„Gemeinsam – unter Führung von Bennett“. Yesh Atid tritt nach einem am 25.–26. April 2026 unterzeichneten Abkommen innerhalb dieser Liste an; Lapid ist Nr. 2, und Yesh Atid hält 10 der ersten 24 Plätze. Keine förmliche Fusion.",
       "src": "e925fcc0",
       "machine": true
     },
     "who.1.text": {
-      "text": "Die Umfragewerte sanken von etwa 25 Sitzen im Mai auf etwa die Hälfte; Die Liste hat sich der liberal-zionistischen Mitte zugewandt.",
+      "text": "Die Umfragewerte fielen von rund 25 Sitzen im Mai auf etwa die Hälfte; die Liste hat sich zur liberal-zionistischen Mitte bewegt.",
       "src": "96d6090a",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: Yesh Atid 847,435 Stimmen, 17.8 %, 24 Sitze; Bennett rannte nicht.",
+      "text": "2022: Yesh Atid 847.435 Stimmen, 17,8%, 24 Sitze; Bennett trat nicht an.",
       "src": "110ca60f",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Yesh Atids 2022 Wähler waren 78.5 % säkular, 20 % traditionell; Es benötigte 39 % der säkularen Stimmen.",
+      "text": "Yesh Atids Wähler von 2022 waren zu 78,5% säkular und zu 20% traditionell; die Partei gewann 39% der säkularen Stimmen.",
       "src": "31150f73",
       "machine": true
     },
@@ -1159,32 +1179,32 @@
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Bennett: „Bibi spricht von einer 50 %-Befreiung, Gadi spricht von einer 30 %-Befreiung, ich spreche von 0 %-Befreiung.“ Abschlussstipendien für verheiratete Jeschiwa-Studenten.",
+      "text": "Bennett: „Bibi spricht von 50% Befreiung, Gadi spricht von 30% Befreiung, ich spreche von 0 Befreiung.“ Zahlungen an verheiratete Jeschiwa-Studenten beenden.",
       "src": "5719e6eb",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Ein Grundgesetz darüber, wie Grundgesetze erlassen werden und wann Gerichte eingreifen können; Aufhebung des Gesetzes über die Ernennung von Richtern; 8-jährige Amtszeitbegrenzung für Premierminister.",
+      "text": "Ein Grundgesetz darüber, wie Grundgesetze entstehen und wann Gerichte eingreifen dürfen; das Gesetz zur Richterernennung aufheben; Amtszeit von Ministerpräsidenten auf 8 Jahre begrenzen.",
       "src": "354585e9",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Wir dürfen keinen Zentimeter von der roten Linie abweichen, bis die Hamas entwaffnet ist.“ Unterstützt eine staatliche Kommission am Okt. 7.",
+      "text": "„Wir dürfen keinen Zentimeter von der roten Linie abweichen, bis die Hamas entwaffnet ist.“ Für eine staatliche Kommission zum 7. Oktober.",
       "src": "88fd42ac",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "lehnt einen palästinensischen Staat „in jeder Konstellation“ ab; unterstützt E1; würde illegale Außenposten abbauen und gleichzeitig eine „legale Siedlung in Gebiet C“ unterstützen.",
+      "text": "Gegen einen palästinensischen Staat „in jeder Konstellation“; für E1; würde illegale Außenposten räumen, aber „legale Besiedlung in der Zone C“ unterstützen.",
       "src": "aad21f01",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "Standesamtliche Trauung; Städte entscheiden sich für den Schabbat-Transit; „völlige Gleichberechtigung zum Schutz der LGBTQ-Gemeinschaft.“",
+      "text": "Zivilehe; Städte entscheiden über den Verkehr am Schabbat; „volle Gleichberechtigung zum Schutz der LGBTQ-Community“.",
       "src": "38aee591",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "„Wir werden die Lebensmittelpreise innerhalb von drei Jahren um 30 % senken.“",
+      "text": "„Wir werden die Lebensmittelpreise innerhalb von drei Jahren um 30% senken.“",
       "src": "7965c48a",
       "machine": true
     },
@@ -1194,7 +1214,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Anführer von Yesh Atid",
+      "text": "Vorsitzender von Yesh Atid",
       "src": "a850f749",
       "machine": true
     },
@@ -1204,7 +1224,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ehemalige Generaldirektorin für Finanzen und Verkehr",
+      "text": "ehemalige Generaldirektorin des Finanz- und des Verkehrsministeriums",
       "src": "8906646f",
       "machine": true
     },
@@ -1219,22 +1239,22 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Nur zionistische Parteien: keine arabischen oder charedischen Parteien; „Keine Kompromisse bei Entwurfsfragen.“",
+      "text": "Nur zionistische Parteien: keine arabischen und keine Haredi-Parteien; „keine Kompromisse bei der Wehrpflicht“.",
       "src": "4b1bec52",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Wird sich für seine Koalition nur auf zionistische Parteien verlassen, nicht wieder auf Ra'am: ein expliziter Bruch mit seiner 2021-Regierung.",
+      "text": "Will seine Koalition nur auf zionistische Parteien stützen und nicht wieder auf Ra'am: ein ausdrücklicher Bruch mit seiner Regierung von 2021.",
       "src": "b5772451",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Yisrael Beiteinu (unterzeichnet im September 10).",
+      "text": "Israel Beiteinu (unterzeichnet 10. Sept.).",
       "src": "0f183701",
       "machine": true
     },
     "quote.text": {
-      "text": "Ich bin ein rechter Typ, ich ändere meine Meinung nicht. Aber ich bin kein Idiot.",
+      "text": "Ich bin ein Rechter, ich ändere meine Ansichten nicht. Aber ich bin kein Trottel.",
       "src": "bf282d48",
       "machine": true,
       "translated": true
@@ -1250,7 +1270,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Geboren in Haifa als Kind amerikanischer Einwanderer. Mitbegründer des Betrugserkennungsunternehmens Cyota und Leiter des Yesha Council. Premierminister June 2021–June 2022, der erste, der regelmäßig eine Kippa trug (JTA, Jun 1, 2021).",
+      "text": "In Haifa als Sohn amerikanischer Einwanderer geboren. Mitgründer der Betrugserkennungsfirma Cyota und Leiter des Yesha-Rats. Ministerpräsident Juni 2021 bis Juni 2022, der erste, der regelmäßig eine Kippa trug (JTA, 1. Juni 2021).",
       "src": "a0032a6f",
       "machine": true
     },
@@ -1260,7 +1280,7 @@
       "machine": true
     },
     "bios.1.text": {
-      "text": "Ein ehemaliger Fernsehjournalist, der Yesh Atid im 2012 gründete; Sie wurde im 2013 zur zweitgrößten Partei der Knesset. Premierminister Juli–Dezember 2022, dann Oppositionsführer (JTA, März 2, 2015; Juli 1, 2022).",
+      "text": "Ein ehemaliger Fernsehjournalist, der 2012 Yesh Atid gründete; 2013 wurde sie zweitgrößte Partei der Knesset. Ministerpräsident Juli bis Dezember 2022, danach Oppositionsführer (JTA, 2. März 2015; 1. Juli 2022).",
       "src": "5217f1f4",
       "machine": true
     }
@@ -1282,62 +1302,62 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Yashar! (signiert Sep 10)",
+      "text": "Reststimmenabkommen: Yashar! (unterzeichnet 10. Sept.)",
       "src": "a3d1bd14",
       "machine": true
     },
     "who.0.text": {
-      "text": "Labour (gegründet 1968; Premierminister Meir, Rabin, Peres) und Meretz (1992) kandidieren gemeinsam. Eine teilweise Fusion: Beide behalten ihre eigenen Institutionen.",
+      "text": "Die Arbeitspartei (gegründet 1968; Ministerpräsidenten Meir, Rabin, Peres) und Meretz (1992) treten gemeinsam an. Eine Teilfusion: Beide behalten ihre eigenen Gremien.",
       "src": "0ea40193",
       "machine": true
     },
     "who.1.text": {
-      "text": "Yair Golan gewann im Mai 2024 mit 95 % der Stimmen die Führung der Labour-Partei. Auf der 2026-Liste stehen der regierungsfeindliche Protestführer Moshe Radman und die ehemalige Meretz-Abgeordnete Gaby Lasky.",
+      "text": "Yair Golan gewann im Mai 2024 mit 95% der Stimmen den Vorsitz der Arbeitspartei. Auf der Liste von 2026 stehen Moshe Radman, ein Anführer der Proteste gegen die Regierung, und die frühere Meretz-Abgeordnete Gaby Lasky.",
       "src": "453d7b4f",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: Labour 175,992 Stimmen, 3.7 %, 4 Sitze; Meretz 150,793, 3.2%, 0 Sitze (erstmals nicht in der Knesset vertreten).",
+      "text": "2022: Arbeitspartei 175.992 Stimmen, 3,7%, 4 Sitze; Meretz 150.793, 3,2%, 0 Sitze (erstmals nicht in der Knesset).",
       "src": "90bdd63e",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Labour und Meretz erhielten 16 % der säkularen Stimmen in 2022, gegenüber 19 %.",
+      "text": "Arbeitspartei und Meretz gewannen 2022 16% der säkularen Stimmen, nach zuvor 19%.",
       "src": "42f09673",
       "machine": true
     },
     "voters.2.text": {
-      "text": "Erstwähler: 7%. Beansprucht mehr als 100,000 Mitglieder.",
+      "text": "Erstwähler: 7%. Gibt mehr als 100.000 Mitglieder an.",
       "src": "fcd283a5",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Universaldienst „im nationalen und gleichen Rahmen“. Golan bezeichnete die massenhafte Wehrpflicht der Haredi als „undurchführbar“.",
+      "text": "Allgemeiner Dienst „in einem nationalen und gleichen Rahmen“. Golan nannte die massenhafte Einberufung von Haredim „nicht praktikabel“.",
       "src": "6b637501",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Dringende Probleme seien „Verzögerungen, überlastete Gerichte und Richtermangel“; ein Zwischenberufungsgericht; ist gegen die 2023-Reform.",
+      "text": "Dringende Probleme sind „Verzögerungen, überlastete Gerichte und Richtermangel“; ein Berufungsgericht als Zwischeninstanz; gegen die Reform von 2023.",
       "src": "39bff9cb",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Stürzen Sie das Hamas-Regime.“",
+      "text": "„Das Hamas-Regime stürzen.“",
       "src": "32c4d7f6",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "Widersetzt sich der Annexion; Außenposten entwerten. Golan: zivile Trennung mit israelischer Sicherheitskontrolle.",
+      "text": "Gegen eine Annexion; Außenposten die Mittel streichen. Golan: zivile Trennung bei israelischer Sicherheitskontrolle.",
       "src": "14b48433",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "Standesamtliche Trauung; eingeschränkter öffentlicher Nahverkehr am Schabbat in säkularen Städten; das Nationalstaatsgesetz ändern.",
+      "text": "Zivilehe; eingeschränkter Nahverkehr am Schabbat in säkularen Orten; das Nationalstaatsgesetz ändern.",
       "src": "02918fb1",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "„Lebenshaltungskosten senken, soziale Dienste verbessern, den öffentlichen Sektor wieder aufbauen“; JPost nennt die Details „weniger klar definiert“.",
+      "text": "„Lebenshaltungskosten senken, soziale Dienste verbessern, den öffentlichen Sektor wiederaufbauen“; die Jerusalem Post nennt die Einzelheiten „weniger klar umrissen“.",
       "src": "c26b85ca",
       "machine": true
     },
@@ -1362,22 +1382,22 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Keine Charedi-Parteien: „Die Charedim werden außerhalb [der Regierung] sein, das ist eine Garantie.“ Golan sagte dies nach einem durchgesickerten Clip, in dem er eine Regierung unterstützen würde, die eine Haredi-Partei brauche, „vorausgesetzt, dass Likud, Smotrich und Ben Gvir nicht da sind“.",
+      "text": "Keine Haredi-Parteien: „Die Haredim werden [der Regierung] nicht angehören, das ist garantiert.“ Golan sagte dies nach einem durchgesickerten Mitschnitt, in dem er bereit war, eine auf eine Haredi-Partei angewiesene Regierung zu unterstützen, „vorausgesetzt, Likud, Smotrich und Ben-Gvir sind nicht dabei“.",
       "src": "316a373d",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Offen für eine arabische Partei: „Es ist natürlich, richtig, angemessen und demokratisch“ (die Partei sagt, dies sei ihre eigene Plattform, nicht die des Blocks).",
+      "text": "Offen für eine arabische Partei: „Das ist natürlich, richtig, angemessen und demokratisch“ (die Partei sagt, dies sei ihr eigenes Programm, nicht das des Blocks).",
       "src": "6f5852da",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Yashar! (unterzeichnet Sept. 10).",
+      "text": "Yashar! (unterzeichnet 10. Sept.).",
       "src": "b8e36518",
       "machine": true
     },
     "quote.text": {
-      "text": "In unserer Regierung wird es keine Angeklagten geben. Null.",
+      "text": "In unserer Regierung wird es null Angeklagte geben. Null.",
       "src": "e6c21c05",
       "machine": true,
       "translated": true
@@ -1393,8 +1413,13 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Ein ehemaliger stellvertretender Stabschef der IDF. Im Oktober 7 fuhr er zum Nova-Festivalgelände und rettete Menschen. Gewann Labour im Mai 2024 mit 95 % der Stimmen die Führung (Times of Israel, Mai 28, 2024; Sep 10, 2026).",
+      "text": "Ehemaliger stellvertretender Generalstabschef der israelischen Armee. Am 7. Oktober fuhr er in das Gebiet des Nova-Festivals und rettete Menschen. Gewann im Mai 2024 mit 95% der Stimmen den Vorsitz der Arbeitspartei (Times of Israel, 28. Mai 2024; 10. Sept. 2026).",
       "src": "b70273a7",
+      "machine": true
+    },
+    "pledges.2.text": {
+      "text": "Offen für eine Regierung mit Haredim, verlangt aber, dass sie Wehrdienst leisten und „unsere Lebensweise respektieren“.",
+      "src": "f778264e",
       "machine": true
     }
   },
@@ -1415,27 +1440,27 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: B'Yachad (unterzeichnet im September 10)",
+      "text": "Reststimmenabkommen: B'Yachad (unterzeichnet 10. Sept.)",
       "src": "46dc4ce4",
       "machine": true
     },
     "who.0.text": {
-      "text": "Gegründet 1999 von Avigdor Liberman; richtete sich zunächst an sowjetische Einwanderer, später an „rechte säkulare Wähler“. Spitzenwert: 15 Sitze in 2009.",
+      "text": "Gegründet 1999 von Avigdor Liberman; zunächst für Einwanderer aus der Sowjetunion, später für „rechte säkulare Wähler“. Höchststand: 15 Sitze im Jahr 2009.",
       "src": "6d6bc42e",
       "machine": true
     },
     "who.1.text": {
-      "text": "In 2019 lehnte Liberman „jeden Kompromiss bezüglich des Gesetzesentwurfs ab“, was die Koalitionsverhandlungen scheiterte und eine Neuwahl erzwang.",
+      "text": "2019 lehnte Liberman „jeden Kompromiss beim Wehrpflichtgesetz ab“, was die Koalitionsgespräche scheitern ließ und eine Neuwahl erzwang.",
       "src": "8f060242",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: 213,687 Stimmen, 4.5 %, 6 Sitze.",
+      "text": "2022: 213.687 Stimmen, 4,5%, 6 Sitze.",
       "src": "d4de6491",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Russischsprachige: Yisrael Beiteinu 23%; 94 % von ihnen unterstützen einen universellen Entwurf.",
+      "text": "Russischsprachige: Israel Beiteinu 23%; 94% von ihnen sind für eine allgemeine Wehrpflicht.",
       "src": "067b2bde",
       "machine": true
     },
@@ -1445,17 +1470,17 @@
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Alle bei 18: „Juden, Muslime, Christen, Drusen und Tscherkessen“; Sanktionen einschließlich Reiseverboten.",
+      "text": "Alle mit 18: „Juden, Muslime, Christen, Drusen und Tscherkessen“; Sanktionen einschließlich Reiseverboten.",
       "src": "2705376a",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Eine schriftliche Verfassung, die einem nationalen Referendum unterzogen wird; Änderungen würden 80 MKs erfordern.",
+      "text": "Eine geschriebene Verfassung, über die das Volk abstimmt; Änderungen bräuchten 80 Abgeordnete.",
       "src": "81ef2dbf",
       "machine": true
     },
     "issues.war.text": {
-      "text": "Die Vereinbarungen des Friedensausschusses seien „eine Kapitulation vor dem Terror“. Eine staatliche Kommission am Okt. 7 ist Voraussetzung.",
+      "text": "Die Regelungen des Friedensrats seien „eine Kapitulation vor dem Terror“. Eine staatliche Kommission zum 7. Oktober ist eine Bedingung.",
       "src": "8d4fd2c2",
       "machine": true
     },
@@ -1465,12 +1490,12 @@
       "machine": true
     },
     "issues.relig.text": {
-      "text": "Standesamtliche Trauung und Scheidung; ein Kompromiss zur Klagemauer; lokale Auswahl beim Schabbat-Transit; ein verbindliches Kerncurriculum.",
+      "text": "Zivile Eheschließung und Scheidung; ein Kompromiss zur Klagemauer; örtliche Entscheidung über den Verkehr am Schabbat; ein verpflichtender Kernlehrplan.",
       "src": "c7919aa8",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "„Rechte Finanzpositionen.“",
+      "text": "„Rechte haushaltspolitische Positionen.“",
       "src": "b9915160",
       "machine": true
     },
@@ -1480,7 +1505,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "ehemaliger Bürgermeister von Beit She'an",
+      "text": "ehemaliger Bürgermeister von Bet Sche'an",
       "src": "cf130f64",
       "machine": true
     },
@@ -1490,7 +1515,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "Bruder der befreiten Geisel Eli Sharabi",
+      "text": "Bruder der freigelassenen Geisel Eli Sharabi",
       "src": "a83a01fb",
       "machine": true
     },
@@ -1505,22 +1530,22 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Kein Netanyahu, keine arabischen Parteien, keine Haredi-Parteien: „nicht für die arabischen Parteien und nicht für die Haredi-Parteien.“",
+      "text": "Kein Netanjahu, keine arabischen Parteien, keine Haredi-Parteien: „nicht für die arabischen Parteien und nicht für die Haredi-Parteien“.",
       "src": "65ea865b",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Bedingungen: Untersuchung im Oktober 7, Universaldienst, Amtszeitbeschränkung des Premierministers, Kernlehrplan, Verfassung durch Referendum.",
+      "text": "Bedingungen: Untersuchung zum 7. Oktober, allgemeiner Dienst, begrenzte Amtszeiten für Ministerpräsidenten, Kernlehrplan, Verfassung per Volksabstimmung.",
       "src": "d5422911",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "B'Yachad (unterzeichnet im September 10).",
+      "text": "B'Yachad (unterzeichnet 10. Sept.).",
       "src": "8ca56d38",
       "machine": true
     },
     "quote.text": {
-      "text": "Wir sind der Likud von gestern.",
+      "text": "Wir sind der Likud von einst.",
       "src": "87280fc9",
       "machine": true,
       "translated": true
@@ -1536,8 +1561,13 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Geboren im heutigen Moldawien; eingewandert in 1978 um 19. Gegründet wurde Yisrael Beiteinu im 1999. Im 2019 erzwang seine Weigerung, Netanyahus Regierung wegen des Haredi-Gesetzentwurfs beizutreten, eine zweite Wahl in diesem Jahr (JTA, Juni 6, 2019).",
+      "text": "Geboren in der heutigen Republik Moldau; wanderte 1978 mit 19 Jahren ein. Gründete 1999 Israel Beiteinu. Seine Weigerung, wegen des Haredi-Wehrpflichtgesetzes in Netanjahus Regierung einzutreten, erzwang 2019 eine zweite Wahl in jenem Jahr (JTA, 6. Juni 2019).",
       "src": "576c2857",
+      "machine": true
+    },
+    "pledges.2.text": {
+      "text": "Gab Berichten zufolge sein Veto gegen Haredi-Parteien in der Koalition auf.",
+      "src": "2dad37e0",
       "machine": true
     }
   },
@@ -1548,7 +1578,7 @@
       "machine": true
     },
     "short": {
-      "text": "Blau-Weiß",
+      "text": "B&W",
       "src": "b81c374a",
       "machine": true
     },
@@ -1558,17 +1588,17 @@
       "machine": true
     },
     "status": {
-      "text": "Vor der Wahl zurückgezogen. Bisher keine Sitze in der Auszählung.",
+      "text": "Zog sich vor der Wahl zurück. In der bisherigen Auszählung keine Sitze.",
       "src": "88d8ba48",
       "machine": true
     },
     "who.0.text": {
-      "text": "Bis zu 3 MKs nach Überläufern. Gantz wird in der letzten Woche aussteigen, wenn die Partei die Schwelle nicht überschreitet.",
+      "text": "Nach Austritten nur noch 3 Abgeordnete. Gantz wird in der letzten Woche aussteigen, falls die Partei die Sperrklausel nicht überwindet.",
       "src": "20b07dc0",
       "machine": true
     },
     "thin": {
-      "text": "Unsere Parteiregister erfassen Blau und Weiß darüber hinaus nicht.",
+      "text": "Darüber hinaus enthalten unsere Parteiregister nichts zu Blau und Weiß.",
       "src": "b5503ca1",
       "machine": true
     },
@@ -1578,14 +1608,14 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Sohn von Holocaust-Überlebenden; IDF-Stabschef. Vorsitz Blau und Weiß; stellvertretender Premierminister in 2020. Verließ das Kriegskabinett im Juni 9, 2024 (JTA, Jan 27, 2021; Jun 10, 2024).",
+      "text": "Sohn von Holocaust-Überlebenden; Generalstabschef der israelischen Armee. War Vorsitzender von Blau und Weiß und 2020 alternierender Ministerpräsident. Verließ am 9. Juni 2024 das Kriegskabinett (JTA, 27. Jan. 2021; 10. Juni 2024).",
       "src": "26ec61a8",
       "machine": true
     }
   },
   "res": {
     "name": {
-      "text": "Reservisten – Wirtschaftspartei",
+      "text": "Reservisten–Wirtschaft",
       "src": "7ee5176b",
       "machine": true
     },
@@ -1600,57 +1630,57 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: keiner bestätigt",
+      "text": "Reststimmenabkommen: keines bestätigt",
       "src": "c5b79734",
       "machine": true
     },
     "who.0.text": {
-      "text": "Yoaz Hendel gründete The Reservists am 18, 2025 September. Am 6, 2026 September, zwei Tage vor Ablauf der geplanten Frist, schloss er sich mit der Wirtschaftspartei von Yaron Zelekha zusammen.",
+      "text": "Yoaz Hendel gründete Die Reservisten am 18. September 2025. Am 6. September 2026, zwei Tage vor Ablauf der Listenfrist, schloss er sich mit Yaron Zelekhas Wirtschaftspartei zusammen.",
       "src": "ba8d3e10",
       "machine": true
     },
     "who.1.text": {
-      "text": "Stellt sich selbst als „dritten Block“ dar. Sein Block ist umstritten: IsraelEd sagt, es würde sich Netanyahu anschließen; Times of Israel nennt es blockfrei.",
+      "text": "Präsentiert sich als „dritter Block“. Die Zuordnung ist umstritten: Laut IsraelEd würde sie sich Netanjahu anschließen; die Times of Israel nennt sie blockfrei.",
       "src": "61adfc1b",
       "machine": true
     },
     "voters.0.text": {
-      "text": "Neue Liste; keine 2022 Plätze. Zelekhas Partei gewann 0.29 % (13,920 Stimmen) im 2022.",
+      "text": "Neue Liste; keine Sitze 2022. Zelekhas Partei erhielt 2022 0,29% (13.920 Stimmen).",
       "src": "c53c28db",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Hendel: „Wer eine Regierung mit ultraorthodoxen Parteien will, weiß, wen er wählen muss … Wer sich mit einer auf arabische Parteien angewiesenen Minderheitsregierung wohlfühlt, hat die Wahl der Opposition. Wir müssen die Alternative bieten.“",
+      "text": "Hendel: „Wer eine Regierung mit ultraorthodoxen Parteien will, weiß, wen er wählen muss… Wer mit einer Minderheitsregierung leben kann, die auf arabische Parteien angewiesen ist, hat seine Wahl in der Opposition. Wir müssen die Alternative bieten.“",
       "src": "8733996c",
       "machine": true
     },
     "voters.2.text": {
-      "text": "Erstmals den Schwellenwert in der Umfrage von Kanal 13 am 23, 2026 September, mit 4 Sitzen überschritten.",
+      "text": "Überwand die Sperrklausel erstmals in der Umfrage von Kanal 13 am 23. September 2026, mit 4 Sitzen.",
       "src": "7faddb79",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "„Wer sein Amt nicht antritt, kann weder wählen noch in die Knesset gewählt werden.“ Bevor eine Regierung vereidigt wird, muss ein Gesetzesentwurf verabschiedet werden.",
+      "text": "„Wer nicht dient, darf nicht wählen und nicht in die Knesset gewählt werden.“ Ein Wehrpflichtgesetz muss verabschiedet sein, bevor eine Regierung vereidigt wird.",
       "src": "e8d4874d",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Erstens ein Grundgesetz zur Gesetzgebung mit einem neuen, ausgewogenen Richterauswahlausschuss; eine Knesset-Überschreibung nur mit mehr als 72 MKs. Sein Programm begrenzt die Amtszeit eines Premierministers auf acht oder zwei Jahre.",
+      "text": "Zuerst ein Grundgesetz über die Gesetzgebung mit einem neuen, ausgewogenen Richterwahlausschuss; Überstimmung durch die Knesset nur mit mehr als 72 Abgeordneten. Das Programm begrenzt Ministerpräsidenten auf acht Jahre oder zwei Amtszeiten.",
       "src": "f0bb5de4",
       "machine": true
     },
     "issues.war.text": {
-      "text": "Hendel schlug zuvor vor, etwa 1.5 Millionen Palästinenser aus Gaza in „eine Zeltstadt außerhalb des Gazastreifens“ zu verlegen; Wilf unterstützt eine „freiwillige Auswanderungsbehörde für Gaza“.",
+      "text": "Hendel schlug früher vor, etwa 1,5 Millionen Palästinenser aus Gaza in „eine Zeltstadt außerhalb des Streifens“ zu bringen; Wilf befürwortet eine „Behörde für freiwillige Auswanderung aus Gaza“.",
       "src": "35915a2d",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "„Wir unterstützen die Besiedlung in allen Teilen des Staates Israel.“ Plattform: „Wir werden handeln, um einen palästinensischen Staat auf diplomatischem und politischem Weg zu verhindern.“",
+      "text": "„Wir unterstützen Besiedlung in allen Teilen des Staates Israel.“ Programm: „Wir werden auf diplomatischem und politischem Weg einen palästinensischen Staat verhindern.“",
       "src": "f1fa1aa2",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "Zelekha trat bei und versprach, „Tycoons und die Lebenshaltungskosten“ zu bekämpfen; Die Plattform verspricht „einen Kampf gegen Monopole“, um den Wettbewerb zu erhöhen und die Lebenshaltungskosten zu senken.",
+      "text": "Zelekha kam mit dem Versprechen dazu, gegen „Tycoons und die Lebenshaltungskosten“ zu kämpfen; das Programm verspricht „einen Kampf gegen Monopole“ für mehr Wettbewerb und niedrigere Lebenshaltungskosten.",
       "src": "251aa4b2",
       "machine": true
     },
@@ -1660,7 +1690,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Generalrechnungsprüfer 2003–07",
+      "text": "Generalrechnungsführer des Staates 2003–07",
       "src": "2af37e49",
       "machine": true
     },
@@ -1670,7 +1700,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ehemalige Abgeordnete der Arbeitspartei; seit 7. September dabei",
+      "text": "ehemalige Abgeordnete der Arbeitspartei; seit 7. Sept. dabei",
       "src": "f309e9ed",
       "machine": true
     },
@@ -1680,22 +1710,22 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Eine „zionistische Einheitsregierung ohne arabische oder charedische Parteien“; unterstützt eine staatliche Untersuchungskommission.",
+      "text": "Eine „zionistische Einheitsregierung ohne arabische oder Haredi-Parteien“; für eine staatliche Untersuchungskommission.",
       "src": "2ec421eb",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Zu Netanyahu gemischt: „Netanyahu ist nicht meine rote Linie“ (Aug 11) vs. „Wer auch immer für Oktober 7 verantwortlich ist, muss nach Hause gehen, und dazu gehört auch Netanyahu“ (Aug 23).",
+      "text": "Zu Netanjahu widersprüchlich: „Netanjahu ist nicht meine rote Linie“ (11. Aug.) gegenüber „Wer für den 7. Oktober verantwortlich ist, muss nach Hause gehen, und das schließt Netanjahu ein“ (23. Aug.).",
       "src": "2bc0f896",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Keiner unterschrieben. Hendel bot Ofer Winter ein Überhangstimmenabkommen an; Winter antwortete nicht.",
+      "text": "Keines unterzeichnet. Hendel bot Ofer Winter ein Reststimmenabkommen an; Winter antwortete nicht.",
       "src": "a1d939d3",
       "machine": true
     },
     "quote.text": {
-      "text": "Unsere Mission besteht ausschließlich darin, eine zionistische Regierung zu errichten.",
+      "text": "Unsere Aufgabe ist einzig, eine zionistische Regierung zu bilden.",
       "src": "aac61379",
       "machine": true,
       "translated": true
@@ -1711,7 +1741,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Ein Politikwissenschaftler, ehemaliger Netanyahu-Adjutant und Bataillonskommandeur in den IDF-Reserven. Eintritt in die Politik mit Blau und Weiß in 2019; später Kommunikationsminister (Times of Israel, Sep 18, 2025; Aug 6, 2026).",
+      "text": "Politikwissenschaftler, ehemaliger Netanjahu-Berater und Bataillonskommandeur der Reserve. Ging 2019 mit Blau und Weiß in die Politik; später Kommunikationsminister (Times of Israel, 18. Sept. 2025; 6. Aug. 2026).",
       "src": "a4f4285b",
       "machine": true
     }
@@ -1733,77 +1763,77 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Ra'am (unterzeichnet im September 11)",
+      "text": "Reststimmenabkommen: Ra'am (unterzeichnet 11. Sept.)",
       "src": "4cbc6834",
       "machine": true
     },
     "who.0.text": {
-      "text": "Erstmals im 2015 von allen vier arabisch geführten Parteien gegründet (13 Sitze; Höchstwert von 15 im 2020). Neugründung im August 19, 2026 als Hadash–Ta'al–Balad, ohne Ra'am.",
+      "text": "Erstmals 2015 von allen vier arabisch geführten Parteien gebildet (13 Sitze; Höchststand 15 im Jahr 2020). Am 19. August 2026 als Hadash–Ta'al–Balad neu gebildet, ohne Ra'am.",
       "src": "47e3080e",
       "machine": true
     },
     "who.1.text": {
-      "text": "Hadash, die Demokratische Front für Frieden und Gleichheit, fasst sich selbst zusammen als „Demokratie. Frieden. Gleichheit.“ und nennt zunächst „einen gerechten, umfassenden und stabilen israelisch-palästinensischen und israelisch-arabischen Frieden“. The Jerusalem Post: Hadash „hat in der Vergangenheit die jüdisch-arabische Partnerschaft betont.“",
+      "text": "Hadash, die Demokratische Front für Frieden und Gleichheit, fasst sich so zusammen: „Demokratie. Frieden. Gleichheit.“ und nennt an erster Stelle „einen gerechten, umfassenden und stabilen israelisch-palästinensischen und israelisch-arabischen Frieden“. Die Jerusalem Post: Hadash habe „historisch die jüdisch-arabische Partnerschaft betont“.",
       "src": "37a61643",
       "machine": true
     },
     "who.2.text": {
-      "text": "Nach dem Grundgesetz: Abschnitt 7A der Knesset kann eine Liste oder ein Kandidat ausgeschlossen werden, wenn sie Israel als jüdischen und demokratischen Staat negieren, zu Rassismus aufstacheln oder den bewaffneten Kampf gegen Israel unterstützen. Auf Likud-Petition stimmte der Zentrale Wahlausschuss am 23. September mit 18 zu 5 Stimmen für die Sperrung der Liste; Der Oberste Gerichtshof hat es am 2. Oktober einstimmig wieder eingeführt.",
+      "text": "Nach dem Grundgesetz: Die Knesset, Abschnitt 7A, kann eine Liste oder ein Kandidat ausgeschlossen werden, wenn sie Israel als jüdischen und demokratischen Staat verneinen, zum Rassismus aufstacheln oder den bewaffneten Kampf gegen Israel unterstützen. Auf Antrag des Likud stimmte der Zentrale Wahlausschuss am 23. September mit 18 zu 5 für den Ausschluss der Liste; das Oberste Gericht ließ sie am 2. Oktober einstimmig wieder zu.",
       "src": "43783e0a",
       "machine": true
     },
     "who.3.text": {
-      "text": "Ofer Cassif (Nr. 6) wurde 19–5 bei zwei Enthaltungen (Zählung der Jerusalem Post; Al Jazeera unter Berufung auf Adalah, berichtet 18–5) aufgrund der Likud-Petition gesperrt, weil er Israel als jüdischen und demokratischen Staat ablehnte und den bewaffneten Kampf unterstützte. Der Anwalt des Likud zitierte Cassifs Anschuldigungen gegen Israel wegen des Krieges in Gaza und, in den Worten der Post, seine „Unterstützung für internationale Verfahren und Sanktionen, Boykottaufrufe und Erklärungen zum palästinensischen Widerstand“; Cassif sagte, er habe „ausdrücklich erklärt, dass er Gewalt ablehnt und gewaltlosen Kampf unterstützt“. Der Oberste Gerichtshof setzte ihn 7–2 wieder ein (die Richter Mintz und Stein widersprachen): Die Beweise hatten nicht die erforderliche „kritische Masse“ erreicht.",
+      "text": "Ofer Cassif (Nr. 6) wurde auf Antrag des Likud mit 19 zu 5 Stimmen bei zwei Enthaltungen ausgeschlossen (Zählung der Jerusalem Post; Al Jazeera meldete unter Berufung auf Adalah 18 zu 5), weil er Israel als jüdischen und demokratischen Staat verneine und den bewaffneten Kampf unterstütze. Der Anwalt des Likud verwies auf Cassifs Vorwürfe gegen Israel wegen des Krieges in Gaza und, in den Worten der Post, auf seine „Unterstützung internationaler Verfahren und Sanktionen, Boykottaufrufe und Äußerungen über palästinensischen Widerstand“; Cassif sagte, er habe „ausdrücklich gesagt, dass er Gewalt ablehnt und gewaltlosen Kampf unterstützt“. Das Oberste Gericht ließ ihn mit 7 zu 2 wieder zu (Richter Mintz und Stein widersprachen): Die Belege hätten nicht die nötige „kritische Masse“ erreicht.",
       "src": "fadf62dd",
       "machine": true
     },
     "who.4.text": {
-      "text": "Nein. 3 Sami Abu Shehadeh (Balad) wurde 31–4 aufgrund der Petition von Otzma Yehudit wegen Unterstützung des bewaffneten Kampfes gegen Israel wegen eines Artikels, den er am 8, 2023 veröffentlichte, gesperrt. Er zog sich zurück, nachdem ihm der Gerichtspräsident mitgeteilt hatte, dass es „eine Mehrheit auf der Richterbank gäbe, die ihn ausschließen“ würde.",
+      "text": "Nr. 3, Sami Abu Shehadeh (Balad), wurde auf Antrag von Otzma Yehudit mit 31 zu 4 ausgeschlossen, wegen Unterstützung des bewaffneten Kampfes gegen Israel in einem am 8. Oktober 2023 veröffentlichten Artikel. Er zog zurück, nachdem ihm der Gerichtspräsident gesagt hatte, es gebe „auf der Richterbank eine Mehrheit für seinen Ausschluss“.",
       "src": "7e500add",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022 (strittig): Hadash–Ta'al 178,735 Stimmen, 3.8 %, 5 Sitze; Balad 138,617, 2.9%, 0 Sitze.",
+      "text": "2022 (getrennt angetreten): Hadash–Ta'al 178.735 Stimmen, 3,8%, 5 Sitze; Balad 138.617, 2,9%, 0 Sitze.",
       "src": "ebc4f7f6",
       "machine": true
     },
     "voters.1.text": {
-      "text": "In arabischen und drusischen Städten in 2022: Hadash–Ta'al 28.8 %, Balad 21.7 %. Arabische Wahlbeteiligung 53.2 %.",
+      "text": "In arabischen und drusischen Orten 2022: Hadash–Ta'al 28,8%, Balad 21,7%. Arabische Wahlbeteiligung 53,2%.",
       "src": "eba623ea",
       "machine": true
     },
     "voters.2.text": {
-      "text": "77.2 % der arabischen Bürger unterstützen den Regierungseintritt einer arabischen Partei.",
+      "text": "77,2% der arabischen Bürger sind dafür, dass eine arabische Partei der Regierung beitritt.",
       "src": "1f4c8940",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "Widersetzt sich der Einberufung von Haredi-Männern oder jeglicher Form der Zwangsrekrutierung: „Es sollten keine Sanktionen gegen jemanden verhängt werden, der sich gegen eine Rekrutierung entscheidet.“",
+      "text": "Gegen die Einberufung von Haredi-Männern und jede Form der Dienstpflicht: „Wer sich entscheidet, nicht zu dienen, soll nicht bestraft werden.“",
       "src": "c4443647",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "unterstützt Reformen, die den demokratischen Schutz stärken und die Rechte aller Bürger, insbesondere Minderheitengemeinschaften, schützen; ein Ernennungsmechanismus, der die Unabhängigkeit der Justiz wahrt.",
+      "text": "Für Reformen, die den Schutz der Demokratie stärken und die Rechte aller Bürger sichern, besonders von Minderheiten; ein Ernennungsverfahren, das die Unabhängigkeit der Justiz wahrt.",
       "src": "47d4c9c6",
       "machine": true
     },
     "issues.war.text": {
-      "text": "„Beenden Sie die Zerstörung von Gaza und die ethnische Säuberung im Westjordanland.“",
+      "text": "„Die Zerstörung in Gaza und die ethnische Säuberung im Westjordanland beenden.“",
       "src": "82b80d29",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "Jabareen: Erneute Verhandlungen über „einen palästinensischen Staat an der Seite Israels“.",
+      "text": "Jabareen: neue Verhandlungen über „einen palästinensischen Staat an der Seite Israels“.",
       "src": "d713d557",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "„Vollständige bürgerliche und nationale Gleichheit für arabische Bürger.“",
+      "text": "„Volle staatsbürgerliche und nationale Gleichberechtigung für arabische Bürger.“",
       "src": "9c79fff4",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "Jabareen: Die Liste würde „Maßnahmen gegen die organisierte Kriminalität und höhere Budgets für die arabische Gesellschaft und lokale Behörden“ anstreben (Zusammenfassung der Post).",
+      "text": "Jabareen: Die Liste würde „Maßnahmen gegen die organisierte Kriminalität und höhere Mittel für die arabische Gesellschaft und die Kommunen“ anstreben (Zusammenfassung der Post).",
       "src": "22758aab",
       "machine": true
     },
@@ -1838,28 +1868,28 @@
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Wird sich Netanyahu nicht anschließen.",
+      "text": "Will sich Netanjahu nicht anschließen.",
       "src": "0ea51445",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Bedingungen für die Unterstützung eines Eisenkot-Blocks: Gleichberechtigung, ein Entwicklungsplan, echte Maßnahmen gegen Kriminalität, „eine klare Position gegen Siedlungen“; schloss „ein parlamentarisches Sicherheitsnetz“ nicht aus.",
+      "text": "Bedingungen für die Unterstützung eines Eisenkot-Blocks: Gleichberechtigung, ein Entwicklungsplan, echtes Handeln gegen Kriminalität, „eine klare Haltung gegen Siedlungen“; schloss „ein parlamentarisches Sicherheitsnetz“ nicht aus.",
       "src": "91a5d1a8",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Ra'am (signiert Sept. 11).",
+      "text": "Ra'am (unterzeichnet 11. Sept.).",
       "src": "b3ca86e2",
       "machine": true
     },
     "quote.text": {
-      "text": "Eine politische, rassistische und antidemokratische Entscheidung … ein Versuch, die politische Vertretung von mehr als einer Million Wählern auszuschließen.",
+      "text": "Eine politische, rassistische und antidemokratische Entscheidung… ein Versuch, die politische Vertretung von mehr als einer Million Wählern auszuschließen.",
       "src": "3132a10a",
       "machine": true,
       "translated": true
     },
     "quote.speaker": {
-      "text": "Die Gemeinsame Liste über das Votum des Ausschusses, sie auszuschließen",
+      "text": "Die Gemeinsame Liste zur Entscheidung des Ausschusses, sie auszuschließen",
       "src": "9814db52",
       "machine": true
     },
@@ -1869,7 +1899,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Von Umm al-Fahm; ein Rechtswissenschaftler. MK 2015–21. Wurde im Mai 16, 2026 mit 82 % zum Hadash-Vorsitzenden gewählt und ersetzte Ayman Odeh, der seit 2015 an der Spitze stand und keine Wiederwahl anstrebte (Times of Israel, Mai 16, 2026).",
+      "text": "Aus Umm al-Fahm; Rechtswissenschaftler. Abgeordneter 2015–21. Am 16. Mai 2026 mit 82% zum Vorsitzenden von Hadash gewählt, als Nachfolger von Ayman Odeh, der die Partei seit 2015 geführt hatte und nicht wieder antrat (Times of Israel, 16. Mai 2026).",
       "src": "e1e56683",
       "machine": true
     },
@@ -1879,7 +1909,7 @@
       "machine": true
     },
     "bios.1.text": {
-      "text": "Langjähriger Vorsitzender von Ta'al; Nr. 2 auf der gemeinsamen Liste (Times of Israel, Sep 20, 2026).",
+      "text": "Langjähriger Vorsitzender von Ta'al; Nr. 2 der Gemeinsamen Liste (Times of Israel, 20. Sept. 2026).",
       "src": "3396676b",
       "machine": true
     }
@@ -1901,67 +1931,67 @@
       "machine": true
     },
     "surplusLine": {
-      "text": "Überschuss: Gemeinsame Liste (unterzeichnet im September 11)",
+      "text": "Reststimmenabkommen: Gemeinsame Liste (unterzeichnet 11. Sept.)",
       "src": "d27ca45a",
       "machine": true
     },
     "who.0.text": {
-      "text": "Gegründet in 1996; verwurzelt im südlichen Zweig der Islamischen Bewegung. Im 2021 trat sie als erste arabische Partei offiziell einer israelischen Regierungskoalition bei.",
+      "text": "Gegründet 1996; verwurzelt im Südlichen Zweig der Islamischen Bewegung. 2021 trat sie als erste arabische Partei förmlich einer israelischen Regierungskoalition bei.",
       "src": "8731b986",
       "machine": true
     },
     "who.1.text": {
-      "text": "Im Dezember 2025 sagte Abbas, Ra'am werde „zu einer völlig bürgerlichen Partei mit getrennten Institutionen“ und kappte die Verbindungen zum Islamischen Shura-Rat: „Wir sind kein Teil der Muslimbruderschaft.“",
+      "text": "Im Dezember 2025 sagte Abbas, Ra'am werde „eine vollständig zivile Partei mit eigenen Institutionen“, und kappte die Verbindung zum islamischen Schura-Rat: „Wir sind kein Teil der Muslimbruderschaft.“",
       "src": "4a5c25d7",
       "machine": true
     },
     "who.2.text": {
-      "text": "Vom Wahlausschuss ausgeschlossen Sept. 23, 18–5; vom Obersten Gerichtshof im Okt. 2 einstimmig wieder eingesetzt.",
+      "text": "Vom Wahlausschuss am 23. September mit 18 zu 5 ausgeschlossen; vom Obersten Gericht am 2. Oktober einstimmig wieder zugelassen.",
       "src": "0423aabc",
       "machine": true
     },
     "voters.0.text": {
-      "text": "2022: 194,047 Stimmen, 4.1 %, 5 Sitze.",
+      "text": "2022: 194.047 Stimmen, 4,1%, 5 Sitze.",
       "src": "565d41dc",
       "machine": true
     },
     "voters.1.text": {
-      "text": "Erlangte 35.2 % der Stimmen der Araber und Drusen in 2022 und 73.9 % im Negev.",
+      "text": "Gewann 2022 35,2% der arabischen und drusischen Stimmen und 73,9% im Negev.",
       "src": "72ea985d",
       "machine": true
     },
     "voters.2.text": {
-      "text": "Hochburgen: der Negev und das Dreieck; sucht nun christliche und drusische Wähler mit einem Sitzziel von 7–8.",
+      "text": "Hochburgen: der Negev und das Dreieck; wirbt nun um christliche und drusische Wähler, mit dem Ziel von 7–8 Sitzen.",
       "src": "eaf222c7",
       "machine": true
     },
     "issues.draft.text": {
-      "text": "lehnt einen Gesetzesentwurf ab, der junge arabische Bürger dazu verpflichten würde, in der IDF zu dienen oder Zivildienst zu leisten; lehnte es ab, auf die Rekrutierung der Haredi zu antworten.",
+      "text": "Gegen ein Wehrpflichtgesetz, das junge arabische Bürger zum Armee- oder Zivildienst verpflichten würde; wollte sich zur Einberufung der Haredim nicht äußern.",
       "src": "a3f30567",
       "machine": true
     },
     "issues.courts.text": {
-      "text": "Weigerte sich, eine aktuelle Stellungnahme zur Justizreform abzugeben; In 2023 sagte Abbas: „Kein Regierungszweig sollte die absolute Macht haben.“",
+      "text": "Wollte keine aktuelle Position zum Justizumbau nennen; 2023 sagte Abbas, „keine Staatsgewalt sollte absolute Macht haben“.",
       "src": "b41b89b8",
       "machine": true
     },
     "issues.war.text": {
-      "text": "Abbas, Dezember 2023: Palästinensische bewaffnete Gruppen „müssen ihre Waffen niederwerfen“ und mit der Palästinensischen Autonomiebehörde zusammenarbeiten, um „einen Staat Palästina in einer friedlichen Lösung neben dem Staat Israel zu schaffen“. Ra'am in 2026 am Okt. 7: Es besteht „Bedarf an einer umfassenden, unabhängigen und unparteiischen Untersuchung“.",
+      "text": "Abbas, Dez. 2023: Bewaffnete palästinensische Gruppen „müssen ihre Waffen niederlegen“ und mit der Palästinensischen Autonomiebehörde auf „einen Staat Palästina in einer friedlichen Lösung an der Seite des Staates Israel“ hinarbeiten. Ra'am 2026 zum 7. Oktober: Es brauche „eine umfassende, unabhängige und unparteiische Untersuchung“.",
       "src": "2cc79271",
       "machine": true
     },
     "issues.wb.text": {
-      "text": "Abbas: Ein palästinensischer Staat ist „eine Realität, die der Großteil der Welt anerkennt, mit Ausnahme der Vereinigten Staaten und Israels. Wir wollen, dass sie ihn anerkennen, und wir werden daran arbeiten, Frieden zu erreichen.“ Unterstützt eine ausgehandelte Zwei-Staaten-Lösung; lehnt eine Ausweitung der israelischen Souveränität ab.",
+      "text": "Abbas: Ein palästinensischer Staat ist „eine Realität, die der größte Teil der Welt anerkennt, mit Ausnahme der Vereinigten Staaten und Israels. Wir wollen, dass sie sie anerkennen, und wir werden für den Frieden arbeiten.“ Für eine ausgehandelte Zweistaatenlösung; gegen die Ausweitung israelischer Souveränität.",
       "src": "bbfcdb96",
       "machine": true
     },
     "issues.relig.text": {
-      "text": "Früher: „Israel wurde als jüdischer Staat geboren und wird es auch bleiben.“ Die AG teilte dem Komitee mit, dass Abbas den jüdischen Charakter Israels anerkenne.",
+      "text": "Früher: „Israel wurde als jüdischer Staat geboren, und das wird es bleiben.“ Die Generalstaatsanwältin sagte dem Ausschuss, Abbas erkenne Israels jüdischen Charakter an.",
       "src": "64e303ab",
       "machine": true
     },
     "issues.econ.text": {
-      "text": "Budgets, Planung, Wohnraum und Arbeitsplätze für arabische Städte; sucht das Portfolio Gewalt und Kriminalität. Kein vollständiges Manifest.",
+      "text": "Haushaltsmittel, Planung, Wohnungsbau und Arbeitsplätze für arabische Orte; strebt die Zuständigkeit für Gewalt und Kriminalität an. Kein vollständiges Programm.",
       "src": "7c882a97",
       "machine": true
     },
@@ -1976,7 +2006,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "jüdischer ehemaliger Polizeikommandeur; seit 31. August dabei",
+      "text": "jüdischer ehemaliger Polizeikommandeur; seit 31. Aug. dabei",
       "src": "9cd17a1b",
       "machine": true
     },
@@ -1986,27 +2016,27 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "auf der Liste vom 22. August; endgültiger Platz nicht bestätigt",
+      "text": "auf der Liste vom 22. Aug.; endgültiger Platz nicht bestätigt",
       "src": "35b0035e",
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Offen für jede Koalition, auch für eine vom Likud geführte.",
+      "text": "Offen für jede Koalition, auch eine vom Likud geführte.",
       "src": "90424d0c",
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Eisenkot sagte im September 26, dass Abbas „nicht Teil meiner nächsten Regierung sein wird“. Segalovitz: „Ohne Ra'am wird Eisenkot keine Regierung haben.“",
+      "text": "Eisenkot sagte am 26. September, Abbas werde „nicht Teil meiner nächsten Regierung sein“. Segalovitz: „Eisenkot wird ohne Ra'am keine Regierung haben.“",
       "src": "fd3be613",
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Gemeinsame Liste (unterzeichnet im September 11).",
+      "text": "Gemeinsame Liste (unterzeichnet 11. Sept.).",
       "src": "75a30cf0",
       "machine": true
     },
     "quote.text": {
-      "text": "Ich gehe zu einer arabischen Party. Sie kommen nicht zu mir.",
+      "text": "Ich gehe zu einer arabischen Partei. Nicht sie kommt zu mir.",
       "src": "f100723f",
       "machine": true,
       "translated": true
@@ -2022,7 +2052,7 @@
       "machine": true
     },
     "bios.0.text": {
-      "text": "Ra'am-Stuhl; der erste Führer einer mehrheitlich arabischen Partei, der einer israelischen Regierung beitrat, im 2021 (JTA, Jul 19, 2022).",
+      "text": "Vorsitzender von Ra'am; 2021 der erste Chef einer mehrheitlich arabischen Partei, der einer israelischen Regierung beitrat (JTA, 19. Juli 2022).",
       "src": "abd0d16c",
       "machine": true
     },
@@ -2032,7 +2062,7 @@
       "machine": true
     },
     "bios.1.text": {
-      "text": "Jüdisch, 67. Er gründete und befehligte die Polizeieinheit Lahav 433 und leitete deren Ermittlungs- und Geheimdienstabteilung. Stellvertretender Minister für öffentliche Sicherheit 2021–22. Zweiter auf Ra'ams Liste (Times of Israel, Aug 16, Aug 31 und Sep 17, 2026).",
+      "text": "Jude, 67. Gründete und befehligte die Polizeieinheit Lahav 433 und leitete die Abteilung für Ermittlungen und Nachrichtendienst; stellvertretender Minister für öffentliche Sicherheit 2021–22. Zweiter auf Ra'ams Liste (Times of Israel, 16. Aug., 31. Aug. und 17. Sept. 2026).",
       "src": "1f4d0895",
       "machine": true
     }

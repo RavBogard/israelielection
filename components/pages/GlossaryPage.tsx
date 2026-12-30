@@ -9,9 +9,9 @@ import { referenceText } from "@/lib/i18n/reference";
 import { longDate } from "@/lib/format";
 import {
   translatedTool,
-  translatedReference,
   referenceDocuments,
 } from "@/lib/reference/catalog";
+import { referenceTitle } from "@/lib/reference/title";
 import { ui } from "@/lib/i18n/ui";
 import chrome, { HE_NAV_GROUPS } from "@/lib/i18n/chrome";
 import "@/lib/i18n/overlays";
@@ -48,11 +48,7 @@ export default async function GlossaryPage({ lang = "en" }: { lang?: Lang }) {
     }),
   );
   for (const article of referenceDocuments) {
-    const selected = translatedReference(article.path, lang);
-    labels[article.path] =
-      selected?.state === "ready"
-        ? { text: selected.translation.blocks[0].text, lang }
-        : { text: article.title, lang: "en" };
+    labels[article.path] = { text: referenceTitle(article, lang), lang };
   }
   return (
     <div className="wrap article-page glossary-page">

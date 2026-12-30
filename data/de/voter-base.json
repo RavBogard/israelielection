@@ -6,7 +6,7 @@
       "machine": true
     },
     "source": {
-      "text": "IDI, Jun 28, 2026",
+      "text": "IDI, 28. Juni 2026",
       "src": "73142d8c",
       "machine": true
     },
@@ -16,27 +16,27 @@
       "machine": true
     },
     "groups.1.label": {
-      "text": "weltlich",
+      "text": "säkular",
       "src": "79f5cd44",
       "machine": true
     },
     "groups.2.label": {
-      "text": "national-religiös",
+      "text": "nationalreligiös",
       "src": "1acb30c9",
       "machine": true
     },
     "groups.3.label": {
-      "text": "Haredi",
+      "text": "Haredim",
       "src": "e31c2348",
       "machine": true
     },
     "won.0.label": {
-      "text": "traditionelle Wähler",
+      "text": "traditionellen Wähler",
       "src": "6f7ab491",
       "machine": true
     },
     "won.1.label": {
-      "text": "säkulare Wähler",
+      "text": "säkularen Wähler",
       "src": "6ef8559f",
       "machine": true
     }
@@ -48,12 +48,12 @@
       "machine": true
     },
     "source": {
-      "text": "IDI, Jun 28, 2026",
+      "text": "IDI, 28. Juni 2026",
       "src": "73142d8c",
       "machine": true
     },
     "groups.0.label": {
-      "text": "weltlich",
+      "text": "säkular",
       "src": "79f5cd44",
       "machine": true
     },
@@ -63,7 +63,7 @@
       "machine": true
     },
     "won.0.label": {
-      "text": "säkulare Wähler",
+      "text": "säkularen Wähler",
       "src": "6ef8559f",
       "machine": true
     }

@@ -21,7 +21,7 @@
       "machine": true
     },
     "groups.2.label": {
-      "text": "متديّنون قوميون",
+      "text": "قوميون متدينون",
       "src": "1acb30c9",
       "machine": true
     },
@@ -31,12 +31,12 @@
       "machine": true
     },
     "won.0.label": {
-      "text": "ناخبون تقليديون",
+      "text": "الناخبين التقليديين",
       "src": "6f7ab491",
       "machine": true
     },
     "won.1.label": {
-      "text": "ناخبون علمانيون",
+      "text": "الناخبين العلمانيين",
       "src": "6ef8559f",
       "machine": true
     }
@@ -63,7 +63,7 @@
       "machine": true
     },
     "won.0.label": {
-      "text": "ناخبون علمانيون",
+      "text": "الناخبين العلمانيين",
       "src": "6ef8559f",
       "machine": true
     }
