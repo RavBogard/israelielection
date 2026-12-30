@@ -32,7 +32,7 @@ export default function ArticleShell({
   section: Sibling;
   siblings?: Sibling[];
   current?: string;
-  /** A signed note set before the body, in the author's voice (About only). */
+  /** A block set before the body: the author's signed note on About, the coalition agreements on issue pages. */
   foreword?: ReactNode;
   /** The page's lead figure, set right under the title so the graphic comes before the prose. */
   lead?: ReactNode;

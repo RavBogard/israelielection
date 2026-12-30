@@ -6,6 +6,8 @@ import timelineJson from "@/data/timeline.json";
 import { decadeOf, type Source, type Timeline as Data } from "@/lib/timeline";
 import { applyLiveElection, type LiveElectionFigures } from "@/lib/timeline-live";
 import PageHead from "@/components/PageHead";
+import AfterTheVote from "@/components/history/AfterTheVote";
+import { recentApplies, turningPoints, withRecent } from "@/lib/timeline-26";
 
 import { translatedTool } from "@/lib/reference/catalog";
 import { editionPath, type Lang } from "@/lib/i18n";
@@ -22,7 +24,11 @@ function Cite({ s, lang }: { s: Source; lang: Lang }) {
 
 export default function TimelinePage({ lang = "en", live = null }: { lang?: Lang; live?: LiveElectionFigures | null }) {
   const edition = translatedTool("tools:timeline", lang, timelineJson),
-    data = applyLiveElection(edition.data as Data, live),
+    // English adds the record since the count; the translated editions keep their reviewed text and link to it.
+    current = recentApplies(),
+    merged = lang === "en" && current,
+    data = merged ? withRecent(edition.data as Data) : applyLiveElection(edition.data as Data, live),
+    track = merged ? withRecent(edition.data as Data, turningPoints()) : data,
     t = historyText(lang),
     date = (value: string) => historicalDate(value, lang);
 
@@ -33,8 +39,12 @@ export default function TimelinePage({ lang = "en", live = null }: { lang?: Lang
       data-historical-edition="2026"
       data-historical-view="timeline"
     >
-      <PageHead title={t.timelineTitle} standfirst={t.timelineIntro} />
-      <p className="note">{t.archive}</p>
+      <PageHead title={t.timelineTitle} standfirst={merged ? "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote." : t.timelineIntro} />
+      {merged ? <AfterTheVote /> : <p className="note">{t.archive}</p>}
+      {lang !== "en" && current && (
+        <p className="note"><Link href="/timeline?original=en" hrefLang="en">{t.afterVote}</Link></p>
+      )}
+      {merged && <h2 className="sec-h">Since 1977</h2>}
       {lang !== "en" && edition.state !== "ready" && (
         <p className="note" role="status">
           {t.original}
@@ -42,13 +52,14 @@ export default function TimelinePage({ lang = "en", live = null }: { lang?: Lang
       )}
 
       <Timeline
-        data={data}
+        data={track}
         electionDay={results.election}
+        until={merged ? data.checked : undefined}
         lang={lang}
         contentLang={edition.contentLang}
       />
       <p className="tl-checked">
-        {t.checked}: <time dateTime={data.checked}>{date(data.checked)}</time>
+        {t.checked}: <time dateTime={data.checked}>{date(data.checked)}</time>{merged && `. ${t.archive}`}
       </p>
 
       <div className="article-grid solo">

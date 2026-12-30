@@ -5,7 +5,8 @@ import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { tally, warnings } from "@/lib/coalition";
-import { parties, pledgeRules } from "@/lib/data";
+import { pledgeRules } from "@/lib/data";
+import { rosterOf, SITTING_ID, sittingRules } from "@/lib/sitting-house";
 import { mediumDate } from "@/lib/format";
 import { lettersOf } from "@/lib/letters";
 import { BLOC, Grid, INK, INK2, INK3, LINE, PAPER, SIZE, TEXT, ogFonts } from "@/lib/og";
@@ -23,11 +24,12 @@ export async function GET(req: NextRequest) {
   const selection=await resolveSeatSelection(q);
   if(!selection)return Response.json({error:"Selected seat evidence unavailable"},{status:404});
   const {poll,context}=selection;
+  const parties=rosterOf(poll),rules=poll.id===SITTING_ID?sittingRules:pledgeRules;
   const ids=(q.get("with")??"").split(",").filter(id=>parties.some(p=>p.id===id)||!!context&&id in context.pointSeats);
   const roles=restoreRoles(q,[...new Set([...parties.map(p=>p.id),...Object.keys(context?.pointSeats??{})])]);
   const sel = new Set(ids);
   const t = tally(sel, parties, poll);
-  const warns = warnings(sel, parties, pledgeRules).filter((w) => w.kind === "pledge");
+  const warns = warnings(sel, parties, rules).filter((w) => w.kind === "pledge");
   const vote=context?contextRoleTotals(context,sel,roles.overrides):arrangement(sel,roles.overrides,parties,poll);
   const whole = Math.round(vote.cabinet);
   const fills = t.chosen

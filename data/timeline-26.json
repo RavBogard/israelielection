@@ -1,0 +1,308 @@
+{
+  "checked": "2026-12-30",
+  "electionId": "il-knesset-26",
+  "phases": [
+    {
+      "id": "count",
+      "label": "Count and certification",
+      "from": "2026-10-27",
+      "to": "2026-11-04"
+    },
+    {
+      "id": "consult",
+      "label": "Consulting",
+      "from": "2026-11-04",
+      "to": "2026-11-08"
+    },
+    {
+      "id": "mandate",
+      "label": "Eisenkot's mandate to form a government",
+      "from": "2026-11-08",
+      "to": "2026-12-06"
+    },
+    {
+      "id": "vote",
+      "label": "To the vote",
+      "from": "2026-12-06",
+      "to": "2026-12-10"
+    },
+    {
+      "id": "office",
+      "label": "Governing",
+      "from": "2026-12-10",
+      "to": null
+    }
+  ],
+  "election": {
+    "date": "2026-10-27",
+    "knesset": 26,
+    "first": {
+      "list": "Likud",
+      "seats": 27
+    },
+    "second": {
+      "list": "Yashar!",
+      "seats": 21
+    },
+    "turnout": 78.0,
+    "outcome": "Gadi Eisenkot formed a minority government of five parties with 54 seats. Ra'am's votes helped it win approval 58 to 50.",
+    "source": {
+      "name": "Times of Israel",
+      "date": "2026-10-30",
+      "url": "https://www.timesofisrael.com/liveblog_entry/central-elections-committee-publishes-final-election-results-knesset-to-be-sworn-in-nov-10/"
+    },
+    "outcomeSource": {
+      "name": "Times of Israel",
+      "date": "2026-12-11",
+      "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+    }
+  },
+  "government": {
+    "pm": "Gadi Eisenkot",
+    "party": "Yashar!",
+    "from": "2026-12-10",
+    "to": "",
+    "source": {
+      "name": "Times of Israel",
+      "date": "2026-12-11",
+      "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+    }
+  },
+  "events": [
+    {
+      "date": "2026-10-30",
+      "title": "Final results published",
+      "text": "Likud won 27 seats, Yashar! 21 and B'Yachad 12. Netanyahu's outgoing coalition had 53 seats, the anti-Netanyahu bloc 48, and the Joint List and Ra'am 19. Turnout was 77.9%.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-10-30",
+        "url": "https://www.timesofisrael.com/liveblog_entry/central-elections-committee-publishes-final-election-results-knesset-to-be-sworn-in-nov-10/"
+      },
+      "scrubber": true
+    },
+    {
+      "date": "2026-11-04",
+      "title": "The result is certified",
+      "text": "Justice Noam Sohlberg, who chaired the Central Elections Committee, presented the official results to President Isaac Herzog. That started the clock on choosing who would form a government.",
+      "kind": "politics",
+      "source": {
+        "name": "JNS",
+        "date": "2026-11-04",
+        "url": "https://www.jns.org/news/israel-news/elections-chief-presents-official-results-to-herzog-amid-foreign-interference-probe"
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Parties name their choice",
+      "text": "Members of parties with 67 seats recommended Gadi Eisenkot to President Isaac Herzog, and 46 recommended Netanyahu. United Torah Judaism recommended nobody.",
+      "kind": "politics",
+      "source": {
+        "name": "Ynet",
+        "date": "2026-11-05",
+        "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "title": "Eisenkot gets the mandate",
+      "text": "Herzog asked Eisenkot to form a government. Eisenkot said he would lead a “national emergency government” and invited members of Likud and Religious Zionism who accept his principles.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-11-08",
+        "url": "https://www.timesofisrael.com/liveblog_entry/receiving-mandate-to-form-government-eisenkot-acknowledges-task-requires-creative-and-extraordinary-political-moves/"
+      },
+      "scrubber": true
+    },
+    {
+      "date": "2026-11-10",
+      "title": "The 26th Knesset is sworn in",
+      "text": "The members elected on October 27 took their oaths.",
+      "kind": "politics",
+      "source": {
+        "name": "JNS",
+        "date": "2026-11-10",
+        "url": "https://www.jns.org/news/israel-news/watch-israels-26th-knesset-sworn-in"
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Netanyahu's bloc loses the speaker's chair",
+      "text": "Matan Kahana of Yashar! was elected speaker 66 to 52, with votes from the Joint List and Ra'am.",
+      "kind": "politics",
+      "source": {
+        "name": "JTA",
+        "date": "2026-11-17",
+        "url": "https://www.jta.org/2026/11/17/israel/knesset-elects-speaker-from-the-change-bloc-opposing-netanyahu"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "title": "A first coalition deal",
+      "text": "Yashar! and Yisrael Beiteinu said they had agreed on terms, which they kept confidential. Talks with the Democrats were suspended that evening.",
+      "kind": "politics",
+      "source": {
+        "name": "Ynet",
+        "date": "2026-11-24",
+        "url": "https://www.ynetnews.com/article/r1k4gdxy7e"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "title": "The Democrats agree too",
+      "text": "Yashar! and the Democrats announced a coalition deal in a joint statement. Talks with B'Yachad and United Torah Judaism went on.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-11-26",
+        "url": "https://www.timesofisrael.com/eisenkot-edges-closer-to-government-as-his-party-announces-coalition-deal-with-democrats/"
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Netanyahu offers a rotation",
+      "text": "He proposed a unity government in which Eisenkot would serve first as prime minister. Eisenkot rejected it on November 30, saying it came “without guarantees.”",
+      "kind": "politics",
+      "source": {
+        "name": "Jerusalem Post",
+        "date": "2026-12-01",
+        "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916614"
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Bennett says no",
+      "text": "Naftali Bennett said he would not back a minority government that relies on the Joint List. The next day the six other members of his party said they would negotiate without him.",
+      "kind": "politics",
+      "source": {
+        "name": "JNS",
+        "date": "2026-12-03",
+        "url": "https://www.jns.org/news/israel-news/byachad-splits-as-6-mks-defy-bennett-to-back-eisenkot"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "title": "B'Yachad breaks up",
+      "text": "The six joined Yashar!, bringing it to 27 seats, level with Likud. Yair Lapid's Yesh Atid became a separate faction again.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-12-06",
+        "url": "https://www.timesofisrael.com/all-six-members-of-bennetts-byachad-to-join-yashar-bringing-it-even-with-likud/"
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Eisenkot says he has a government",
+      "text": "He told Herzog less than three hours before his mandate ran out. It was a minority government of 47 members, with outside support expected from Ra'am.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-12-07",
+        "url": "https://www.timesofisrael.com/with-hours-to-spare-eisenkot-announces-he-has-formed-a-government-paving-the-way-to-oust-netanyahu/"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "title": "UTJ signs",
+      "text": "United Torah Judaism left Netanyahu's bloc for a promised law on yeshiva students, more funding and a veto on religion and state. Two of its seven members refused.",
+      "kind": "politics",
+      "source": {
+        "name": "Jerusalem Post",
+        "date": "2026-12-09",
+        "url": "https://www.jpost.com/israel-news/article-917592"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "title": "The government takes office",
+      "text": "The Knesset approved it 58 to 50, with the Joint List abstaining. Eisenkot became prime minister and Netanyahu became leader of the opposition.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-12-11",
+        "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+      },
+      "scrubber": true
+    },
+    {
+      "date": "2026-12-14",
+      "title": "State inquiry into October 7",
+      "text": "The cabinet unanimously approved a state commission of inquiry. It will cover the years from August 2014 to January 2026.",
+      "kind": "law",
+      "source": {
+        "name": "Jerusalem Post",
+        "date": "2026-12-14",
+        "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918093"
+      },
+      "scrubber": true
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Shas stays out",
+      "text": "Aryeh Deri said Shas would not join the government.",
+      "kind": "politics",
+      "source": {
+        "name": "Jerusalem Post",
+        "date": "2026-12-15",
+        "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918318"
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "title": "New settlement homes move ahead",
+      "text": "A Defense Ministry panel advanced more than 3,000 homes in settlements in the occupied West Bank, the first approvals under the new government.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-12-16",
+        "url": "https://www.timesofisrael.com/israel-greenlights-new-settlement-construction-for-first-time-under-eisenkot-government/"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "title": "A framework for the draft",
+      "text": "The cabinet approved a committee under Maj. Gen. (res.) Eliezer Shkedy to propose a law on drafting Haredi men. It has about two months.",
+      "kind": "law",
+      "source": {
+        "name": "JTA",
+        "date": "2026-12-20",
+        "url": "https://www.jta.org/2026/12/20/israel/eisenkot-government-advances-new-framework-for-ultra-orthodox-military-draft"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "title": "First no-confidence votes fail",
+      "text": "Two opposition motions got 40 and 41 votes. They needed 61. Bennett abstained on both.",
+      "kind": "politics",
+      "source": {
+        "name": "Yeshiva World News",
+        "date": "2026-12-21",
+        "url": "https://www.theyeshivaworld.com/news/israel-news/2639728/motions-rejected-knesset-turns-back-first-opposition-bids-to-topple-eisenkot-government.html"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Knesset committees approved",
+      "text": "The vote was 61 to 44. Ahmad Tibi of the Joint List became chair of the Health Committee, one of three Arab members to lead a committee.",
+      "kind": "politics",
+      "source": {
+        "name": "Jerusalem Post",
+        "date": "2026-12-23",
+        "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Ra'am's reported deadline",
+      "text": "Channel 12 reported that Mansour Abbas had given Eisenkot one month to bring Ra'am into the coalition.",
+      "kind": "politics",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-12-29",
+        "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+      }
+    }
+  ]
+}

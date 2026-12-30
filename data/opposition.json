@@ -1,0 +1,380 @@
+{
+  "checked": "2026-12-30",
+  "electionId": "il-knesset-26",
+  "standfirst": "Four separate camps sit outside the government. Only one of them, led by Benjamin Netanyahu, is trying to bring it down.",
+  "camps": [
+    {
+      "id": "netanyahu",
+      "name": "Netanyahu's bloc",
+      "factions": [
+        "likud",
+        "otzma",
+        "rz",
+        "zehut",
+        "shas"
+      ],
+      "wants": "To replace the government",
+      "text": "Likud, Otzma Yehudit, Religious Zionism, Zehut and Shas recommended Netanyahu for prime minister and voted against Eisenkot. This is the opposition in the usual sense.",
+      "sources": [
+        {
+          "name": "Ynet",
+          "date": "2026-11-05",
+          "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    {
+      "id": "jl",
+      "name": "The Joint List",
+      "factions": [
+        "jl"
+      ],
+      "wants": "To keep Netanyahu out without endorsing Eisenkot",
+      "text": "It abstained so that the government could take office. Yousef Jabareen calls it “the democratic bloc that fights for peace, equality, liberty and social justice,” and says it belongs to neither side.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-10",
+          "url": "https://www.timesofisrael.com/liveblog_entry/joint-list-chief-slams-netanyahu-criticizes-eisenkot-governments-guidelines-vows-to-be-third-bloc/"
+        }
+      ]
+    },
+    {
+      "id": "raam",
+      "name": "Ra'am",
+      "factions": [
+        "raam"
+      ],
+      "wants": "To join the government",
+      "text": "It voted for the government and is outside only because it has not been let in. Channel 12 reported that Mansour Abbas had given Eisenkot a month.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-29",
+          "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+        }
+      ]
+    },
+    {
+      "id": "bennett",
+      "name": "Naftali Bennett",
+      "factions": [
+        "bennett"
+      ],
+      "wants": "A government without UTJ's draft deal or Arab parties' votes",
+      "text": "He voted against the government, then abstained when the opposition tried to topple it. He says he will support it “when it does good things for Israel.” The coalition gave him no committee seats.",
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-10",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917737"
+        },
+        {
+          "name": "Israel National News",
+          "date": "2026-12-21",
+          "url": "https://www.israelnationalnews.com/news/439220"
+        }
+      ]
+    }
+  ],
+  "votes": [
+    {
+      "id": "recommend",
+      "date": "2026-11-05",
+      "title": "Who should form a government?",
+      "result": "Eisenkot 67, Netanyahu 46",
+      "cells": {
+        "netanyahu": [
+          "with",
+          "Netanyahu"
+        ],
+        "jl": [
+          "against",
+          "Eisenkot"
+        ],
+        "raam": [
+          "against",
+          "Eisenkot"
+        ],
+        "bennett": [
+          "against",
+          "Eisenkot"
+        ]
+      },
+      "source": {
+        "name": "Ynet",
+        "date": "2026-11-05",
+        "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+      }
+    },
+    {
+      "id": "speaker",
+      "date": "2026-11-17",
+      "title": "Knesset speaker",
+      "result": "Kahana (Yashar!) 66, Katz (Likud) 52",
+      "cells": {
+        "netanyahu": [
+          "with",
+          "Katz"
+        ],
+        "jl": [
+          "against",
+          "Kahana"
+        ],
+        "raam": [
+          "against",
+          "Kahana"
+        ],
+        "bennett": [
+          "against",
+          "Kahana"
+        ]
+      },
+      "note": "One member of Ra'am or the Joint List was absent, as was Nir Barkat of Likud.",
+      "source": {
+        "name": "JTA",
+        "date": "2026-11-17",
+        "url": "https://www.jta.org/2026/11/17/israel/knesset-elects-speaker-from-the-change-bloc-opposing-netanyahu"
+      }
+    },
+    {
+      "id": "confidence",
+      "date": "2026-12-10",
+      "title": "Approve Eisenkot's government",
+      "result": "58 for, 50 against",
+      "cells": {
+        "netanyahu": [
+          "with",
+          "Against"
+        ],
+        "jl": [
+          "neither",
+          "Abstained"
+        ],
+        "raam": [
+          "against",
+          "For"
+        ],
+        "bennett": [
+          "with",
+          "Against"
+        ]
+      },
+      "note": "Nir Barkat of Likud was absent.",
+      "source": {
+        "name": "Times of Israel",
+        "date": "2026-12-11",
+        "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+      }
+    },
+    {
+      "id": "noconfidence",
+      "date": "2026-12-21",
+      "title": "No confidence in the government",
+      "result": "40 and 41 for, 61 needed",
+      "cells": {
+        "netanyahu": [
+          "with",
+          "For"
+        ],
+        "jl": [
+          "neither",
+          "No vote reported"
+        ],
+        "raam": [
+          "neither",
+          "No vote reported"
+        ],
+        "bennett": [
+          "neither",
+          "Abstained"
+        ]
+      },
+      "note": "Two motions. The coalition did not vote, nobody voted against, and the only abstention reported was Bennett's.",
+      "source": {
+        "name": "Yeshiva World News",
+        "date": "2026-12-21",
+        "url": "https://www.theyeshivaworld.com/news/israel-news/2639728/motions-rejected-knesset-turns-back-first-opposition-bids-to-topple-eisenkot-government.html"
+      }
+    }
+  ],
+  "math": {
+    "text": "Fifty members voted against the government on December 10, and one more, Nir Barkat, was absent. Even if all 51 voted together again, they would be 10 short of the 61 needed to install another government. Those 51 include four members of coalition parties. The missing votes would have to come from the coalition, or from Ra'am or the Joint List, which Netanyahu has ruled out as partners.",
+    "parts": [
+      {
+        "label": "Netanyahu's bloc",
+        "seats": 46
+      },
+      {
+        "label": "Coalition members who voted against",
+        "seats": 4
+      },
+      {
+        "label": "Bennett",
+        "seats": 1
+      }
+    ],
+    "sources": [
+      {
+        "name": "Times of Israel",
+        "date": "2026-12-11",
+        "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+      },
+      {
+        "name": "VINnews",
+        "date": "2026-11-02",
+        "url": "https://vinnews.com/2026/11/02/netanyahu-rules-out-dependence-on-arab-parties-after-deadlocked-election/"
+      },
+      {
+        "name": "Basic Law: The Government, art. 28",
+        "date": null,
+        "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf"
+      }
+    ]
+  },
+  "rifts": [
+    {
+      "id": "leader",
+      "title": "Who leads Likud",
+      "between": "Netanyahu and possible successors",
+      "text": "On December 10 Nir Barkat told Netanyahu to resign so that a unity government could form. He was shouted down and missed the vote. He may now run for the leadership, and Likud officials think he could take 30% to 40% of members' votes. Three Likud members want him expelled. No date for a leadership vote has been reported.",
+      "sources": [
+        {
+          "name": "Jerusalem Post, via Yahoo News",
+          "date": "2026-12-14",
+          "url": "https://www.yahoo.com/news/politics/articles/nir-barkat-told-netanyahu-quit-094934065.html"
+        },
+        {
+          "name": "Jerusalem Post, via Yahoo News",
+          "date": "2026-12-22",
+          "url": "https://www.yahoo.com/news/politics/articles/nir-barkat-could-challenge-netanyahu-063205487.html"
+        }
+      ]
+    },
+    {
+      "id": "unity",
+      "title": "Share power, or stay out",
+      "between": "Netanyahu and Itamar Ben-Gvir",
+      "text": "Netanyahu offered Eisenkot the first turn as prime minister in a unity government. Ben-Gvir said such a government would be paralyzed, that he would stay out of it, and that new elections would give the right a sweeping victory. Moshe Feiglin, whose Zehut left Smotrich's faction in December, said he would vote for a unity government.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-11-28",
+          "url": "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-07",
+          "url": "https://www.jpost.com/israel-news/article-917436"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-03",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916920"
+        }
+      ]
+    },
+    {
+      "id": "shas",
+      "title": "Whether Shas stays",
+      "between": "Shas and the rest of Netanyahu's bloc",
+      "text": "Shas is the bloc's one party with an open offer from the government. Two ministries are being held for it. Its rabbis ruled out joining on December 15, calling the government's left-wing members “hunters of religion.” Liberman expects Shas to join within a month or two anyway.",
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-15",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918318"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-12",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917929"
+        }
+      ]
+    },
+    {
+      "id": "haredi",
+      "title": "The Haredi parties are divided",
+      "between": "UTJ in the government, Shas outside it, and two members in between",
+      "text": "Meir Porush and Elyakim Stark of UTJ voted against the government their party joined. Netanyahu has offered them committee posts and is trying to tie them to Shas in one alliance. The Jerusalem Post reports that they are far from an agreement.",
+      "sources": [
+        {
+          "name": "Ynet",
+          "date": "2026-12-29",
+          "url": "https://www.ynetnews.com/article/by6e8811z7l"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-29",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919656"
+        }
+      ]
+    },
+    {
+      "id": "arab",
+      "title": "The votes that cannot be added up",
+      "between": "Netanyahu's bloc and the Arab parties",
+      "text": "Netanyahu's bloc and the Joint List have 57 seats between them, and 65 with Ra'am. They do not act together. Netanyahu ruled out both Arab parties as partners, and the Joint List says his government made Arab citizens' lives “miserable.”",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-10",
+          "url": "https://www.timesofisrael.com/liveblog_entry/joint-list-chief-slams-netanyahu-criticizes-eisenkot-governments-guidelines-vows-to-be-third-bloc/"
+        },
+        {
+          "name": "VINnews",
+          "date": "2026-11-02",
+          "url": "https://vinnews.com/2026/11/02/netanyahu-rules-out-dependence-on-arab-parties-after-deadlocked-election/"
+        }
+      ]
+    },
+    {
+      "id": "jl-raam",
+      "title": "Two Arab parties, two strategies",
+      "between": "The Joint List and Ra'am",
+      "text": "Ra'am wants ministries and a development plan, and accepted Eisenkot's condition of recognizing Hamas as a terrorist organization. The Joint List did not, and ties its votes to national questions, including settlements. Jabareen has said its support is “not a blank check.”",
+      "sources": [
+        {
+          "name": "Arab Center Washington DC, by Joseph Mansour, a former aide to MK Ayman Odeh",
+          "date": "2026-12-10",
+          "url": "https://arabcenterdc.org/resource/kingmakers-without-power-palestinian-parties-and-the-eisenkot-coalition/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-29",
+          "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+        }
+      ]
+    }
+  ],
+  "posts": {
+    "text": "Five committee chairs were set aside for the opposition. Likud says that is too few and has accused the coalition of “trampling” it. The coalition says every faction has a part in oversight. The Joint List and Ra'am chair three more.",
+    "sources": [
+      {
+        "name": "JNS",
+        "date": "2026-12-20",
+        "url": "https://www.jns.org/news/israel-news/likuds-katz-says-knesset-committee-allocations-trampling-opposition"
+      },
+      {
+        "name": "Jerusalem Post",
+        "date": "2026-12-23",
+        "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+      },
+      {
+        "name": "Times of Israel",
+        "date": "2026-12-29",
+        "url": "https://www.timesofisrael.com/liveblog_entry/saada-taieb-elected-to-head-knesset-committees-ben-gvir-set-to-chair-childrens-rights-panel/"
+      }
+    ]
+  }
+}
