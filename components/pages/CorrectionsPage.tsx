@@ -67,7 +67,7 @@ export default function CorrectionsPage({ lang = "en" }: { lang?: Lang }) {
         <p className="fig-note">{t.methodNote}</p>
         <p className="fig-note">
           {t.changesNote}
-          <Link href={local("/changes")}>{t.changesLink}</Link>.
+          <Link href={local("/results") + "#count-log-h"}>{t.changesLink}</Link>.
         </p>
         <h2>{t.substantive}</h2>
         {lang !== "en" && edition.state !== "ready" && (

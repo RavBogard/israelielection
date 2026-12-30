@@ -1,15 +1,10 @@
-import GovernmentLive from "../government/GovernmentLive";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
-import { referenceText, assertionText } from "@/lib/i18n/reference";
+import { referenceText } from "@/lib/i18n/reference";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
 import { FORMATION } from "@/lib/i18n/formation-live";
-import {
-  referenceDocuments,
-  translatedReference,
-  readingTitles,
-} from "@/lib/reference/catalog";
+import { readingTitles } from "@/lib/reference/catalog";
 import {
   referenceReadModel,
   editionEvidence,
@@ -18,15 +13,18 @@ import CurrentParliament from "../seat-context/CurrentParliament";
 import SeatBasis from "../seat-context/SeatBasis";
 import { forecastPresentation } from "../live-forecast/LiveForecast";
 import SuggestedReading from "./SuggestedReading";
-import ReferenceDocument from "./ReferenceDocument";
 import QualifiedRecords from "./QualifiedRecords";
-import ChangesPage from "../pages/ChangesPage";
+import PolicyRecords from "./PolicyRecords";
+import ReferenceList, { sectionTitle } from "./ReferenceList";
+import CampaignArchive from "../CampaignArchive";
+import { ARCHIVE } from "@/lib/i18n/campaign-archive";
+import { campaignArchived, decidedSeats } from "@/lib/campaign-archive";
+import { resultsNow } from "@/lib/results-live";
+import { currentElection } from "@/lib/political-record/registry";
 import ArchiveEditionView from "./ArchiveEditionView";
 import ExportLinks from "../ExportLinks";
-import CountLog from "../pages/CountLog";
 import { ARCHIVE_EDITION_IDS, archiveEdition, canonicalEditionId } from "@/lib/archive-editions";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
-import { getGlobalNotices } from "@/lib/political-record/global-notices";
 import "../article/article.css";
 import "./reference.css";
 const archiveElections = () => ARCHIVE_EDITION_IDS.map((id) => archiveEdition(id)).filter((e): e is NonNullable<typeof e> => !!e);
@@ -35,84 +33,7 @@ export type ReferenceKind =
   | "elections"
   | "edition"
   | "parliament"
-  | "policies"
-  | "policy"
-  | "changes"
   | "reference";
-export const policyTitles: Record<Lang, string[]> = {
-  en: [
-    "Haredi draft",
-    "Courts",
-    "War and hostages",
-    "West Bank",
-    "Religion and state",
-    "Economy",
-    "Palestinian state",
-  ],
-  he: [
-    "גיוס חרדים",
-    "בתי המשפט",
-    "המלחמה והחטופים",
-    "הגדה המערבית",
-    "דת ומדינה",
-    "כלכלה",
-    "מדינה פלסטינית",
-  ],
-  ar: [
-    "تجنيد الحريديم",
-    "المحاكم",
-    "الحرب والرهائن",
-    "الضفة الغربية",
-    "الدين والدولة",
-    "الاقتصاد",
-    "الدولة الفلسطينية",
-  ],
-  fa: [
-    "سربازی حریدی‌ها",
-    "دادگاه‌ها",
-    "جنگ و گروگان‌ها",
-    "کرانه باختری",
-    "دین و دولت",
-    "اقتصاد",
-    "کشور فلسطینی",
-  ],
-  de: [
-    "Wehrpflicht der Haredim",
-    "Gerichte",
-    "Krieg und Geiseln",
-    "Westjordanland",
-    "Religion und Staat",
-    "Wirtschaft",
-    "Palästinensischer Staat",
-  ],
-  fr: [
-    "Conscription des Haredim",
-    "Tribunaux",
-    "Guerre et otages",
-    "Cisjordanie",
-    "Religion et État",
-    "Économie",
-    "État palestinien",
-  ],
-  zh: [
-    "哈雷迪征兵",
-    "法院",
-    "战争与人质",
-    "约旦河西岸",
-    "宗教与国家",
-    "经济",
-    "巴勒斯坦国",
-  ],
-};
-const policyIds = [
-  "haredi-draft",
-  "courts",
-  "war-hostages",
-  "west-bank",
-  "religion-state",
-  "economy",
-  "palestinian-state",
-];
 export default async function ReferenceHub({
   kind,
   lang,
@@ -126,31 +47,6 @@ export default async function ReferenceHub({
     href = (p: string) => editionPath(p, lang)!,
     model = await referenceReadModel(),
     snapshot = model.lifecycle;
-  if (kind === "policy") {
-    if (!id || !policyIds.includes(id)) notFound();
-    return (
-      <ReferenceDocument
-        path={`/issues/${id}`}
-        lang={lang}
-        title={policyTitles[lang][policyIds.indexOf(id)]}
-        introduction={
-          <>
-            <p>{t.policyNote}</p>
-            {id === "economy" ? (
-              <QualifiedRecords
-                global={model.global}
-                lang={lang}
-                view="economy"
-              />
-            ) : (
-              <p>{t.noMilestones}</p>
-            )}
-            <Link href={href("/policies")}>{t.allPolicies}</Link>
-          </>
-        }
-      />
-    );
-  }
   // /elections/2026, /elections/26 and /elections/2022 are public aliases of the canonical id.
   const canonical = kind === "edition" && id ? canonicalEditionId(id) : null;
   if (canonical && canonical !== id) permanentRedirect(href(`/elections/${canonical}`));
@@ -160,14 +56,17 @@ export default async function ReferenceHub({
       ? editionEvidence(model.elections, id ?? "", snapshot)
       : null;
   if (kind === "edition" && !archive && edition?.state === "unknown") notFound();
-  const context = (edition ? edition.lifecycle : snapshot)?.seatContext ?? null;
+  // The edition whose campaign is archived reads the final result, whatever the automatic record has reached.
+  const archived = !!edition && edition.election?.id === currentElection().id && campaignArchived(resultsNow());
+  const recorded = (edition ? edition.lifecycle : snapshot)?.seatContext ?? null;
+  const context = archived ? decidedSeats(recorded, resultsNow()) : recorded;
   // Once the seats are official the edition page is a frozen record: it names the certification, not "Current".
   const frozen = kind === "edition" && !archive && context?.seatStatus === "official";
   const certifiedOn = context?.statutoryPublication?.publishedOn ?? (context?.publishedAt ?? context?.observedAt ?? "").slice(0, 10);
   const title =
     kind === "edition"
-      ? `${t.elections}: ${t.term} ${archive?.termNumber ?? edition?.election?.termNumber}`
-      : t[kind];
+      ? archived ? ARCHIVE[lang].title : `${t.elections}: ${t.term} ${archive?.termNumber ?? edition?.election?.termNumber}`
+      : kind === "reference" && id ? sectionTitle(id.slice(0, -1), lang) : t[kind];
   return (
     <div
       className="wrap article-page reference-page"
@@ -177,22 +76,18 @@ export default async function ReferenceHub({
       data-workspace-locale={kind === "edition" ? lang : undefined}
     >
       <header className="page-head">
-        <h1>{title}</h1>
+        <h1 className="ph-title">{title}</h1>
         <nav aria-label={t.reference}>
           <Link href={href("/elections")}>{t.elections}</Link>
           {", "}
           <Link href={href("/parliament")}>{t.parliament}</Link>
           {", "}
           <Link href={href("/government")}>{FORMATION[lang].title}</Link>
-          {", "}
-          <Link href={href("/policies")}>{t.policies}</Link>
-          {", "}
-          <Link href={href("/changes")}>{t.changes}</Link>
         </nav>
       </header>
       {(kind === "elections" || kind === "edition") && (
         <>
-          <p>{t.editionNote}</p>
+          {archived ? <CampaignArchive lang={lang} /> : <p>{t.editionNote}</p>}
           {kind === "elections" ? (
             <ul>
               {[...model.elections.map((e) => ({ id: e.id, termNumber: e.termNumber, electionDay: e.electionDay })), ...archiveElections()].sort((a, b) => b.termNumber - a.termNumber).map((e) => (
@@ -235,6 +130,7 @@ export default async function ReferenceHub({
                   {...forecastPresentation(lang)}
                 />
               )}
+              {!archived && (
               <p>
                 {!frozen && (
                   <>
@@ -244,6 +140,7 @@ export default async function ReferenceHub({
                 )}
                 <Link href={href("/forecast")}>{LIFECYCLE[lang].archive}</Link>
               </p>
+              )}
               <ExportLinks lang={lang} kinds={["results", "polls", "forecast"]} />
             </>
           )}
@@ -272,107 +169,10 @@ export default async function ReferenceHub({
           )}
         </>
       )}
-      {kind === "policies" && (
-        <>
-          <p>{t.policyNote}</p>
-          <QualifiedRecords global={model.global} lang={lang} view="policies" />
-          <ul>
-            {policyIds.map((slug, i) => (
-              <li key={slug}>
-                <Link href={href(`/policies/${slug}`)}>
-                  {policyTitles[lang][i]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
       {kind === "reference" && (
-        <ul>
-          {referenceDocuments
-            .filter((d) => !id || d.path.startsWith(id))
-            .map((d) => {
-              const selected = translatedReference(d.path, lang),
-                ready = selected?.state === "ready";
-              return (
-                <li key={d.id}>
-                  <Link href={href(d.path)}>
-                    {ready ? (
-                      selected.translation.blocks[0].text
-                    ) : (
-                      <span lang="en" dir="ltr">
-                        {d.title}
-                      </span>
-                    )}
-                  </Link>
-                  {lang !== "en" && !ready && (
-                    <>
-                      . {t.sourceTitle}.{" "}
-                      {selected?.state === "withdrawn"
-                        ? t.withdrawn
-                        : t.pending}
-                    </>
-                  )}
-                </li>
-              );
-            })}
-        </ul>
-      )}
-      {kind === "changes" && (
         <>
-          <ChangesPage lang={lang} notices={await getGlobalNotices(lang)} />
-          <CountLog lang={lang} />
-          <p>{t.evidence}</p>
-          {snapshot ? (
-            <GovernmentLive
-              initial={snapshot}
-              lang={lang}
-              view="chronology"
-              hideSeats
-              {...forecastPresentation(lang)}
-            />
-          ) : (
-            <p>{t.noEvents}</p>
-          )}
-          {model.recordHistory.length > 0 && (
-            <section>
-              <h2>{t.evidence}</h2>
-              <ul>
-                {model.recordHistory.map((r) => (
-                  <li key={r.revisionId} id={`revision-${r.revisionId}`}>
-                    <p>
-                      {assertionText(r.status, lang)}: <code>{r.recordId}</code>
-                    </p>
-                    <time dateTime={r.observedAt}>{r.observedAt}</time>
-                    <details>
-                      <summary>{t.revision}</summary>
-                      <code>{r.revisionId}</code>
-                      {r.previousRevisionId && (
-                        <p>
-                          <code>{r.previousRevisionId}</code>
-                        </p>
-                      )}
-                    </details>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <ul>
-            {snapshot?.alternatives.map((a) => (
-              <li key={a.revision}>
-                <Link
-                  href={`${href("/coalition-builder")}?poll=current&context=${encodeURIComponent(a.revision)}`}
-                >
-                  {LIFECYCLE[lang][a.basis]}
-                </Link>
-                .{" "}
-                <time dateTime={a.publishedAt ?? undefined}>
-                  {a.publishedAt ?? LIFECYCLE[lang].noTime}
-                </time>
-              </li>
-            ))}
-          </ul>
+          {id === "/issues/" && (await PolicyRecords({ lang }))}
+          <ReferenceList lang={lang} prefix={id} />
         </>
       )}
       <SuggestedReading lang={lang} titles={readingTitles(lang)} />

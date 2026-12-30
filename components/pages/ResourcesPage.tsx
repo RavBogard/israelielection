@@ -29,7 +29,6 @@ import { ballotLists } from "@/lib/ballot";
 import { currentElection } from "@/lib/political-record/registry";
 import { allPolls, mainPolls, parties, pollsData } from "@/lib/data";
 import { initialOf } from "@/lib/glossary";
-import { journeys } from "@/lib/journeys";
 import { isExit } from "@/lib/polls";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import { contextToPoll } from "@/lib/seat-context";
@@ -50,6 +49,7 @@ import {
 import { subscriptionText } from "@/lib/i18n/subscriptions";
 import { glossaryText } from "@/lib/i18n/glossary";
 import { correctionText } from "@/lib/i18n/corrections";
+import ReferenceList from "@/components/reference/ReferenceList";
 import "@/lib/i18n/overlays";
 import "@/components/home.css";
 import "@/app/(en)/resources/resources.css";
@@ -192,9 +192,6 @@ function words(n: NavItem, lang: Lang) {
     "/corrections": correctionText(lang).title,
     "/elections": reference.elections,
     "/parliament": reference.parliament,
-    "/policies": reference.policies,
-    "/changes": reference.changes,
-    "/reference": reference.reference,
   };
   const he = [
     ...HE_NAV_GROUPS.flatMap((g) => g.items),
@@ -271,6 +268,11 @@ export default async function ResourcesPage({ lang = "en" }: { lang?: Lang }) {
           </ul>
         </section>
       ))}
+      {/* The old Reference library: every article by title, with its translation status. */}
+      <details className="rd-group" id="articles">
+        <summary>{referenceText(lang).reference}</summary>
+        <ReferenceList lang={lang} />
+      </details>
       <section className="rd-group" aria-labelledby="resources-more">
         <h2 id="resources-more" className="sec-h3">
           {t.more}
@@ -291,12 +293,10 @@ export default async function ResourcesPage({ lang = "en" }: { lang?: Lang }) {
                     : ""}
                 </Link>
                 <p
-                  lang={n.href === "/start" ? lang : label.descriptionLang}
+                  lang={label.descriptionLang}
                   dir="auto"
                 >
-                  {n.href === "/start"
-                    ? resourceFact(t.routes, journeys.routes.length)
-                    : label.description}
+                  {label.description}
                 </p>
               </li>
             );

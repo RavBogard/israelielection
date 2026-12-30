@@ -17,6 +17,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 import ReferenceHub from "./ReferenceHub";
+import { sectionTitle } from "./ReferenceList";
 import { referenceMetadata } from "@/lib/reference/metadata";
 const context = {
   schemaVersion: 1,
@@ -64,14 +65,14 @@ describe("lasting reference surfaces", () => {
     expect(html).toContain("Estimate");
   });
   for (const lang of LANGS)
-    it(`provides ${lang} policy routes without inventing implementation outcomes`, async () => {
+    it(`lists the ${lang} issues under the section's own name`, async () => {
       data.model = model();
       const html = renderToStaticMarkup(
-        await ReferenceHub({ kind: "policies", lang }),
+        await ReferenceHub({ kind: "reference", lang, id: "/issues/" }),
       );
-      expect(html).toContain(`<h1>${referenceText(lang).policies}</h1>`);
-      expect(html).toContain(editionPath("/policies/courts", lang));
-      expect(html).toContain(referenceText(lang).policyNote);
+      expect(html).toContain(`<h1 class="ph-title">${sectionTitle("/issues", lang)}</h1>`);
+      expect(html).toContain(editionPath("/issues/courts", lang));
+      expect(html).not.toContain(editionPath("/communities/haredim", lang) + '"');
     });
   it("returns unknown editions explicitly rather than showing the current seats", async () => {
     data.model = model();

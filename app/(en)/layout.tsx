@@ -1,4 +1,6 @@
-import { seatContextForRender } from "@/lib/seat-context-server";
+import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
+import { standingGovernment } from "@/lib/standing-home";
+import { resultsNow } from "@/lib/results-live";
 import EnglishShell, { EN_METADATA, VIEWPORT } from "@/components/EnglishShell";
 import "../globals.css";
 
@@ -10,5 +12,6 @@ export const metadata = EN_METADATA;
 export const viewport = VIEWPORT;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  return <EnglishShell seatContext={await seatContextForRender()}>{children}</EnglishShell>;
+  const [seatContext, lifecycle] = await Promise.all([seatContextForRender(), lifecycleForRender()]);
+  return <EnglishShell seatContext={seatContext} government={standingGovernment(lifecycle, resultsNow())}>{children}</EnglishShell>;
 }

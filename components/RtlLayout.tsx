@@ -1,7 +1,7 @@
 import ChromeGate from "@/components/ChromeGate";
 import SeatContextProvider from "./seat-context/SeatContextProvider";
 import { FootSupport } from "@/components/Support";
-import { seatContextForRender } from "@/lib/seat-context-server";
+import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 import type { Metadata } from "next";
 import type { ComponentType, ReactNode } from "react";
 import Link from "next/link";
@@ -15,14 +15,16 @@ import { frank, sans } from "@/lib/fonts";
 import { GA_ID } from "@/lib/analytics";
 import { NAV_GROUPS, NAV_UTILITIES, type NavGroup, type NavItem } from "@/lib/site";
 import { visibleNavItems } from "@/lib/navigation";
-import { allPolls, averagePoll, exitPolls, mainPolls, parties } from "@/lib/data";
-import { averageMeter, firstExit, navFacts } from "@/lib/nav-facts";
-import { blocTotals, isExit } from "@/lib/polls";
-import { resultsConfig } from "@/lib/results-live";
+import { allPolls, parties } from "@/lib/data";
+import { navFacts } from "@/lib/nav-facts";
+import { isExit } from "@/lib/polls";
+import { resultsConfig, resultsNow } from "@/lib/results-live";
 import briefingsJson from "@/data/briefings/_index.json";
 import Logo from "./Logo";
 import EditionDescription from "./EditionDescription";
 import Countdown from "./Countdown";
+import GovernmentLine from "@/components/GovernmentLine";
+import { standingGovernment } from "@/lib/standing-home";
 import ExitBlocLine from "./ExitBlocLine";
 import SiteNav from "./SiteNav";
 import { LangLink } from "./LangSwitch";
@@ -46,7 +48,8 @@ export function toolMetadata(lang: Edition): Metadata {
 const closedBy = (iso: string) => Date.now() >= Date.parse(iso);
 
 export default async function RtlLayout({ children, lang, provider: Provider }: { children: ReactNode; lang: Edition; provider: ComponentType<{ children: ReactNode }> }) {
-  const seatContext = await seatContextForRender();
+  const [seatContext, lifecycle] = await Promise.all([seatContextForRender(), lifecycleForRender()]);
+  const government = standingGovernment(lifecycle, resultsNow());
   const t = chrome[lang];
   const translateItem = (n: NavItem): NavItem => {
     const href = editionPath(n.href, lang);
@@ -61,15 +64,14 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   const closed = closedBy(pollsClose);
   const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestBriefing: briefingsJson.map(b => b.date).sort().at(-1) }, lang);
-  const meter = { average: averageMeter(blocTotals(averagePoll, parties), mainPolls.map(p => p.published).sort().at(-1)!, lang), exit: firstExit(exitPolls, parties) };
   const english = (n: NavItem) => n.hrefLang === "en" ? ` ${t.inEnglish}` : "";
   return <html lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"} className={`${frank.variable} ${sans.variable} ${isRtl(lang) ? arabic.variable : ""}`}>
     <body className="min-h-screen flex flex-col">
       <Provider><SeatContextProvider initial={seatContext}>
         <ChromeGate><a href="#main" className="skip">{t.skip}</a>
         <header className="masthead he-masthead">
-          <div className="row"><Logo lang={lang} /><Countdown lang={lang} /><SiteNav facts={facts} meter={meter} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
-          <ExitBlocLine lang={lang} />
+          <div className="row"><Logo lang={lang} /><Countdown lang={lang} /><SiteNav facts={facts} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
+          {government ? <GovernmentLine government={government} lang={lang} /> : <ExitBlocLine lang={lang} />}
         </header></ChromeGate>
         <main id="main" className="flex-1">{children}</main>
         <ChromeGate><footer className="site-foot he-foot"><div className="row">
@@ -79,7 +81,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
             <FootSupport lang={lang} />
             <ul className="foot-links">{utilities.map(n => <li key={n.href}><Link href={n.href} hrefLang={n.hrefLang}>{n.label}{english(n)}</Link></li>)}<li><LangLink /></li></ul>
           </div>
-          <nav className="cols" aria-label={t.siteMapLabel}>{groups.map(g => <div key={g.id}><p className="lbl">{g.label}</p><ul>{visibleNavItems(g.items, closed, "").map(n => <li key={n.href}><Link href={n.href} hrefLang={n.hrefLang}>{n.lang === "en" ? <span lang="en" dir="ltr">{n.label}</span> : n.label}{english(n)}</Link></li>)}</ul></div>)}</nav>
+          <nav className="cols" aria-label={t.siteMapLabel}>{groups.map(g => <div key={g.id}><p className="lbl">{g.label}</p><ul>{visibleNavItems(g.items, closed, "", !!government).map(n => <li key={n.href}><Link href={n.href} hrefLang={n.hrefLang}>{n.lang === "en" ? <span lang="en" dir="ltr">{n.label}</span> : n.label}{english(n)}</Link></li>)}</ul></div>)}</nav>
         </div></footer></ChromeGate>
       </SeatContextProvider></Provider>
     </body>

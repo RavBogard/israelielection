@@ -9,13 +9,14 @@ import type { BlocId, Party, Poll } from "./types";
 
 export type NavFactInput = { newestPoll?: string; newestBriefing?: string };
 
-/** A live line under a menu group, only where it changes: Polls and news carries the newest poll and briefing dates. */
+/** A live line under a menu group, only where it changes: Government carries the newest briefing's date, Elections and polls the newest poll's. */
 export function navFacts(i: NavFactInput, lang: Lang = "en"): Record<string, string> {
-  const out: Record<string, string> = {};
   const [poll, briefing] = lang === "he" ? ["סקר", "תדריך"] : [ui(lang, "poll"), ui(lang, "briefing")];
-  const dated = [i.newestPoll && `${poll} ${shortDate(i.newestPoll, lang)}`, i.newestBriefing && `${briefing} ${shortDate(i.newestBriefing, lang)}`].filter(Boolean).join(", ");
-  if (dated) out.polls = dated[0].toUpperCase() + dated.slice(1);
-  return out;
+  const dated = (word: string, date: string) => { const t = `${word} ${shortDate(date, lang)}`; return t[0].toUpperCase() + t.slice(1); };
+  return {
+    ...(i.newestBriefing && { government: dated(briefing, i.newestBriefing) }),
+    ...(i.newestPoll && { elections: dated(poll, i.newestPoll) }),
+  };
 }
 
 /** The masthead's seat meter: a figure, the words after it, the bloc seats for the bar, and where it links. */

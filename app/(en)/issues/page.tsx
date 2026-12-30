@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import PolicyRecords from "@/components/reference/PolicyRecords";
 import SectionIndex from "@/components/article/SectionIndex";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import { seatBasisPhrase } from "@/lib/i18n/post-count";
@@ -20,6 +21,7 @@ export default async function Page() {
       title="Issues"
       intro={lead(seatBasisPhrase(context, "en"))}
       items={items}
+      records={<PolicyRecords lang="en" />}
       extra={{ href: "/american-lens", title: lens.title, dek: lens.dek, label: "Also" }}
     />
   );

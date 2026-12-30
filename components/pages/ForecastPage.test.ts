@@ -17,7 +17,7 @@ afterEach(() => vi.unstubAllEnvs());
 describe.each(["en", "he", "ar", "fa", "de", "fr", "zh"] as const)("%s forecast display", (lang) => {
   it("shows party totals as the forecast, with the bloc median explicitly separate", async () => {
     const html = renderToStaticMarkup(createElement(LangProvider, { lang }, await ForecastPage({ lang })));
-    const table = html.match(/<table\b[^>]*>[\s\S]*?<\/table>/)![0];
+    const table = html.slice(html.indexOf('id="fc-pred"')).match(/<table\b[^>]*>[\s\S]*?<\/table>/)![0];
     const rows = [...table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map((m) => m[0]);
     expect(table).toContain(FORECAST[lang].prediction.cols.median);
     const opposition = rows.find((r) => r.includes("var(--b-opp)"))!;
