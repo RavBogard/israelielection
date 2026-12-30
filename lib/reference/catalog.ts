@@ -13,20 +13,22 @@ export const referenceDocuments = source.documents as SourceDocument[];
 export const sourceForPath = (path: string) =>
   referenceDocuments.find((s) => s.path === path) ?? null;
 /**
- * The first translations of the guides, issue pages and community pages were
- * poor in these editions, so readers get the pending page and the English link
- * instead. Take a language off a path here once its new translation is checked.
+ * The first translations of the guides, issue pages and community pages were poor in these
+ * editions, so a page shows the pending note and the English link until its new translation,
+ * published after this date, is in.
  */
-const REDOING: Lang[] = ["ar", "fa", "de", "fr", "zh"];
-export const heldForRedoing = (path: string, lang: Lang) =>
-  path !== "/about" && REDOING.includes(lang);
+const REDOING: Lang[] = ["ar", "fa", "de", "fr", "zh"],
+  REDONE_SINCE = "2026-12-30T15:00:00.000Z";
+const translations = (published.documents as TranslationDocument[]).filter(
+  (t) =>
+    t.id === "about" ||
+    !REDOING.includes(t.lang) ||
+    !referenceDocuments.some((d) => d.id === t.id) ||
+    t.publishedAt > REDONE_SINCE,
+);
 export const translatedReference = (path: string, lang: Lang) => {
   const doc = sourceForPath(path);
-  if (doc && heldForRedoing(path, lang))
-    return { state: "pending" as const, source: doc };
-  return doc
-    ? selectTranslation(doc, lang, published.documents as TranslationDocument[])
-    : null;
+  return doc ? selectTranslation(doc, lang, translations) : null;
 };
 export const widgetDocuments = widgetSources.documents as SourceDocument[];
 export const toolDocuments = toolSources.documents as SourceDocument[];
