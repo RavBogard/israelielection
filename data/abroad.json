@@ -1,0 +1,85 @@
+{
+  "checked": "2026-12-30",
+  "standfirst": "What the new government means for Jews and Israelis outside Israel: what has changed, what is promised, and what the coalition agreements leave out.",
+  "statuses": [
+    { "id": "changed", "name": "Already changed" },
+    { "id": "promised", "name": "Promised" },
+    { "id": "open", "name": "Not settled" },
+    { "id": "frozen", "name": "Frozen" },
+    { "id": "silent", "name": "No promise either way" }
+  ],
+  "topics": [
+    {
+      "id": "ministry", "status": "changed", "title": "The ministry for Jews abroad",
+      "now": "The Diaspora ministry was folded into the immigration ministry in December. Alex Kushnir of Yisrael Beiteinu, who came from Ukraine as a teenager, runs it.",
+      "deal": "The government is to fight antisemitism and strengthen ties with Jews abroad, \"across all its streams\".",
+      "watch": "Whether the merged ministry keeps a budget of its own for work with communities abroad.",
+      "refs": [{ "doc": "main", "n": "11(יד)" }, { "doc": "yb", "n": "3(א)(3)" }],
+      "sources": [{ "name": "Times of Israel", "date": "2026-12-13", "url": "https://www.timesofisrael.com/liveblog_entry/yisrael-beytenus-alex-kushnir-takes-helm-of-merged-diaspora-immigration-ministry/" }]
+    },
+    {
+      "id": "aliyah", "status": "promised", "title": "Moving to Israel",
+      "now": "21,127 people moved to Israel in 2026, up to December 27. That is 5.1% fewer than in 2025. Without Russia, the number rose by 12.1%.",
+      "deal": "A national plan to bring one million immigrants in ten years, and a benefits package that keeps up with prices.",
+      "watch": "The cabinet approved a committee of ministers on the plan on December 27. The money for it needs a 2027 budget.",
+      "refs": [{ "doc": "main", "n": "21(ח)(1)–(3)" }, { "doc": "yb", "n": "2(ב)(1)–(5)" }],
+      "sources": [{ "name": "Algemeiner", "date": "2026-12-29", "url": "https://www.algemeiner.com/2026/12/29/immigration-israel-france-uk-surges-2026-amid-persistently-high-antisemitism/" }]
+    },
+    {
+      "id": "streams", "status": "promised", "title": "Money for Reform and Conservative communities in Israel",
+      "now": "Culture minister Gilad Kariv is the first Reform rabbi in an Israeli cabinet. Kariv says the ministry will handle work with the movements.",
+      "deal": "Each year from 2027 to 2030, NIS 5 million for equal support of the Jewish streams, through the Jewish Agency, and NIS 6.1 million for non-Orthodox communities and urban community leaders.",
+      "watch": "The 2027 budget. If it does not pass by May 9, the Knesset dissolves.",
+      "refs": [{ "doc": "dem", "n": "2(ט)(13)–(14)" }],
+      "sources": [{ "name": "JTA", "date": "2026-12-16", "url": "https://www.jta.org/2026/12/16/united-states/reform-leaders-react-to-eisenkots-new-government-deal-with-utj" }, { "name": "Union for Reform Judaism", "date": "2026-12-12", "url": "https://urj.org/blog/urj-biennial-2026-mk-rabbi-gilad-kariv-address" }]
+    },
+    {
+      "id": "washington", "status": "open", "title": "Relations with Washington, and military aid",
+      "now": "Eisenkot met President Trump in Florida on December 22. Trump says he and Netanyahu agreed to end U.S. military aid. No end date is set. The current deal, $38 billion over ten years, runs through fiscal 2028.",
+      "deal": "Strengthen the alliance with the United States, with support from both American parties.",
+      "watch": "Whether aid continues in 2027. Eisenkot said a sudden stop would create a serious problem.",
+      "refs": [{ "doc": "main", "n": "11(י)" }, { "doc": "lines", "n": "8" }],
+      "sources": [{ "name": "Jerusalem Post", "date": "2026-12-23", "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919075" }, { "name": "Ynet", "date": "2026-12-23", "url": "https://www.ynetnews.com/article/hkicuekzxe" }]
+    },
+    {
+      "id": "conversion", "status": "frozen", "title": "Conversion",
+      "now": "Under a 2021 Supreme Court ruling, people who convert in Israel with the Reform or Conservative movements can become citizens under the Law of Return.",
+      "deal": "The rules change only if Yashar! and United Torah Judaism both agree in writing. State conversion is to expand, subject to the chief rabbis' position.",
+      "watch": "Otzma Yehudit, in the opposition, proposed in November to count only conversions done under Jewish law, in Israel or abroad. We found no vote on it.",
+      "refs": [{ "doc": "main", "n": "25(ט)(3)" }, { "doc": "utj", "n": "5(א)–(ב)" }],
+      "sources": [{ "name": "Jerusalem Post", "date": "2026-11-17", "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-915217" }]
+    },
+    {
+      "id": "wall", "status": "frozen", "title": "The Western Wall",
+      "now": "Men and women pray separately at the main plaza. Mixed prayer has its own area to the south, Ezrat Yisrael. In February 2026 the High Court set timetables for work there.",
+      "deal": "Prayer at the main plaza stays in two separate sections. Ezrat Yisrael is not mentioned.",
+      "watch": "The court told the new government to report within 90 days of taking office, which is about March 10, 2027.",
+      "refs": [{ "doc": "main", "n": "25(ט)(2)" }, { "doc": "utj", "n": "5(ט)(2)" }],
+      "sources": [{ "name": "Israel Democracy Institute", "date": "2026-02-25", "url": "https://en.idi.org.il/articles/63581" }, { "name": "Jerusalem Post", "date": "2026-12-17", "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918524" }]
+    },
+    {
+      "id": "marriage", "status": "frozen", "title": "Marriage",
+      "now": "Israel has no civil marriage. Many couples marry abroad, and since 2023 the state also registers couples who marry online through Utah.",
+      "deal": "Marriage rules change only if Yashar! and United Torah Judaism both agree. The Democrats' agreement promises to let same-sex couples register, which meets the same veto.",
+      "watch": "Whether the Democrats bring that bill, and how United Torah Judaism answers.",
+      "refs": [{ "doc": "main", "n": "25(א)(4)" }, { "doc": "dem", "n": "2(יד)(2)" }],
+      "sources": [{ "name": "Times of Israel", "date": "2023-03-07", "url": "https://www.timesofisrael.com/israel-must-recognize-online-marriages-conducted-via-utah-supreme-court-rules/" }]
+    },
+    {
+      "id": "return", "status": "silent", "title": "Who can immigrate under the Law of Return",
+      "now": "A grandchild of a Jew can immigrate even without being Jewish. In July 2025 the previous Knesset rejected a bill to end that, 54 to 18. United Torah Judaism and Shas backed the bill.",
+      "deal": "The law is named in the heading of a clause on conversion. The clause itself promises neither to change the law nor to keep it as it is.",
+      "watch": "New bills to drop the grandchild clause.",
+      "refs": [{ "doc": "main", "n": "25(ט)(3)" }],
+      "sources": [{ "name": "Times of Israel", "date": "2025-07-09", "url": "https://www.timesofisrael.com/bill-to-limit-law-of-return-shot-down-despite-support-from-ultra-orthodox-mks/" }]
+    },
+    {
+      "id": "vote", "status": "silent", "title": "Voting from abroad",
+      "now": "Israelis abroad cannot vote by mail or at a consulate. Only officials posted abroad, some emissaries and their families can.",
+      "deal": "We found nothing on this in the main agreement or in those of the Democrats, Yisrael Beiteinu and B'Yachad.",
+      "watch": "The next regular election is on October 29, 2030, and could come sooner.",
+      "refs": [],
+      "sources": [{ "name": "Ynet", "date": "2026-08-29", "url": "https://www.ynetnews.com/article/sjljnsl00zg" }]
+    }
+  ]
+}

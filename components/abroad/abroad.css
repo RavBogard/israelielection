@@ -1,0 +1,30 @@
+/* What the government means abroad: every subject under its state, then one short section each. */
+.ab { padding-bottom: 32px; }
+.ab-glance { margin: 22px 0 0; max-width: 960px; }
+.ab-glance dl { margin: 0; border-top: 1px solid var(--ink); }
+.ab-glance dl > div { display: grid; grid-template-columns: 210px 1fr; column-gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ab-glance dt { grid-column: 1; grid-row: 1 / span 9; font: 700 var(--fs-sec3)/1.3 var(--display); color: var(--ink); padding-top: 9px; }
+.ab-glance dd { grid-column: 2; margin: 0 0 4px; }
+.ab-glance dd a { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; font-size: 16px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.ab-glance dd a:hover { text-decoration: underline; }
+.ab .changed { background: var(--role-support); color: var(--role-support-ink); }
+.ab .promised { background: var(--role-abstained); color: var(--role-abstained-ink); }
+.ab .open { background: var(--role-coalition); color: var(--role-coalition-ink); }
+.ab .frozen { background: var(--role-opposition); color: var(--role-opposition-ink); }
+.ab .silent { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.ab-sw { display: inline-block; inline-size: 13px; block-size: 13px; margin-inline-end: 8px; vertical-align: -1px; }
+.ab section { margin-top: 40px; max-width: 760px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.ab section h2 { font: 700 var(--fs-sec)/1.15 var(--display); letter-spacing: -.01em; margin: 0 0 6px; color: var(--ink); scroll-margin-top: 16px; }
+.ab .ab-status { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.ab section dl { margin: 0 0 10px; }
+.ab section dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 2px 20px; padding: 8px 0; border-top: 1px solid var(--line); }
+.ab section dt { font-size: 14px; font-weight: 700; line-height: 1.6; color: var(--ink); }
+.ab section dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+.ab-more { list-style: none; margin: 0; padding: 0; }
+.ab-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.ab > .fig-src { margin-top: 28px; }
+@media (max-width: 640px) {
+  .ab-glance dl > div, .ab section dl > div { grid-template-columns: 1fr; }
+  .ab-glance dt, .ab-glance dd { grid-column: 1; grid-row: auto; }
+  .ab-glance dt { padding: 0 0 6px; }
+}

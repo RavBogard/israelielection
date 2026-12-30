@@ -131,6 +131,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/results/voters", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב-2026." },
       { href: "/he/communities", label: "קהילות", description: "קהילות הבוחרים, תולדותיהן ומה חשוב להן." },
       { href: "/he/vote-map", label: "מפת ההצבעה", description: "איך הצביע כל יישוב בחמש מערכות הבחירות, 2019 עד 2022." },
+      { href: "/he/abroad", label: "למי שגר בחו״ל", description: "מה הממשלה החדשה אומרת ליהודים ולישראלים שגרים מחוץ לישראל." },
       { href: "/he/american-lens", label: "נקודת המבט האמריקאית", description: "איפה מושגים פוליטיים אמריקאיים עוזרים להבין את ישראל, ואיפה הם מטעים." },
     ],
   },

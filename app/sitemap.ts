@@ -13,6 +13,7 @@ import historyJson from "@/data/party-history.json";
 import journeysJson from "@/data/journeys.json";
 import partiesJson from "@/data/parties.json";
 import partyRolesJson from "@/data/party-roles.json";
+import abroadJson from "@/data/abroad.json";
 import oppositionJson from "@/data/opposition.json";
 import recentJson from "@/data/timeline-26.json";
 import pollsJson from "@/data/polls.json";
@@ -57,7 +58,7 @@ const DATED: Record<string, string | undefined> = {
   "/": governmentJson.checked, "/polls": polls, "/polls-now": nextPollsJson.updated, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
   "/news": latest(weeklies[0]?.date, briefingDates.at(-1)), "/this-week": agendaJson.checked,
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
-  "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/glossary": glossaryJson.checked,
+  "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/abroad": abroadJson.checked, "/glossary": glossaryJson.checked,
   "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/results/voters": votersJson.checked,
