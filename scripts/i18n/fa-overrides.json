@@ -166,5 +166,21 @@
   "poll": "نظرسنجی",
   "polls": "نظرسنجی",
   "below": "زیر",
-  "Pledges to be tested in coalition talks": "وعده‌هایی که در مذاکرات ائتلاف آزموده می‌شوند"
+  "Pledges to be tested in coalition talks": "وعده‌هایی که در مذاکرات ائتلاف آزموده می‌شوند",
+  "Seven questions the site puts to every list. Tap a tile for the party’s words and source.": "هفت پرسشی که سایت از هر فهرست می‌پرسد. برای دیدن سخنان حزب و منبع، روی یک کاشی بزنید.",
+  "Declined to answer": "از پاسخ خودداری کرد",
+  "No 2026 position found": "موضعی از 2026 یافت نشد",
+  "On the record": "بر پایهٔ سوابق",
+  "Not said publicly": "به‌طور علنی گفته نشده",
+  "From its answers": "از پاسخ‌هایش",
+  "What it said instead": "آنچه به جای آن گفت",
+  "Bar colour: the stance’s place in the issue’s range of answers, from dark red at one end of the debate to dark green at the other, shared across all lists. The economy’s options coexist, so its bar is a pale tint with an ink outline, not a step on that range. Squares: one slot per answer, in the same order, with the party’s square in its own; a square in the last slot means no answer. ": "رنگ نوار: جای موضع در طیف پاسخ‌های مسئله، از قرمز تیره در یک سوی بحث تا سبز تیره در سوی دیگر، یکسان برای همهٔ فهرست‌ها. گزینه‌های اقتصاد می‌توانند با هم جمع شوند، پس نوار آن رنگی کم‌رنگ با خط دور تیره است، نه پله‌ای در آن طیف. مربع‌ها: یک خانه برای هر پاسخ، به همان ترتیب، و مربع حزب در خانهٔ خودش؛ مربع در خانهٔ آخر یعنی پاسخی نیست. ",
+  "Dotted inner border: not said publicly, from the record; open the tile to see why.": "حاشیهٔ داخلی نقطه‌چین: به‌طور علنی گفته نشده و از سوابق گرفته شده است؛ برای دیدن دلیل، کاشی را باز کنید.",
+  "No position recorded in the site’s sources.": "در منابع سایت موضعی ثبت نشده است.",
+  "On the record, because the party did not answer the questionnaire. ": "بر پایهٔ سوابق، چون حزب به پرسشنامه پاسخ نداد. ",
+  "Not said publicly: read from the party’s record, which the words above name. ": "به‌طور علنی گفته نشده: از سوابق حزب برداشت شده که در متن بالا آمده است. ",
+  "Not said publicly: ": "به‌طور علنی گفته نشده: ",
+  "Same recorded stance:": "همان موضع ثبت‌شده:",
+  "Compare every list on this question": "مقایسهٔ همهٔ فهرست‌ها در این پرسش",
+  "ZXPH0XZ: seven issues; choose a tile to read the party’s words and source.": "ZXPH0XZ: هفت موضوع؛ برای خواندن سخنان حزب و منبع، یک کاشی را انتخاب کنید."
 }

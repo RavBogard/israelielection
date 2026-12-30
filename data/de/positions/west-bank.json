@@ -6,37 +6,37 @@
       "machine": true
     },
     "question": {
-      "text": "Sollte Israel Land im Westjordanland annektieren?",
+      "text": "Soll Israel Land im Westjordanland annektieren?",
       "src": "aa9c6041",
       "machine": true
     },
     "stances.0.label": {
-      "text": "Annexion des gesamten Westjordanlandes",
+      "text": "Das ganze Westjordanland annektieren",
       "src": "0bc8d4a6",
       "machine": true
     },
     "stances.1.label": {
-      "text": "Anhang Bereich C oder ausgewählte Bereiche",
+      "text": "Zone C oder ausgewählte Gebiete annektieren",
       "src": "359c23e4",
       "machine": true
     },
     "stances.2.label": {
-      "text": "Unterstützt die Souveränität und blockiert verbindliche Gesetzesentwürfe",
+      "text": "Für Souveränität, blockiert bindende Entwürfe",
       "src": "4208a149",
       "machine": true
     },
     "stances.3.label": {
-      "text": "Siedlungen ausbauen, kein Annexionsversprechen",
+      "text": "Siedlungen ausbauen, ohne Annexion zuzusagen",
       "src": "d2c82cc6",
       "machine": true
     },
     "stances.4.label": {
-      "text": "Getrennt von den Palästinensern",
+      "text": "Trennung von den Palästinensern",
       "src": "45c66544",
       "machine": true
     },
     "note": {
-      "text": "Die meisten Zeilen stammen aus den Antworten der Parteien auf einen Ynet-Fragebogen (September 30, 2026). Likud beteiligt sich nicht an Umfragen; seine Zeile ist seine Stellungnahme zu den Oktober-2025-Rechnungen. Noams Streit ist die Wahlkampferklärung seines Anführers vom September 2026. „Judäa und Samaria“ erscheint hier so, wie es die Parteien geschrieben haben. Shas und UTJ antworteten, ohne Stellung zur Annexion zu beziehen; In ihren Zeilen wird angegeben, wie sie in 2025 abgestimmt haben, was keine Einigung ergibt. Geprüft im Oktober 2026.",
+      "text": "Die meisten Zeilen stammen aus Antworten auf einen Ynet-Fragebogen (30. Sept. 2026). Der Likud nimmt nicht an Fragebögen teil; seine Zeile ist seine Erklärung zu den Gesetzentwürfen vom Oktober 2025. Die Zeile von Noam ist die Wahlkampfaussage ihres Vorsitzenden vom September 2026. „Judäa und Samaria“ steht hier so, wie die Parteien es schrieben. Shas und UTJ antworteten ohne Position zur Annexion; ihre Zeilen ergänzen, wie sie 2025 abstimmten, was keine festlegt. Geprüft im Oktober 2026.",
       "src": "a61a545e",
       "machine": true
     },
@@ -48,105 +48,105 @@
   },
   "likud": {
     "text": {
-      "text": "Der Likud-Abgeordnete Dan Illouz unterstützte im Juli 2025 den unverbindlichen Antrag der Knesset, die Souveränität über Judäa und Samaria zu fordern, der von 71 bis 13 angenommen wurde, und Likud-Minister unter der Führung von Yariv Levin schrieben an Netanjahu, dass es „an der Zeit sei, in der Regierung eine Entscheidung zur Anwendung der Souveränität zu verabschieden“. Zu den verbindlichen Gesetzesentwürfen vom Oktober 2025 blieben alle bis auf einen Likud-Abgeordneten weg, und die Partei nannte sie „eine weitere Provokation der Opposition, die darauf abzielt, unsere Beziehungen zu den Vereinigten Staaten zu schädigen … Wahre Souveränität wird nicht durch ein auffälliges Gesetz für die Öffentlichkeit erreicht, sondern durch ordnungsgemäße Arbeit vor Ort.“",
+      "text": "Der Likud-Abgeordnete Dan Illouz brachte den unverbindlichen Knesset-Antrag vom Juli 2025 mit ein, der Souveränität über Judäa und Samaria fordert und mit 71 zu 13 angenommen wurde; Likud-Minister unter Führung von Yariv Levin schrieben Netanjahu, es sei „an der Zeit, in der Regierung einen Beschluss über die Anwendung der Souveränität zu fassen“. Bei den bindenden Entwürfen vom Oktober 2025 blieben alle Likud-Abgeordneten bis auf einen fern, und die Partei nannte sie „eine weitere Provokation der Opposition, die unseren Beziehungen zu den Vereinigten Staaten schaden soll… Wahre Souveränität wird nicht durch ein Schaugesetz fürs Protokoll erreicht, sondern durch ordentliche Arbeit vor Ort.“",
       "src": "4748b069",
       "machine": true
     }
   },
   "rz": {
     "text": {
-      "text": "Sagt, es habe „die Idee eines palästinensischen Staates beseitigt“; unterstützt „die Anwendung der vollen israelischen Souveränität über Judäa und Samaria“.",
+      "text": "Sagt, sie habe „die Idee eines palästinensischen Staates beseitigt“; für „die Anwendung der vollen israelischen Souveränität auf Judäa und Samaria“.",
       "src": "5f55347b",
       "machine": true
     }
   },
   "otzma": {
     "text": {
-      "text": "„Die volle israelische Souveränität anwenden, die Palästinensische Autonomiebehörde ihrer Vermögenswerte und Waffen berauben“ und „die freiwillige Migration aus Judäa, Samaria und Gaza fördern“; neue Gemeinden in allen Teilen des Territoriums; von Außenposten: „Wir werden sie regulieren.“",
+      "text": "„Die volle israelische Souveränität anwenden, der Palästinensischen Autonomiebehörde ihre Vermögenswerte und Waffen nehmen“ und „die freiwillige Auswanderung aus Judäa und Samaria und Gaza fördern“; neue Orte in allen Teilen des Gebiets; zu Außenposten: „Wir werden sie legalisieren.“",
       "src": "7d8c10ae",
       "machine": true
     }
   },
   "poi": {
     "text": {
-      "text": "Amcha Yisrael: „Ein palästinensischer Staat wird niemals an unserer Seite entstehen“; „Souveränität in Judäa und Samaria anwenden.“",
+      "text": "Amcha Yisrael: „Neben uns wird niemals ein palästinensischer Staat gegründet“; „Souveränität in Judäa und Samaria anwenden“.",
       "src": "fdbcbc2e",
       "machine": true
     }
   },
   "noam": {
     "text": {
-      "text": "Avi Maoz: „Nur eine völlig rechte Regierung mit einem starken Noam für Israel wird die Gründung eines palästinensischen Staates verhindern und die Souveränität in Judäa und Samaria durchsetzen“ (übersetzt). Er unterstützte das Souveränitätsgesetz vom Oktober 2025, dessen vorläufige Lesung 25 bis 24 bestand.",
+      "text": "Avi Maoz: „Nur eine vollständig rechte Regierung mit einer starken Noam für Israel wird die Gründung eines palästinensischen Staates verhindern und die Souveränität in Judäa und Samaria anwenden“ (übersetzt). Er brachte den Souveränitätsentwurf vom Oktober 2025 ein, der die vorläufige Lesung mit 25 zu 24 bestand.",
       "src": "9fca7178",
       "machine": true
     }
   },
   "shas": {
     "text": {
-      "text": "lehnt die Gründung eines palästinensischen Staates ab; sagt, dass es als einer der „Gründer des rechten Blocks“ Initiativen unterstützt hat, die vom religiösen Zionismus und Otzma Yehudit gefördert wurden; laut Ynet macht die Siedlungspolitik im Westjordanland nicht zu einem zentralen Wahlkampfthema. Seine Abgeordneten stimmten für den unverbindlichen Antrag vom Juli 2025, der die Souveränität über Judäa und Samaria forderte, der von 71 zu 13 angenommen wurde, und waren wie die Likud-Partei bei der Abstimmung über den verbindlichen Gesetzentwurf im Oktober 2025 nicht anwesend (Times of Israel).",
+      "text": "Gegen die Gründung eines palästinensischen Staates; sagt, als eine der „Gründerinnen des rechten Blocks“ habe sie Initiativen von Religiöser Zionismus und Otzma Yehudit unterstützt; laut Ynet macht sie die Siedlungspolitik im Westjordanland nicht zu einem zentralen Wahlkampfthema. Ihre Abgeordneten stimmten für den unverbindlichen Antrag vom Juli 2025, der Souveränität über Judäa und Samaria fordert und mit 71 zu 13 angenommen wurde, und fehlten wie die des Likud bei der Abstimmung über den bindenden Entwurf im Oktober 2025 (Times of Israel).",
       "src": "78e2a4eb",
       "machine": true
     }
   },
   "utj": {
     "text": {
-      "text": "Gab keine einheitliche Position vor. Ynet berichtet, dass Agudat Yisrael im Allgemeinen weiter nach rechts tendiert, Degel HaTorah eine gemäßigtere Position vertritt und keiner von beiden das Thema in den Mittelpunkt seiner Kampagne stellt. Die Abstimmungen zeigen die gleiche Spaltung: Beide Fraktionen unterstützten den unverbindlichen Souveränitätsantrag vom Juli 2025, aber UTJ spaltete sich im Oktober 2025 über Maoz' verbindlichen Gesetzentwurf. Agudat Yisrael stimmte dafür, wie die Times of Israel berichtete, um die Heuchelei der Regierung hervorzuheben; Degel HaTorah stimmte dagegen und sagte, dass Souveränitätsvorschläge „zu diesem Zeitpunkt“ Israel in einen Konflikt mit den Vereinigten Staaten bringen würden.",
+      "text": "Nannte keine einheitliche Position. Laut Ynet neigt Agudat Yisrael allgemein weiter nach rechts, Degel HaTorah vertritt eine gemäßigtere Position, und keine der beiden macht das Thema zum Kern ihres Wahlkampfs. Die Abstimmungen zeigen dieselbe Spaltung: Beide Fraktionen unterstützten den unverbindlichen Souveränitätsantrag vom Juli 2025, aber bei Maoz' bindendem Entwurf im Oktober 2025 stimmte UTJ geteilt ab. Agudat Yisrael stimmte dafür, laut Times of Israel, um die Heuchelei der Regierung aufzuzeigen; Degel HaTorah stimmte dagegen und sagte, Souveränitätsvorschläge „zu dieser Zeit“ brächten Israel in Konflikt mit den Vereinigten Staaten.",
       "src": "b55f0485",
       "machine": true
     }
   },
   "yashar": {
     "text": {
-      "text": "Ein palästinensischer Staat „steht nicht auf der Tagesordnung“; „Stärkung der Siedlungsblöcke und legale Gründung neuer Gemeinden“; „Israel hat kein Interesse daran, Verantwortung für das zivile Leben von etwa 2 Millionen Palästinensern zu übernehmen.“",
+      "text": "Ein palästinensischer Staat „steht nicht auf der Tagesordnung“; „die Siedlungsblöcke stärken und neue Orte legal gründen“; „Israel hat kein Interesse daran, die Verantwortung für das zivile Leben von rund 2 Millionen Palästinensern zu übernehmen.“",
       "src": "1d72cf21",
       "machine": true
     }
   },
   "byachad": {
     "text": {
-      "text": "„Gegen einen palästinensischen Staat und die Gebietsübertragung“; „Gebiet C wird als künftiger souveräner Teil des Staates Israel angesehen.“",
+      "text": "„Gegen einen palästinensischen Staat und die Abgabe von Gebiet“; „Die Zone C gilt als künftiger souveräner Teil des Staates Israel.“",
       "src": "e6f7d425",
       "machine": true
     }
   },
   "yb": {
     "text": {
-      "text": "„Wir unterstützen die Anwendung der israelischen Souveränität auf Gebiet C“; „Fortschreitende Bauarbeiten im Bereich E1“; „33 Jahre nach dem Oslo-Abkommen ist klar, dass das Experiment gescheitert ist.“",
+      "text": "„Wir unterstützen die Anwendung israelischer Souveränität auf die Zone C“; „den Bau im Gebiet E1 voranbringen“; „Dreiunddreißig Jahre nach den Osloer Abkommen ist klar, dass das Experiment gescheitert ist.“",
       "src": "99d46d80",
       "machine": true
     }
   },
   "res": {
     "text": {
-      "text": "„Die Partei unterstützt die Souveränität durch Taten, nicht durch Worte“; „Die Strategie besteht darin, beherrschendes Gelände und landwirtschaftliche Flächen zu erobern.“",
+      "text": "„Die Partei unterstützt Souveränität durch Taten, nicht durch Worte“; „Die Strategie besteht darin, beherrschende Höhen und landwirtschaftliche Flächen in Besitz zu nehmen.“",
       "src": "7ab300c4",
       "machine": true
     }
   },
   "bw": {
     "text": {
-      "text": "„Stärkung der Siedlungen in Judäa und Samaria, mit Schwerpunkt auf dem Jordantal …“; Laut Ynet handelt es sich um einen Rahmen ähnlich dem Trump-Plan, der keine Räumung von Siedlungen erfordern würde.",
+      "text": "„Die Besiedlung in Judäa und Samaria stärken, mit Schwerpunkt auf dem Jordantal…“; laut Ynet ein Rahmen ähnlich dem Trump-Plan, der keine Räumung von Siedlungen verlangen würde.",
       "src": "1d0748bf",
       "machine": true
     }
   },
   "dem": {
     "text": {
-      "text": "„Wir müssen eine Trennung als Teil einer regionalen Bewegung anstreben“ mit den Vereinigten Staaten; „Wir werden illegale Außenposten räumen, die Reibungspunkte schaffen.“",
+      "text": "„Wir müssen eine Trennung im Rahmen eines regionalen Schritts anstreben“, mit den Vereinigten Staaten; „Wir werden illegale Außenposten räumen, die Reibungspunkte schaffen.“",
       "src": "75829724",
       "machine": true
     }
   },
   "raam": {
     "text": {
-      "text": "Per Ynet unterstützt eine ausgehandelte Zwei-Staaten-Lösung mit einem palästinensischen Staat neben Israel; lehnt eine Ausweitung der israelischen Souveränität ab.",
+      "text": "Laut Ynet für eine ausgehandelte Zweistaatenlösung mit einem palästinensischen Staat an der Seite Israels; gegen die Ausweitung israelischer Souveränität.",
       "src": "c05e563c",
       "machine": true
     }
   },
   "jl": {
     "text": {
-      "text": "„Alle Siedlungen … müssen sofort und ohne Verzögerung evakuiert werden“; „Die Besatzung ist die Wurzel allen Übels“; Ich habe darum gebeten, dass in der Frage „das besetzte Westjordanland“ steht.",
+      "text": "„Alle Siedlungen… müssen sofort und unverzüglich geräumt werden“; „Die Besatzung ist die Wurzel allen Übels“; bat darum, dass die Frage „das besetzte Westjordanland“ sagt.",
       "src": "e026bc86",
       "machine": true
     }
