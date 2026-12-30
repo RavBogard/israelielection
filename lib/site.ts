@@ -20,7 +20,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
   {href:"/government",label:"The government",aliases:["Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
   {href:"/government/agreements",label:"The coalition agreements",description:"What the partners signed, and which promises have been kept."},
-  {href:"/government/how-it-could-end",label:"How it could fall",description:"The legal routes out of office, and the dates that matter."},
+  {href:"/this-week",label:"This week in the Knesset",short:"This week",description:"The committee meetings coming up, and which ones matter."},
+  {href:"/government/how-it-could-end",label:"Will it last?",aliases:["How it could fall"],description:"The dates that could end it, and every legal way out of office."},
   {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
   {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
@@ -58,6 +59,7 @@ export const NAV_UTILITIES: readonly NavItem[] = [
  {href:"/start",label:"Start here",description:"The government in office, in about five minutes and five figures."},
  {href:"/search",label:"Search",description:"Find parties, leaders, issues and terms by name or alias."},
  {href:"/resources",label:"All resources",aliases:["Reference library"],description:"Every section and tool on one page, with a picture of each."},
+ {href:"/widgets",label:"Widgets for your site",aliases:["Embeds"],description:"Free charts and a deadline countdown to put on your own page."},
  {href:"/about",label:"About and method",short:"About",description:"The project, its sourcing, automation and privacy."},
  {href:"/corrections",label:"Media inquiries and corrections",short:"Media and corrections",description:"Contact Rabbi Daniel Bogard, or draft an account-free correction."},
 ];
@@ -71,4 +73,4 @@ export const navLabel=(n:NavItem)=>n.short??n.label;
 
 /** The site's one-paragraph description, used in metadata and the footer. */
 export const DESCRIPTION =
-  "An English-language reference on Israeli elections: the 2026 result, the parties, the polls, the system, and how a government gets built. Every number dated and sourced.";
+  "An independent reference on Israel's government and elections: who governs, what the partners promised each other, how Israelis voted and what comes next. Every number dated and sourced.";

@@ -3,7 +3,7 @@ import { arrangement, arrangementWarnings } from "./coalition-arrangement";
 import { MAJORITY } from "./coalition";
 import { pledgeRules } from "./data";
 import { addDays } from "./formation";
-import { budgetDeadline, budgetElection, coalitionWith, countVotes, dissolvedOn, endings, fullRoute, lawPassed, pathDates, placedStep, REGULAR_ELECTION, voteUnits } from "./government-endings";
+import { budgetDeadline, budgetElection, coalitionWith, countVotes, dissolvedOn, endings, fullRoute, lawPassed, pathDates, placedStep, REGULAR_ELECTION, utjFree, utjReleased, voteUnits, watched } from "./government-endings";
 import { governmentInOffice as g } from "./government-in-office";
 import { pledgeOutcomes, sittingCabinet, sittingParties, sittingPoll, sittingRoles, sittingRules } from "./sitting-house";
 
@@ -106,5 +106,20 @@ describe("the path of ways it could end", () => {
     expect(pathDates.budget).toBe(budgetDeadline);
     expect(lawPassed).toBe(g.dates.find((d) => (d as { id?: string }).id === "service-law")!.status === "done");
     expect(pathDates.committee < pathDates.law && pathDates.law < pathDates.budget).toBe(true);
+  });
+});
+
+describe("the dates on the home page and the deadline page", () => {
+  it("are the three that could end the government, in order", () => {
+    expect(watched.map((w) => w.id)).toEqual(["raam", "service-law", "budget"]);
+    const dates = watched.map((w) => w.step.date);
+    expect(dates).toEqual([...dates].sort());
+  });
+  it("say no more than the vote counts and the agreement allow", () => {
+    // Ra'am abstaining, everyone else as in December: the budget is lost.
+    expect(count("no-raam").passes).toBe(false);
+    expect(utjFree).toBe(addDays(pathDates.law, 14));
+    expect([utjFree, utjReleased]).toEqual(["2027-03-24", "2027-04-23"]);
+    expect(watched[2].step.date).toBe(budgetDeadline);
   });
 });

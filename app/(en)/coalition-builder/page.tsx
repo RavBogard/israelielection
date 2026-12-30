@@ -1,5 +1,6 @@
 import { builderCardSelection } from "@/lib/builder-metadata";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { alternates } from "@/lib/canonical";
 import BuilderPage from "@/components/pages/BuilderPage";
 import builder from "@/lib/i18n/builder";
@@ -13,7 +14,7 @@ const DESCRIPTION = builder.en.description;
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const q = await searchParams;
   const {ids,names,card}=await builderCardSelection(q,"en");
-  if (!ids.length) return { title: "Coalition Builder", description: DESCRIPTION, alternates: alternates("/coalition-builder") };
+  if (!ids.length) return pageMeta("/coalition-builder");
   return {
     title: "A coalition on the Coalition Builder",
     alternates: alternates("/coalition-builder"),

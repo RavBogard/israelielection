@@ -52,7 +52,7 @@ export default function EmbedCode({
         </button>
       </div>
       {failed && <p role="status">{t.copyFailed}</p>}
-      <pre>
+      <pre dir="ltr">
         <code>{snippet}</code>
       </pre>
     </div>
