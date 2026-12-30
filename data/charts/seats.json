@@ -80,18 +80,18 @@
   "agreements-2026": {
     "title": "Surplus-vote agreements for the 2026 election",
     "kind": "table",
-    "columns": ["Pair", "Status", "Reported"],
+    "columns": ["Pair", "Status", "Extra seat went to"],
     "rows": [
-      { "label": "Yashar! + The Democrats", "cells": ["Signed", "Signed September 10"], "source": "Jerusalem Post", "url": "https://www.jpost.com/israel-election-2026/article-908296", "date": "2026-09-10" },
-      { "label": "B'Yachad + Yisrael Beiteinu", "cells": ["Signed", "Signed September 10"], "source": "Jerusalem Post", "url": "https://www.jpost.com/israel-election-2026/article-908296", "date": "2026-09-10" },
-      { "label": "Joint List + Ra'am", "cells": ["Signed", "Signed Friday, September 11"], "source": "Jerusalem Post", "url": "https://www.jpost.com/israel-election-2026/article-908431", "date": "2026-09-13" },
-      { "label": "Likud + Religious Zionism–Zehut", "cells": ["Agreed; not yet signed as of September 15", "Agreed September 8; still unsigned a week later"], "source": "Channel 14", "url": "https://www.c14.co.il/article/1702522", "date": "2026-09-15" },
-      { "label": "Shas + United Torah Judaism", "cells": ["Expected", "\"Reportedly expected\" to sign"], "source": "Jerusalem Post", "url": "https://www.jpost.com/israel-election-2026/article-908296", "date": "2026-09-10" }
+      {"label": "Yashar! + The Democrats", "cells": ["Signed", "Yashar!"]},
+      {"label": "B'Yachad + Yisrael Beiteinu", "cells": ["Signed", "B'Yachad"]},
+      {"label": "Joint List + Ra'am", "cells": ["Signed", "Ra'am"]},
+      {"label": "Likud + Religious Zionism–Zehut", "cells": ["Signed", "Likud"]},
+      {"label": "Shas + United Torah Judaism", "cells": ["Signed", "United Torah Judaism"]}
     ],
     "question": "Pairs of lists that agreed to count as one list when leftover seats are shared out",
-    "source": "Jerusalem Post and Channel 14, per row",
-    "url": "https://www.jpost.com/israel-election-2026/article-908296",
-    "date": "Checked 2026-10-05",
-    "note": "Each row has its own source. Agreements can be filed until 11 days before the election, October 16 (AIJAC, September 14, 2026, https://aijac.org.au/australia-israel-review/a-game-of-margins/)."
+    "source": "Central Elections Committee notice, Yalkut HaPirsumim 15045 (Hebrew)",
+    "url": "https://www.gov.il/BlobFolder/guide/candidates-lists-26/he/yp15045.pdf",
+    "date": "2026-10-19",
+    "note": "The last column is computed by this site from the certified votes. Otzma Yehudit had no agreement. A sixth pair, of lists that won no seats, is left out."
   }
 }
