@@ -24,6 +24,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
  {id:"parties",label:"Parties",items:[
   {href:"/parties",label:"Party Map",description:"Profiled lists sized by shared seat evidence, with sources."},
+  {href:"/opposition",label:"The opposition",description:"The four camps outside the government and what divides them."},
   {href:"/compare",label:"Compare positions",aliases:["Compare party positions"],description:"Recorded positions on major issues, side by side, with sources."},
   {href:"/party-history",label:"Party family tree",description:"Origins, splits, mergers and alliances over time."},
  ]},

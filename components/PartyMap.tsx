@@ -180,7 +180,8 @@ function About({
   );
 }
 
-export default function PartyMap() {
+/** `heading` replaces the page title when the map is a section of a page that has its own. */
+export default function PartyMap({ heading }: { heading?: string } = {}) {
   const lang = useLang(),
     t = partyDirectoryText(lang),
     rtl = isRtl(lang),
@@ -459,7 +460,7 @@ export default function PartyMap() {
             .join("; ")}
         </p>
       )}
-      <PageHead title={t.map} standfirst={t.mapIntro} />
+      {heading ? <h2 className="pm-sec sec-h">{heading}</h2> : <PageHead title={t.map} standfirst={t.mapIntro} />}
 
       <div className={`layout${party ? " open" : ""}`}>
         <div className="mapcol">

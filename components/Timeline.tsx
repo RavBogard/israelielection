@@ -29,6 +29,7 @@ const HEIR: Record<string, string | null> = {
   "One Israel (Labor)": "dem",
   "Likud (Kadima from November 2005)": "likud",
   Kadima: null,
+  "Yashar!": "yashar",
   Yamina: "byachad",
   "Yesh Atid": "byachad",
 };
@@ -40,18 +41,21 @@ const HEIR: Record<string, string | null> = {
 export default function Timeline({
   data,
   electionDay,
+  until,
   lang = "en",
   contentLang = "en",
 }: {
   data: Data;
   electionDay: string;
+  /** The last day the record covers, when it runs past the election. */
+  until?: string;
   lang?: Lang;
   contentLang?: Lang;
 }) {
   const t = historyText(lang),
     date = (value: string) => historicalDate(value, lang);
   const start = monthOf(data.elections[0].date);
-  const end = monthOf(electionDay);
+  const end = Math.max(monthOf(electionDay), until ? monthOf(until) : 0);
   const span = Math.max(1, end - start);
   // The month on the scale, and the event picked by a click or a step (several can share a month).
   const [month, setMonthRaw] = useState(start);
@@ -138,7 +142,7 @@ export default function Timeline({
               style={{ left: pct(monthOf(e.date)) }}
             />
           ))}
-          <span className="next" style={{ left: pct(end) }} />
+          {!until && <span className="next" style={{ left: pct(end) }} />}
         </div>
         <div className="tl-row tl-pms" aria-hidden="true">
           {data.governments.map((g) => {
