@@ -38,7 +38,7 @@ jobs:
 
       - name: Gate (tests and build on the new data)
         if: steps.job.outputs.accepted != '0'
-        run: npm test && bash scripts/ci-build.sh
+        run: npm test && npm run build
 
       - name: Commit accepted polls
         if: steps.job.outputs.accepted != '0'
