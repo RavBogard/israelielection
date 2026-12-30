@@ -84,7 +84,7 @@ const en: ResultsText = {
         prior: (roll: string, eligible: string) => ` La part est contre ${roll} (${eligible} \u00E9ligible) jusqu'\u00E0 ce que le comit\u00E9 publie son 2026 total.`,
         build: "Construire une coalition \u00E0 partir de ces r\u00E9sultats",
         byList: "Par liste",
-        th: { list: "Liste", seats: "Si\u00E8ges", letters: "Lettres", votes: "Votes", share: "Partager", diff: "Diff\u00E9rence" },
+        th: { list: "Liste", seats: "Si\u00E8ges", letters: "Lettres", votes: "Votes", share: "Part", diff: "Diff\u00E9rence" },
         below: "en dessous du seuil",
         others: (n: number | null) => `Autres listes${n !== null ? ` (${n})` : ""}`,
         srcThreshold: (votes: string, pct: string) => `Seuil\u00A0:\u00A0${votes} votes (${pct}\u00A0% des votes valides comptabilis\u00E9s jusqu'\u00E0 pr\u00E9sent). `,

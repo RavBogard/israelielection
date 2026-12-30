@@ -155,3 +155,13 @@ describe("/he/results through the night", () => {
     expect(count).not.toContain("<bdi");
   });
 });
+
+describe.each(["en", "he", "ar", "fa", "de", "fr", "zh"] as const)("%s results once the committee has approved them", (lang) => {
+  it("shows the final result, with no count, estimate or refresh", async () => {
+    const html = await render(lang, { RESULTS_NOW: "2026-12-30T12:00:00+02:00" });
+    expect(html).toContain('data-testid="final-result"');
+    expect(html).not.toContain('class="rs-counted"');
+    expect(html).not.toContain("rs-phases");
+    expect(html.match(/class="num fr-seats"/g) ?? []).toHaveLength(11);
+  });
+});

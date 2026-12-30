@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { nextElectionDue, swornGovernment } from "./standing-home";
+import { fromHandRecord, nextElectionDue, standingGovernment, swornGovernment } from "./standing-home";
 import { governingSnapshot, formingSnapshot } from "./fixtures/standing-home";
+import { governmentInOffice } from "./government-in-office";
 
 describe("swornGovernment", () => {
   it("reads the sworn-in government only from a confirmed Knesset record of it", () => {
@@ -22,6 +23,24 @@ describe("swornGovernment", () => {
     s.politics.events[0].partyIds = [];
     s.politics.proposals = [{ id: "p", person: "Fixture Person", decisions: [{ partyId: "likud", decision: "cabinet", sourceEventIds: [] }, { partyId: "shas", decision: "support", sourceEventIds: [] }] }];
     expect(swornGovernment(s)!.coalition).toEqual(["likud"]);
+  });
+});
+
+describe("standingGovernment", () => {
+  const at = (day: string) => Date.parse(`${day}T12:00:00Z`);
+  it("uses the hand-checked record from its swearing-in, with or without a snapshot", () => {
+    expect(standingGovernment(null, at("2026-12-09"))).toBeNull();
+    expect(standingGovernment(null, at("2026-12-10"))!.person).toBe(governmentInOffice.pm);
+  });
+  it("gives way to an automatic record of a later swearing-in, and not to an earlier one", () => {
+    const s = governingSnapshot();
+    expect(standingGovernment(s, at("2026-12-30"))!.person).toBe("Fixture Person");
+    s.politics.events[0].effectiveAt = "2026-12-10T15:00:00Z";
+    expect(standingGovernment(s, at("2026-12-30"))!.person).toBe(governmentInOffice.pm);
+  });
+  it("drops the budget deadline once it has passed", () => {
+    expect(fromHandRecord(governmentInOffice, "2027-05-09").budget?.date).toBe("2027-05-09");
+    expect(fromHandRecord(governmentInOffice, "2027-05-10").budget).toBeNull();
   });
 });
 

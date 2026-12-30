@@ -1,5 +1,5 @@
 import GovernmentPage from "@/components/pages/GovernmentPage";
-import { FORMATION } from "@/lib/i18n/formation-live";
+import { governmentInOffice } from "@/lib/government-in-office";
 import { localizedAlternates } from "@/lib/canonical";
-export const metadata={title:FORMATION.en.title,description:FORMATION.en.intro,alternates:localizedAlternates("/government")};
+export const metadata={title:governmentInOffice.title,description:governmentInOffice.standfirst,alternates:localizedAlternates("/government")};
 export default function Page(){return <GovernmentPage lang="en"/>;}

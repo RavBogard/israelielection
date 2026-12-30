@@ -1,10 +1,13 @@
 import type { ElectionLifecycleSnapshot, PoliticalEvent, SourceRef } from "./election-lifecycle/types";
+import { governmentInOffice, stepState, type GovernmentInOffice, type Role } from "./government-in-office";
+import { blocOfList } from "./outgoing-seats";
 
 /**
  * The standing-reference home (Daniel, 2026-10-28): once a government is sworn in, the home page stops being the
- * count and becomes the reference for the next election. The switch reads only the lifecycle record /government
- * uses: the resolver's `formationState === "governing"`, which needs a confirmed `government_formed` event from a
- * Knesset source (lib/election-lifecycle/events.ts), never elapsed time or seat totals.
+ * count and becomes the reference for the next election. Two records can show that: the lifecycle record, whose
+ * `formationState === "governing"` needs a confirmed `government_formed` event from a Knesset source
+ * (lib/election-lifecycle/events.ts), and the hand-checked data/government-in-office.json (Daniel, 2026-12-30).
+ * `standingGovernment` picks between them; neither rests on elapsed time or seat totals.
  */
 export type SwornGovernment = {
   /** The prime minister as the Knesset record names them. */
@@ -36,6 +39,57 @@ export function swornGovernment(snapshot: ElectionLifecycleSnapshot | null | und
   if (!coalition.length) return null;
   const coalitionSeats = coalition.reduce((a, id) => a + seats[id], 0);
   return { person: event.person, swornAt: event.effectiveAt, coalition, coalitionSeats, seats, sources: event.sources, event };
+}
+
+export type StandingList = { id: string; name: string; seats: number; bloc: string; role: Role; profiled: boolean };
+/** What the standing home shows, from either record. */
+export type StandingGovernment = {
+  person: string;
+  /** The swearing-in's calendar day in Israel. */
+  sworn: string;
+  lists: StandingList[];
+  /** Where the swearing-in is recorded; `name` is null for the Knesset's own record. */
+  source: { name: string | null; url: string } | null;
+  /** The day a person last checked the record; null for the automatic one. */
+  checked: string | null;
+  /** The last day to pass the budget, while it is still ahead. */
+  budget: { date: string; source: { name: string; url: string } } | null;
+};
+
+const israelDay = (at: string | number) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(at));
+
+export function fromLifecycle(g: SwornGovernment, snapshot: ElectionLifecycleSnapshot): StandingGovernment {
+  const named = new Map(snapshot.seatContext.parties.map((p) => [p.id, p])), inGov = new Set(g.coalition);
+  return {
+    person: g.person, sworn: israelDay(g.swornAt), checked: null, budget: null,
+    source: g.sources[0] ? { name: null, url: g.sources[0].url } : null,
+    lists: Object.entries(g.seats).map(([id, seats]) => {
+      const p = named.get(id);
+      return { id, seats, name: p?.label ?? id, bloc: p?.bloc ?? blocOfList[id] ?? "other", role: inGov.has(id) ? "coalition" : "opposition", profiled: p?.profiled !== false };
+    }),
+  };
+}
+
+export function fromHandRecord(g: GovernmentInOffice, today: string): StandingGovernment {
+  const budget = g.dates.find((d) => d.id === "budget");
+  return {
+    person: g.pm, sworn: g.sworn, checked: g.checked, source: { name: g.vote.source.name, url: g.vote.source.url },
+    budget: budget && stepState(budget, today) === "ahead" ? { date: budget.date, source: budget.source } : null,
+    // A faction that split from its list has no party page of its own.
+    lists: g.factions.map(({ id, name, seats, bloc, role, partyId }) => ({ id, name, seats, bloc, role, profiled: partyId === id })),
+  };
+}
+
+/**
+ * The government the home page leads with, or null while none is in office. The hand-checked record wins, because it
+ * carries today's factions and the parties outside the coalition; the automatic record takes over when it reports a
+ * later swearing-in, so a hand record nobody updated cannot hide a newer government.
+ */
+export function standingGovernment(snapshot: ElectionLifecycleSnapshot | null | undefined, now: number, record: GovernmentInOffice = governmentInOffice): StandingGovernment | null {
+  const today = israelDay(now), sworn = swornGovernment(snapshot);
+  const auto = sworn && snapshot ? fromLifecycle(sworn, snapshot) : null;
+  if (today < record.sworn || (auto && auto.sworn > record.sworn)) return auto;
+  return fromHandRecord(record, today);
 }
 
 /** Hebrew month of a date, in the ICU Hebrew calendar ("Heshvan", "Tishri", ...). */

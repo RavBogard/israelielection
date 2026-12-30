@@ -25,7 +25,7 @@ const en: ResultsText = {
     letters: {
         h: "خطابات الاقتراع",
         note: (n: number) => `يختار الناخبون قسيمة ورقية مطبوعة بأحرف القائمة. يُبلغ عدد اللجنة عن الأصوات بهذه الحروف. هذه هي رسائل ${n} التي تسرد مسارات هذا الموقع، من 38 على بطاقة الاقتراع.`,
-        th: { letters: "رسائل", list: "قائمة", leader: "زعيم" },
+        th: { letters: "الحروف", list: "قائمة", leader: "زعيم" },
         source: "المصدر: ",
     },
     method: {
@@ -84,7 +84,7 @@ const en: ResultsText = {
         prior: (roll: string, eligible: string) => `السهم مقابل ${roll} (${eligible} مؤهل) حتى تنشر اللجنة إجمالي 2026.`,
         build: "بناء ائتلاف من هذه النتائج",
         byList: "حسب القائمة",
-        th: { list: "قائمة", seats: "مقاعد", letters: "رسائل", votes: "الأصوات", share: "يشارك", diff: "اختلاف" },
+        th: { list: "قائمة", seats: "مقاعد", letters: "الحروف", votes: "الأصوات", share: "النسبة", diff: "اختلاف" },
         below: "تحت العتبة",
         others: (n: number | null) => `قوائم أخرى${n !== null ? ` (${n})` : ""}`,
         srcThreshold: (votes: string, pct: string) => `العتبة: ${votes} من الأصوات (تم احتساب ${pct} من الأصوات الصالحة حتى الآن).`,

@@ -33,13 +33,13 @@ function linked(text: string): ReactNode {
 }
 
 /** Who governs until a new government is sworn in: the outgoing coalition and the dated changes to it, the seat count after each in the number column. */
-export default function OutgoingGovernmentSection() {
+export default function OutgoingGovernmentSection({ ended }: { /** The day its successor was sworn in, once one was. */ ended?: string }) {
   const g = outgoingGovernment;
   return (
     <section className="gov-outgoing" aria-labelledby="outgoing-h">
-      <h2 id="outgoing-h">Who governs until a new government is sworn in</h2>
+      <h2 id="outgoing-h">{ended ? "The government before this one" : "Who governs until a new government is sworn in"}</h2>
       <CoalitionSeats events={g.events} electionDay={formation.electionDay} />
-      <p className="lead">
+      {ended ? <p className="lead">Netanyahu&apos;s government served until its successor was sworn in on {mediumDate(ended)}.</p> : <p className="lead">
         {linked(g.status.text)}{" "}
         <span className="fig-src">
           {g.status.sources.map((s, i) => (
@@ -50,7 +50,7 @@ export default function OutgoingGovernmentSection() {
           ))}
           .
         </span>
-      </p>
+      </p>}
       <ol className="gov-steps outgoing">
         {g.events.map((e, i) => (
           <li key={`${e.date}-${i}`} className="step done">

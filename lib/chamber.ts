@@ -70,10 +70,13 @@ export function seatParties(layout: ChamberSeat[], parties: ChamberParty[]): Pla
  * Shades stay those of `seatParties`, ranked within each bloc across the whole house, so a list keeps its colour.
  */
 export function seatGovernment(layout: ChamberSeat[], parties: ChamberParty[], coalition: readonly string[]): (PlacedSeat & { coalition: boolean })[] {
-  const shades = listShades(parties), inGov = new Set(coalition);
-  const order = [
-    ...seatOrder(parties.filter((p) => !inGov.has(p.id)), shades).map((s) => ({ ...s, coalition: false })),
-    ...seatOrder(parties.filter((p) => inGov.has(p.id)), shades).map((s) => ({ ...s, coalition: true })),
-  ];
+  const inGov = new Set(coalition);
+  return seatGroups(layout, parties, [parties.filter((p) => !inGov.has(p.id)), parties.filter((p) => inGov.has(p.id))]).map((s) => ({ ...s, coalition: s.group === 1 }));
+}
+
+/** Groups of lists from the left of the hall to the right, each in hall order; `group` is the seat's index in `groups`. */
+export function seatGroups(layout: ChamberSeat[], parties: ChamberParty[], groups: readonly ChamberParty[][]): (PlacedSeat & { group: number })[] {
+  const shades = listShades(parties);
+  const order = groups.flatMap((g, group) => seatOrder(g, shades).map((s) => ({ ...s, group })));
   return layout.slice(0, order.length).map((s, i) => ({ ...s, ...order[i] }));
 }
