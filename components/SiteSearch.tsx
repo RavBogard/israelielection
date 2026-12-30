@@ -23,6 +23,7 @@ export default function SiteSearch({
   const kinds = [
       ["all", t.all],
       ["party", t.parties],
+      ["member", t.members],
       ["issue", t.issues],
       ["community", t.communities],
       ["guide", t.guides],
@@ -31,6 +32,7 @@ export default function SiteSearch({
     ],
     labels = {
       party: t.party,
+      member: t.member,
       bloc: t.bloc,
       issue: t.issue,
       community: t.community,

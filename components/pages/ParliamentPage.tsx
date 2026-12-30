@@ -1,13 +1,15 @@
 import PageHead from "../PageHead";
 import { factionName } from "../gov-graphics/names";
 import { paint } from "../gov-graphics/paint";
+import PersonLink from "../knesset/PersonLink";
 import MemberTable, { type Cell, type MemberGroup } from "../knesset/MemberTable";
 import VoteBars from "../knesset/VoteBars";
 import { longDate, mediumDate, shortDate } from "@/lib/format";
 import { governmentInOffice as g, ROLES } from "@/lib/government-in-office";
-import { locale, type Lang } from "@/lib/i18n";
+import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
 import { KNESSET_TEXT } from "@/lib/i18n/knesset";
+import { memberPath, nameIn } from "@/lib/knesset-people";
 import { castOf, coalitionSitsOutNoConfidence, couldVote, FEED_URL, members, recordOf, sitting, votes, votesMeta, voteUrl, type Member } from "@/lib/knesset";
 import "../article/article.css";
 import "../gov-graphics/gov-graphics.css";
@@ -16,7 +18,7 @@ import "../knesset/knesset.css";
 /** The 120 members, who carried each vote, who voted against their own party, and every member's recorded votes. */
 export default function ParliamentPage({ lang }: { lang: Lang }) {
   const t = KNESSET_TEXT[lang], n = (x: number) => x.toLocaleString(locale(lang));
-  const nameOf = (m: Member) => (lang === "he" ? m.he : m.name);
+  const nameOf = (m: Member) => nameIn(m, lang).text;
   const titleOf = (id: number, official: string) => t.votes[id] ?? official;
   const since = longDate(votesMeta.since, lang);
   const list = new Intl.ListFormat(locale(lang), { type: "conjunction" });
@@ -26,7 +28,7 @@ export default function ParliamentPage({ lang }: { lang: Lang }) {
     const rows = sitting.filter((m) => m.faction === f.id).map((m) => {
       const r = recordOf(m);
       const cells = votes.map((v): Cell => castOf(v, m.id) ?? (!couldVote(v, m) && m.from >= v.at.slice(0, 10) ? "notYet" : "none"));
-      return { id: m.id, name: nameOf(m), latin: lang !== "en" && lang !== "he", alt: lang === "he" ? m.name : m.he, cells, broke: r.broke.map((v) => votes.indexOf(v)), recorded: r.possible ? t.table.recorded(n(r.recorded), n(r.possible)) : null, note: m.from > votesMeta.since ? t.table.joined(shortDate(m.from, lang)) : null };
+      return { id: m.id, name: nameOf(m), href: editionPath(memberPath(m), lang)!, latin: nameIn(m, lang).lang === "en", alt: `${m.name} ${m.he}`, cells, broke: r.broke.map((v) => votes.indexOf(v)), recorded: r.possible ? t.table.recorded(n(r.recorded), n(r.possible)) : null, note: m.from > votesMeta.since ? t.table.joined(shortDate(m.from, lang)) : null };
     });
     const left = members.filter((m) => m.to && m.faction === f.id).map(nameOf);
     // The search page links each elected list to #list-<id>; a list that has split points at the part that kept most of its members.
@@ -53,7 +55,7 @@ export default function ParliamentPage({ lang }: { lang: Lang }) {
               const after = votes.slice(votes.indexOf(last) + 1).filter((v) => couldVote(v, m)), cast = after.filter((v) => castOf(v, m.id)).length;
               return (
                 <li key={m.id}>
-                  <h3><bdi lang={lang === "he" ? undefined : "en"}>{nameOf(m)}</bdi> <span>{party}</span></h3>
+                  <h3><PersonLink person={m} member={m} lang={lang} /> <span>{party}</span></h3>
                   <ul>{broke.map((v) => <li key={v.id}><b>{titleOf(v.id, v.title)}</b>, {shortDate(v.at.slice(0, 10), lang)}. {t.broke.voted[castOf(v, m.id) === "for" ? "for" : "against"](party)}.</li>)}</ul>
                   {after.length > 0 && <p>{cast ? t.broke.since(n(cast), n(after.length)) : t.broke.silent(n(after.length))}.</p>}
                 </li>

@@ -32,6 +32,8 @@ const copy = {
     "A grouping, not a coalition agreement.",
     "Source-confirmed event",
     "Permanent election edition",
+    "Knesset members",
+    "Knesset member",
   ],
   he: [
     "חיפוש",
@@ -65,6 +67,8 @@ const copy = {
     "קיבוץ אנליטי, לא הסכם קואליציוני.",
     "אירוע מאומת במקור",
     "ארכיון קבוע למערכת בחירות",
+    "חברי הכנסת",
+    "חברות בכנסת",
   ],
   ar: [
     "بحث",
@@ -98,6 +102,8 @@ const copy = {
     "تجميع تحليلي وليس اتفاق ائتلاف.",
     "حدث مؤكد بالمصدر",
     "نسخة انتخابية دائمة",
+    "أعضاء الكنيست",
+    "عضوية الكنيست",
   ],
   fa: [
     "جستجو",
@@ -131,6 +137,8 @@ const copy = {
     "گروه‌بندی تحلیلی، نه توافق ائتلافی.",
     "رویداد تأییدشده با منبع",
     "نسخه دائمی انتخابات",
+    "نمایندگان کنست",
+    "نمایندهٔ کنست",
   ],
   de: [
     "Suche",
@@ -164,6 +172,8 @@ const copy = {
     "Analytische Gruppierung, kein Koalitionsvertrag.",
     "Quellenbestätigtes Ereignis",
     "Dauerhafte Wahledition",
+    "Knessetmitglieder",
+    "Knessetmitglied",
   ],
   fr: [
     "Recherche",
@@ -197,6 +207,8 @@ const copy = {
     "Regroupement analytique, pas un accord de coalition.",
     "Événement confirmé par source",
     "Édition électorale permanente",
+    "Membres de la Knesset",
+    "Membre de la Knesset",
   ],
   zh: [
     "搜索",
@@ -230,6 +242,8 @@ const copy = {
     "分析分组，并非联盟协议。",
     "来源已确认事件",
     "永久选举档案",
+    "议会议员",
+    "议会议员",
   ],
 } satisfies Record<Lang, string[]>;
 export function searchText(lang: Lang) {
@@ -265,6 +279,8 @@ export function searchText(lang: Lang) {
     grouping,
     event,
     edition,
+    members,
+    member,
   ] = copy[lang];
   return {
     title,
@@ -298,5 +314,7 @@ export function searchText(lang: Lang) {
     grouping,
     event,
     edition,
+    members,
+    member,
   };
 }
