@@ -45,7 +45,7 @@ export default function GovernmentInOffice({ now }: { now: number }) {
 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">How it could end</h2>
-        <p className="gio-lead">These are the main routes. A partner leaving does not end the government by itself.</p>
+        <p className="gio-lead">These are the main routes. A partner leaving does not end the government by itself. <Link href="/government/how-it-could-end">Try the votes and see what follows each</Link>.</p>
         <ul className="gio-exits">
           {g.exits.map((e) => <li key={e.id}><h3>{e.title}</h3><p className="gio-need">{e.need}</p><p>{e.text}</p><Srcs list={e.sources} /></li>)}
         </ul>

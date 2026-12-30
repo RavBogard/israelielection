@@ -1,0 +1,502 @@
+{
+  "checked": "2026-12-30",
+  "electionId": "il-knesset-26",
+  "title": "How the government could fall",
+  "standfirst": "Eisenkot's government can lose its majority and stay in office. It ends when the budget misses its deadline, when 61 members act together, or when the prime minister goes.",
+  "dissenters": [
+    {
+      "name": "Elyasaf Peretz",
+      "faction": "yashar"
+    },
+    {
+      "name": "Sharon Sharabi",
+      "faction": "yb"
+    },
+    {
+      "name": "Meir Porush",
+      "faction": "utj"
+    },
+    {
+      "name": "Elyakim Stark",
+      "faction": "utj"
+    }
+  ],
+  "tests": [
+    {
+      "id": "budget",
+      "label": "Pass a budget",
+      "rule": "majority-voting",
+      "ask": "More votes for than against. Abstentions do not count.",
+      "pass": "With both budgets passed, 2027 and 2028, the next automatic budget deadline would be in spring 2029.",
+      "fail": "One lost vote does not end the government. It can try again until the deadline."
+    },
+    {
+      "id": "dissolve",
+      "label": "Dissolve the Knesset",
+      "rule": "61",
+      "ask": "61 votes for, however many vote against.",
+      "pass": "The law names an election day within five months. Eisenkot's government stays in office until a new one is formed.",
+      "fail": "The Knesset and the government both carry on."
+    },
+    {
+      "id": "replace",
+      "label": "Install another government",
+      "rule": "61",
+      "ask": "61 votes for a named prime minister, ministers and program.",
+      "pass": "The new government takes over without an election.",
+      "fail": "The government stays, even if more members voted against it than for it."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "december",
+      "test": "budget",
+      "title": "December's votes again",
+      "votes": {
+        "yashar": "for",
+        "dem": "for",
+        "yb": "for",
+        "utj": "for",
+        "yesh-atid": "for",
+        "raam": "for",
+        "jl": "abstain",
+        "bennett": "against",
+        "likud": "against",
+        "otzma": "against",
+        "rz": "against",
+        "shas": "against",
+        "zehut": "against",
+        "dissenters": "against"
+      },
+      "text": "The government wins as long as Ra'am votes for and the Joint List abstains. Nir Barkat of Likud was absent on December 10 and is counted here."
+    },
+    {
+      "id": "no-raam",
+      "test": "budget",
+      "title": "Ra'am abstains",
+      "votes": {
+        "yashar": "for",
+        "dem": "for",
+        "yb": "for",
+        "utj": "for",
+        "yesh-atid": "for",
+        "raam": "abstain",
+        "jl": "abstain",
+        "bennett": "against",
+        "likud": "against",
+        "otzma": "against",
+        "rz": "against",
+        "shas": "against",
+        "zehut": "against",
+        "dissenters": "against"
+      },
+      "text": "Ra'am would not have to vote against the government. Sitting out is enough to lose the vote if the four dissenters also hold."
+    },
+    {
+      "id": "no-utj",
+      "test": "budget",
+      "title": "UTJ votes against",
+      "votes": {
+        "yashar": "for",
+        "dem": "for",
+        "yb": "for",
+        "utj": "against",
+        "yesh-atid": "for",
+        "raam": "for",
+        "jl": "abstain",
+        "bennett": "against",
+        "likud": "against",
+        "otzma": "against",
+        "rz": "against",
+        "shas": "against",
+        "zehut": "against",
+        "dissenters": "against"
+      },
+      "text": "Losing UTJ's other five members loses the vote, even with Ra'am. The government would need dissenters back, or votes from the Joint List."
+    },
+    {
+      "id": "dissenters-return",
+      "test": "budget",
+      "title": "Dissenters return",
+      "votes": {
+        "yashar": "for",
+        "dem": "for",
+        "yb": "for",
+        "utj": "for",
+        "yesh-atid": "for",
+        "raam": "abstain",
+        "jl": "abstain",
+        "bennett": "against",
+        "likud": "against",
+        "otzma": "against",
+        "rz": "against",
+        "shas": "against",
+        "zehut": "against",
+        "dissenters": "for"
+      },
+      "text": "If all four came back, the coalition could pass a budget without Ra'am, provided the Joint List still abstained."
+    },
+    {
+      "id": "dissolve-utj",
+      "test": "dissolve",
+      "title": "UTJ joins the opposition",
+      "votes": {
+        "yashar": "against",
+        "dem": "against",
+        "yb": "against",
+        "utj": "for",
+        "yesh-atid": "against",
+        "raam": "against",
+        "jl": "against",
+        "bennett": "for",
+        "likud": "for",
+        "otzma": "for",
+        "rz": "for",
+        "shas": "for",
+        "zehut": "for",
+        "dissenters": "for"
+      },
+      "text": "All of UTJ, Bennett and the other two dissenters still would not be enough. The opposition needs an Arab-led list, or more of the coalition."
+    },
+    {
+      "id": "dissolve-raam",
+      "test": "dissolve",
+      "title": "UTJ and Ra'am both turn",
+      "votes": {
+        "yashar": "against",
+        "dem": "against",
+        "yb": "against",
+        "utj": "for",
+        "yesh-atid": "against",
+        "raam": "for",
+        "jl": "against",
+        "bennett": "for",
+        "likud": "for",
+        "otzma": "for",
+        "rz": "for",
+        "shas": "for",
+        "zehut": "for",
+        "dissenters": "for"
+      },
+      "text": "UTJ and Ra'am together would bring the Netanyahu bloc past 61."
+    },
+    {
+      "id": "dissolve-jl",
+      "test": "dissolve",
+      "title": "The Joint List turns",
+      "votes": {
+        "yashar": "against",
+        "dem": "against",
+        "yb": "against",
+        "utj": "against",
+        "yesh-atid": "against",
+        "raam": "against",
+        "jl": "for",
+        "bennett": "for",
+        "likud": "for",
+        "otzma": "for",
+        "rz": "for",
+        "shas": "for",
+        "zehut": "for",
+        "dissenters": "for"
+      },
+      "text": "Enough without Ra'am or UTJ's other five members, if Bennett and all four dissenters joined too."
+    },
+    {
+      "id": "replace-net",
+      "test": "replace",
+      "title": "Netanyahu returns with UTJ",
+      "votes": {
+        "yashar": "against",
+        "dem": "against",
+        "yb": "against",
+        "utj": "for",
+        "yesh-atid": "against",
+        "raam": "against",
+        "jl": "against",
+        "bennett": "for",
+        "likud": "for",
+        "otzma": "for",
+        "rz": "for",
+        "shas": "for",
+        "zehut": "for",
+        "dissenters": "for"
+      },
+      "text": "The same members who fall short on dissolution fall short here. They would also have to agree on one prime minister."
+    }
+  ],
+  "routes": [
+    {
+      "id": "budget",
+      "exitId": "budget",
+      "happens": "Election",
+      "after": "The Knesset is treated as having dissolved itself on {dissolved}. Election day is the last Tuesday within 90 days, which we calculate as {election}. A majority of members can push it back slightly, to no more than 100 days, if it falls near a holiday.",
+      "sources": [
+        {
+          "name": "Basic Law: The Knesset",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf"
+        },
+        {
+          "name": "Israel National News",
+          "date": "2026-12-16",
+          "url": "https://www.israelnationalnews.com/news/438815"
+        }
+      ]
+    },
+    {
+      "id": "dissolve",
+      "exitId": "dissolve",
+      "happens": "Election",
+      "after": "The dissolution law sets the election day, no more than five months after it passes.",
+      "sources": [
+        {
+          "name": "Basic Law: The Knesset",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf"
+        }
+      ]
+    },
+    {
+      "id": "replace",
+      "exitId": "replace",
+      "happens": "New government, no election",
+      "after": "The replacement takes office on the same vote. The Netanyahu bloc is 15 short, and Religious Zionism has ruled out relying on Arab-led parties, a pledge recorded in the Coalition Builder.",
+      "sources": [
+        {
+          "name": "Basic Law: The Government",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pm-dissolves",
+      "title": "The prime minister dissolves the Knesset",
+      "need": "The president's consent",
+      "text": "If a majority opposes the government and it can no longer work, the prime minister may order the Knesset dissolved.",
+      "happens": "Election, unless 61 members object",
+      "after": "The order takes effect after 21 days. In that time 61 members can ask the president to give someone else a chance to form a government.",
+      "sources": [
+        {
+          "name": "Basic Law: The Government",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pm-leaves",
+      "title": "The prime minister goes",
+      "need": "No vote needed",
+      "text": "If the prime minister resigns or dies, the whole government counts as having resigned.",
+      "happens": "New talks first, then possibly an election",
+      "after": "The president asks a member of the Knesset to form a government within 28 days, with up to 14 more. If every attempt fails, an election follows. After a death, a member of his own party acts as prime minister in the meantime.",
+      "sources": [
+        {
+          "name": "Basic Law: The Government",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf"
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "exitId": "partner",
+      "happens": "A weaker government",
+      "after": "Nothing is automatic. The government keeps its powers and has to find votes one bill at a time, with the budget deadline still ahead.",
+      "sources": [
+        {
+          "name": "Basic Law: The Government",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf"
+        }
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "draft",
+      "title": "The draft law",
+      "steps": [
+        {
+          "ref": "Shkedy committee reports",
+          "short": "Committee reports"
+        },
+        {
+          "ref": "Basic Law: Service due",
+          "short": "Basic Law due"
+        },
+        {
+          "ref": "Draft bill due for its first vote",
+          "short": "First vote on the draft bill"
+        }
+      ]
+    },
+    {
+      "id": "utj",
+      "title": "UTJ's way out",
+      "steps": [
+        {
+          "afterSworn": 104,
+          "short": "Free to vote against the government, except on the budget",
+          "basis": "calculated"
+        },
+        {
+          "afterSworn": 118,
+          "short": "Other partners' laws frozen",
+          "basis": "calculated"
+        },
+        {
+          "afterSworn": 134,
+          "short": "Free to vote against the budget",
+          "basis": "calculated"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "The budget",
+      "steps": [
+        {
+          "ref": "Budget must reach the Knesset",
+          "short": "Budget submitted"
+        },
+        {
+          "date": "2027-04-21",
+          "short": "Eisenkot's target, Passover eve",
+          "basis": "reported"
+        },
+        {
+          "ref": "Last day to pass the budget",
+          "short": "Last day to pass it"
+        }
+      ]
+    },
+    {
+      "id": "raam",
+      "title": "Ra'am",
+      "steps": [
+        {
+          "ref": "Ra'am's reported deadline",
+          "short": "Reported deadline to bring it in"
+        }
+      ]
+    }
+  ],
+  "lanesNote": "UTJ's dates are our calculation from the steps in its agreement, and apply only if the Basic Law misses its March 10 deadline and nothing is fixed: 14 days to repair the breach, 14 more to a freeze on laws promised to other partners, and release from every commitment, the budget included, 30 days after the repair period. A court ruling or a security emergency can add up to 20 days. Separately, UTJ can already leave without notice, because its second agreement was not signed on time.",
+  "lanesSources": [
+    {
+      "name": "UTJ agreement, clause 7 (Hebrew)",
+      "date": "2026-12-09",
+      "url": "https://img.mako.co.il/2026/12/09/tora.pdf"
+    },
+    {
+      "name": "Jerusalem Post, via Yahoo News",
+      "date": "2026-12-11",
+      "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+    },
+    {
+      "name": "Yeshiva World News",
+      "date": "2026-12-28",
+      "url": "https://www.theyeshivaworld.com/news/israel-news/2642086/budget-deadline-prime-minister-eisenkot-orders-push-to-pass-two-year-budget-before-pesach.html"
+    },
+    {
+      "name": "VINnews",
+      "date": "2026-12-27",
+      "url": "https://vinnews.com/2026/12/27/conscription-dispute-threatens-to-deepen-crisis-between-eisenkot-and-charedi-parties/"
+    }
+  ],
+  "deadline": {
+    "text": "Reports of the budget deadline differ because of how the days are counted. The law allows 145 days from the swearing-in and leaves out Jewish holidays and their eves. A plain count gives May 4. Leaving out the holidays gives Saturday, May 8, and the Knesset's legal adviser moved that to Sunday, May 9.",
+    "sources": [
+      {
+        "name": "Israel National News",
+        "date": "2026-12-16",
+        "url": "https://www.israelnationalnews.com/news/438815"
+      },
+      {
+        "name": "International Business Times UK",
+        "date": "2026-12-22",
+        "url": "https://www.ibtimes.co.uk/netanyahu-targets-utj-defectors-israel-budget-deadline-1840356"
+      },
+      {
+        "name": "Ynet",
+        "date": "2026-12-15",
+        "url": "https://www.ynetnews.com/article/h1joxqrlxl"
+      },
+      {
+        "name": "Jerusalem Post",
+        "date": "2026-12-16",
+        "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918413"
+      }
+    ]
+  },
+  "steadier": [
+    {
+      "title": "Both budgets pass",
+      "text": "Eisenkot wants the 2027 and 2028 budgets passed together, as two bills. That would move the next automatic deadline to spring 2029.",
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-29",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919678"
+        },
+        {
+          "name": "Yeshiva World News",
+          "date": "2026-12-28",
+          "url": "https://www.theyeshivaworld.com/news/israel-news/2642086/budget-deadline-prime-minister-eisenkot-orders-push-to-pass-two-year-budget-before-pesach.html"
+        }
+      ]
+    },
+    {
+      "title": "Ra'am joins",
+      "add": [
+        "raam"
+      ],
+      "text": "The coalition would have {total} seats, one more than a majority. Every founding partner has to agree, under UTJ's agreement.",
+      "sources": [
+        {
+          "name": "Jerusalem Post, via Yahoo News",
+          "date": "2026-12-11",
+          "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+        }
+      ]
+    },
+    {
+      "title": "Shas joins",
+      "add": [
+        "shas"
+      ],
+      "text": "The coalition would have {total} seats, one short of a majority without Ra'am. Shas said on December 15 that it will not join.",
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-15",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918318"
+        }
+      ]
+    },
+    {
+      "title": "Nothing happens",
+      "text": "The next regular election is {regular}, by our reading of the law's calendar rule.",
+      "sources": [
+        {
+          "name": "Basic Law: The Knesset",
+          "date": null,
+          "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf"
+        }
+      ]
+    }
+  ],
+  "arabLists": {
+    "text": "Ra'am's leader has said it would vote against a government that fails its demands, not only abstain. The Joint List calls its support \"not a blank check.\"",
+    "sources": [
+      {
+        "name": "Arab Center Washington DC",
+        "date": "2026-12-10",
+        "url": "https://arabcenterdc.org/resource/kingmakers-without-power-palestinian-parties-and-the-eisenkot-coalition/"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import { parties } from "./data";
+import { rosterOf } from "./sitting-house";
 import { partyText } from "./i18n/overlays";
 import type { Lang } from "./i18n";
 import { resolveSeatSelection } from "./seat-selection";
@@ -11,7 +11,8 @@ export async function builderCardSelection(
   for (const key of ["with", "poll", "context", "support", "abstain"])
     if (typeof q[key] === "string") params.set(key, q[key]);
   const selected = await resolveSeatSelection(params),
-    context = selected?.context;
+    context = selected?.context,
+    parties = rosterOf(selected?.poll ?? { id: "" });
   const ids = (params.get("with") ?? "")
     .split(",")
     .filter(
