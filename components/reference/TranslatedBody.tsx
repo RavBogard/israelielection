@@ -151,6 +151,7 @@ export default function TranslatedBody({
                 w.name === "Chart" ? chartLabelEdition(w.attrs.id, lang) : null;
               const localized =
                 w.name === "WhatIf" ||
+                w.name === "BallotLead" ||
                 chart?.state === "ready" ||
                 (w.name === "Positions" &&
                   positionsTranslated(w.attrs.issue, lang));
@@ -166,7 +167,7 @@ export default function TranslatedBody({
                   )}
                   <div
                     lang={localized || w.name === "Positions" ? lang : "en"}
-                    dir={(w.name === "Positions" || w.name === "WhatIf") && isRtl(lang) ? "rtl" : "ltr"}
+                    dir={(w.name === "Positions" || w.name === "WhatIf" || w.name === "BallotLead") && isRtl(lang) ? "rtl" : "ltr"}
                   >
                     {w.name === "Chart" ? (
                       <Chart
@@ -181,7 +182,7 @@ export default function TranslatedBody({
                     ) : w.name === "WhatIf" ? (
                       <WhatIf lang={lang} />
                     ) : w.name === "BallotLead" ? (
-                      <BallotLead />
+                      <BallotLead lang={lang} />
                     ) : null}
                   </div>
                 </section>

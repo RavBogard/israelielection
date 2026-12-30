@@ -1571,5 +1571,16 @@
   "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "הכלי משנה רק את החשבון. בכללים אחרים ייתכן שמפלגות היו מתאחדות ושאנשים היו מצביעים אחרת.",
   "New": "חדש",
   "New since your last visit on {0}: {1}": "חדש מאז הביקור הקודם שלך ב־{0}: {1}",
-  "Only this browser remembers your visit.": "הביקור שלך נשמר רק בדפדפן הזה."
+  "Only this browser remembers your visit.": "הביקור שלך נשמר רק בדפדפן הזה.",
+  "Casting a vote: one slip, one envelope, one box": "ההצבעה: פתק אחד, מעטפה אחת, קלפי אחת",
+  "Behind the screen, take one slip for the chosen list": "מאחורי הפרגוד לוקחים פתק אחד של הרשימה שבוחרים",
+  "The {0} slips on the published roster, by their ballot letters": "{0} הפתקים ברשימה הרשמית, לפי אותיות הפתק",
+  "One slip, face down": "פתק אחד, הפוך",
+  "Seal it in the envelope": "סוגרים אותו במעטפה",
+  "Drop the envelope in the ballot box": "משלשלים את המעטפה לקלפי",
+  "A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest.": "מי שמצביע שלא בקלפי שלו סוגר את המעטפה בתוך מעטפה שנייה, חיצונית. ב-{0} הגיעו {1} מהקולות הכשרים במעטפות כפולות, שנספרות אחרי כל השאר.",
+  "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "ההליך: {0}; פתק שכתבו עליו, פתק קרוע או מעטפה שיש בה יותר מפתק אחד נפסלים. הפתקים: {1} הרשימות שפרסמה ועדת הבחירות המרכזית, לפי הסדר שבו פורסמו ({2}). מעטפות כפולות: {3}, חישוב.",
+  "Ynet, Oct 31, 2022": "Ynet, 31 באוקטובר 2022",
+  "the ballot directory": "מדריך הפתקים",
+  "Central Elections Committee, results by locality (computed)": "ועדת הבחירות המרכזית, תוצאות לפי יישוב (חישוב)"
 }

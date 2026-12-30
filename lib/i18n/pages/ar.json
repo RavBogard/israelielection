@@ -1587,5 +1587,16 @@
   "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "تغيّر هذه الأداة الحساب فقط. ففي ظل قاعدة أخرى ربما اندمجت أحزاب وربما صوّت الناس بشكل مختلف.",
   "New": "جديد",
   "New since your last visit on {0}: {1}": "الجديد منذ زيارتك الأخيرة في {0}: {1}",
-  "Only this browser remembers your visit.": "هذا المتصفح وحده يتذكر زيارتك."
+  "Only this browser remembers your visit.": "هذا المتصفح وحده يتذكر زيارتك.",
+  "Casting a vote: one slip, one envelope, one box": "الإدلاء بالصوت: ورقة واحدة، مغلف واحد، صندوق واحد",
+  "Behind the screen, take one slip for the chosen list": "خلف الساتر، خذ ورقة واحدة للقائمة التي اخترتها",
+  "The {0} slips on the published roster, by their ballot letters": "أوراق الاقتراع الـ{0} في القائمة المنشورة، بحسب حروفها",
+  "One slip, face down": "ورقة واحدة مقلوبة",
+  "Seal it in the envelope": "أغلق عليها المغلف",
+  "Drop the envelope in the ballot box": "ضع المغلف في صندوق الاقتراع",
+  "A voter away from their own polling station seals the envelope inside a second, outer one. In {0}, {1} of valid votes came in double envelopes, counted after the rest.": "من يصوّت بعيدًا عن مركز اقتراعه يضع المغلف داخل مغلف ثانٍ خارجي ويغلقه. في {0} وصل {1} من الأصوات الصحيحة في مغلفات مزدوجة، وتُفرز بعد سائر الأصوات.",
+  "Procedure: {0}; a slip with writing on it, a torn slip, or an envelope holding more than one slip is disqualified. Slips: the {1} lists on the Central Elections Committee's published roster, in roster order ({2}). Double envelopes: {3}, computed.": "الإجراء: {0}؛ تُبطل ورقة كُتب عليها، أو ورقة ممزقة، أو مغلف فيه أكثر من ورقة واحدة. الأوراق: القوائم الـ{1} التي نشرتها لجنة الانتخابات المركزية، بترتيب نشرها ({2}). المغلفات المزدوجة: {3}، محسوبة.",
+  "Ynet, Oct 31, 2022": "Ynet، 31 أكتوبر 2022",
+  "the ballot directory": "دليل أوراق الاقتراع",
+  "Central Elections Committee, results by locality (computed)": "لجنة الانتخابات المركزية، النتائج بحسب البلدات (محسوبة)"
 }
