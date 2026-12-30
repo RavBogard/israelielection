@@ -48,7 +48,6 @@ const keys = [
   "counting",
   "countAsOf",
   "expected",
-  "afterVote",
 ] as const;
 const copy: Record<Lang, string[]> = {
   en: [
@@ -100,7 +99,6 @@ const copy: Record<Lang, string[]> = {
     "Count in progress",
     "Provisional, from the count as of",
     "Expected",
-    "What happened after the vote",
   ],
   he: [
     "ציר זמן, 1977–2026",
@@ -151,7 +149,6 @@ const copy: Record<Lang, string[]> = {
     "הספירה נמשכת",
     "זמני, לפי הספירה נכון לתאריך",
     "צפוי",
-    "מה קרה אחרי ההצבעה, באנגלית",
   ],
   ar: [
     "الخط الزمني، 1977–2026",
@@ -202,7 +199,6 @@ const copy: Record<Lang, string[]> = {
     "العد جارٍ",
     "مؤقت، وفق العد حتى تاريخ",
     "متوقع",
-    "ما الذي حدث بعد الانتخابات، بالإنجليزية",
   ],
   fa: [
     "خط زمانی، 1977–2026",
@@ -253,7 +249,6 @@ const copy: Record<Lang, string[]> = {
     "شمارش ادامه دارد",
     "موقت، بر پایه شمارش تا تاریخ",
     "مورد انتظار",
-    "پس از رأی‌گیری چه گذشت، به انگلیسی",
   ],
   de: [
     "Zeitleiste, 1977–2026",
@@ -304,7 +299,6 @@ const copy: Record<Lang, string[]> = {
     "Auszählung läuft",
     "Vorläufig, nach der Auszählung vom",
     "Erwartet",
-    "Was nach der Wahl geschah, auf Englisch",
   ],
   fr: [
     "Chronologie, 1977–2026",
@@ -355,7 +349,6 @@ const copy: Record<Lang, string[]> = {
     "Décompte en cours",
     "Provisoire, d'après le décompte du",
     "Attendu",
-    "Ce qui s’est passé après le vote, en anglais",
   ],
   zh: [
     "时间轴，1977–2026",
@@ -406,7 +399,6 @@ const copy: Record<Lang, string[]> = {
     "计票进行中",
     "暂定，依据截至以下日期的计票：",
     "预计",
-    "投票之后发生了什么（英文）",
   ],
 };
 const kinds: Record<Lang, string[]> = {

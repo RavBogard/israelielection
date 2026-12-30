@@ -20,6 +20,8 @@ import { listSharesForRender } from "@/lib/list-shares-server";
 import { ListSharesProvider } from "@/components/list-status/ListSharesProvider";
 import { POST_COUNT } from "@/lib/i18n/post-count";
 import type { Lang } from "@/lib/i18n";
+import { pageDict } from "@/lib/i18n/page-text";
+import { nowStrings } from "@/components/coalition/now-strings";
 import builder from "@/lib/i18n/builder";
 import { governmentText, positionText, questionText } from "@/lib/i18n/overlays";
 
@@ -105,13 +107,13 @@ export default async function BuilderPage({ lang, revalidate, revision }: { lang
   const [live, context, shares] = await Promise.all([fetchCount(revalidate), seatContextForRender(revision), listSharesForRender()]);
   if (revision && !context) return <div className="wrap"><SeatBasis context={null} lang={lang} pinned={!!revision} /></div>;
   const results = live.state === "open" ? resultsAsPoll(live.count, resultsConfig, live.fetchedAt, live) : null;
-  // Today's factions lead until the next election; the page stays on a shared link's own seats. English until translated.
-  const sitting = lang === "en" && !revision && governmentInOffice.electionId === currentElection().id;
+  // Today's factions lead until the next election; the page stays on a shared link's own seats.
+  const sitting = !revision && governmentInOffice.electionId === currentElection().id;
   return (
     <div className="ix builder-page">
       <div className="wrap">
         <ListSharesProvider shares={shares}>
-          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} />
+          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} />
         </ListSharesProvider>
 
         <SourcesBox count={allPolls.length + 10} lang={lang}>

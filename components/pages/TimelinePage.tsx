@@ -7,7 +7,9 @@ import { decadeOf, type Source, type Timeline as Data } from "@/lib/timeline";
 import { applyLiveElection, type LiveElectionFigures } from "@/lib/timeline-live";
 import PageHead from "@/components/PageHead";
 import AfterTheVote from "@/components/history/AfterTheVote";
-import { recentApplies, turningPoints, withRecent } from "@/lib/timeline-26";
+import { recent, recentApplies, turningPoints, withRecent } from "@/lib/timeline-26";
+import { recentIn } from "@/lib/i18n/recent-timeline";
+import { pageText } from "@/lib/i18n/page-text";
 
 import { translatedTool } from "@/lib/reference/catalog";
 import { editionPath, type Lang } from "@/lib/i18n";
@@ -24,11 +26,11 @@ function Cite({ s, lang }: { s: Source; lang: Lang }) {
 
 export default function TimelinePage({ lang = "en", live = null }: { lang?: Lang; live?: LiveElectionFigures | null }) {
   const edition = translatedTool("tools:timeline", lang, timelineJson),
-    // English adds the record since the count; the translated editions keep their reviewed text and link to it.
-    current = recentApplies(),
-    merged = lang === "en" && current,
-    data = merged ? withRecent(edition.data as Data) : applyLiveElection(edition.data as Data, live),
-    track = merged ? withRecent(edition.data as Data, turningPoints()) : data,
+    // The record since the count follows the edition's own text: English where the older record is still shown in English.
+    merged = recentApplies(),
+    since = edition.contentLang === "en" ? recent : recentIn(lang),
+    data = merged ? withRecent(edition.data as Data, since) : applyLiveElection(edition.data as Data, live),
+    track = merged ? withRecent(edition.data as Data, turningPoints(since)) : data,
     t = historyText(lang),
     date = (value: string) => historicalDate(value, lang);
 
@@ -39,12 +41,9 @@ export default function TimelinePage({ lang = "en", live = null }: { lang?: Lang
       data-historical-edition="2026"
       data-historical-view="timeline"
     >
-      <PageHead title={t.timelineTitle} standfirst={merged ? "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote." : t.timelineIntro} />
-      {merged ? <AfterTheVote /> : <p className="note">{t.archive}</p>}
-      {lang !== "en" && current && (
-        <p className="note"><Link href="/timeline?original=en" hrefLang="en">{t.afterVote}</Link></p>
-      )}
-      {merged && <h2 className="sec-h">Since 1977</h2>}
+      <PageHead title={t.timelineTitle} standfirst={merged ? pageText(lang)("Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote.") : t.timelineIntro} />
+      {merged ? <AfterTheVote lang={lang} /> : <p className="note">{t.archive}</p>}
+      {merged && <h2 className="sec-h">{pageText(lang)("Since 1977")}</h2>}
       {lang !== "en" && edition.state !== "ready" && (
         <p className="note" role="status">
           {t.original}

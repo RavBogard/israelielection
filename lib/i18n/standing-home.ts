@@ -294,12 +294,6 @@ export const STANDING: Record<Lang, StandingText> = { en, he, ar, fa, de, fr, zh
 
 /** Names the party overlays do not carry: the prime minister, and factions that split from the list they ran on. */
 export const PERSON_NAMES: Record<string, Partial<Record<Lang, string>>> = {
-  "Gadi Eisenkot": { he: "גדי איזנקוט", ar: "غادي آيزنكوت", fa: "گادی آیزنکوت", zh: "加迪·埃森科特" },
+  "Gadi Eisenkot": { he: "גדי איזנקוט", ar: "غادي آيزنكوت", fa: "گادی آیزنکوت", zh: "加迪·艾森科特" },
 };
-export const FACTION_NAMES: Record<string, Partial<Record<Lang, string>>> = {
-  "yesh-atid": { he: "יש עתיד", ar: "يش عتيد", fa: "یش آتید", de: "Yesh Atid", fr: "Yesh Atid", zh: "Yesh Atid" },
-  bennett: { he: "נפתלי בנט", ar: "نفتالي بينيت", fa: "نفتالی بنت", de: "Naftali Bennett", fr: "Naftali Bennett", zh: "纳夫塔利·贝内特" },
-  // The party overlays carry the joint list's name; the two parties have sat apart since December 2026.
-  rz: { he: "הציונות הדתית", ar: "الصهيونية الدينية", fa: "صهیونیسم مذهبی", de: "Religiöser Zionismus", fr: "Sionisme religieux", zh: "宗教犹太复国主义" },
-  zehut: { he: "זהות", ar: "زهوت", fa: "زهوت", de: "Zehut", fr: "Zehut", zh: "Zehut" },
-};
+export { FACTION_NAMES } from "./faction-names";

@@ -1,6 +1,7 @@
 import "@/lib/i18n/he/register";
 import GovernmentPage from "@/components/pages/GovernmentPage";
-import { FORMATION } from "@/lib/i18n/formation-live";
+import { governmentInOffice } from "@/lib/government-in-office";
+import { pageText } from "@/lib/i18n/page-text";
 import { localizedAlternates } from "@/lib/canonical";
-export const metadata={title:FORMATION.he.title,description:FORMATION.he.intro,alternates:localizedAlternates("/he/government")};
+export const metadata={title:pageText("he")(governmentInOffice.title),description:pageText("he")(governmentInOffice.standfirst),alternates:localizedAlternates("/he/government")};
 export default function Page(){return <GovernmentPage lang="he"/>;}
