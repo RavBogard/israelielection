@@ -26,7 +26,7 @@ import timelineJson from "@/data/timeline.json";
 import { COMMUNITIES, GUIDES, ISSUES } from "@/lib/articles";
 import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
 import { NAV } from "@/lib/site";
-import { HE_PUBLIC, LANGS, editionPath } from "@/lib/i18n";
+import { languages } from "@/lib/canonical";
 import { ELECTIONS } from "@/lib/political-record/elections";
 import { members } from "@/lib/knesset";
 import { posts } from "@/lib/knesset-posts";
@@ -52,11 +52,11 @@ const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
-  "/": governmentJson.checked, "/polls": polls, "/polls-now": nextPollsJson.updated, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": polls,
+  "/": governmentJson.checked, "/polls": polls, "/polls-now": nextPollsJson.updated, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
   "/news": briefingDates.at(-1),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked, "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
+  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/results/voters": votersJson.checked,
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
@@ -105,13 +105,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const paths = canonicalNavPaths([...statics, ...dynamic]);
   const url = (p: string) => (p === "/" ? BASE : `${BASE}${p}`);
-  // Pages with a Hebrew edition (HE_PATHS in lib/i18n) list both editions, each carrying the same hreflang set.
-  const languages = (en: string) => ({ languages: { ...Object.fromEntries(LANGS.map(lang => [lang, url(editionPath(en, lang)!)])), "x-default": url(en) } });
   return paths.flatMap((path) => {
-    const he = HE_PUBLIC ? editionPath(path, "he") : null;
-    const entry = { url: url(path), lastModified: lastModified(path) };
-    if (!he) return [entry];
-    const alternates = languages(path);
-    return LANGS.map(lang => ({ url: url(editionPath(path, lang)!), lastModified: entry.lastModified, alternates }));
+    const modified = lastModified(path);
+    // The editions the page itself links to with hreflang, so one still waiting for its translation is left out.
+    const editions = languages(path);
+    if (!editions) return [{ url: url(path), lastModified: modified }];
+    const alternates = { languages: Object.fromEntries(Object.entries(editions).map(([lang, p]) => [lang, url(p)])) };
+    return Object.entries(editions).filter(([lang]) => lang !== "x-default").map(([, p]) => ({ url: url(p), lastModified: modified, alternates }));
   });
 }

@@ -1,0 +1,60 @@
+/* /this-week: a five-day calendar in topic colors, then cards in the same colors. White text clears 4.5:1 on every topic color, in both themes. */
+.tw-page {
+  --tw-courts: #2c62b5; --tw-government: #6a3fa0; --tw-budget: #1b7355; --tw-draft: #97237c; --tw-police: #b04416;
+  --tw-inquiry: #46505a; --tw-arab: #7a5600; --tw-territories: #6b5a2a; --tw-religion: #0c6b78; --tw-diaspora: #a02c48;
+  margin-bottom: 56px;
+}
+.tw-week { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 2px solid var(--ink); }
+.tw-week > li { padding: 12px 10px 14px; border-inline-start: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.tw-week > li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.tw-week > li:last-child { padding-inline-end: 0; }
+.tw-week h2 { margin: 0; font: 700 18px/1.2 var(--display); color: var(--ink); }
+.tw-week h2 span { display: block; font: 400 13.5px/1.4 var(--body); color: var(--ink-2); }
+.tw-week .today h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.tw-week ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tw-week a { display: block; padding: 8px 10px 9px; background: var(--topic); color: #fff; text-decoration: none; }
+.tw-week a:hover b { text-decoration: underline; }
+.tw-week a bdi { font-size: 13px; font-variant-numeric: tabular-nums; }
+.tw-week a b { display: block; font-size: 15.5px; line-height: 1.25; }
+.tw-week a span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.3; }
+.tw-week p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+.tw-cards { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px 40px; }
+.tw-cards li { scroll-margin-top: 90px; }
+.tw-cards li:target h3 { text-decoration: underline; text-decoration-color: var(--topic); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.tw-cards h3 { margin: 8px 0 4px; font: 700 var(--fs-sec3)/1.15 var(--display); color: var(--ink); }
+.tw-cards p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.5; }
+.tw-cards .tw-topic { display: inline-block; margin: 0; padding: 3px 8px; background: var(--topic); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.tw-cards .tw-when { font-size: 14px; color: var(--ink-2); }
+.tw-cards .fig-src { font-size: 13px; }
+.tw-closed { font-weight: 600; }
+.tw-closed::before { content: "· "; }
+
+.tw-rest details { border-top: 1px solid var(--line); }
+.tw-rest details:first-child { border-top: 0; }
+.tw-rest summary { padding: 11px 0; cursor: pointer; font-weight: 600; color: var(--ink); }
+.tw-rest summary span { font-weight: 400; font-size: 14px; color: var(--ink-2); margin-inline-start: 6px; }
+.tw-rest ul { list-style: none; margin: 0 0 16px; padding: 0; }
+.tw-rest li { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 7px 0; font-size: 15px; line-height: 1.45; max-width: 88ch; }
+.tw-rest li > bdi { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tw-rest small { display: block; font-size: 13px; color: var(--ink-2); }
+
+.tw-votes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px 40px; }
+.tw-votes p { margin: 0 0 6px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.tw-votes time { font-size: 13.5px; color: var(--ink-2); }
+.tw-votes div { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.tw-votes i { block-size: 16px; min-inline-size: 1px; }
+.tw-votes div b { font: 700 17px/1 var(--display); color: var(--ink); }
+.tw-page .for { background: var(--side-a); }
+.tw-page .against { background: var(--side-b); }
+.tw-sw { inline-size: 12px; block-size: 12px; }
+.tw-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .tw-week { grid-template-columns: 1fr; }
+  .tw-week > li, .tw-week > li:first-child { border-inline-start: 0; border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; }
+  .tw-week > li:first-child { border-top: 0; }
+  .tw-week h2 { grid-row: 1 / span 2; font-size: 17px; }
+  .tw-week p { grid-column: 2; }
+}
+@media print { .tw-week a, .tw-topic { print-color-adjust: exact; } }

@@ -8,8 +8,8 @@ import { sourceForPath,translatedReference,toolTextEdition } from "./reference/c
 /** The daily briefing's feed, linked from every English page. The feed is English only. */
 export const RSS = { "application/rss+xml": [{ url: "/news/feed.xml", title: "Israel Votes: daily briefing" }] };
 
-/** hreflang links for a page with both editions; undefined for English-only pages. */
-function languages(en: string, announce = HE_PUBLIC): Record<string, string> | undefined {
+/** hreflang links for a page with both editions; undefined for English-only pages. The sitemap lists the same editions. */
+export function languages(en: string, announce = HE_PUBLIC): Record<string, string> | undefined {
   if (!announce) return undefined;
   if (!editionPath(en, "he")) return undefined;
   const source=sourceForPath(en);

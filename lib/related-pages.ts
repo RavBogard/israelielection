@@ -5,8 +5,8 @@
  */
 export const RELATED_PAGES: Readonly<Record<string, readonly string[]>> = {
   "/issues/courts": ["/government", "/compare", "/communities/secular"],
-  "/issues/economy": ["/government", "/compare", "/communities/russian-speakers"],
-  "/issues/haredi-draft": ["/government", "/communities/haredim", "/compare"],
+  "/issues/economy": ["/government/how-it-could-end", "/compare", "/communities/russian-speakers"],
+  "/issues/haredi-draft": ["/government/how-it-could-end", "/communities/haredim", "/compare"],
   "/issues/palestinian-state": ["/issues/west-bank", "/communities/palestinian-citizens", "/compare"],
   "/issues/religion-state": ["/communities/haredim", "/communities/masorti", "/compare"],
   "/issues/war-hostages": ["/timeline", "/government", "/compare"],
@@ -20,7 +20,7 @@ export const RELATED_PAGES: Readonly<Record<string, readonly string[]>> = {
   "/communities/russian-speakers": ["/issues/religion-state", "/party-history", "/vote-map"],
   "/communities/secular": ["/issues/courts", "/issues/religion-state", "/vote-map"],
   "/communities/settlers": ["/issues/west-bank", "/communities/religious-zionists", "/vote-map"],
-  "/how-it-works/forming-a-government": ["/government", "/coalition-builder", "/timeline"],
+  "/how-it-works/forming-a-government": ["/government", "/government/how-it-could-end", "/coalition-builder"],
   "/how-it-works/seats": ["/results", "/parliament", "/coalition-builder"],
   "/how-it-works/voting": ["/results", "/vote-map", "/glossary"],
   "/how-it-works/who-votes": ["/communities", "/communities/palestinian-citizens", "/vote-map"],

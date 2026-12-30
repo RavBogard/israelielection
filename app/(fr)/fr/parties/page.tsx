@@ -1,10 +1,6 @@
 import PartiesIndexPage from "@/components/pages/PartiesIndexPage";
-import { partyDirectoryText } from "@/lib/i18n/party-directory";
-import { localizedAlternates } from "@/lib/canonical";
-export const metadata = {
-  title: partyDirectoryText("fr").map,
-  alternates: localizedAlternates("/fr/parties"),
-};
+import { pageMeta } from "@/lib/page-meta";
+export const metadata = pageMeta("/parties", "fr");
 export default function Page() {
   return <PartiesIndexPage lang="fr" />;
 }

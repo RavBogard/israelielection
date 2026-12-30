@@ -6,6 +6,8 @@ import type { Lang } from "./index";
  * data/government-in-office.json and are pinned by components/GovernmentHome.test.ts. Hebrew written fresh, not translated.
  */
 export type GovernmentHomeText = {
+  /** The opening question. `answer` is shown while the coalition is short of a majority. */
+  lasts: { q: string; answer: (pm: string, seats: string, of: string) => string; plain: string; link: string };
   title: (pm: string, seats: string, of: string) => string;
   sworn: (date: string, checked: string) => string;
   holds: {
@@ -25,6 +27,7 @@ export type GovernmentHomeText = {
 };
 
 const en: GovernmentHomeText = {
+  lasts: { q: "Will this government last?", answer: (pm, s, of) => `${pm} has ${s} of ${of} seats, so his coalition alone is not sure of winning a contested vote. These are the dates that could bring it down.`, plain: "These are the dates that could bring it down.", link: "Every date, and every way it could end" },
   title: (pm, s, of) => `${pm} governs with ${s} of ${of} seats`,
   sworn: (d, c) => `Sworn in ${d}. Seats and dates checked ${c}.`,
   holds: {
@@ -48,6 +51,7 @@ const en: GovernmentHomeText = {
 };
 
 const he: GovernmentHomeText = {
+  lasts: { q: "האם הממשלה הזאת תחזיק מעמד?", answer: (pm, s, of) => `ל${pm} יש ${s} מתוך ${of} מנדטים, ולכן הקואליציה לבדה לא מבטיחה לו ניצחון בהצבעה שנויה במחלוקת. אלה המועדים שעלולים להפיל את הממשלה.`, plain: "אלה המועדים שעלולים להפיל את הממשלה.", link: "כל המועדים וכל הדרכים לסוף הממשלה" },
   title: (pm, s, of) => `${pm} מושל עם ${s} מתוך ${of} מנדטים`,
   sworn: (d, c) => `הממשלה הושבעה ב־${d}. המנדטים והמועדים נבדקו ב־${c}.`,
   holds: {
@@ -71,6 +75,7 @@ const he: GovernmentHomeText = {
 };
 
 const ar: GovernmentHomeText = {
+  lasts: { q: "هل ستصمد هذه الحكومة؟", answer: (pm, s, of) => `لدى ${pm} ${s} مقعدًا من ${of}، ولذلك لا يضمن ائتلافه وحده الفوز في تصويت خلافي. هذه هي المواعيد التي قد تُسقط الحكومة.`, plain: "هذه هي المواعيد التي قد تُسقط الحكومة.", link: "كل المواعيد وكل الطرق التي قد تنتهي بها" },
   title: (pm, s, of) => `${pm} يحكم بـ${s} مقعدًا من ${of}`,
   sworn: (d, c) => `أدت الحكومة اليمين في ${d}. جرى التحقق من المقاعد والمواعيد في ${c}.`,
   holds: {
@@ -94,6 +99,7 @@ const ar: GovernmentHomeText = {
 };
 
 const fa: GovernmentHomeText = {
+  lasts: { q: "آیا این دولت دوام می‌آورد؟", answer: (pm, s, of) => `${pm} ${s} کرسی از ${of} کرسی را دارد؛ بنابراین ائتلاف او به‌تنهایی پیروزی در رأی‌گیری‌های مناقشه‌برانگیز را تضمین نمی‌کند. این تاریخ‌ها ممکن است دولت را سرنگون کنند.`, plain: "این تاریخ‌ها ممکن است دولت را سرنگون کنند.", link: "همهٔ تاریخ‌ها و همهٔ راه‌های پایان دولت" },
   title: (pm, s, of) => `${pm} با ${s} کرسی از ${of} حکومت می‌کند`,
   sworn: (d, c) => `دولت در ${d} سوگند خورد. کرسی‌ها و تاریخ‌ها در ${c} بررسی شده است.`,
   holds: {
@@ -117,6 +123,7 @@ const fa: GovernmentHomeText = {
 };
 
 const de: GovernmentHomeText = {
+  lasts: { q: "Hält diese Regierung?", answer: (pm, s, of) => `${pm} hat ${s} von ${of} Sitzen. Bei umstrittenen Abstimmungen reicht seine Koalition allein deshalb nicht sicher aus. An diesen Terminen könnte die Regierung scheitern.`, plain: "An diesen Terminen könnte die Regierung scheitern.", link: "Alle Termine und alle Wege, wie sie enden könnte" },
   title: (pm, s, of) => `${pm} regiert mit ${s} von ${of} Sitzen`,
   sworn: (d, c) => `Vereidigt am ${d}. Sitze und Termine geprüft am ${c}.`,
   holds: {
@@ -140,6 +147,7 @@ const de: GovernmentHomeText = {
 };
 
 const fr: GovernmentHomeText = {
+  lasts: { q: "Ce gouvernement va-t-il durer ?", answer: (pm, s, of) => `${pm} dispose de ${s} sièges sur ${of} : sa coalition seule n’est donc pas assurée de gagner un vote disputé. Voici les dates qui pourraient le faire tomber.`, plain: "Voici les dates qui pourraient le faire tomber.", link: "Toutes les dates et toutes les façons dont il pourrait finir" },
   title: (pm, s, of) => `${pm} gouverne avec ${s} sièges sur ${of}`,
   sworn: (d, c) => `Investi le ${d}. Sièges et dates vérifiés le ${c}.`,
   holds: {
@@ -163,6 +171,7 @@ const fr: GovernmentHomeText = {
 };
 
 const zh: GovernmentHomeText = {
+  lasts: { q: "这届政府能撑下去吗？", answer: (pm, s, of) => `${pm}在 ${of} 个席位中拥有 ${s} 席，因此仅靠执政联盟无法确保赢得有争议的表决。以下日期可能导致政府垮台。`, plain: "以下日期可能导致政府垮台。", link: "所有日期，以及政府可能终结的所有方式" },
   title: (pm, s, of) => `${pm}以${of}席中的${s}席执政`,
   sworn: (d, c) => `政府于${d}宣誓就职。席位与日期核对于${c}。`,
   holds: {

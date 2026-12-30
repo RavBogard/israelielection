@@ -1,8 +1,22 @@
 {
   "checked": "2026-12-30",
   "electionId": "il-knesset-26",
-  "title": "How the government could fall",
+  "title": "Will this government last?",
   "standfirst": "Eisenkot's government can lose its majority and stay in office. It ends when the budget misses its deadline, when 61 members act together, or when the prime minister goes.",
+  "watch": [
+    {
+      "id": "raam",
+      "ifMissed": "The report says Ra'am would stop staying passive, without saying how. If it only abstained and everyone else voted as in December, the government would lose a budget vote."
+    },
+    {
+      "id": "service-law",
+      "ifMissed": "The main agreement keeps the final budget votes closed. By our count, UTJ may vote against the government from {free}, and against the budget from {released}."
+    },
+    {
+      "id": "budget",
+      "ifMissed": "The Knesset dissolves by law, with no vote. Election day would be {election}, by our calculation."
+    }
+  ],
   "path": {
     "title": "To last past {budget}, the government has to pass a budget",
     "lead": "The coalition agreement holds back the final budget votes until a law on military service passes. Paths are not ranked by likelihood.",
