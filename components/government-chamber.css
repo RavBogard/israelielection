@@ -1,0 +1,54 @@
+/* The home page's hall of 120 seats (components/GovernmentChamber.tsx). Party colours name parties; how full a seat is says
+   what the party does for the government, as in components/gov-graphics. */
+@property --gc-nc { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --gc-ns { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.gc-hall { position: relative; }
+.gc svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; direction: ltr; }
+.gc-empty { stroke: var(--cell); stroke-width: 15; stroke-linecap: round; }
+.gc-p { --gc-fill: var(--pc); --gc-edge: var(--psx); }
+.gc-abstained { --gc-fill: color-mix(in srgb, var(--pc) 48%, var(--sheet)); }
+.gc-opposition { --gc-fill: color-mix(in srgb, var(--pc) 20%, var(--sheet)); }
+.gc-p circle { fill: var(--gc-fill); stroke: var(--gc-edge); stroke-width: 1; transform-box: fill-box; transform-origin: center; transition: translate .65s cubic-bezier(.22, 1, .36, 1), fill .3s ease; }
+.gc-p:not(.gc-coalition) circle { stroke-width: 1.8; }
+.gc-can { cursor: pointer; }
+.gc-gone circle { fill: transparent; stroke-dasharray: 3.5 3; }
+.gc-line { stroke: var(--ink); stroke-width: 3; }
+.gc-line-label { fill: var(--ink); font: 600 15px var(--body); }
+.gc-count { position: absolute; inset-inline: 0; inset-block-end: 0; margin: 0 auto; inline-size: 36%; display: grid; justify-items: center; text-align: center; pointer-events: none; }
+.gc-count b { position: relative; font: 700 clamp(54px, 7vw, 92px)/.9 var(--display); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.gc-count span { grid-area: 2 / 1; margin-top: 4px; font-size: 14px; line-height: 1.25; font-weight: 600; color: var(--ink-2); }
+.gc-count .gc-then { opacity: 0; }
+
+@media (max-width: 640px) { .gc-line-label { font-size: 21px; } .gc-count b { font-size: 50px; } .gc-count span { font-size: 13px; margin-top: 2px; } }
+
+.gc-pick { margin-top: 18px; }
+.gc-pick > p { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.gc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gc-chips button { display: inline-flex; align-items: center; gap: 7px; min-block-size: 40px; padding: 6px 11px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--sheet); color: var(--ink); font: 500 14px/1.2 var(--body); cursor: pointer; transition: background .15s, color .15s; }
+.gc-chips button:hover { border-color: var(--ink); }
+.gc-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.gc-chips i { inline-size: 11px; block-size: 11px; border-radius: 50%; background: var(--pc); box-shadow: inset 0 0 0 1px var(--psx); }
+.gc-chips b { font-variant-numeric: tabular-nums; }
+.gc-pick .gc-result { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 66ch; }
+.gc-result b { display: block; font: 700 19px/1.3 var(--display); color: var(--ink); }
+@media (pointer: coarse), (max-width: 640px) { .gc-chips button { min-block-size: 44px; } }
+
+/* The sweep. Each seat waits its turn as an empty place in the hall, then takes its colour; the count runs beside it. */
+@media (prefers-reduced-motion: no-preference) {
+  .gc-sweep .gc-p circle { animation: gc-seat .42s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .gc-sweep .gc-line { animation: gc-line .5s ease-out backwards; stroke-dasharray: 222; }
+  .gc-sweep .gc-count b { counter-reset: gc calc(var(--gc-nc) + var(--gc-ns)); --gc-nc: var(--gc-c); --gc-ns: var(--gc-s); animation: gc-hide var(--gc-end) step-end, gc-coalition var(--gc-cd) linear var(--gc-c0) backwards, gc-support var(--gc-sd) linear var(--gc-s0) backwards; }
+  .gc-sweep .gc-count b::before { content: counter(gc); position: absolute; inset: 0; color: var(--ink); opacity: 0; animation: gc-show var(--gc-end) step-end; }
+  .gc-sweep .gc-now { animation: gc-in .4s ease-out var(--gc-end) backwards; }
+  .gc-sweep .gc-then { animation: gc-show var(--gc-s0) step-end; }
+  .gc-sweep .gc-plus { animation: gc-show var(--gc-sd) step-end var(--gc-s0); }
+}
+@keyframes gc-seat { from { opacity: 0; scale: .5; } 55% { opacity: 1; scale: 1.12; } }
+@keyframes gc-line { from { stroke-dashoffset: 222; } }
+@keyframes gc-hide { from { color: transparent; } }
+@keyframes gc-show { from { opacity: 1; } to { opacity: 1; } }
+@keyframes gc-in { from { opacity: 0; } }
+@keyframes gc-coalition { from { --gc-nc: 0; } }
+@keyframes gc-support { from { --gc-ns: 0; } }
+@media (prefers-reduced-motion: reduce) { .gc-p circle { transition: none; } }
+@media print { .gc-pick { display: none; } }
