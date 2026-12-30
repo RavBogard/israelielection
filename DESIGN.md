@@ -377,6 +377,14 @@ The Knesset as one bar (components/SeatBar.tsx, components/seatbar.css): segment
 - Letters Frank Ruhl 900 40px; name 700 16.5px; leader 13.5px ink-2; seats Frank Ruhl 700 36px bottom, tabular; a dashed hairline foot with one underlined "Profile" text link.
 - Selected: full fill colour with its paired ink. Out: transparent, dashed edge, top bar at 40% fill, ink-3 text. Hover: edge goes ink.
 
+### Government figures (components/gov-graphics)
+Four figures about the sworn-in government, all read from data/government-in-office.json (sides in the disputes from data/tension-map.json), worded in every edition by lib/i18n/gov-graphics.ts. Ink and greys only. Each has a Frank Ruhl 700 22px heading on a 1px ink rule, a note and a dated source line; `heading={false}` drops the heading where the page already says it. Pass `lang` always, and `today` (the Israeli date the page was rendered on) to the dated two.
+- **Roles, one set of fills everywhere:** in the coalition ink, outside support ink-3, abstained line-2, opposition an outlined empty square (sheet, ink-2 edge). Always keyed in words.
+- **SeatsByRole:** the 120-seat grid filled by role, factions listed under their role beside it. The heading is computed: a majority alone, one only with outside support, or neither. **RoleBar** is the same on one SeatBar, for cards and page heads.
+- **TensionMap:** a table of disputes by party. A filled 26px square is one side, an open one the other, a dash no clear position; members who broke ranks are counted. Under 760px each dispute sits above its six marks and party names turn vertical. `only` draws one dispute.
+- **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched (cannot), allowed votes ink. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
+- **KeyDates:** days left as bars on one scale. The fill says who set the date: law ink, coalition agreement ink-3, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
+
 ### Sources
 - A native disclosure at the page foot: 48px above, 1px ink top rule, summary "Sources" in Frank Ruhl 700 20px with the count in Public Sans 14px ink-3 and an open/close hint pushed right. Numbered list (citations are a reference sequence), 13.5px ink-2, 110ch. Open by default on single-subject pages.
 

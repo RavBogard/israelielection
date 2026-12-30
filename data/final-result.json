@@ -1,0 +1,90 @@
+{
+  "checked": "2026-12-30",
+  "election": "2026-10-27",
+  "certified": "2026-11-04",
+  "approval": {
+    "for": 15,
+    "against": 2,
+    "abstained": 14,
+    "source": {
+      "name": "JNS",
+      "date": "2026-11-04",
+      "url": "https://www.jns.org/news/israel-news/elections-chief-presents-official-results-to-herzog-amid-foreign-interference-probe"
+    }
+  },
+  "eligible": 7331981,
+  "valid": 5691426,
+  "invalid": 25971,
+  "lists": [
+    {
+      "id": "likud",
+      "votes": 1167591,
+      "seats": 27
+    },
+    {
+      "id": "yashar",
+      "votes": 913629,
+      "seats": 21
+    },
+    {
+      "id": "byachad",
+      "votes": 532018,
+      "seats": 12
+    },
+    {
+      "id": "jl",
+      "votes": 500755,
+      "seats": 11
+    },
+    {
+      "id": "dem",
+      "votes": 366278,
+      "seats": 8
+    },
+    {
+      "id": "raam",
+      "votes": 337720,
+      "seats": 8
+    },
+    {
+      "id": "yb",
+      "votes": 337450,
+      "seats": 7
+    },
+    {
+      "id": "otzma",
+      "votes": 326793,
+      "seats": 7
+    },
+    {
+      "id": "utj",
+      "votes": 312632,
+      "seats": 7
+    },
+    {
+      "id": "shas",
+      "votes": 299533,
+      "seats": 6
+    },
+    {
+      "id": "rz",
+      "votes": 290549,
+      "seats": 6
+    },
+    {
+      "id": "res",
+      "votes": 155199,
+      "seats": 0
+    },
+    {
+      "id": "poi",
+      "votes": 95764,
+      "seats": 0
+    },
+    {
+      "id": "noam",
+      "votes": 9928,
+      "seats": 0
+    }
+  ]
+}

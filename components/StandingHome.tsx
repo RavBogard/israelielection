@@ -95,7 +95,7 @@ export default function StandingHome({ government, lang, news }: { government: S
               </li>
             ))}
           </ul>
-          {checked && <p className="sh-more"><Link href="/government" hrefLang={lang === "en" ? undefined : "en"}>{t.more}</Link>{lang !== "en" && <> {chrome[lang].inEnglish}</>}</p>}
+          {checked && <p className="sh-more"><Link href={lang === "en" ? "/government" : "/government?original=en"} hrefLang={lang === "en" ? undefined : "en"}>{t.more}</Link>{lang !== "en" && <> {chrome[lang].inEnglish}</>}</p>}
           <section className="sh-next" aria-labelledby="standing-next-h" data-testid="standing-next">
             <h2 id="standing-next-h">{t.nextH}</h2>
             <p className="sh-due"><time dateTime={due}>{t.nextDue(longDate(due, lang))}</time></p>

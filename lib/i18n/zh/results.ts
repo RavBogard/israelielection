@@ -25,7 +25,7 @@ const en: ResultsText = {
     letters: {
         h: "选票字母",
         note: (n: number) => `选民挑选一张印有名单字母的纸条。委员会的计票报告通过这些信件进行投票。这些是 ${n} 列出此站点轨道的字母，在选票上的 38 中。`,
-        th: { letters: "信件", list: "列表", leader: "领导者" },
+        th: { letters: "字母", list: "名单", leader: "领导者" },
         source: "来源： ",
     },
     method: {
@@ -53,7 +53,7 @@ const en: ResultsText = {
     exitTable: {
         pending: "三个频道的退出民意调查将在播出时添加到此处，并且联盟构建者将提供它们作为选择。",
         h: (beside: boolean) => `按列表退出民意调查${beside ? "，在计数旁边" : ""}`,
-        list: "列表",
+        list: "名单",
         countSoFar: "目前计票结果",
         below: "低于阈值",
         source: (il: string, polls: string) => `退出民意调查于 ${il} 以色列时间播出：${polls}。它们是估计值；计数是委员会的。`,
@@ -84,7 +84,7 @@ const en: ResultsText = {
         prior: (roll: string, eligible: string) => ` 在委员会公布其 2026 总数之前，该份额将针对 ${roll}（${eligible} 符合条件）。`,
         build: "根据这些结果建立联盟",
         byList: "按列表",
-        th: { list: "列表", seats: "席位数", letters: "信件", votes: "投票数", share: "分享", diff: "差异" },
+        th: { list: "名单", seats: "席位数", letters: "字母", votes: "投票数", share: "得票率", diff: "差异" },
         below: "低于阈值",
         others: (n: number | null) => `其他列表${n !== null ? ` (${n})` : ""}`,
         srcThreshold: (votes: string, pct: string) => `阈值：${votes} 票（迄今为止已统计的有效票数的 ${pct}%）。 `,
@@ -132,7 +132,7 @@ const en: ResultsText = {
             string,
             string
         ],
-        th: { list: "列表", votes: "投票变更", seats: "预计席位变更" },
+        th: { list: "名单", votes: "投票变更", seats: "预计席位变更" },
     },
     asPollNote: (localities: number, thresholdVotes: string) => `到目前为止 ${localities} 个地区的计票情况；本网站根据他们估计的席位（阈值 ${thresholdVotes} 票）。`,
     lists: {} as Record<string, string>,
