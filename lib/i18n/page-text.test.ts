@@ -32,7 +32,7 @@ import { PAGES, pageDict, pageText, sourceName, untranslated } from "./page-text
 
 /** Words that a page picks by date or outcome, so one rendering does not show them all; and those of pages too heavy to render here. */
 const BY_STATE = [
-  "Done", "Done late", "Missed", "Deadline missed", "Ahead", "Date passed, not yet checked", "Kept", "Partly kept", "Dropped", "Did not happen", "Not settled",
+  "Done", "Missed", "Deadline missed", "Ahead", "Date passed, not yet checked", "Kept", "Partly kept", "Dropped", "Did not happen", "Not settled",
   "seats now, in separate factions", "seat now", "seats now", "About {0}", "After {0}", "From {0}", "undated", VOTERS_DESCRIPTION,
   "Automatic record of the count and the talks", "The parties", "The campaign Party Map",
   "A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.",
@@ -66,7 +66,7 @@ function sources(node: unknown, out = new Set<string>()): Set<string> {
   return out;
 }
 const DATA = [agreementsJson, endingsJson, governmentJson, oppositionJson, rolesJson, recentJson, votersJson];
-const digits = (s: string) => [...new Set((s.replace(/\{\d+\}/g, "").replace(/(\d)[,.\u202f\u00a0 ](?=\d{3}(?!\d))/g, "$1").match(/\d+/g) ?? []))].sort();
+const holes = (s: string) => (s.match(/\{\d+\}/g) ?? []).sort();
 
 describe("the pages about the government in office, in six languages", () => {
   it("every string has a translation in every language", () => {
@@ -78,4 +78,8 @@ describe("the pages about the government in office, in six languages", () => {
     // Changed English needs a new translation: add it to lib/i18n/pages/<lang>.json under the new English text.
     expect(missing).toEqual([]);
   }, 60_000);
+  it.each(Object.keys(PAGES) as (keyof typeof PAGES)[])("keeps every filled-in value in %s", (lang) => {
+    const wrong = Object.entries(PAGES[lang]).filter(([en, own]) => String(holes(en)) !== String(holes(own)));
+    expect(wrong).toEqual([]);
+  });
 });
