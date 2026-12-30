@@ -22,5 +22,5 @@ export default async function Page() {
     const figure = Lead ? <div className="article ix-fig"><Lead /></div> : lead && <div className="article ix-fig"><Chart id={lead} compact /></div>;
     return { href: s.href, title: s.meta.title, dek: s.meta.dek, figure };
   });
-  return <SectionIndex title="Communities" intro={LEAD} items={items} foot={FOOT} />;
+  return <SectionIndex title="Communities" intro={LEAD} items={items} foot={FOOT} extra={{ href: "/results/voters", title: "How Israel voted", dek: "The 2026 vote against 2022: turnout, gains and losses, and how towns voted.", label: "Also" }} />;
 }

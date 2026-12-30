@@ -1,0 +1,63 @@
+{
+  "checked": "2026-12-30",
+  "election": "2026-10-27",
+  "families": [
+    { "id": "likud", "bloc": "net", "from": "Likud", "to": "Likud", "letters2022": ["מחל"], "ids2026": ["likud"] },
+    { "id": "farright", "bloc": "net", "from": "Religious Zionism–Otzma Yehudit, one list", "to": "Otzma Yehudit and Religious Zionism–Zehut, two lists", "letters2022": ["ט"], "ids2026": ["otzma", "rz"] },
+    { "id": "shas", "bloc": "net", "from": "Shas", "to": "Shas", "letters2022": ["שס"], "ids2026": ["shas"] },
+    { "id": "utj", "bloc": "net", "from": "United Torah Judaism", "to": "United Torah Judaism", "letters2022": ["ג"], "ids2026": ["utj"] },
+    { "id": "center", "bloc": "opp", "from": "Yesh Atid and National Unity", "to": "Yashar! and B'Yachad", "letters2022": ["פה", "כן"], "ids2026": ["yashar", "byachad"] },
+    { "id": "left", "bloc": "opp", "from": "Labor and Meretz, two lists", "to": "The Democrats, one list", "letters2022": ["אמת", "מרצ"], "ids2026": ["dem"] },
+    { "id": "yb", "bloc": "opp", "from": "Yisrael Beiteinu", "to": "Yisrael Beiteinu", "letters2022": ["ל"], "ids2026": ["yb"] },
+    { "id": "arab", "bloc": "arab", "from": "Hadash–Ta'al, Balad and Ra'am, three lists", "to": "Joint List and Ra'am, two lists", "letters2022": ["ום", "ד", "עם"], "ids2026": ["jl", "raam"] }
+  ],
+  "turnout": {
+    "rows": [
+      { "label": "Umm al-Fahm", "code": 2710, "now": 79.8, "source": "elections26-stats" },
+      { "label": "Nazareth", "code": 7300, "now": 73.5, "source": "elections26-turnout" },
+      { "label": "Rahat", "code": 1161, "now": 84.8, "source": "elections26-turnout" },
+      { "label": "Tamra", "code": 8900, "now": 84.0, "source": "elections26-turnout" },
+      { "label": "Sakhnin", "code": 7500, "now": 87.1, "source": "elections26-turnout" },
+      { "label": "Haifa", "code": 4000, "now": 61.9, "source": "elections26-turnout" },
+      { "label": "Netivot", "code": 246, "now": 80, "source": "toi-shas" },
+      { "label": "Modi'in Illit", "code": 3797, "now": 84.2, "source": "elections26-turnout" },
+      { "label": "Bnei Brak", "code": 6100, "now": 77.7, "source": "elections26-turnout" },
+      { "label": "Beitar Illit", "code": 3780, "now": 80.6, "source": "elections26-stats" }
+    ],
+    "allLocalities2026": 71.8
+  },
+  "districts": [
+    { "name": "West Bank settlements", "turnout": 78.3, "net": 84.1, "opp": 15.7, "arab": 0.1 },
+    { "name": "Jerusalem", "turnout": 67.5, "net": 71.9, "opp": 23.2, "arab": 4.8 },
+    { "name": "South", "turnout": 71.4, "net": 53.3, "opp": 28.3, "arab": 18.2 },
+    { "name": "Center", "turnout": 74.5, "net": 42.7, "opp": 49.4, "arab": 7.8 },
+    { "name": "Tel Aviv", "turnout": 68.5, "net": 39.3, "opp": 58.9, "arab": 1.7 },
+    { "name": "Haifa", "turnout": 70.2, "net": 33.8, "opp": 44.7, "arab": 21.3 },
+    { "name": "North", "turnout": 73.3, "net": 26.5, "opp": 28.5, "arab": 44.8 }
+  ],
+  "survey": {
+    "source": "midgam",
+    "rows": [
+      { "id": "yashar", "from": [["Yesh Atid", 38], ["National Unity", 24], ["Likud", 16]] },
+      { "id": "byachad", "from": [["Yesh Atid", 44], ["National Unity", 18], ["Likud", 13], ["Labor or Meretz", 13]] },
+      { "id": "yb", "from": [["Yisrael Beiteinu", 35], ["Yesh Atid", 22], ["National Unity", 13], ["Likud", 12]] },
+      { "id": "otzma", "from": [["Religious Zionism–Otzma Yehudit", 37], ["Did not vote", 18], ["Shas", 15], ["Likud", 13]] },
+      { "id": "poi", "from": [["Religious Zionism–Otzma Yehudit", 48], ["Likud", 44]] }
+    ]
+  },
+  "sources": {
+    "cec": { "outlet": "Central Elections Committee", "title": "Results file by locality, 26th Knesset, as held by this site", "url": "https://media26.bechirot.gov.il/files/expc.csv", "date": "2026-11-08" },
+    "jns": { "outlet": "JNS", "title": "Elections chief presents official results to Herzog", "url": "https://www.jns.org/news/israel-news/elections-chief-presents-official-results-to-herzog-amid-foreign-interference-probe", "date": "2026-11-04" },
+    "netunim": { "outlet": "Netunim", "title": "26th Knesset results by locality and polling station, for the number of eligible voters", "url": "https://www.netunim.co.il/yishuv/bchirot", "date": "2026-12-30" },
+    "cec22": { "outlet": "Central Elections Committee", "title": "Results file by locality, 25th Knesset", "url": "https://media25.bechirot.gov.il/files/expc.csv", "date": "2022-11-01" },
+    "elections26-turnout": { "outlet": "elections26.app (unofficial)", "title": "Turnout by district and city, computed from the committee's final file", "url": "https://elections26.app/analysis/turnout", "date": "2026-11-15" },
+    "elections26-stats": { "outlet": "elections26.app (unofficial)", "title": "Largest local turnout changes, computed from the committee's final file", "url": "https://elections26.app/stats.html", "date": "2026-11-03" },
+    "elections26-blocs": { "outlet": "elections26.app (unofficial)", "title": "Blocs by district, computed from the committee's final file", "url": "https://elections26.app/analysis/blocs", "date": "2026-11-15" },
+    "elections26-envelopes": { "outlet": "elections26.app (unofficial)", "title": "Double-envelope votes by list, computed from the committee's final file", "url": "https://elections26.app/analysis/double-envelopes", "date": "2026-11-15" },
+    "idi-turnout": { "outlet": "Israel Democracy Institute", "title": "The Rise in Voter Turnout in Arab Society in the Elections for the 26th Knesset", "url": "https://en.idi.org.il/articles/66790", "date": null },
+    "dayan": { "outlet": "Moshe Dayan Center, Arik Rudnitzky", "title": "The Elections for the 26th Knesset among the Arab Public in Israel", "url": "https://dayan.org/content/elections-26th-knesset-among-arab-public-israel-summary-and-assessment", "date": "2026-12-08" },
+    "toi-shas": { "outlet": "Times of Israel", "title": "As support for Shas fractures in its Mizrahi heartland, far-right Ben Gvir reaps rewards", "url": "https://www.timesofisrael.com/as-support-for-shas-fractures-in-its-mizrahi-heartland-far-right-ben-gvir-reaps-rewards/", "date": "2026-11-12" },
+    "midgam": { "outlet": "Channel 12, Midgam poll", "title": "Where each list's supporters said they voted in 2022; fieldwork Sep 9, 2026, 504 respondents", "url": "https://www.mako.co.il/news-israel-elections/2026/Article-5d895280a9780a1026.htm", "date": "2026-09-10" },
+    "idi-index": { "outlet": "Israel Democracy Institute", "title": "Israeli Voice Index, November 2026; fieldwork Nov 29 to Dec 3, 753 respondents", "url": "https://en.idi.org.il/articles/67622", "date": "2026-12-08" }
+  }
+}
