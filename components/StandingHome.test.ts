@@ -34,7 +34,7 @@ describe.each(LANGS)("%s standing-reference home", (lang) => {
     expect(html.match(/data-side="opposition"/g) ?? []).toHaveLength(52);
     expect(html).toContain("Fixture Person");
     expect(html.match(/<li data-list=/g) ?? []).toHaveLength(7);
-    expect(html).toContain('dateTime="2030-11-12"');
+    expect(html).toContain('dateTime="2030-10-29"');
     expect(html).toContain('data-testid="standing-links"');
     expect(html).toContain(`href="${lang === "en" ? "" : `/${lang}`}/elections/il-knesset-26"`);
   });
