@@ -1230,7 +1230,6 @@
   "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break.": "התחילו מהכנסת של היום, הוסיפו או הורידו מפלגות, וראו אם הן מגיעות ל־61 מתוך 120 מנדטים ואילו הבטחות בחירות הן יפרו.",
   "Free widgets on Israel's government for your site": "וידג׳טים חינמיים על ממשלת ישראל לאתר שלכם",
   "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "תרשימים וספירה לאחור שמתעדכנים מעצמם. העתיקו שורת קוד אחת כדי לשים אותם בעמוד שלכם.",
-  "Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "כל אתר רשאי להטמיע אותם, גם אתרי עיתונים. השאירו את שורת הקרדיט מתחת לכל אחד. הגובה שבקוד מתאים לטלפון. בעמודה רחבה מ־750 פיקסלים, 520 מספיק לספירה לאחור.",
   "This week in the Knesset": "השבוע בכנסת",
   "{0} committee meetings are announced for {1}.": "{0} ישיבות ועדה פורסמו לימים {1}.",
   "{0} committee meetings are announced for {1}. The {2} in color deal with the courts, the police, the budget, the draft or another subject this site follows.": "{0} ישיבות ועדה פורסמו לימים {1}. {2} הישיבות הצבועות עוסקות בבתי המשפט, במשטרה, בתקציב, בגיוס או בנושא אחר שהאתר עוקב אחריו.",
@@ -1436,5 +1435,6 @@
   "You are Eisenkot. Can you pass a budget before the Knesset dissolves?": "אתם בתפקיד איזנקוט. תצליחו להעביר תקציב לפני שהכנסת מתפזרת?",
   "As Eisenkot, in a game. {0} Can you do better?": "בתפקיד איזנקוט, במשחק. {0} תצליחו יותר ממני?",
   "A game, not a forecast": "משחק, לא תחזית",
-  "The Democrats' agreement (Hebrew)": "הסכם הדמוקרטים (בעברית)"
+  "The Democrats' agreement (Hebrew)": "הסכם הדמוקרטים (בעברית)",
+  "Anyone may embed these for noncommercial use (CC BY-NC 4.0), and newspapers may embed them too, commercial ones included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "כולם רשאים להטמיע אותם לשימוש לא מסחרי (CC BY-NC 4.0), וגם עיתונים רשאים להטמיע אותם, כולל עיתונים מסחריים. השאירו את שורת הקרדיט מתחת לכל אחד. הגובה שבקוד מתאים לטלפון. בעמודה רחבה מ־750 פיקסלים, 520 מספיק לספירה לאחור."
 }

@@ -1230,7 +1230,6 @@
   "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break.": "Partez de la Knesset d'aujourd'hui, ajoutez ou retirez des partis, et voyez s'ils atteignent 61 sièges sur 120 et quelles promesses de campagne ils trahiraient.",
   "Free widgets on Israel's government for your site": "Des widgets gratuits sur le gouvernement israélien pour votre site",
   "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "Des graphiques et un compte à rebours qui se tiennent à jour tout seuls. Copiez une ligne de code pour les mettre sur votre page.",
-  "Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "Tout site peut intégrer ces widgets, y compris les journaux. Gardez la ligne de crédit sous chacun d'eux. La hauteur du code convient à un téléphone. Dans une colonne de plus de 750 pixels, 520 suffit pour le compte à rebours.",
   "This week in the Knesset": "Cette semaine à la Knesset",
   "{0} committee meetings are announced for {1}.": "{0} réunions de commission sont annoncées pour la période du {1}.",
   "{0} committee meetings are announced for {1}. The {2} in color deal with the courts, the police, the budget, the draft or another subject this site follows.": "{0} réunions de commission sont annoncées pour la période du {1}. Les {2} en couleur portent sur les tribunaux, la police, le budget, la conscription ou un autre sujet suivi par ce site.",
@@ -1436,5 +1435,6 @@
   "You are Eisenkot. Can you pass a budget before the Knesset dissolves?": "Vous êtes Eisenkot. Ferez-vous adopter un budget avant la dissolution de la Knesset ?",
   "As Eisenkot, in a game. {0} Can you do better?": "En Eisenkot, dans un jeu. {0} Ferez-vous mieux ?",
   "A game, not a forecast": "Un jeu, pas une prévision",
-  "The Democrats' agreement (Hebrew)": "Accord avec les Démocrates (en hébreu)"
+  "The Democrats' agreement (Hebrew)": "Accord avec les Démocrates (en hébreu)",
+  "Anyone may embed these for noncommercial use (CC BY-NC 4.0), and newspapers may embed them too, commercial ones included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "Chacun peut intégrer ces widgets pour un usage non commercial (CC BY-NC 4.0), et les journaux le peuvent aussi, y compris commerciaux. Gardez la ligne de crédit sous chacun d'eux. La hauteur du code convient à un téléphone. Dans une colonne de plus de 750 pixels, 520 suffit pour le compte à rebours."
 }

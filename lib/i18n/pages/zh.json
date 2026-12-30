@@ -1230,7 +1230,6 @@
   "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break.": "从今天的议会开始，增减政党，看看它们能否达到120席中的61席，以及会违背哪些竞选承诺。",
   "Free widgets on Israel's government for your site": "供您网站使用的以色列政府免费小组件",
   "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page.": "自动保持更新的图表和期限倒计时。复制一行代码，即可放到您的网页上。",
-  "Any site may embed these, newspapers included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "任何网站都可以嵌入这些小组件，包括报纸网站。请保留每个小组件下方的来源说明。代码中的高度适合手机。在宽于750像素的栏中，倒计时用520就够了。",
   "This week in the Knesset": "本周以色列议会",
   "{0} committee meetings are announced for {1}.": "{1}已公布{0}场委员会会议。",
   "{0} committee meetings are announced for {1}. The {2} in color deal with the courts, the police, the budget, the draft or another subject this site follows.": "{1}已公布{0}场委员会会议。其中{2}场以彩色标出，涉及法院、警察、预算、征兵或本站关注的其他议题。",
@@ -1436,5 +1435,6 @@
   "You are Eisenkot. Can you pass a budget before the Knesset dissolves?": "您是艾森科特。您能在议会解散之前通过预算吗？",
   "As Eisenkot, in a game. {0} Can you do better?": "扮演艾森科特的游戏。{0}您能做得更好吗？",
   "A game, not a forecast": "是游戏，不是预测",
-  "The Democrats' agreement (Hebrew)": "民主党协议（希伯来语）"
+  "The Democrats' agreement (Hebrew)": "民主党协议（希伯来语）",
+  "Anyone may embed these for noncommercial use (CC BY-NC 4.0), and newspapers may embed them too, commercial ones included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.": "任何人都可以出于非商业目的嵌入这些小组件（CC BY-NC 4.0），报纸也可以嵌入，包括商业报纸。请保留每个小组件下方的来源说明。代码中的高度适合手机。在宽于750像素的栏中，倒计时用520就够了。"
 }

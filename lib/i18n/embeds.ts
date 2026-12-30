@@ -1,6 +1,8 @@
 import type { Lang } from "./index";
 
 const en = {
+  /** Beside the licence, which alone would shut commercial papers out. */
+  newspapers: "Newspapers may embed this too.",
   grid: "All 120 Knesset seats",
   average: "Campaign final poll average (frozen)",
   asOf: "As of",
@@ -24,6 +26,7 @@ type Text = typeof en;
 export const EMBEDS: Record<Lang, Text> = {
   en,
   he: {
+    newspapers: "גם עיתונים רשאים להטמיע.",
     grid: "120 מושבי הכנסת",
     average: "ממוצע הסקרים האחרון של הקמפיין (קפוא)",
     asOf: "נכון ל־",
@@ -44,6 +47,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "ההעתקה נכשלה. אפשר לבחור את הקוד שלהלן.",
   },
   ar: {
+    newspapers: "يجوز للصحف أيضًا تضمينها.",
     grid: "مقاعد الكنيست الـ120",
     average: "المتوسط الأخير لاستطلاعات الحملة (مجمّد)",
     asOf: "حتى",
@@ -64,6 +68,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "تعذّر النسخ. حدّد الشيفرة أدناه.",
   },
   fa: {
+    newspapers: "روزنامه‌ها نیز اجازهٔ استفاده دارند.",
     grid: "۱۲۰ کرسی کنست",
     average: "آخرین میانگین نظرسنجی‌های کارزار (ثابت‌شده)",
     asOf: "تا",
@@ -84,6 +89,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "کپی ناموفق بود. کد زیر را انتخاب کنید.",
   },
   de: {
+    newspapers: "Auch Zeitungen dürfen dies einbetten.",
     grid: "Die 120 Sitze der Knesset",
     average: "Letzter Umfragedurchschnitt des Wahlkampfs (eingefroren)",
     asOf: "Stand",
@@ -104,6 +110,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "Kopieren fehlgeschlagen. Den Code unten auswählen.",
   },
   fr: {
+    newspapers: "Les journaux peuvent aussi l’intégrer.",
     grid: "Les 120 sièges de la Knesset",
     average: "Dernière moyenne des sondages de campagne (figée)",
     asOf: "En date du",
@@ -124,6 +131,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "Échec de la copie. Sélectionnez le code ci-dessous.",
   },
   zh: {
+    newspapers: "报纸也可以嵌入。",
     grid: "议会的120个席位",
     average: "竞选期间最终民调平均值（已冻结）",
     asOf: "截至",
