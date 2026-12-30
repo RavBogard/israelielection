@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { pledgeRules } from "./data";
 import parties from "../data/parties.json";
 import { governmentInOffice as g } from "./government-in-office";
 import { campFactions, campSeats, opposition as o, OUTCOMES, partyNow, partyRoles } from "./party-now";
@@ -13,7 +14,7 @@ const sources = [
   ...o.camps.flatMap((c) => c.sources), ...o.votes.map((v) => v.source), ...o.math.sources, ...o.rifts.flatMap((r) => r.sources), ...o.posts.sources,
   ...recent.events.map((e) => e.source), recent.election.source, recent.election.outcomeSource, recent.government.source,
 ];
-const own = (text: string) => text.replace(/“[^”]*”|https?:[^"]*/g, "");
+const own = (text: string) => text.replace(/“[^”]*”|https?:[^"]*|"rule":"[^"]*"/g, "");
 
 describe("party roles", () => {
   it("covers every profiled party once, and every faction belongs to one of them or stands alone", () => {
@@ -32,6 +33,14 @@ describe("party roles", () => {
       expect(p.said.length, id).toBeGreaterThan(5);
       expect(p.sources.length, p.text).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("pledges the Coalition Builder also records", () => {
+  it("name a real rule, each once", () => {
+    const ids = roles.flatMap(([, r]) => r.pledges.flatMap((p) => p.rule ?? []));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(pledgeRules.map((r) => r.id)).toContain(id);
   });
 });
 

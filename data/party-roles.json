@@ -95,7 +95,7 @@
           "text": "Mansour Abbas “won't be part of my next government.”",
           "said": "Eisenkot, Times of Israel, Sep 26, 2026",
           "saidUrl": null,
-          "outcome": "partly",
+          "outcome": "kept",
           "what": "Ra'am has no ministers and is not in the coalition. But the government won its confidence vote 58 to 50, and eight of the 58 were Ra'am's.",
           "sources": [
             {
@@ -108,7 +108,9 @@
               "date": "2026-12-29",
               "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
             }
-          ]
+          ],
+          "rule": "eisenkot-no-raam",
+          "label": "Kept in its words"
         },
         {
           "text": "“I will not serve under Netanyahu, not even in a rotation agreement.”",
@@ -127,7 +129,8 @@
               "date": "2026-12-01",
               "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916614"
             }
-          ]
+          ],
+          "rule": "yashar-no-netanyahu"
         }
       ]
     },
@@ -192,7 +195,8 @@
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
           ],
-          "label": "Dropped by 11 of 12"
+          "label": "Dropped by 11 of 12",
+          "rule": "byachad-zionist-only"
         },
         {
           "text": "Military or national service for every citizen, “without exemptions.”",
@@ -231,7 +235,8 @@
               "date": "2026-12-21",
               "url": "https://www.theyeshivaworld.com/news/israel-news/2639750/bennett-abstains-former-premier-tells-likud-lawmakers-eisenkot-never-wanted-unity.html"
             }
-          ]
+          ],
+          "rule": "byachad-no-netanyahu"
         }
       ]
     },
@@ -294,7 +299,8 @@
               "date": "2026-12-09",
               "url": "https://www.jpost.com/israel-news/article-917592"
             }
-          ]
+          ],
+          "rule": "dem-no-haredi"
         },
         {
           "text": "Never with Likud, Religious Zionism or Otzma Yehudit.",
@@ -308,7 +314,8 @@
               "date": "2026-12-11",
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
-          ]
+          ],
+          "rule": "dem-no-likud-rz-otzma"
         },
         {
           "text": "Public transportation on Shabbat and a Western Wall open to all streams of Judaism.",
@@ -402,7 +409,8 @@
               "date": "2026-12-11",
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
-          ]
+          ],
+          "rule": "lieberman-no-arab-no-haredi"
         },
         {
           "text": "Service for everyone at 18: “No exemptions, no quotas and no deals.”",
@@ -449,7 +457,8 @@
               "date": "2026-11-05",
               "url": "https://www.ynetnews.com/article/ryuqebc6zg"
             }
-          ]
+          ],
+          "rule": "yb-no-netanyahu"
         },
         {
           "text": "A state inquiry into October 7, a two-term limit for prime ministers, core studies and a constitution.",
@@ -525,7 +534,7 @@
           "text": "No government without a law on the status of yeshiva students, whoever leads it.",
           "said": "Asher, Matzav, Sep 28, 2026",
           "saidUrl": null,
-          "outcome": "partly",
+          "outcome": "dropped",
           "what": "UTJ joined before any law passed. In return it has a written promise of a Basic Law within 90 days, and the final budget votes cannot be held until that law passes.",
           "sources": [
             {
@@ -538,7 +547,9 @@
               "date": "2026-12-11",
               "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
             }
-          ]
+          ],
+          "rule": "utj-yeshiva-status-law",
+          "label": "Dropped for a promise"
         }
       ]
     },
@@ -624,7 +635,8 @@
               "date": "2026-12-11",
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
-          ]
+          ],
+          "rule": "joint-list-no-netanyahu"
         },
         {
           "text": "Backing for an Eisenkot bloc depends on equality, a development plan, action on crime and “a clear position against settlements.”",

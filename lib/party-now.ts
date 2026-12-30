@@ -17,7 +17,7 @@ export type Pledge = {
   said: string; saidUrl: string | null;
   outcome: Outcome;
   /** Replaces the outcome's usual word where that word alone would mislead ("Blocked for now"). */
-  label?: string;
+  label?: string; /** The Coalition Builder rule (data/pledge-rules.json) for the same pledge. */ rule?: string;
   what: string; sources: GovSource[];
 };
 export type PartyRole = { status: string; now: string; posts: { title: string; person: string }[]; sources: GovSource[]; pledges: Pledge[] };
