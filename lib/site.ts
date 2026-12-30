@@ -24,6 +24,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/government/how-it-could-end",label:"Will it last?",aliases:["How it could fall"],description:"The dates that could end it, and every legal way out of office."},
   {href:"/news",label:"News and weekly summary",short:"News",aliases:["News and briefings"],description:"What changed each week, and the latest headlines."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
+  {href:"/coalition-builder/get-to-may-9",label:"Get to May 9",description:"A game: pass the service law and the budget before time runs out."},
   {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
  ]},
  {id:"parties",label:"Parties",items:[

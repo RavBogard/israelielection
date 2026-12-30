@@ -6,6 +6,10 @@
 import data from "@/data/may-9-game.json";
 import { budgetDeadline, countVotes, endings, voteUnits, DISSENTERS, type Count, type Vote } from "./government-endings";
 import { governmentInOffice, type GovSource } from "./government-in-office";
+import type { Lang } from "./i18n";
+import { fillText, type PageText } from "./i18n/page-text-client";
+
+const fillEnglish: PageText = (english, ...values) => fillText(english, values);
 
 export type Basis = "signed" | "record" | "assumed";
 export type SourceId = keyof typeof data.sources;
@@ -121,13 +125,20 @@ export function sinkers(run: string): Unit[] {
 }
 
 export const PATH = "/coalition-builder/get-to-may-9";
-export const cardPath = (run: string) => `/api/card/may-9${run ? `?run=${run}` : ""}`;
+/** The share card's languages. It cannot draw Arabic, Persian or Chinese, so those editions carry the English card. */
+export type CardLang = "en" | "he" | "de" | "fr";
+export const cardLang = (lang: Lang): CardLang => (lang === "he" || lang === "de" || lang === "fr" ? lang : "en");
+export function cardPath(run: string, lang: Lang = "en"): string {
+  const q = new URLSearchParams({ ...(run ? { run } : {}), ...(cardLang(lang) === "en" ? {} : { lang }) }).toString();
+  return `/api/card/may-9${q ? `?${q}` : ""}`;
+}
+const HEADLINES = { won: "I got to May 9", lost: "I didn't get to May 9" };
+const SCORES = { won: "The budget passed, {0} votes to {1}.", budget: "The budget failed, {0} votes to {1}.", law: "The service law failed, {0} votes to {1}." };
+/** For the dictionary the server hands the game. */
+export const RESULT_STRINGS = [...Object.values(HEADLINES), ...Object.values(SCORES)];
 /** The headline a share card and a link preview carry: in the first person, so that no one can take a player's result for news. */
-export function headline(run: string): string {
+export function headline(run: string, t: PageText = fillEnglish): string {
   const e = endingOf(run);
-  return !e ? game.title : e.won ? "I got to May 9" : "I didn't get to May 9";
+  return t(!e ? game.title : e.won ? HEADLINES.won : HEADLINES.lost);
 }
-export function scoreLine(e: Ending): string {
-  const what = e.by === "law" ? "The service law" : "The budget";
-  return `${what} ${e.won ? "passed" : "failed"}, ${e.count.for} votes to ${e.count.against}.`;
-}
+export const scoreLine = (e: Ending, t: PageText = fillEnglish): string => t(SCORES[e.won ? "won" : e.by], e.count.for, e.count.against);

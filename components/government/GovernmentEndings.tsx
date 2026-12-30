@@ -77,8 +77,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
           <KeyDates lang={lang} today={israelDate(now)} heading={false} />
         </section>
         <EndPath lang={lang} />
-        {/* English only until its words are approved and translated. */}
-        {lang === "en" && <p className="ge-next"><Link href="/coalition-builder/get-to-may-9">Try it yourself: play “Get to May 9”</Link></p>}
+        <p className="ge-next"><Link href={to("/coalition-builder/get-to-may-9")}>{t("Play “Get to May 9”")}</Link></p>
         <VoteTest dict={pageDict(lang, voteTestStrings())} lang={lang} />
         <PartnerLeaves lang={lang} />
 

@@ -92,7 +92,7 @@
     "against": { "basis": "record", "text": "Voted against the government on December 10. Nir Barkat of Likud was absent and is counted here.", "sources": ["vote"] },
     "bennett-no": { "basis": "record", "text": "Voted against the government on December 10.", "sources": ["vote"] },
     "bennett-yes": { "basis": "assumed", "text": "Opposed a draft law with no numerical limits, and said he would back the government “when it does good things for Israel.”", "sources": ["bennett"] },
-    "porush-no": { "basis": "record", "text": "Voted against the government on December 10.", "sources": ["utjrebels"] },
+    "porush-no": { "basis": "record", "text": "Both voted against the government on December 10.", "sources": ["utjrebels"] },
     "porush-yes": { "basis": "assumed", "text": "Came back once UTJ's law had passed.", "sources": ["rebels", "utjrebels"] },
     "rebel-no": { "basis": "record", "text": "Voted against the government on December 10, over the draft deal and its reliance on Arab parties.", "sources": ["rebels"] },
     "rebel-yes": { "basis": "assumed", "text": "Came back once at least one of their two objections was answered.", "sources": ["rebels"] }
