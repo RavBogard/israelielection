@@ -3,9 +3,10 @@
  * with the lists that split (B'Yachad, Religious Zionism–Zehut) shown as the factions they became, the government's real roles, and what became of
  * each recorded pledge. The official allocation by elected list stays in the seat contexts.
  */
-import outcomesFile from "@/data/pledge-outcomes.json";
+import rolesFile from "@/data/party-roles.json";
 import { parties, pledgeRules } from "./data";
 import { governmentInOffice as g, type GovSource, type Role } from "./government-in-office";
+import type { PartyRole } from "./party-now";
 import type { RoleOverrides } from "./coalition-arrangement";
 import type { Condition, Party, PledgeRule, Poll } from "./types";
 
@@ -51,5 +52,10 @@ export const sittingRules: PledgeRule[] = pledgeRules.map((r) => ({ ...r, when: 
 
 export type OutcomeStatus = "dropped" | "kept";
 export type PledgeOutcome = { who: string; pledge: string; status: OutcomeStatus; label?: string; text: string; sources: GovSource[] };
-export const pledgeOutcomes = outcomesFile.outcomes as Record<string, PledgeOutcome>;
+/** By rule id, from the party profiles' record (data/party-roles.json), so a pledge has one verdict across the site. */
+export const pledgeOutcomes: Record<string, PledgeOutcome> = Object.fromEntries(
+  Object.entries(rolesFile.parties as unknown as Record<string, PartyRole>).flatMap(([id, role]) => role.pledges.flatMap((p) => p.rule ? [[p.rule, {
+    who: parties.find((x) => x.id === id)!.name, pledge: p.short!, status: p.outcome as OutcomeStatus, label: p.label, text: p.what, sources: p.sources,
+  }] as const] : [])),
+);
 export const outcomeLabel = (o: PledgeOutcome) => o.label ?? { dropped: "Dropped", kept: "Kept" }[o.status];

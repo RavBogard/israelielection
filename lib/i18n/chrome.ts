@@ -113,6 +113,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "מפלגות ועמדות",
     items: [
       { href: "/he/parties", label: "מפת המפלגות", description: "כל הרשימות לפי מספר המנדטים, ולכל אחת פרופיל עם מקורות." },
+      { href: "/opposition", label: "האופוזיציה", description: "ארבעת המחנות שמחוץ לממשלה, ומה מפריד ביניהם.", hrefLang: "en" },
       { href: "/he/compare", label: "השוואת עמדות", description: "עמדות המפלגות בסוגיות המרכזיות, זו לצד זו, עם מקורות." },
       { href: "/he/party-history", label: "אילן היוחסין של המפלגות", description: "מאיפה באה כל מפלגה: פילוגים, איחודים ובריתות." },
     ],

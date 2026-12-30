@@ -1,0 +1,55 @@
+/* The opposition: 120 seats by camp, a table of votes, the arithmetic against 61, then what divides the camps. Ink only: camps are not blocs. */
+.opp { max-width: var(--wrap); padding-bottom: 32px; }
+.opp section { margin-top: 48px; max-width: 960px; }
+.opp h2 { font: 700 var(--fs-sec)/1.1 var(--display); letter-spacing: -.01em; margin: 0 0 12px; color: var(--ink); }
+.opp section > h2 { padding-top: 14px; border-top: 1px solid var(--ink); }
+.opp h3 { font: 700 var(--fs-sec3)/1.2 var(--display); margin: 0 0 4px; color: var(--ink); }
+.opp p { font-size: 15.5px; line-height: 1.5; margin: 0 0 8px; color: var(--text); max-width: 66ch; }
+.opp .opp-lead { font: 400 18px/1.5 var(--display); margin-bottom: 14px; }
+.opp .opp-wants { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.opp a { color: var(--ink); }
+.opp .fig-src, .opp .fig-src a, .opp .opp-checked { font-size: 13px; color: var(--ink-2); }
+.opp .opp-checked { margin-top: 28px; }
+.opp-fig { margin: 24px 0 0; }
+.opp-bar { position: relative; display: flex; block-size: 64px; background: var(--cell); }
+.opp-part { display: flex; align-items: center; padding-inline-start: 10px; min-width: 0; box-sizing: border-box; border-inline-end: 2px solid var(--bg); }
+.opp-part b { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; }
+.opp-part.netanyahu, .opp-sw.netanyahu, .opp-part.m0, .opp-sw.m0 { background: var(--ink); color: var(--bg); }
+.opp-part.jl, .opp-sw.jl, .opp-part.m1, .opp-sw.m1 { background: var(--ink-3); color: var(--bg); }
+.opp-part.raam, .opp-sw.raam { background: var(--line-2); color: var(--ink); }
+.opp-part.bennett, .opp-sw.bennett, .opp-part.m2, .opp-sw.m2 { background: repeating-linear-gradient(45deg, var(--ink) 0 2px, var(--bg) 2px 4px); }
+.opp-part.gov, .opp-sw.gov { background: var(--sheet); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.opp-part.gap, .opp-sw.gap { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.opp-sw { display: inline-block; inline-size: 13px; block-size: 13px; margin-inline-end: 8px; vertical-align: -1px; }
+.opp-camps { list-style: none; margin: 26px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 36px; }
+.opp-camps h2 { font-size: var(--fs-sec3); margin-bottom: 4px; }
+.opp-need { margin-top: 34px; }
+.opp-maj { position: absolute; inset-block: -8px; inline-size: 3px; margin-inline-start: -1.5px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); }
+.opp-maj span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 700 15px/1.3 var(--display); color: var(--ink); } /* physical: chart geometry */
+.opp-legend { list-style: none; margin: 14px 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--ink); }
+.opp-scroll { overflow-x: auto; }
+.opp table { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 3px; font-size: 14.5px; line-height: 1.35; }
+.opp th { text-align: start; vertical-align: bottom; padding: 6px 10px 6px 0; font-weight: 600; color: var(--ink); }
+.opp tbody th { vertical-align: middle; }
+.opp th small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+.opp td { inline-size: 17%; padding: 10px; font-weight: 600; }
+.opp td.with, .opp-key .with { background: var(--ink); color: var(--bg); }
+.opp td.against, .opp-key .against { background: var(--line-2); color: var(--ink); }
+.opp td.neither, .opp-key .neither { background: var(--sheet); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.opp .opp-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0; font-size: 14px; }
+.opp-key i { display: inline-block; inline-size: 13px; block-size: 13px; margin-inline-end: 7px; vertical-align: -1px; }
+.opp-rifts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px 40px; }
+.opp td small { display: none; }
+@media (max-width: 760px) {
+  .opp-part { padding-inline-start: 5px; }
+  .opp-part b { font-size: 20px; }
+  .opp-need .opp-part:not(.m0) b { display: none; } /* too narrow; the key below has the numbers */
+  /* Each vote becomes a heading over its four camps, two by two. */
+  .opp table { min-width: 0; }
+  .opp thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .opp tbody { display: grid; gap: 18px; }
+  .opp tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .opp tbody th { grid-column: 1 / -1; }
+  .opp td { inline-size: auto; }
+  .opp td small { display: block; font-size: 13px; font-weight: 400; }
+}

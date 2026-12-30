@@ -1,0 +1,976 @@
+{
+  "checked": "2026-12-30",
+  "electionId": "il-knesset-26",
+  "parties": {
+    "yashar": {
+      "status": "Leads the government",
+      "now": "Gadi Eisenkot is prime minister. Yashar! won 21 seats and has 27 since six members elected with B'Yachad joined in December. It holds 12 of the 23 cabinet seats. One of its members, Elyasaf Peretz, voted against the government on its first day.",
+      "posts": [
+        {
+          "title": "Prime minister, interior, religious services",
+          "person": "Gadi Eisenkot"
+        },
+        {
+          "title": "Deputy prime minister, Prime Minister's Office",
+          "person": "Yoram Cohen"
+        },
+        {
+          "title": "Finance",
+          "person": "Liran Avisar Ben Horin"
+        },
+        {
+          "title": "Education",
+          "person": "Adi Altschuler"
+        },
+        {
+          "title": "Economy",
+          "person": "Shaul Meridor"
+        },
+        {
+          "title": "Energy",
+          "person": "Orit Farkash-Hacohen"
+        },
+        {
+          "title": "Health",
+          "person": "Eitan Ginzburg"
+        },
+        {
+          "title": "Transportation",
+          "person": "Keren Terner"
+        },
+        {
+          "title": "Innovation, science and technology",
+          "person": "Tair Ifergan"
+        },
+        {
+          "title": "Agriculture",
+          "person": "Elazar Stern"
+        },
+        {
+          "title": "Heritage",
+          "person": "Shira Shapiro"
+        },
+        {
+          "title": "Settlements",
+          "person": "Oshrat Gani Gonen"
+        },
+        {
+          "title": "Knesset speaker",
+          "person": "Matan Kahana"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "National service for all, with deferrals for no more than 3% of each year's draft-age group.",
+          "said": "Ynet, Sep 16, 2026",
+          "saidUrl": "https://www.ynetnews.com/article/sjph72wyzx",
+          "outcome": "dropped",
+          "what": "The agreement with UTJ defers men who study Torah most of their lives and then exempts them at a set age. It leaves targets, sanctions and any cap on exemptions open. Eisenkot says the framework still enforces conscription.",
+          "sources": [
+            {
+              "name": "Jerusalem Post, via Yahoo News",
+              "date": "2026-12-11",
+              "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-10",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917786"
+            }
+          ]
+        },
+        {
+          "text": "Mansour Abbas “won't be part of my next government.”",
+          "said": "Eisenkot, Times of Israel, Sep 26, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "Ra'am has no ministers and is not in the coalition. But the government won its confidence vote 58 to 50, and eight of the 58 were Ra'am's.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-29",
+              "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+            }
+          ],
+          "label": "Kept in its words",
+          "rule": "eisenkot-no-raam",
+          "short": "Ra'am will not be part of the government"
+        },
+        {
+          "text": "“I will not serve under Netanyahu, not even in a rotation agreement.”",
+          "said": "Eisenkot, Jerusalem Post, Oct 21, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "On November 28 Netanyahu offered Eisenkot the first turn as prime minister in a rotation. He turned it down.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-11-28",
+              "url": "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-01",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916614"
+            }
+          ],
+          "rule": "yashar-no-netanyahu",
+          "short": "No government with Netanyahu"
+        }
+      ]
+    },
+    "byachad": {
+      "status": "Split in December",
+      "now": "The list that won 12 seats no longer exists as one party. Yair Lapid's Yesh Atid is its own faction again with five seats and three ministers. Six members joined Yashar! Naftali Bennett sits alone, outside the government.",
+      "posts": [
+        {
+          "title": "Foreign affairs",
+          "person": "Yair Lapid, Yesh Atid"
+        },
+        {
+          "title": "Environmental protection",
+          "person": "Noam Tibon, Yesh Atid"
+        },
+        {
+          "title": "Tourism, Knesset liaison",
+          "person": "Merav Ben-Ari, Yesh Atid"
+        },
+        {
+          "title": "Foreign Affairs and Defense Committee chair",
+          "person": "Ram Ben Barak, Yesh Atid"
+        },
+        {
+          "title": "National Security Committee chair",
+          "person": "Meirav Cohen, Yesh Atid"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-06",
+          "url": "https://www.timesofisrael.com/all-six-members-of-bennetts-byachad-to-join-yashar-bringing-it-even-with-likud/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "A government of Zionist parties only, with no Arab or Haredi parties.",
+          "said": "Bennett, Times of Israel, May 27, 2026",
+          "saidUrl": null,
+          "outcome": "dropped",
+          "what": "Eleven of the list's 12 members backed a government that includes UTJ and took office with Ra'am's votes. Bennett voted against it.",
+          "sources": [
+            {
+              "name": "JNS",
+              "date": "2026-12-03",
+              "url": "https://www.jns.org/news/israel-news/byachad-splits-as-6-mks-defy-bennett-to-back-eisenkot"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ],
+          "label": "Dropped by 11 of 12",
+          "rule": "byachad-zionist-only",
+          "short": "Govern only with Zionist parties, and rely only on them"
+        },
+        {
+          "text": "Military or national service for every citizen, “without exemptions.”",
+          "said": "Ynet, Sep 16, 2026",
+          "saidUrl": "https://www.ynetnews.com/article/sjph72wyzx",
+          "outcome": "dropped",
+          "what": "The agreements preserve exemptions for yeshiva students. Bennett gave that as a reason for his vote against the government.",
+          "sources": [
+            {
+              "name": "Jerusalem Post, via Yahoo News",
+              "date": "2026-12-11",
+              "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-10",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917737"
+            }
+          ],
+          "label": "Dropped by 11 of 12"
+        },
+        {
+          "text": "Netanyahu “will not be the next prime minister.”",
+          "said": "Bennett, Times of Israel, Nov 21, 2026",
+          "saidUrl": "https://www.timesofisrael.com/bennett-backs-unity-government-under-eisenkot-nixes-netanyahu-as-next-pm-rules-out-defection/",
+          "outcome": "kept",
+          "what": "Netanyahu left office on December 10. Bennett did not vote for his replacement, and has abstained on the opposition's no-confidence motions.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            },
+            {
+              "name": "Yeshiva World News",
+              "date": "2026-12-21",
+              "url": "https://www.theyeshivaworld.com/news/israel-news/2639750/bennett-abstains-former-premier-tells-likud-lawmakers-eisenkot-never-wanted-unity.html"
+            }
+          ],
+          "rule": "byachad-no-netanyahu",
+          "short": "No government with Netanyahu"
+        }
+      ]
+    },
+    "dem": {
+      "status": "In the coalition",
+      "now": "Yair Golan is public security minister and a deputy prime minister. The Democrats have eight seats and four ministries, and chair the committee that handles the courts and Basic Laws.",
+      "posts": [
+        {
+          "title": "Public security, deputy prime minister",
+          "person": "Yair Golan"
+        },
+        {
+          "title": "Labor and welfare",
+          "person": "Naama Lazimi"
+        },
+        {
+          "title": "Communications",
+          "person": "Efrat Rayten"
+        },
+        {
+          "title": "Culture and sports",
+          "person": "Gilad Kariv"
+        },
+        {
+          "title": "Constitution, Law and Justice Committee chair",
+          "person": "Yaya Fink"
+        },
+        {
+          "title": "Labor and Welfare Committee chair",
+          "person": "Gaby Lasky"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-23",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "“The Haredim will be outside [the government], that is a guarantee.”",
+          "said": "Golan, Times of Israel, May 27, 2026",
+          "saidUrl": null,
+          "outcome": "dropped",
+          "what": "The Democrats sit in the cabinet with UTJ. By November 7 Golan had already said he was open to a government with Haredim if they enlist.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-09",
+              "url": "https://www.jpost.com/israel-news/article-917592"
+            }
+          ],
+          "rule": "dem-no-haredi",
+          "short": "The Haredi parties stay out of the government"
+        },
+        {
+          "text": "Never with Likud, Religious Zionism or Otzma Yehudit.",
+          "said": "Golan, Ynet, Aug 23, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "All three are in the opposition.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ],
+          "rule": "dem-no-likud-rz-otzma",
+          "short": "No Likud, Religious Zionism or Otzma Yehudit"
+        },
+        {
+          "text": "Public transportation on Shabbat and a Western Wall open to all streams of Judaism.",
+          "said": "Golan, Ynet, Nov 25, 2026",
+          "saidUrl": "https://www.ynetnews.com/article/h1on6ke1qg",
+          "outcome": "open",
+          "what": "The agreements keep the status quo on Shabbat transportation and give UTJ a veto on changes to religion and state. The Democrats' own agreement adds routes for hospital visitors and soldiers.",
+          "sources": [
+            {
+              "name": "JTA",
+              "date": "2026-12-11",
+              "url": "https://www.jta.org/2026/12/11/israel/what-will-eisenkot-do-key-provisions-of-the-coalition-agreements"
+            },
+            {
+              "name": "Ynet",
+              "date": "2026-12-10",
+              "url": "https://www.ynetnews.com/article/b1e1sbdgmx"
+            }
+          ],
+          "label": "Blocked for now"
+        },
+        {
+          "text": "An Arab party in the government is “natural, right, appropriate and democratic.”",
+          "said": "Golan on Kan, Times of Israel, Sep 27, 2026",
+          "saidUrl": null,
+          "outcome": "open",
+          "what": "Ra'am votes with the government from outside and is asking to join. No Arab party is in the cabinet.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-29",
+              "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+            }
+          ]
+        }
+      ]
+    },
+    "yb": {
+      "status": "In the coalition",
+      "now": "Avigdor Liberman is defense minister and stands in for Eisenkot when he is abroad. Yisrael Beiteinu has seven seats and three ministries. One member, Sharon Sharabi, voted against the government.",
+      "posts": [
+        {
+          "title": "Defense, acting prime minister",
+          "person": "Avigdor Liberman"
+        },
+        {
+          "title": "Justice",
+          "person": "Oded Forer"
+        },
+        {
+          "title": "Aliyah, integration and Diaspora",
+          "person": "Alex Kushnir"
+        },
+        {
+          "title": "Education, Culture and Sports Committee chair",
+          "person": "Evgeny Sova"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-23",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "“Not for the Arab parties and not for the haredi parties.”",
+          "said": "Liberman, Times of Israel, Oct 3, 2026",
+          "saidUrl": null,
+          "outcome": "dropped",
+          "what": "UTJ is in the coalition, and Liberman says he was the one who brought it in. Ra'am is not in the coalition but voted for the government.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-12",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917929"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ],
+          "rule": "lieberman-no-arab-no-haredi",
+          "short": "No Arab or Haredi parties"
+        },
+        {
+          "text": "Service for everyone at 18: “No exemptions, no quotas and no deals.”",
+          "said": "Ynet, Sep 16, 2026",
+          "saidUrl": "https://www.ynetnews.com/article/sjph72wyzx",
+          "outcome": "dropped",
+          "what": "Liberman has said that the coalition's framework is not universal. He calls it a step toward a “historic breakthrough.”",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-12",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917929"
+            }
+          ]
+        },
+        {
+          "text": "“I will not enter a minority government.”",
+          "said": "Liberman in August, quoted by Ynet, Nov 25, 2026",
+          "saidUrl": "https://www.ynetnews.com/article/h1on6ke1qg",
+          "outcome": "dropped",
+          "what": "The government has 54 of 120 seats.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ]
+        },
+        {
+          "text": "No government with Netanyahu.",
+          "said": "Liberman, Jerusalem Post, May 6, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "Liberman called a unity government with Netanyahu “impossible” and recommended Eisenkot to the president.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-01",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916614"
+            },
+            {
+              "name": "Ynet",
+              "date": "2026-11-05",
+              "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+            }
+          ],
+          "rule": "yb-no-netanyahu",
+          "short": "No government with Netanyahu"
+        },
+        {
+          "text": "A state inquiry into October 7, a two-term limit for prime ministers, core studies and a constitution.",
+          "said": "Times of Israel, Aug 17, 2026",
+          "saidUrl": null,
+          "outcome": "partly",
+          "what": "The cabinet approved the inquiry on December 14. The term limit, stronger core studies and work on a constitution are in the agreements but are not yet law.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-14",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918093"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-09",
+              "url": "https://www.timesofisrael.com/yashar-coalition-deal-pledges-haredi-draft-exemption-legislation-oct-7-state-inquiry/"
+            },
+            {
+              "name": "Ynet",
+              "date": "2026-12-10",
+              "url": "https://www.ynetnews.com/article/b1e1sbdgmx"
+            }
+          ],
+          "label": "Under way"
+        }
+      ]
+    },
+    "utj": {
+      "status": "In the coalition, with two members outside it",
+      "now": "UTJ left Netanyahu's bloc and signed with Eisenkot on December 9, the day before the vote. Five of its seven members back the government. Meir Porush and Elyakim Stark voted against it and have acted largely on their own since.",
+      "posts": [
+        {
+          "title": "Housing and construction",
+          "person": "Yitzhak Goldknopf"
+        },
+        {
+          "title": "Deputy interior minister",
+          "person": "Yaakov Asher"
+        },
+        {
+          "title": "Deputy education minister",
+          "person": "Moshe Rosenthal"
+        },
+        {
+          "title": "Finance Committee chair",
+          "person": "Yitzhak Pindrus"
+        },
+        {
+          "title": "Interior and Environmental Protection Committee chair",
+          "person": "Yehuda Weissfish"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-23",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+        },
+        {
+          "name": "Ynet",
+          "date": "2026-12-29",
+          "url": "https://www.ynetnews.com/article/by6e8811z7l"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "No government without a law on the status of yeshiva students, whoever leads it.",
+          "said": "Asher, Matzav, Sep 28, 2026",
+          "saidUrl": null,
+          "outcome": "dropped",
+          "what": "UTJ joined before any law passed. In return it has a written promise of a Basic Law within 90 days, and the final budget votes cannot be held until that law passes.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-09",
+              "url": "https://www.jpost.com/israel-news/article-917592"
+            },
+            {
+              "name": "Jerusalem Post, via Yahoo News",
+              "date": "2026-12-11",
+              "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+            }
+          ],
+          "label": "Dropped for a promise",
+          "rule": "utj-yeshiva-status-law",
+          "short": "No government before a law on yeshiva students"
+        }
+      ]
+    },
+    "raam": {
+      "status": "Supports the government from outside",
+      "now": "All eight Ra'am members voted for the government, but the party has no ministers and is not in the coalition. Channel 12 reported on December 28 that Mansour Abbas had given Eisenkot a month to change that. Yoav Segalovitz, Ra'am's number two, says there is no agreement between them.",
+      "posts": [
+        {
+          "title": "Economic Affairs Committee chair",
+          "person": "Waleed Alhwashla"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-29",
+          "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-23",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "Open to joining any coalition, including one led by Likud.",
+          "said": "Times of Israel",
+          "saidUrl": null,
+          "outcome": "open",
+          "what": "It backed Eisenkot and has asked to join. Channel 13 reported that he does not plan to bring Ra'am in soon.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-29",
+              "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+            }
+          ],
+          "label": "Not admitted"
+        }
+      ]
+    },
+    "jl": {
+      "status": "In neither camp",
+      "now": "The Joint List's 11 members abstained on the government, which helped it take office without endorsing it. Yousef Jabareen says the list will be neither in the coalition nor in the opposition that Netanyahu leads. Its members chair two Knesset committees.",
+      "posts": [
+        {
+          "title": "Health Committee chair",
+          "person": "Ahmad Tibi"
+        },
+        {
+          "title": "Committee on the Status of Women chair",
+          "person": "Maha Karkabi-Sabbah"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-10",
+          "url": "https://www.timesofisrael.com/liveblog_entry/joint-list-chief-slams-netanyahu-criticizes-eisenkot-governments-guidelines-vows-to-be-third-bloc/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-23",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919151"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "Won't join Netanyahu.",
+          "said": "Times of Israel, Aug 19, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "It recommended Eisenkot to the president, and its abstention let his government win the vote.",
+          "sources": [
+            {
+              "name": "Ynet",
+              "date": "2026-11-05",
+              "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ],
+          "rule": "joint-list-no-netanyahu",
+          "short": "No support for Netanyahu"
+        },
+        {
+          "text": "Backing for an Eisenkot bloc depends on equality, a development plan, action on crime and “a clear position against settlements.”",
+          "said": "Israel National News, Aug 26, 2026",
+          "saidUrl": null,
+          "outcome": "partly",
+          "what": "It abstained and did not vote in favor. Jabareen said the government's principles leave out “peace, equality and liberty.”",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-10",
+              "url": "https://www.timesofisrael.com/liveblog_entry/joint-list-chief-slams-netanyahu-criticizes-eisenkot-governments-guidelines-vows-to-be-third-bloc/"
+            }
+          ],
+          "label": "Abstained"
+        }
+      ]
+    },
+    "likud": {
+      "status": "Leads the opposition",
+      "now": "Likud has 27 seats, as many as Yashar! Benjamin Netanyahu leads the opposition and has vowed to bring the government down. Nir Barkat, who told him to step aside and missed the vote on the government, may run against him for the party leadership.",
+      "posts": [
+        {
+          "title": "State Control Committee chair",
+          "person": "Moshe Saada"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        },
+        {
+          "name": "Jerusalem Post, via Yahoo News",
+          "date": "2026-12-22",
+          "url": "https://www.yahoo.com/news/politics/articles/nir-barkat-could-challenge-netanyahu-063205487.html"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-29",
+          "url": "https://www.timesofisrael.com/liveblog_entry/saada-taieb-elected-to-head-knesset-committees-ben-gvir-set-to-chair-childrens-rights-panel/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "“A strong right-wing government led by me.”",
+          "said": "Netanyahu, Jerusalem Post, Sep 8, 2026",
+          "saidUrl": null,
+          "outcome": "unmet",
+          "what": "Netanyahu's bloc and UTJ won 53 seats together, eight short of a majority. On November 28 he offered to let Eisenkot go first in a rotation.",
+          "sources": [
+            {
+              "name": "JTA",
+              "date": "2026-11-17",
+              "url": "https://www.jta.org/2026/11/17/israel/knesset-elects-speaker-from-the-change-bloc-opposing-netanyahu"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-11-28",
+              "url": "https://www.timesofisrael.com/in-major-concession-netanyahu-offers-eisenkot-first-turn-as-pm-in-unity-government/"
+            }
+          ]
+        },
+        {
+          "text": "Will not abandon his far-right and Haredi partners.",
+          "said": "Netanyahu, Jerusalem Post, Nov 2, 2026",
+          "saidUrl": null,
+          "outcome": "open",
+          "what": "It was never tested. The Jerusalem Post reported that he sought a unity government without Ben-Gvir's party, while Eisenkot said Likud's terms would have kept Ben-Gvir in power.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-07",
+              "url": "https://www.jpost.com/israel-news/article-917436"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-01",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916614"
+            }
+          ],
+          "label": "Reports conflict"
+        },
+        {
+          "text": "No government with Ra'am or the Joint List.",
+          "said": "Netanyahu, Jerusalem Post, Nov 2, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "Likud attacks the new government for depending on Ra'am's votes.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-10",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917786"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-02",
+              "url": "https://www.timesofisrael.com/thousands-of-right-wingers-protest-at-knesset-netanyahu-coalition-with-arabs-would-destroy-israel/"
+            }
+          ]
+        }
+      ]
+    },
+    "otzma": {
+      "status": "In the opposition",
+      "now": "Otzma Yehudit, a far-right party, went from the police ministry to the opposition with seven seats. Itamar Ben-Gvir said that he preferred new elections to a unity government, which he expected to be paralyzed.",
+      "posts": [
+        {
+          "title": "Special Committee for the Rights of the Child chair",
+          "person": "Itamar Ben-Gvir"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-07",
+          "url": "https://www.jpost.com/israel-news/article-917436"
+        },
+        {
+          "name": "Ynet",
+          "date": "2026-12-29",
+          "url": "https://www.ynetnews.com/article/by6e8811z7l"
+        },
+        {
+          "name": "Israel Democracy Institute",
+          "date": null,
+          "url": "https://en.idi.org.il/israeli-elections-and-parties/parties/otzma-yehudit/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "A “fully right-wing government,” with the Defense or Justice ministry for Otzma Yehudit.",
+          "said": "Jerusalem Post, Sep 2026",
+          "saidUrl": null,
+          "outcome": "unmet",
+          "what": "The party has no ministry. Ben-Gvir said he told Netanyahu he would stay out of any unity government.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-07",
+              "url": "https://www.jpost.com/israel-news/article-917436"
+            }
+          ]
+        }
+      ]
+    },
+    "rz": {
+      "status": "In the opposition, now two factions",
+      "now": "The joint list won six seats. On December 2 Moshe Feiglin's Zehut completed its split and became a faction of one. Bezalel Smotrich's Religious Zionist Party, a far-right party, keeps the other five.",
+      "posts": [],
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-03",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916920"
+        },
+        {
+          "name": "Israel Democracy Institute",
+          "date": null,
+          "url": "https://en.idi.org.il/israeli-elections-and-parties/parties/religious-zionist-party/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "Netanyahu for prime minister, and no Arab parties.",
+          "said": "Jerusalem Post, Aug 18, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "Both halves of the list recommended Netanyahu and voted against the government.",
+          "sources": [
+            {
+              "name": "Ynet",
+              "date": "2026-11-05",
+              "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ]
+        },
+        {
+          "text": "Would consider a government with Eisenkot, but not one that boycotts its right-wing partners.",
+          "said": "Smotrich, Jerusalem Post, Oct 22, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "It stayed out. Feiglin said that Zehut would vote for a unity government.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-03",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916920"
+            }
+          ]
+        }
+      ]
+    },
+    "shas": {
+      "status": "In the opposition",
+      "now": "Shas has six seats. Aryeh Deri said on December 15 that it will not join the government. Eisenkot is holding the interior and religious services ministries himself, and they could go to Shas if it changes its mind.",
+      "posts": [
+        {
+          "title": "Immigration, Absorption and Diaspora Affairs Committee chair",
+          "person": "Yosef Taieb"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-15",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918318"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-29",
+          "url": "https://www.timesofisrael.com/liveblog_entry/saada-taieb-elected-to-head-knesset-committees-ben-gvir-set-to-chair-childrens-rights-panel/"
+        }
+      ],
+      "pledges": [
+        {
+          "text": "“We support Netanyahu, period.”",
+          "said": "Deri, Jul 16, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "Shas recommended Netanyahu to the president and voted against Eisenkot's government.",
+          "sources": [
+            {
+              "name": "Ynet",
+              "date": "2026-11-05",
+              "url": "https://www.ynetnews.com/article/ryuqebc6zg"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-11",
+              "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+            }
+          ]
+        },
+        {
+          "text": "Will not join a government of the anti-Netanyahu bloc without Likud.",
+          "said": "Jerusalem Post, Oct 30, 2026",
+          "saidUrl": null,
+          "outcome": "kept",
+          "what": "So far it has not. Liberman said on December 12 that he expects Shas to join within a month or two.",
+          "sources": [
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-15",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-918318"
+            },
+            {
+              "name": "Jerusalem Post",
+              "date": "2026-12-12",
+              "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917929"
+            }
+          ],
+          "label": "Kept so far"
+        }
+      ]
+    },
+    "poi": {
+      "status": "Not in the Knesset",
+      "now": "Ofer Winter's list won 1.7% of the vote, below the 3.25% threshold, and has no seats.",
+      "posts": [],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-10-30",
+          "url": "https://www.timesofisrael.com/liveblog_entry/central-elections-committee-publishes-final-election-results-knesset-to-be-sworn-in-nov-10/"
+        }
+      ],
+      "pledges": []
+    },
+    "res": {
+      "status": "Not in the Knesset",
+      "now": "Yoaz Hendel's list won 2.7% of the vote, below the 3.25% threshold, and has no seats.",
+      "posts": [],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-10-30",
+          "url": "https://www.timesofisrael.com/liveblog_entry/central-elections-committee-publishes-final-election-results-knesset-to-be-sworn-in-nov-10/"
+        }
+      ],
+      "pledges": []
+    },
+    "noam": {
+      "status": "Not in the Knesset",
+      "now": "Noam won 9,928 votes, 0.2% of the total, and has no seats. It had one in the last Knesset.",
+      "posts": [],
+      "sources": [
+        {
+          "name": "Central Elections Committee, results by locality",
+          "date": "2026-11-04",
+          "url": "https://media26.bechirot.gov.il/files/expc.csv"
+        }
+      ],
+      "pledges": []
+    },
+    "bw": {
+      "status": "Not in the Knesset",
+      "now": "Benny Gantz's party withdrew before the vote and has no seats.",
+      "posts": [],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-10-30",
+          "url": "https://www.timesofisrael.com/liveblog_entry/central-elections-committee-publishes-final-election-results-knesset-to-be-sworn-in-nov-10/"
+        }
+      ],
+      "pledges": []
+    }
+  }
+}
