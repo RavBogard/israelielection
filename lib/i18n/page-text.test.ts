@@ -20,11 +20,14 @@ import { IssueAgreements } from "@/components/government/Agreements";
 import GovernmentEndings from "@/components/government/GovernmentEndings";
 import GovernmentInOffice from "@/components/government/GovernmentInOffice";
 import AfterTheVote from "@/components/history/AfterTheVote";
+import Signed from "@/components/compare/Signed";
+import { matrixRows, matrixText } from "@/components/compare/model";
 import OppositionPage from "@/components/opposition/OppositionPage";
 import PartiesNow from "@/components/parties/PartiesNow";
 import PartyNow from "@/components/profile/PartyNow";
 import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
 import { ISSUES } from "@/lib/articles";
+import { SIGNED } from "@/lib/coalition-agreements";
 import agreementsJson from "@/data/coalition-agreements.json";
 import endingsJson from "@/data/government-endings.json";
 import governmentJson from "@/data/government-in-office.json";
@@ -50,11 +53,13 @@ const BY_STATE = [
 const OUTLETS = new Set(["Times of Israel", "Jerusalem Post", "Jerusalem Post, via Yahoo News", "Israel National News", "JTA", "Israel.com", "Ynet", "Yeshiva World News", "VINnews", "Israel Hayom", "JNS", "Davar", "International Business Times UK", "N12", "JDN", "Kikar HaShabbat", "Kipa", "i24NEWS", "Walla", "Netunim", "Matzav", "Haaretz", "elections26.app (unofficial)"]);
 
 const now = Date.parse("2026-12-30T12:00:00Z");
+const signedRows = matrixRows(Object.keys(SIGNED));
 function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
     createElement(OppositionPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
     createElement(PollsNowPage, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
+    createElement(Signed, { rows: signedRows, text: matrixText(signedRows, lang), lang }),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));

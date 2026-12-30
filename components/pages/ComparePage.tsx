@@ -4,10 +4,12 @@ import { seatContextForRender } from "@/lib/seat-context-server";
 import SeatBasis from "@/components/seat-context/SeatBasis";
 import Compare, { type CompareParty, type Preset } from "@/components/Compare";
 import { matrixRows, matrixText } from "@/components/compare/model";
+import Signed from "@/components/compare/Signed";
 import PageHead from "@/components/PageHead";
 import { blocs, parties } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
 import compareText from "@/lib/i18n/compare";
+import { pageText } from "@/lib/i18n/page-text";
 import { blocText, partyText } from "@/lib/i18n/overlays";
 import { lettersOf } from "@/lib/letters";
 import { outgoingGovernment } from "@/lib/outgoing-government";
@@ -53,9 +55,11 @@ export default async function ComparePage({ lang }: { lang: Lang }) {
     { label: T.presets.core, ids: CORE_OPPOSITION.filter((id) => ids.includes(id)) },
     { label: T.presets.outgoing, ids: outgoingGovernment.with.filter((id) => ids.includes(id)) },
   ];
+  const text = he ? matrixText(rows, lang) : undefined;
   return (
     <div className="wrap article-page">
       <PageHead title={T.title} standfirst={<>{sitting ? W.standfirst : T.standfirst}</>} />
+      {sitting && <p className="sg-jump"><a href="#signed">{pageText(lang)("What they promised, and what they signed")}</a></p>}
 
       {!sitting && <><SeatBasis context={context} lang={lang} share />
       <UnprofiledLists initial={context} knownIds={ids} lang={lang}/></>}
@@ -68,8 +72,9 @@ export default async function ComparePage({ lang }: { lang: Lang }) {
         rows={rows}
         presets={presets}
         defaults={sitting ? seated : ids}
-        text={he ? matrixText(rows, lang) : undefined}
+        text={text}
       />
+      {sitting && <Signed rows={rows} text={text} lang={lang} />}
     </div>
   );
 }

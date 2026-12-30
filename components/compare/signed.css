@@ -1,0 +1,25 @@
+/* A governing party's campaign words beside the clauses it signed: issue, then the two columns. */
+.sg { margin: 56px 0 44px; scroll-margin-top: 80px; }
+.sg h2 { font: 700 var(--fs-sec)/1.1 var(--display); letter-spacing: -.01em; margin: 0 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); color: var(--ink); }
+.sg-lead { font: 400 18px/1.5 var(--display); margin: 0 0 16px; max-width: 66ch; }
+.sg-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.sg-pick button { min-height: 44px; padding: 8px 14px; font: 600 15px/1.2 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--ink-3); cursor: pointer; }
+.sg-pick button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sg-heads, .sg-rows > li { display: grid; grid-template-columns: 10em minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 36px; }
+.sg-heads { font: 700 15px/1.4 var(--body); color: var(--ink); padding-bottom: 8px; }
+.sg-rows { list-style: none; margin: 0; padding: 0; }
+.sg-rows > li { padding: 16px 0; border-top: 1px solid var(--line); }
+.sg-rows h3 { font: 700 18px/1.25 var(--display); margin: 0; }
+.sg-rows h4 { font: 700 15.5px/1.35 var(--body); margin: 0 0 2px; }
+.sg-rows h3 a, .sg-rows h4 a { color: var(--ink); }
+.sg-rows p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--text); }
+.sg-rows p.fig-src { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.sg-clause + .sg-clause { margin-top: 14px; }
+.sg-rows p.sg-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sg-more { margin: 4px 0 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15.5px; }
+.sg-jump { margin: -4px 0 18px; font-size: 16px; }
+@media (max-width: 760px) {
+  .sg-heads { display: none; }
+  .sg-rows > li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sg-rows p.sg-lab { position: static; width: auto; height: auto; clip-path: none; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+}
