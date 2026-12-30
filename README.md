@@ -10,6 +10,7 @@ Everything the site shows lives in `data/*.json`, so every change is a reviewabl
 - `polls.json`: polls. A party missing from `results` was not reported separately; `combined` holds seats a pollster gave only for a group. `inAverage: false` polls (Channel 14) are shown but not averaged.
 - `final-result.json`: the certified 2026 result: votes and seats by list, turnout, the committee's approval. `/results` leads with it.
 - `government-in-office.json`: the sworn-in government: factions as they sit now, agreement deadlines, disputes and the legal ways it could end. Checked by hand; update `checked` and each step's `status` together.
+- `coalition-agreements.json`: the agreements clause by clause, their dated promises and where they conflict. A promise already dated in `government-in-office.json` is named by `step` and takes its date and status from there.
 - `pledge-rules.json`: Coalition Builder warnings as declarative rules.
 
 ## Develop

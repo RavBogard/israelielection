@@ -1,0 +1,1034 @@
+{
+  "checked": "2026-12-30",
+  "electionId": "il-knesset-26",
+  "title": "The coalition agreements",
+  "standfirst": "What Israel's governing parties promised each other, clause by clause, and what they have done so far.",
+  "docs": [
+    {
+      "id": "main",
+      "name": "Main coalition agreement",
+      "short": "Main agreement",
+      "parties": "Yashar!, B'Yachad, Yesh Atid, the Democrats and Yisrael Beiteinu",
+      "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf",
+      "note": "Dated December 9, 2026. Two other published copies, from Haaretz and Ynet, match it on the clauses compared."
+    },
+    {
+      "id": "utj",
+      "name": "United Torah Judaism agreement",
+      "short": "UTJ agreement",
+      "parties": "Yashar! and UTJ",
+      "url": "https://img.mako.co.il/2026/12/09/tora.pdf",
+      "note": "The published copy has blank dates and signature lines, and a drafting note left in clause 7(יז). UTJ and Yashar! were reported to have signed on December 9."
+    },
+    {
+      "id": "dem",
+      "name": "The Democrats' agreement",
+      "short": "Democrats' agreement",
+      "parties": "Yashar! and the Democrats",
+      "url": "https://img.mako.co.il/2026/12/09/demokratim.pdf",
+      "note": "Gives way to the main agreement where the two conflict (clause 1(ג))."
+    },
+    {
+      "id": "yb",
+      "name": "Yisrael Beiteinu's agreement",
+      "short": "Yisrael Beiteinu agreement",
+      "parties": "Yashar! and Yisrael Beiteinu",
+      "url": "https://img.mako.co.il/2026/12/09/beitenu.pdf",
+      "note": "Gives way to the main agreement where the two conflict (clause 1(ג))."
+    },
+    {
+      "id": "ya",
+      "name": "Yesh Atid and B'Yachad agreement",
+      "short": "Yesh Atid agreement",
+      "parties": "Yashar!, Yesh Atid and B'Yachad",
+      "url": "https://img.mako.co.il/2026/12/09/beyahad.pdf",
+      "note": "Gives way to the main agreement where the two conflict (clause 1(ג))."
+    },
+    {
+      "id": "lines",
+      "name": "Basic guidelines of the government",
+      "short": "Basic guidelines",
+      "parties": "The whole government",
+      "url": "https://img.mako.co.il/2026/12/09/KAVEIYESODD.pdf",
+      "note": "Twenty-three statements of aims. Only one, the security strategy, has a deadline."
+    }
+  ],
+  "topics": [
+    {
+      "id": "service",
+      "name": "Military service"
+    },
+    {
+      "id": "religion",
+      "name": "Religion and state"
+    },
+    {
+      "id": "courts",
+      "name": "Courts and constitution"
+    },
+    {
+      "id": "security",
+      "name": "October 7, Gaza and hostages"
+    },
+    {
+      "id": "westbank",
+      "name": "The West Bank and the Palestinians"
+    },
+    {
+      "id": "money",
+      "name": "Money"
+    },
+    {
+      "id": "society",
+      "name": "Arab society"
+    },
+    {
+      "id": "control",
+      "name": "Who controls the coalition"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "service-law",
+      "topic": "service",
+      "title": "A Basic Law on service, then a draft law",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ו)–(ט)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ו)–(ח)"
+        }
+      ],
+      "text": "The Basic Law: Service must pass within 90 days of the swearing-in. A separate draft law, built on a public committee's advice, must pass its first vote within 120 days and its last vote within 60 days after that.",
+      "he": "תתקבל בקריאה שלישית בתוך 90 ימים",
+      "issues": [
+        "haredi-draft"
+      ],
+      "sources": []
+    },
+    {
+      "id": "budget-bar",
+      "topic": "service",
+      "title": "No final budget votes until the Basic Law passes",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ז)"
+        }
+      ],
+      "text": "The government may not bring the 2027 budget to its second and third votes before the Basic Law: Service has passed. This applies from the first day, with no breach needed.",
+      "he": "הממשלה לא תביא את הצעת חוק התקציב לשנת 2027",
+      "issues": [
+        "haredi-draft",
+        "economy"
+      ],
+      "sources": []
+    },
+    {
+      "id": "service-terms",
+      "topic": "service",
+      "title": "What the law would say, and what is left open",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ב)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ב)"
+        }
+      ],
+      "text": "The outline published on December 9 defers service for a man who devotes most of his life to Torah study, and exempts him at an age the law will set. It has no numerical targets. The age, the hours of study and the sanctions are all left open.",
+      "issues": [
+        "haredi-draft"
+      ],
+      "sources": [
+        {
+          "name": "Kikar HaShabbat",
+          "date": "2026-12-09",
+          "url": "https://www.kikar.co.il/israel-news/government-sworn-in-draft-law-plan"
+        },
+        {
+          "name": "Kipa",
+          "date": "2026-12-09",
+          "url": "https://kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238474-0"
+        }
+      ]
+    },
+    {
+      "id": "service-cabinet",
+      "topic": "service",
+      "title": "The cabinet's version differs from the agreement",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ג)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ג)"
+        }
+      ],
+      "text": "The decision of December 20 dropped a clause letting yeshiva students declare that they would regularize their status. It also asks the committee whether a service authority is needed, where the agreement had it recommend setting one up.",
+      "issues": [
+        "haredi-draft"
+      ],
+      "sources": [
+        {
+          "name": "Israel Hayom",
+          "date": "2026-12-20",
+          "url": "https://www.israelhayom.co.il/news/politics/article/22100155"
+        }
+      ]
+    },
+    {
+      "id": "status-quo",
+      "topic": "religion",
+      "title": "Religion and state stay as they were on signing day",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "25(א)–(ב)"
+        },
+        {
+          "doc": "utj",
+          "n": "5(א)–(ב)"
+        }
+      ],
+      "text": "No bill, regulation or decision touching the status quo may move forward, even in preparation, without prior written consent from both Yashar! and UTJ. The list covers Shabbat, marriage and divorce, conversion, kashrut, burial and the Western Wall. The veto is in the main agreement too, so it binds every partner that signed that.",
+      "he": "לא תקודם חקיקה ממשלתית",
+      "issues": [
+        "religion-state"
+      ],
+      "sources": []
+    },
+    {
+      "id": "undo",
+      "topic": "religion",
+      "title": "Changes must be undone on a timetable",
+      "refs": [
+        {
+          "doc": "utj",
+          "n": "5(ג)–(ח)"
+        },
+        {
+          "doc": "main",
+          "n": "25(ג)–(ח)"
+        }
+      ],
+      "text": "A change made by a ministry is to be reversed within 45 days, and a change by a local authority must be acted on within 30. If a court makes the change, the partners look for a law to restore the old arrangement. If the deadlines pass, UTJ may vote as it likes.",
+      "issues": [
+        "religion-state",
+        "courts"
+      ],
+      "sources": []
+    },
+    {
+      "id": "separation",
+      "topic": "religion",
+      "title": "Gender separation and religious refusals",
+      "refs": [
+        {
+          "doc": "utj",
+          "n": "5(ט)(4)"
+        }
+      ],
+      "text": "The anti-discrimination law would be amended to allow separation at Haredi and religious cultural events and study. A private business could decline a non-essential service on religious grounds if a similar one is available nearby at a similar price.",
+      "he": "הפרדה לא תיחשב הפליה אסורה",
+      "issues": [
+        "religion-state"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pluralism",
+      "topic": "religion",
+      "title": "Same-sex couples and non-Orthodox communities",
+      "refs": [
+        {
+          "doc": "dem",
+          "n": "2(יד)(2)"
+        },
+        {
+          "doc": "dem",
+          "n": "2(ט)(13)–(14)"
+        }
+      ],
+      "text": "The Democrats' agreement would open civil registration to same-sex couples, and gives NIS 6.1 million a year to non-Orthodox communities and NIS 5 million a year to equal support for the Jewish streams. Registering couples changes personal status, which is on the list that needs UTJ's consent.",
+      "he": "רישום זוגיות אזרחית לבני זוג מאותו המין",
+      "issues": [
+        "religion-state"
+      ],
+      "sources": [
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-12-10",
+          "url": "https://www.jpost.com/israel-news/article-917707"
+        }
+      ]
+    },
+    {
+      "id": "basic-laws",
+      "topic": "courts",
+      "title": "Every faction can block a Basic Law",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "14(ו)"
+        }
+      ],
+      "text": "Passing or amending a Basic Law, or adding a clause that lets the Knesset override the courts, needs the consent of every coalition faction.",
+      "he": "תחייב הסכמתן של כל אחת מסיעות הקואליציה",
+      "issues": [
+        "courts"
+      ],
+      "sources": []
+    },
+    {
+      "id": "constitution",
+      "topic": "courts",
+      "title": "A committee to draft constitutional rules",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "14(ב)"
+        },
+        {
+          "doc": "yb",
+          "n": "2(ז)"
+        }
+      ],
+      "text": "An expert committee led by the Justice Ministry is to meet within 21 days and report 180 days after it is set up. Yisrael Beiteinu's agreement goes further and calls for a full constitution. The basic guidelines add a limit of two terms for prime ministers.",
+      "he": "ועדת מומחים ציבורית בהובלת משרד המשפטים",
+      "issues": [
+        "courts"
+      ],
+      "sources": []
+    },
+    {
+      "id": "ag",
+      "topic": "courts",
+      "title": "The attorney general's powers",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "14(ה)"
+        }
+      ],
+      "text": "The 2026 law that weakened the attorney general was to be repealed, and it has been. A five-member team is then to review the office itself. Any decision on it needs every faction leader's approval.",
+      "he": "יבוטל חוק היועץ המשפטי לממשלה",
+      "issues": [
+        "courts"
+      ],
+      "sources": [
+        {
+          "name": "N12",
+          "date": "2026-12-17",
+          "url": "https://www.mako.co.il/news-politics/2026_q4/Article-a4fbfffe06082a1034.htm"
+        }
+      ]
+    },
+    {
+      "id": "inquiry",
+      "topic": "security",
+      "title": "A state inquiry into October 7",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "10"
+        }
+      ],
+      "text": "A state commission within 14 days, covering the decade before the attack and the war after it, with an interim report at the end of its first year. The government promises to carry out its conclusions in full.",
+      "he": "להקים ועדת חקירה ממלכתית",
+      "issues": [
+        "war-hostages"
+      ],
+      "sources": []
+    },
+    {
+      "id": "gaza",
+      "topic": "security",
+      "title": "Hamas and Gaza",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(ח)"
+        },
+        {
+          "doc": "lines",
+          "n": "6"
+        }
+      ],
+      "text": "The agreement calls for destroying Hamas's military and governing power through military and diplomatic action. The guidelines commit the government to the U.S. 20-point plan and to demilitarizing Gaza.",
+      "he": "להביא להשמדת כוחו הצבאי והשלטוני של חמאס",
+      "issues": [
+        "war-hostages",
+        "palestinian-state"
+      ],
+      "sources": []
+    },
+    {
+      "id": "captives",
+      "topic": "security",
+      "title": "Returned hostages and their families",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "21(ב)(1)"
+        }
+      ],
+      "text": "A team of ministries is to be set up within 60 days to review support for survivors of captivity and for hostages' families, including bereaved ones. It reports 180 days later.",
+      "issues": [
+        "war-hostages"
+      ],
+      "sources": []
+    },
+    {
+      "id": "settlement-admin",
+      "topic": "westbank",
+      "title": "The settlement administration is abolished",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(יז)"
+        }
+      ],
+      "text": "Within 30 days the government is to cancel the decision that set up the Settlement Administration in the Defense Ministry, along with the extra minister's post there. Powers return to the defense minister and the military chain of command. The minister's settlement adviser gets equivalent staff.",
+      "he": "יבוטלו החלטת הממשלה מס' 657",
+      "issues": [
+        "west-bank"
+      ],
+      "sources": []
+    },
+    {
+      "id": "settlement-policy",
+      "topic": "westbank",
+      "title": "Settlement in blocs and security zones",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(יח)–(יט)"
+        }
+      ],
+      "text": "Policy in the occupied West Bank is to put security first and prevent a binational state. It centers on settlement blocs and security zones. Decisions are due at the security cabinet within 30 days.",
+      "he": "מניעת מדינה דו-לאומית בין הירדן לים",
+      "issues": [
+        "west-bank",
+        "palestinian-state"
+      ],
+      "sources": []
+    },
+    {
+      "id": "settler-violence",
+      "topic": "westbank",
+      "title": "Settler violence",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(טו)–(טז)"
+        }
+      ],
+      "text": "The government commits to use every lawful means against what the agreement calls nationalist crime. A security cabinet team is to review how the army, police, Shin Bet and prosecution divide the work, with monthly reports to the prime minister.",
+      "issues": [
+        "west-bank"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pa",
+      "topic": "westbank",
+      "title": "The Palestinian Authority",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(כא)"
+        }
+      ],
+      "text": "The government will press for deep reforms and an end to payments to people it defines as terrorists and their families, while keeping the Authority financially stable. The main agreement does not mention a Palestinian state, two states or annexation.",
+      "he": "לקידום שינוי ורפורמות עומק ברשות הפלסטינית",
+      "issues": [
+        "palestinian-state"
+      ],
+      "sources": []
+    },
+    {
+      "id": "yeshiva-money",
+      "topic": "money",
+      "title": "Money for yeshivas",
+      "refs": [
+        {
+          "doc": "utj",
+          "n": "4(ז)(1)"
+        },
+        {
+          "doc": "main",
+          "n": "19(ז)(1)"
+        }
+      ],
+      "text": "NIS 1.4 billion a year in 2027 and 2028, on top of the base budget. The main agreement prints the same promise as NIS 1.4 million, which the Israel Democracy Institute calls a likely typing error.",
+      "he": "1.4 מיליארד ש\"ח לשנה",
+      "issues": [
+        "economy",
+        "haredi-draft"
+      ],
+      "sources": [
+        {
+          "name": "Israel Democracy Institute",
+          "date": "2026-12-15",
+          "url": "https://www.idi.org.il/articles/67834"
+        }
+      ]
+    },
+    {
+      "id": "other-money",
+      "topic": "money",
+      "title": "Defense and welfare",
+      "refs": [
+        {
+          "doc": "yb",
+          "n": "2(ח)(1)"
+        },
+        {
+          "doc": "dem",
+          "n": "2(י)(1)"
+        }
+      ],
+      "text": "A base defense budget of at least NIS 185 billion in 2027. Welfare gets NIS 1.25 billion more in 2027 and NIS 2.5 billion more in 2028, of which NIS 500 million is permission to commit to later spending.",
+      "issues": [
+        "economy"
+      ],
+      "sources": []
+    },
+    {
+      "id": "budget-date",
+      "topic": "money",
+      "title": "The budget's own deadline",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "17(ב)"
+        }
+      ],
+      "text": "The government promised to approve the 2027 and 2028 budgets within 145 days, by May 4, 2027. That is five days before the last day the law allows for the 2027 budget.",
+      "he": "בתוך 145 ימים מכינון הממשלה",
+      "issues": [
+        "economy"
+      ],
+      "sources": []
+    },
+    {
+      "id": "arab-crime",
+      "topic": "society",
+      "title": "Crime in Arab communities",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "15(ב)–(ג)"
+        },
+        {
+          "doc": "dem",
+          "n": "2(ד)(2)"
+        }
+      ],
+      "text": "A ministerial committee on organized crime, chaired by the prime minister, within 30 days. A five-year plan against crime and violence in Arab society and the Negev within 60.",
+      "he": "תוכנית חומש לשנים 2027-2031 למאבק בפשיעה",
+      "issues": [],
+      "sources": []
+    },
+    {
+      "id": "new-partners",
+      "topic": "control",
+      "title": "Who can join the government",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "31"
+        },
+        {
+          "doc": "utj",
+          "n": "6(ב)(2)"
+        },
+        {
+          "doc": "utj",
+          "n": "8(ח)(2)"
+        }
+      ],
+      "text": "The main agreement lets Yashar! add a faction after consulting its partners. The UTJ agreement requires the consent of every faction that formed the government. The stricter rule is one Yashar! owes to UTJ, and it is the one that stands in the way of Ra'am.",
+      "he": "לא תצטרף לממשלה שום סיעה",
+      "issues": [],
+      "sources": []
+    },
+    {
+      "id": "ministers",
+      "topic": "control",
+      "title": "Dismissing ministers",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "8"
+        }
+      ],
+      "text": "The prime minister can remove a minister only with the consent of that minister's party leader, and must remove one if the leader asks.",
+      "he": "לא יעביר שר מכהונתו אלא בהסכמת ראש סיעתו",
+      "issues": [],
+      "sources": []
+    }
+  ],
+  "commitments": [
+    {
+      "id": "ag-repeal",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "14(ה)(1)"
+        }
+      ],
+      "title": "Repeal the law weakening the attorney general",
+      "text": "Promised before the government was formed. The Knesset repealed it on December 15.",
+      "date": "2026-12-10",
+      "status": "late",
+      "source": {
+        "name": "N12",
+        "date": "2026-12-17",
+        "url": "https://www.mako.co.il/news-politics/2026_q4/Article-a4fbfffe06082a1034.htm"
+      }
+    },
+    {
+      "id": "inquiry",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "10(א)"
+        }
+      ],
+      "step": "State inquiry into October 7 approved"
+    },
+    {
+      "id": "service-decision",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ג)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ג)"
+        }
+      ],
+      "step": "Draft framework approved by the cabinet"
+    },
+    {
+      "id": "service-committee",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ד)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ד)"
+        }
+      ],
+      "title": "Appoint the public committee on service",
+      "text": "Due within seven days of the cabinet decision. The Defense Ministry named the committee the same day.",
+      "date": "2026-12-27",
+      "status": "done",
+      "source": {
+        "name": "JDN",
+        "date": "2026-12-20",
+        "url": "https://www.jdn.co.il/news/2790169/"
+      }
+    },
+    {
+      "id": "utj-second",
+      "refs": [
+        {
+          "doc": "utj",
+          "n": "8(ג)–(ד)"
+        }
+      ],
+      "step": "Second UTJ agreement due"
+    },
+    {
+      "id": "constitution",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "14(ב)"
+        }
+      ],
+      "title": "Convene the constitutional committee",
+      "text": "Within 21 days. The justice minister said on December 29 that the team would be set up in the coming week.",
+      "days": 21,
+      "status": "ahead",
+      "source": {
+        "name": "i24NEWS",
+        "date": "2026-12-29",
+        "url": "https://www.i24news.tv/he/news/opinion-and-analysis/israel-constitution-kahana-forer"
+      }
+    },
+    {
+      "id": "settlement-admin",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(יז)"
+        }
+      ],
+      "step": "Settlement administration to be abolished"
+    },
+    {
+      "id": "settlement-policy",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(יט)"
+        }
+      ],
+      "title": "Bring settlement policy to the security cabinet",
+      "text": "Within 30 days, decisions on planning, land and enforcement in the occupied West Bank.",
+      "days": 30,
+      "status": "ahead"
+    },
+    {
+      "id": "crime-committee",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "15(ב)"
+        }
+      ],
+      "title": "Set up a ministerial committee on organized crime",
+      "text": "Within 30 days, chaired by the prime minister. The public security minister said on December 20 that it would come soon.",
+      "days": 30,
+      "status": "ahead",
+      "source": {
+        "name": "Walla",
+        "date": "2026-12-20",
+        "url": "https://www.walla.co.il/news/breaking-news/383966945"
+      }
+    },
+    {
+      "id": "bedouin",
+      "refs": [
+        {
+          "doc": "dem",
+          "n": "2(ה)(2)"
+        }
+      ],
+      "title": "Name a coordinator for Bedouin communities in the Negev",
+      "text": "Within 30 days, to lead work on settling land and planning.",
+      "days": 30,
+      "status": "ahead"
+    },
+    {
+      "id": "enforcement",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ד)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ד)"
+        }
+      ],
+      "title": "Set interim priorities for draft enforcement",
+      "text": "Within 21 days of the December 20 decision. The attorney general, police commissioner and chief military prosecutor present them.",
+      "date": "2027-01-10",
+      "status": "ahead",
+      "source": {
+        "name": "JDN",
+        "date": "2026-12-20",
+        "url": "https://www.jdn.co.il/news/2790169/"
+      }
+    },
+    {
+      "id": "crime-plan",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "15(ג)(1)"
+        },
+        {
+          "doc": "dem",
+          "n": "2(ד)(2)"
+        }
+      ],
+      "step": "Plan on crime in Arab communities due"
+    },
+    {
+      "id": "pupils",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "20(ג)"
+        }
+      ],
+      "title": "Propose equal funding per pupil in state schools",
+      "text": "Within 60 days, a cabinet resolution covering the state school streams, with a source of funding.",
+      "days": 60,
+      "status": "ahead"
+    },
+    {
+      "id": "conversion-therapy",
+      "refs": [
+        {
+          "doc": "dem",
+          "n": "2(יד)(5)"
+        }
+      ],
+      "title": "Propose a ban on conversion therapy for minors",
+      "text": "Within 60 days, a bill brought to the cabinet.",
+      "days": 60,
+      "status": "ahead"
+    },
+    {
+      "id": "shkedy",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ח)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ז)"
+        }
+      ],
+      "step": "Shkedy committee reports",
+      "note": "The agreements allow two months from its appointment, which would be February 20. The Defense Ministry set March 1.",
+      "noteSource": {
+        "name": "JDN",
+        "date": "2026-12-20",
+        "url": "https://www.jdn.co.il/news/2790169/"
+      }
+    },
+    {
+      "id": "basic-law",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ו)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ו)"
+        }
+      ],
+      "step": "Basic Law: Service due"
+    },
+    {
+      "id": "police",
+      "refs": [
+        {
+          "doc": "dem",
+          "n": "2(ג)(3)"
+        }
+      ],
+      "title": "Approve a plan for 5,000 more police officers",
+      "text": "Within 90 days, a buildup spread over 2027–2031.",
+      "days": 90,
+      "status": "ahead"
+    },
+    {
+      "id": "draft-first",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ח)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ז)"
+        }
+      ],
+      "step": "Draft bill due for its first vote"
+    },
+    {
+      "id": "budget",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "17(ב)"
+        }
+      ],
+      "title": "Approve the 2027 and 2028 budgets",
+      "text": "Within 145 days. The legal deadline for the 2027 budget is May 9.",
+      "days": 145,
+      "status": "ahead"
+    },
+    {
+      "id": "strategy",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "11(ב)"
+        },
+        {
+          "doc": "lines",
+          "n": "7"
+        }
+      ],
+      "title": "Approve a national security strategy",
+      "text": "Within five months.",
+      "date": "2027-05-10",
+      "status": "ahead"
+    },
+    {
+      "id": "draft-final",
+      "refs": [
+        {
+          "doc": "main",
+          "n": "12(ט)"
+        },
+        {
+          "doc": "utj",
+          "n": "3(ח)"
+        }
+      ],
+      "title": "Pass the draft law",
+      "text": "Within 60 days of its first vote. This is the latest date if the first vote comes on its deadline.",
+      "days": 180,
+      "status": "ahead"
+    }
+  ],
+  "conflicts": [
+    {
+      "title": "Civil registration for same-sex couples",
+      "a": {
+        "ref": {
+          "doc": "dem",
+          "n": "2(יד)(2)"
+        },
+        "text": "Open civil registration to same-sex couples."
+      },
+      "b": {
+        "ref": {
+          "doc": "utj",
+          "n": "5(א)–(ב)"
+        },
+        "text": "No change to marriage, divorce or personal status without UTJ's written consent."
+      }
+    },
+    {
+      "title": "Business on Shabbat",
+      "a": {
+        "ref": {
+          "doc": "dem",
+          "n": "2(ח)(1)"
+        },
+        "text": "Examine letting local authorities decide what opens on rest days."
+      },
+      "b": {
+        "ref": {
+          "doc": "utj",
+          "n": "5(ט)(1)"
+        },
+        "text": "Keep the Shabbat status quo and enforce the existing law."
+      }
+    },
+    {
+      "title": "Kosher phones",
+      "a": {
+        "ref": {
+          "doc": "dem",
+          "n": "2(יג)(5)"
+        },
+        "text": "Remove limits on moving a number between kosher and ordinary plans."
+      },
+      "b": {
+        "ref": {
+          "doc": "utj",
+          "n": "5(ט)(5)"
+        },
+        "text": "Keep the 2024 kosher phone law unless UTJ agrees to change it."
+      }
+    },
+    {
+      "title": "Adding a partner such as Ra'am",
+      "a": {
+        "ref": {
+          "doc": "main",
+          "n": "31"
+        },
+        "text": "Yashar! may add a faction after consulting its partners."
+      },
+      "b": {
+        "ref": {
+          "doc": "utj",
+          "n": "6(ב)(2)"
+        },
+        "text": "No faction may join without the consent of all the founding factions."
+      }
+    },
+    {
+      "title": "Which agreement wins",
+      "a": {
+        "ref": {
+          "doc": "dem",
+          "n": "1(ג)"
+        },
+        "text": "The main agreement prevails. Yisrael Beiteinu's and Yesh Atid's agreements say the same."
+      },
+      "b": {
+        "ref": {
+          "doc": "utj",
+          "n": "8(ח)(4)"
+        },
+        "text": "UTJ's clauses on service, education and religion prevail over any other agreement."
+      }
+    }
+  ],
+  "conflictsSource": {
+    "name": "Jerusalem Post",
+    "date": "2026-12-10",
+    "url": "https://www.jpost.com/israel-news/article-917707"
+  },
+  "ladder": {
+    "trigger": "basic-law",
+    "refs": [
+      {
+        "doc": "utj",
+        "n": "7(ד)"
+      },
+      {
+        "doc": "utj",
+        "n": "7(ו)–(ז)"
+      }
+    ],
+    "steps": [
+      {
+        "after": 0,
+        "title": "Time to repair",
+        "text": "The coalition has 14 days to pass the law late."
+      },
+      {
+        "after": 14,
+        "title": "Free votes",
+        "text": "UTJ's members may vote as they like, except on the budget."
+      },
+      {
+        "after": 28,
+        "title": "Bills frozen",
+        "text": "Basic Laws, other partners' promised bills and major economic reforms stop."
+      },
+      {
+        "after": 44,
+        "title": "Released",
+        "text": "UTJ owes the coalition nothing, including its votes for the budget."
+      }
+    ],
+    "extension": "If a joint committee finds an outside cause, such as a court ruling or a security emergency, the date can move by up to 20 days."
+  },
+  "limits": [
+    "The clauses were read in the PDFs that Israeli news sites published on December 9, with automated reading and translation tools. No Hebrew-reading lawyer has reviewed this page.",
+    "The published copies show blank signature lines. We have not compared them with the versions filed with the Knesset.",
+    "The annexes on the draft are not in the PDFs. What this page says about them comes from press reports of the outline published on December 9.",
+    "The main agreement leaves blank the list of its core clauses. The UTJ agreement names them as 12, 19 and 25.",
+    "A few cross-references in the UTJ agreement are broken, including one in the list of failures that start its penalty clock.",
+    "The second UTJ agreement has not been published."
+  ]
+}

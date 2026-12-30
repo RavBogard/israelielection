@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
+import agreementsJson from "@/data/coalition-agreements.json";
 import ballotJson from "@/data/ballot-directory.json";
 import briefingsJson from "@/data/briefings/_index.json";
 import comparisonJson from "@/data/comparison-questions.json";
@@ -44,7 +45,7 @@ const DATED: Record<string, string | undefined> = {
   "/news": briefingDates.at(-1),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": timelineJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked,
+  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
   "/issues": latest(...Object.values(issues)), "/communities": latest(...Object.values(communities)), "/how-it-works": latest(...Object.values(guides)),
@@ -68,6 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/results",
     "/timeline",
     "/glossary",
+    "/government/agreements",
     "/vote-map",
     "/american-lens",
     "/how-it-works",
