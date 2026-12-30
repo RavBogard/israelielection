@@ -554,7 +554,7 @@ export function Pairs({ c }: { c: LabeledChart }) {
   );
 }
 
-/** Shade for a percentage cell in a heat table: the theme's ink mixed into its page ground by the cell's size (lib/chart-form.ts heatShare), under ink text that reads at 4.5:1 on every step in both themes. */
+/** Shade for a percentage cell in a heat table: the measure blue mixed into its page ground by the cell's size (lib/chart-form.ts heatShare), under ink text that reads at 4.5:1 on every step in both themes. */
 export function heatStyle(
   cell: string | undefined,
   max: number,
@@ -563,14 +563,14 @@ export function heatStyle(
   return k === null
     ? undefined
     : {
-        background: `color-mix(in oklab, var(--ink) ${k}%, var(--bg))`,
+        background: `color-mix(in oklab, var(--measure) ${k}%, var(--bg))`,
         color: "var(--ink)",
       };
 }
 
 /** Fills for a stacked bar's parts, in order, and the text on each (at least 4.5:1 in both themes). */
-const FILLS = ["var(--ink)", "var(--ink-3)", "var(--line-2)"],
-  ON_FILL = ["var(--bg)", "var(--bg)", "var(--ink)"];
+const FILLS = ["var(--measure)", "var(--measure-2)", "var(--line-2)"],
+  ON_FILL = ["var(--sheet)", "var(--sheet)", "var(--ink)"];
 
 /** Counts split into parts: one stacked bar per row on a shared scale from zero, each part's count inside it and the total at the end. */
 export function Stacks({ c }: { c: LabeledChart }) {

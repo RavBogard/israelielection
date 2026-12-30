@@ -47,7 +47,8 @@
 .article .bars li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) var(--bv, 4.2em); align-items: center; gap: 12px; font-size: 14.5px; }
 .article .bars .bl { line-height: 1.25; }
 .article .bars .bt { height: 14px; display: block; background: var(--cell); }
-.article .bars .bf { display: block; height: 100%; background: var(--ink); min-width: 2px; }
+.article .bars .bf { display: block; height: 100%; background: var(--measure); min-width: 2px; }
+.article .bars .bf.g2 { background: var(--sheet); box-shadow: inset 0 0 0 2.5px var(--measure-2); } /* the second of two groups being compared */
 .article .bars .bv { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); } /* physical: chart geometry */
 
 .article .tw { overflow-x: auto; margin-top: 12px; }
@@ -111,8 +112,8 @@
    (solid, ring, grey, grey ring) as well as position, so nothing depends on colour alone. */
 .article .cv-legend { margin: 12px 0 8px; }
 .article .cv-m { display: inline-block; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; flex: none; }
-.article .cv-m.solid { background: var(--ink); }
-.article .cv-m.ring { background: var(--sheet); border: 2.5px solid var(--ink); }
+.article .cv-m.solid { background: var(--measure); }
+.article .cv-m.ring { background: var(--sheet); border: 2.5px solid var(--measure-2); }
 .article .cv-m.grey { background: var(--ink-3); border-radius: 0; transform: rotate(45deg) scale(.85); }
 .article .cv-m.grey-ring { background: var(--sheet); border: 2.5px solid var(--ink-3); border-radius: 0; }
 .article .cv-dots ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); column-gap: 14px; }
@@ -147,8 +148,8 @@
 .article .cv-sparks .tk { position: relative; display: block; height: 44px; margin: 0 5px; border-bottom: 1px solid var(--line-2); }
 .article .cv-sparks .tk .g { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: var(--line); } /* physical: chart geometry */
 .article .cv-sparks svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.article .cv-sparks path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.article .cv-sparks .pt { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ink); }
+.article .cv-sparks path { fill: none; stroke: var(--measure); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.article .cv-sparks .pt { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--measure); }
 .article .cv-sparks .lists { position: relative; display: block; height: 16px; margin: 4px 5px 0; }
 .article .cv-sparks .ln-2 .lists { height: 32px; }
 .article .cv-sparks .ls { position: absolute; top: 0; box-sizing: border-box; padding-left: 4px; border-left: 1px solid var(--ink-3); font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* physical: chart geometry */
@@ -177,12 +178,12 @@
 .article .cv-lines .grid { stroke: var(--line); stroke-width: 1; }
 .article .cv-lines .tick { fill: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
 .article .cv-lines .ser path { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.article .cv-lines .ser.solid path { stroke: var(--ink); }
-.article .cv-lines .ser.ring path { stroke: var(--ink-2); }
+.article .cv-lines .ser.solid path { stroke: var(--measure); }
+.article .cv-lines .ser.ring path { stroke: var(--measure-2); }
 .article .cv-lines .ser.grey path, .article .cv-lines .ser.grey-ring path { stroke: var(--ink-3); }
 .article .cv-lines .ser circle { stroke-width: 2; }
-.article .cv-lines .ser.solid circle { fill: var(--ink); stroke: var(--sheet); }
-.article .cv-lines .ser.ring circle { fill: var(--sheet); stroke: var(--ink); }
+.article .cv-lines .ser.solid circle { fill: var(--measure); stroke: var(--sheet); }
+.article .cv-lines .ser.ring circle { fill: var(--sheet); stroke: var(--measure-2); }
 .article .cv-lines .ser.grey circle { fill: var(--ink-3); stroke: var(--sheet); }
 .article .cv-lines .ser.grey-ring circle { fill: var(--sheet); stroke: var(--ink-3); }
 .article .cv-lines .end { font-size: 12.5px; fill: var(--ink-2); }
