@@ -1,59 +1,24 @@
-import { partyText, blocText } from "@/lib/i18n/overlays";
+import ThresholdWhatIf from "@/components/ThresholdWhatIf";
+import { parties } from "@/lib/data";
+import { finalResult } from "@/lib/final-result";
 import type { Lang } from "@/lib/i18n";
-import builder from "@/lib/i18n/builder";
-import ThresholdWhatIf, {
-  type WhatIfParty,
-} from "@/components/ThresholdWhatIf";
-import { averagePoll, blocs, mainPolls, parties } from "@/lib/data";
-import { lettersOf } from "@/lib/letters";
+import { partyText } from "@/lib/i18n/overlays";
+import { pageDict } from "@/lib/i18n/page-text";
 import { resultsConfig } from "@/lib/results-live";
-import { seatsIn } from "@/lib/polls";
-import { thresholdSeats } from "@/lib/watch";
-import { countView } from "@/lib/count-view";
 
-const WHEN = (lang: Lang, at: string) =>
-  new Intl.DateTimeFormat(lang, { timeZone: "Asia/Jerusalem", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(at));
+/** What the recount tool says, for its dictionary in each edition. */
+export const WHAT_IF_WORDS = [
+  "The 2026 vote under another threshold", "Move the threshold and see who gets in.", "The 120 seats are counted again from the certified 2026 votes.",
+  "Threshold", "Count surplus-vote agreements", "{0} lists get in. {1} of the valid votes elect no one.", "These are the real rules and the real result.", "Back to the real rules",
+  "Seats: {0}", "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.",
+];
+/** The signed agreements between two lists, as id pairs. */
+export const signedPairs = resultsConfig.agreements.filter((a) => a.status === "signed" && a.parties.length === 2).map((a) => [a.parties[0], a.parties[1]] as [string, string]);
+/** The lists that could enter at the lowest threshold on offer (1%). */
+export const whatIfLists = finalResult.lists.filter((l) => l.votes / finalResult.valid >= 0.01);
 
-/**
- * The threshold what-if for the seats guide, fed on the server from the committee's count (vote shares and the
- * 3.25% line, provisional) and, with no count saved, from the poll average.
- */
-export default async function WhatIf({ lang = "en" }: { lang?: Lang } = {}) {
-  const view = await countView();
-  const edge = thresholdSeats(resultsConfig.threshold) + 1.5;
-  const EDGE_SHARE = 0.045;
-  const list: WhatIfParty[] = parties
-    .filter((p) => p.coalitionCard !== "hidden")
-    .map((p) => {
-      const seats = seatsIn(averagePoll, p.id) ?? 0;
-      return {
-        id: p.id,
-        name: partyText(p, "name", lang).text,
-        bloc: p.bloc,
-        letters: lettersOf[p.id] ?? null,
-        seats: Math.round(seats * 10) / 10,
-        near: view ? ((view.shares[p.id] ?? 0) > 0 && (view.shares[p.id] ?? 0) <= EDGE_SHARE) || p.coalitionCard === "out" : (seats > 0 && seats <= edge) || p.coalitionCard === "out",
-        share: view ? (view.shares[p.id] ?? 0) : null,
-      };
-    });
-  const agreements = resultsConfig.agreements
-    .filter((a) => a.status === "signed" && a.parties.length === 2)
-    .map((a) => [a.parties[0], a.parties[1]] as [string, string]);
-  return (
-    <ThresholdWhatIf
-      parties={list}
-      blocs={blocs.map((b) => ({ ...b, label: blocText(b, lang).text }))}
-      threshold={resultsConfig.threshold}
-      agreements={agreements}
-      basis={view ? "count" : "poll"}
-      pollsLabel={
-        view
-          ? `${builder[lang].countPhrase(false)} (${WHEN(lang, view.at)})`
-          : lang === "en"
-          ? `the average of the latest ${mainPolls.length} polls (${averagePoll.published})`
-          : builder[lang].averagePhrase(mainPolls.length) +
-            ` (${averagePoll.published})`
-      }
-    />
-  );
+/** The recount tool that opens the seats guide, fed with the certified 2026 votes. */
+export default function WhatIf({ lang = "en" }: { lang?: Lang }) {
+  const name = (id: string) => partyText(parties.find((p) => p.id === id)!, "name", lang).text;
+  return <ThresholdWhatIf parties={whatIfLists.map((l) => ({ id: l.id, name: name(l.id), votes: l.votes }))} valid={finalResult.valid} threshold={resultsConfig.threshold} agreements={signedPairs} dict={pageDict(lang, WHAT_IF_WORDS)} />;
 }

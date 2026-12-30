@@ -1558,5 +1558,15 @@
   "Link copied": "Lien copié",
   "Due by {0}:": "Avant le {0} :",
   "A promise is listed with a ministry when the coalition agreement names that ministry, or when the subject is plainly its own. The others fall to the whole cabinet.": "Une promesse figure à côté d'un ministère quand l'accord de coalition le nomme, ou quand le sujet relève clairement de lui. Les autres reviennent à tout le gouvernement.",
-  "All the dated promises": "Toutes les promesses datées"
+  "All the dated promises": "Toutes les promesses datées",
+  "The 2026 vote under another threshold": "Le vote de 2026 avec un autre seuil",
+  "Move the threshold and see who gets in.": "Déplacez le seuil et voyez qui entre.",
+  "The 120 seats are counted again from the certified 2026 votes.": "Les 120 sièges sont recalculés à partir des voix certifiées de 2026.",
+  "Threshold": "Seuil électoral",
+  "Count surplus-vote agreements": "Compter les accords de surplus de voix",
+  "{0} lists get in. {1} of the valid votes elect no one.": "{0} listes entrent. {1} des suffrages valables n'élisent personne.",
+  "These are the real rules and the real result.": "Ce sont les vraies règles et le vrai résultat.",
+  "Back to the real rules": "Revenir aux vraies règles",
+  "Seats: {0}": "Sièges : {0}",
+  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "Seul le calcul change ici. Avec une autre règle, des partis auraient pu fusionner et des électeurs voter autrement."
 }

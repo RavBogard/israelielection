@@ -1558,5 +1558,15 @@
   "Link copied": "پیوند کپی شد",
   "Due by {0}:": "تا {0}:",
   "A promise is listed with a ministry when the coalition agreement names that ministry, or when the subject is plainly its own. The others fall to the whole cabinet.": "وعده وقتی کنار یک وزارتخانه می‌آید که توافق ائتلافی نام آن را برده باشد یا موضوع آشکارا در حوزهٔ آن باشد. بقیه بر عهدهٔ کل هیئت دولت است.",
-  "All the dated promises": "همهٔ وعده‌های تاریخ‌دار"
+  "All the dated promises": "همهٔ وعده‌های تاریخ‌دار",
+  "The 2026 vote under another threshold": "رأی 2026 با حد نصابی دیگر",
+  "Move the threshold and see who gets in.": "حد نصاب را جابه‌جا کنید و ببینید چه کسی وارد می‌شود.",
+  "The 120 seats are counted again from the certified 2026 votes.": "120 کرسی دوباره بر پایهٔ آرای تأییدشدهٔ 2026 شمرده می‌شود.",
+  "Threshold": "حد نصاب",
+  "Count surplus-vote agreements": "احتساب توافق‌های آرای مازاد",
+  "{0} lists get in. {1} of the valid votes elect no one.": "{0} فهرست وارد می‌شوند. {1} از آرای معتبر کسی را به کنست نمی‌فرستد.",
+  "These are the real rules and the real result.": "این‌ها قواعد واقعی و نتیجهٔ واقعی است.",
+  "Back to the real rules": "بازگشت به قواعد واقعی",
+  "Seats: {0}": "کرسی‌ها: {0}",
+  "This moves only the arithmetic. Under a different rule, parties might have merged and people might have voted differently.": "این ابزار فقط محاسبه را تغییر می‌دهد. با قاعده‌ای دیگر شاید احزاب ادغام می‌شدند و مردم رأی دیگری می‌دادند."
 }

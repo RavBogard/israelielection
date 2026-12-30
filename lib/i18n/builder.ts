@@ -178,23 +178,8 @@ const en = {
   profileMore: (name: string) => `has where ${name} stands on each issue, its seats in every poll, the names on its list, bios and sources.`,
   profileLead: "The ",
   fullProfile: "full profile",
-
-  // The threshold what-if
-  whatIfLabel: "Threshold what-if",
-  whatIfTry: "Try it.",
-  whatIfCaption: (polls: string, threshold: number) => ` Set each list near the threshold to pass or fail and watch where the seats go. Arithmetic from ${polls}, not a prediction: each list's share is its average seats over 120, and a list set to pass sits exactly at ${threshold}%.`,
-  whatIfAverage: (seats: number) => `${seats} in the average`,
-  whatIfBelowAll: "below in every poll",
-  whatIfCaptionCount: (count: string, threshold: number) => ` Set each list near the threshold to pass or fail and watch where the seats go. Arithmetic from ${count}, provisional until the official result and not a prediction: each list's share is its share of the valid votes counted so far, and a list set to pass sits exactly at ${threshold}%.`,
-  whatIfShare: (pct: string) => `${pct} of the count`,
-  whatIfNoVotes: "no votes in the count",
-  whatIfToggle: (name: string) => `${name}: passes or fails the threshold`,
   passes: "Passes",
   fails: "Fails",
-  whatIfGrid: (blocs: string) => `Seats by bloc: ${blocs}`,
-  whatIfWasted: "Votes that elect no one: ",
-  whatIfWastedOf: " of the valid vote",
-  whatIfCastFor: (names: string[]) => `, cast for ${names.join(", ")}.`,
 
   /** The seven comparison rows' own labels (lib/compare AXES), for issues the questions file does not label. */
   axes: { draft: "Haredi draft", courts: "Courts and the judicial overhaul", war: "The October 7 inquiry", wb: "West Bank and annexation", relig: "Religion and state", econ: "Cost of living and the economy", pstate: "A Palestinian state" } as Record<string, string>,
