@@ -1,0 +1,48 @@
+name: Weekly summary
+
+# Emails a weekly summary once it is on the site. An issue reaches main with an `approved` date only after Daniel has
+# approved it; the site itself refuses anything else, and sends each issue once (lib/weekly-email.ts).
+on:
+  push:
+    branches: [main]
+    paths: ["data/weekly/*.json"]
+  workflow_dispatch:
+concurrency:
+  group: weekly-summary
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  send:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: data/weekly
+      - name: Newest approved issue
+        id: issue
+        run: |
+          for f in $(ls -r data/weekly/20*.json 2>/dev/null); do
+            if [ "$(jq -r '.approved // empty' "$f")" ]; then echo "date=$(basename "$f" .json)" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "No approved issue."
+      - name: Wait for its page, then send
+        if: steps.issue.outputs.date
+        env:
+          DATE: ${{ steps.issue.outputs.date }}
+        run: |
+          site=https://www.israelvotes.org
+          for try in $(seq 40); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$site/news/$DATE")" = 200 ] && live=1 && break
+            sleep 30
+          done
+          [ "$live" ] || { echo "::error::The page for $DATE is not up after 20 minutes, so nothing was sent."; exit 1; }
+          state=$(curl -s -X POST "$site/api/weekly/send" | jq -r '.state // "unreadable"')
+          echo "Answer: $state"
+          case "$state" in
+            sent|already|nothing_to_send) ;;
+            closed) echo "::warning::Email is not switched on, so the summary is on the site only." ;;
+            *) echo "::error::The email was not sent ($state)."; exit 1 ;;
+          esac

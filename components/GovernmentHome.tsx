@@ -4,6 +4,7 @@ import { KeyDates, PartnerLeaves, SeatsByRole, TensionMap } from "@/components/g
 import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
+import EmailSignup from "@/components/weekly/EmailSignup";
 import DeadlineBoard from "@/components/government/DeadlineBoard";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
@@ -129,6 +130,8 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
           <Src lang={lang} list={[...exit("budget"), ...exit("dissolve"), ...exit("replace"), ...exit("partner")]} />
         </div>
       </section>
+
+      <EmailSignup lang={lang} />
 
       <nav className="gh-more" aria-labelledby="gh-more" data-testid="gh-more">
         <h2 id="gh-more">{s.linksH}</h2>

@@ -1,5 +1,6 @@
 import briefingsJson from "@/data/briefings/_index.json";
 import { DESCRIPTION } from "@/lib/site";
+import { weeklies, type Weekly } from "@/lib/weekly";
 
 export const dynamic = "force-static";
 export const revalidate = 900;
@@ -47,19 +48,26 @@ function item(b: FeedBriefing): string {
   ].join("");
 }
 
+function issue(w: Weekly): string {
+  const link = `${NEWS}/${w.date}`;
+  const html = `<p>${esc(w.lede)}</p>${w.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.items.map((i) => `<p>${esc(i.text)}${(i.sources ?? []).map((x) => ` <a href="${esc(x.url)}">(${esc(x.name)})</a>`).join("")}</p>`).join("")}`).join("")}`;
+  return `<item><title>${esc(w.title)}</title><link>${esc(link)}</link><guid isPermaLink="true">${esc(link)}</guid><pubDate>${new Date(`${w.date}T12:00:00Z`).toUTCString()}</pubDate><description>${cdata(html)}</description></item>`;
+}
+
 export function GET() {
   const briefings = [...(briefingsJson as FeedBriefing[])].sort((a, b) => b.date.localeCompare(a.date));
-  const last = briefings[0] ? `<lastBuildDate>${new Date(briefings[0].generatedAt).toUTCString()}</lastBuildDate>` : "";
+  const newest = weeklies[0] && `${weeklies[0].date}T12:00:00Z`;
+  const last = newest ? `<lastBuildDate>${new Date(newest).toUTCString()}</lastBuildDate>` : briefings[0] ? `<lastBuildDate>${new Date(briefings[0].generatedAt).toUTCString()}</lastBuildDate>` : "";
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>${esc("Israel Votes: daily briefing")}</title>
+<title>${esc("Israel Votes: the weekly summary")}</title>
 <link>${NEWS}</link>
 <atom:link href="${NEWS}/feed.xml" rel="self" type="application/rss+xml"/>
 <description>${esc(DESCRIPTION)}</description>
 <language>en-us</language>
 ${last}
-${briefings.map(item).join("\n")}
+${[...weeklies.map(issue), ...briefings.map(item)].join("\n")}
 </channel>
 </rss>
 `;
