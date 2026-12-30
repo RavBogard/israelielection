@@ -1,0 +1,32 @@
+/* The weekly summary: the issue, the signup under a page, and the two signup pages. */
+.wk-issue { max-width: 720px; }
+.wk-issue h2, .wk-issue h3 { font: 700 var(--fs-sec3)/1.2 var(--display); color: var(--ink); margin: 30px 0 8px; }
+.wk-issue .wk-item { margin: 0 0 16px; }
+.wk-issue .wk-item > p { margin: 0; font-size: 17px; line-height: 1.6; }
+.wk-issue .wk-item > .fig-src { margin-top: 3px; font-size: 13px; }
+.wk-issue figure { margin: 22px 0 0; }
+.wk-issue figcaption { font: 700 var(--fs-sec3)/1.2 var(--display); color: var(--ink); }
+.wk-issue ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
+.wk-issue ol p { margin: 0 0 4px; font-size: 15.5px; color: var(--ink); }
+.wk-issue ol div { display: flex; align-items: center; gap: 7px; font-size: 14px; margin-top: 3px; }
+.wk-issue ol i { block-size: 17px; min-inline-size: 1px; }
+.wk-issue ol b { font: 700 17px/1 var(--display); color: var(--ink); }
+.wk-issue i.for { background: var(--side-a); }
+.wk-issue i.against { background: var(--side-b); }
+.wk-checked { margin-top: 26px; }
+
+.wk-signup { margin: 52px 0 0; padding: 22px 0 6px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 48px; }
+.wk-signup h2 { margin: 0 0 6px; font: 700 var(--fs-sec)/1.1 var(--display); color: var(--ink); }
+.wk-signup p { margin: 0; max-width: 60ch; }
+.wk-signup .fig-note { margin-top: 10px; }
+.wk-form label { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.wk-form > div { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; }
+.wk-form input[type="email"] { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--sheet); color: var(--ink); }
+.wk-form input[aria-invalid] { border-color: var(--side-b); border-width: 2px; }
+.wk-form .btn { background: var(--ink); color: var(--bg); padding: 10px 18px; }
+.wk-form .btn:hover { background: var(--text); }
+.wk-hp { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.wk-said { min-block-size: 1.5em; margin: 8px 0 0; color: var(--ink); font-weight: 600; font-size: 15px; }
+.wk-page { padding-bottom: 72px; }
+.wk-page > p { max-width: 62ch; margin: 14px 0; }
+@media print { .wk-signup { display: none; } .wk-issue i { print-color-adjust: exact; } }

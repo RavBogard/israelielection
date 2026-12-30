@@ -1,4 +1,9 @@
-import SubscriptionControls from "@/components/subscriptions/SubscriptionControls";
-import {subscriptionText} from "@/lib/i18n/subscriptions";
-export const metadata={title:subscriptionText("zh").title,robots:{index:false,follow:false},referrer:"no-referrer" as const};
-export default function Page(){return <SubscriptionControls lang="zh" mode="signup"/>;}
+import { SubscribePage } from "@/components/weekly/SubscriptionPages";
+import { localizedAlternates } from "@/lib/canonical";
+import { subscriptionText } from "@/lib/i18n/subscriptions";
+
+const t = subscriptionText("zh");
+export const metadata = { title: t.title, description: t.intro, alternates: localizedAlternates("/zh/subscriptions") };
+export default function Page() {
+  return <SubscribePage lang="zh" />;
+}

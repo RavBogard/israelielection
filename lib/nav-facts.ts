@@ -7,14 +7,14 @@ import { blocTotals, seatFigure } from "./polls";
 import { exitRows } from "./results-phase";
 import type { BlocId, Party, Poll } from "./types";
 
-export type NavFactInput = { newestPoll?: string; newestBriefing?: string };
+export type NavFactInput = { newestPoll?: string; newestSummary?: string };
 
-/** A live line under a menu group, only where it changes: Government carries the newest briefing's date, Elections and polls the newest poll's. */
+/** A live line under a menu group, only where it changes: Government carries the newest weekly summary's date, Elections and polls the newest poll's. */
 export function navFacts(i: NavFactInput, lang: Lang = "en"): Record<string, string> {
-  const [poll, briefing] = lang === "he" ? ["סקר", "תדריך"] : [ui(lang, "poll"), ui(lang, "briefing")];
+  const [poll, summary] = lang === "he" ? ["סקר", "סיכום"] : [ui(lang, "poll"), ui(lang, "summary")];
   const dated = (word: string, date: string) => { const t = `${word} ${shortDate(date, lang)}`; return t[0].toUpperCase() + t.slice(1); };
   return {
-    ...(i.newestBriefing && { government: dated(briefing, i.newestBriefing) }),
+    ...(i.newestSummary && { government: dated(summary, i.newestSummary) }),
     ...(i.newestPoll && { elections: dated(poll, i.newestPoll) }),
   };
 }

@@ -9,6 +9,9 @@ import suppressedJson from "@/data/briefings/_suppressed.json";
 import { briefingSuppressed } from "@/lib/i18n/briefing";
 import type { Briefing } from "@/lib/briefing";
 import PageHead from "@/components/PageHead";
+import EmailSignup from "@/components/weekly/EmailSignup";
+import WeeklyIssue from "@/components/weekly/WeeklyIssue";
+import { weeklies, weeklyOn, weeklySpan } from "@/lib/weekly";
 import Sentences from "../Sentences";
 
 const briefings = briefingsJson as Briefing[];
@@ -18,11 +21,13 @@ const IL = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", month:
 const label = (date: string) => LONG.format(new Date(`${date}T12:00:00Z`));
 
 export function generateStaticParams() {
-  return [...briefings, ...suppressed].map((b) => ({ date: b.date }));
+  return [...weeklies, ...briefings, ...suppressed].map((b) => ({ date: b.date }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }): Promise<Metadata> {
   const { date } = await params;
+  const issue = weeklyOn(date);
+  if (issue) return { title: issue.title, description: issue.lede, alternates: alternates(`/news/${date}`) };
   const b = briefings.find((x) => x.date === date);
   if (!b) return { title: "Briefing", ...(suppressed.some((x) => x.date === date) ? { robots: { index: false } } : {}) };
   return {
@@ -32,9 +37,24 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   };
 }
 
-/** One day's briefing at its own address, so a day can be linked, quoted and found again. */
+/** A weekly summary, or a day's briefing from before they replaced it, at its own address. */
 export default async function Page({ params }: { params: Promise<{ date: string }> }) {
   const { date } = await params;
+  const issue = weeklyOn(date), n = issue ? weeklies.indexOf(issue) : -1;
+  if (issue) return (
+    <div className="ix nw">
+      <div className="wrap">
+        <PageHead title={issue.title} standfirst={issue.lede}><p className="ph-meta">{issue.note ? "A short note" : "The weekly summary"}, {weeklySpan(issue)}</p></PageHead>
+        <WeeklyIssue w={issue} />
+        <nav className="nw-pager" aria-label="Other summaries">
+          {weeklies[n + 1] && <Link href={`/news/${weeklies[n + 1].date}`}>Earlier: {weeklies[n + 1].title}</Link>}
+          {weeklies[n - 1] && <Link href={`/news/${weeklies[n - 1].date}`}>Later: {weeklies[n - 1].title}</Link>}
+          <Link href="/this-week">This week in the Knesset</Link>
+        </nav>
+        <EmailSignup lang="en" />
+      </div>
+    </div>
+  );
   const i = briefings.findIndex((x) => x.date === date);
   if (i < 0) {
     if (!suppressed.some((x) => x.date === date)) notFound();
@@ -56,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ date: string 
       <div className="wrap">
         <PageHead title={<>Briefing, {label(b.date)}</>} standfirst={<>What changed in Israel&apos;s 2026 election that day, in a few sentences. Each sentence links the report it rests on.</>}>
           <p className="ph-meta">
-            {b.evidenceVersion===2?`Article-grounded briefing with independent claim review (${b.model}).`:`Legacy headline-based briefing (${b.model}), not reverified against full articles.`} {IL.format(new Date(b.generatedAt))} Israel time. <Link href="/news">Today&apos;s briefing and the latest headlines</Link>
+            {b.evidenceVersion===2?`Article-grounded briefing with independent claim review (${b.model}).`:`Legacy headline-based briefing (${b.model}), not reverified against full articles.`} {IL.format(new Date(b.generatedAt))} Israel time. <Link href="/news">The latest news</Link>
           </p>
         </PageHead>
         <section className="nw-brief nw-brief-page" aria-label="The briefing">

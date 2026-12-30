@@ -19,7 +19,7 @@ import { allPolls, parties } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { isExit } from "@/lib/polls";
 import { resultsConfig, resultsNow } from "@/lib/results-live";
-import briefingsJson from "@/data/briefings/_index.json";
+import { weeklies } from "@/lib/weekly";
 import Logo from "./Logo";
 import EditionDescription from "./EditionDescription";
 import Countdown from "./Countdown";
@@ -63,7 +63,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
   const utilities: NavItem[] = [{ href: `/${lang}`, label: ui(lang, "Home"), description: "" }, ...NAV_UTILITIES.map(translateItem)];
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   const closed = closedBy(pollsClose);
-  const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestBriefing: briefingsJson.map(b => b.date).sort().at(-1) }, lang);
+  const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestSummary: weeklies[0]?.date }, lang);
   const english = (n: NavItem) => n.hrefLang === "en" ? ` ${t.inEnglish}` : "";
   return <html lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"} className={`${frank.variable} ${sans.variable} ${isRtl(lang) ? arabic.variable : ""}`}>
     <body className="min-h-screen flex flex-col">

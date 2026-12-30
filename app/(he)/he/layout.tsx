@@ -23,7 +23,7 @@ import chrome, { HE_NAV_BAR, HE_NAV_GROUPS, HE_NAV_UTILITIES } from "@/lib/i18n/
 import { HebrewProvider } from "@/lib/i18n/HebrewProvider";
 import { HE_PUBLIC } from "@/lib/i18n";
 import { partyText } from "@/lib/i18n/overlays";
-import briefingsJson from "@/data/briefings/_index.json";
+import { weeklies } from "@/lib/weekly";
 import { allPolls, parties } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { visibleNavItems } from "@/lib/navigation";
@@ -63,7 +63,7 @@ export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)",
 const FACTS = navFacts(
   {
     newestPoll: allPolls.find((p) => !isExit(p))?.published,
-    newestBriefing: (briefingsJson as { date: string }[]).map((b) => b.date).sort().at(-1),
+    newestSummary: weeklies[0]?.date,
   },
   "he",
 );
