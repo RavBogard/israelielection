@@ -401,6 +401,12 @@ The Knesset as one bar (components/SeatBar.tsx, components/seatbar.css): segment
 - Segments with an href become one accessible link; hover strokes cells ink .7, focus 1.4.
 - Motion: the home hero fades cells in once (0.32s, 6ms stagger); nothing else moves unprompted; reduced motion turns it off.
 
+### The hall (signature; components/GovernmentChamber.tsx, components/government-chamber.css)
+The home page's opening picture while a government is in office. 120 round seats as the plenum (`chamberLayout`), the government on the right, the 61 line at the centre, the votes it can count on in Frank Ruhl 700 under it. Party colours name parties; fill says the role: full in the coalition, half for outside support, a 48% tint for abstaining, a 20% tint for the opposition.
+- Motion: one sweep from the right in about four seconds. The coalition fills to its total, pauses, the outside support crosses 61, then the rest. It is CSS only, runs once per page load and is off under reduced motion; the drawing underneath is always complete.
+- Taking a party away slides the others together over .65s so the gap to the line shows, with the party left as dashed places.
+- The home page stays short: the hall, three dates across, four questions as pictures, what changed, tools as pictures. Full graphics live on the pages those pictures open. Judge any change to it at phone width first.
+
 ### Ballot slip (signature)
 - Sheet white, 1px line-2 edge, 5px top bar in the fill colour, min-height 190px (170 on phones), auto-fill columns min 176px, 14px gap.
 - Letters Frank Ruhl 900 40px; name 700 16.5px; leader 13.5px ink-2; seats Frank Ruhl 700 36px bottom, tabular; a dashed hairline foot with one underlined "Profile" text link.

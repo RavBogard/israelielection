@@ -20,3 +20,11 @@
 .db > .fig-src { margin-top: 16px; }
 /* In a widget the frame gives the space around it. */
 .embed-page .db { margin: 0; }
+/* The home page: three across at every width, days first. */
+.db.db-compact { margin: 0; }
+.db.db-compact .db-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(12px, 3cqi, 32px); }
+.db.db-compact .db-cards li { padding-top: 12px; border-top-width: 1px; }
+.db.db-compact .db-left { font-size: clamp(27px, 7.4cqi, 60px); letter-spacing: -.02em; }
+.db.db-compact .db-left small { display: none; } /* "about" stays with the date */
+.db.db-compact .db-left.db-state { font-size: 20px; }
+@container (max-width: 680px) { .db.db-compact .db-t { font-size: 16px; margin-top: 8px; overflow-wrap: anywhere; } .db.db-compact .db-t:lang(de) { hyphens: auto; } .db.db-compact .db-when { font-size: 13px; } .db.db-compact .db-when span { display: block; } .db.db-compact .db-when span::before { content: none; } }

@@ -166,7 +166,7 @@ export default function TranslatedBody({
                   )}
                   <div
                     lang={localized || w.name === "Positions" ? lang : "en"}
-                    dir={w.name === "Positions" && isRtl(lang) ? "rtl" : "ltr"}
+                    dir={(w.name === "Positions" || w.name === "WhatIf") && isRtl(lang) ? "rtl" : "ltr"}
                   >
                     {w.name === "Chart" ? (
                       <Chart

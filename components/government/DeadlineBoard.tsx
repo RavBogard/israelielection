@@ -13,14 +13,14 @@ import "./deadline-board.css";
  * home page and other people's sites (/embed/deadlines). Dates and states come from data/government-in-office.json,
  * the consequences from `watch` in data/government-endings.json. No odds. `today` is YYYY-MM-DD in Israel.
  */
-export default function DeadlineBoard({ lang = "en", today, heading, sources = true }: { lang?: Lang; today: string; heading?: string; sources?: boolean }) {
+export default function DeadlineBoard({ lang = "en", today, heading, sources = true, compact = false }: { /** Days, name and date only, three across: the home page. */ compact?: boolean; lang?: Lang; today: string; heading?: string; sources?: boolean }) {
   const t = pageText(lang), titles = GOV_GRAPHICS[lang].dates.titles;
   const fill = (s: string) => s.replace("{free}", mediumDate(utjFree, lang)).replace("{released}", mediumDate(utjReleased, lang)).replace("{election}", longDate(budgetElection, lang));
   const items = watched.map(({ id, ifMissed, step }) => ({ id, date: step.date, approx: !!step.approx, basis: step.basis, status: step.status, title: titles[id] ?? step.title, ifMissed: fill(t(ifMissed)) }));
   return (
-    <section className="db" aria-label={heading ?? t("The dates that could end it")} data-testid="deadline-board">
+    <section className={`db${compact ? " db-compact" : ""}`} aria-label={heading ?? t("The dates that could end it")} data-testid="deadline-board">
       {heading && <h2 className="db-h">{heading}</h2>}
-      <DeadlineCards title={heading ? "h3" : "h2"} lang={lang} rendered={today} items={items} missed={t("If it is missed")} />
+      <DeadlineCards title={heading || compact ? "h3" : "h2"} lang={lang} rendered={today} items={items} missed={compact ? null : t("If it is missed")} />
       {sources && <Src lang={lang} list={watched.map((w) => w.step.source)} />}
     </section>
   );

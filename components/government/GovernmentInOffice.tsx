@@ -35,7 +35,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
   return (
     <div className="gio" data-testid="government-in-office">
       <House lang={lang} />
-      <Cabinet lang={lang} />
+      <Cabinet lang={lang} today={today} />
 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">{t("How it could end")}</h2>

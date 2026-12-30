@@ -1,29 +1,27 @@
-/* The threshold what-if inside a guide: toggles on the left, the re-counted 120 seats on the right. */
-.article .whatif { margin: 1.6em 0; padding: 14px 0 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-family: var(--body); }
-.article .whatif figcaption { font-size: 14.5px; line-height: 1.5; color: var(--text); margin: 0 0 14px; max-width: 70ch; }
-.article .whatif figcaption b { color: var(--ink); }
-.whatif .wi-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px 32px; align-items: start; }
-.whatif .wi-toggles { list-style: none; margin: 0; padding: 0; }
-.whatif .wi-toggles li { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto auto; gap: 6px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
-.whatif .wi-toggles li:last-child { border-bottom: 1px solid var(--line); }
-.whatif .wi-toggles .nm { font-weight: 600; color: var(--ink); display: flex; gap: 8px; align-items: baseline; min-width: 0; }
-.whatif .wi-toggles .let { font-family: var(--display); font-weight: 900; font-size: 15px; color: var(--ink-3); }
-.whatif .wi-toggles .avg { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
-.whatif .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; }
-.whatif .seg button { font: 600 13px var(--body); color: var(--ink-2); background: var(--sheet); border: 0; padding: 5px 10px; cursor: pointer; }
-.whatif .seg button + button { border-inline-start: 1px solid var(--line-2); }
-.whatif .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.whatif .wi-out .sg { width: 100%; }
-.whatif .wi-blocs { margin: 10px 0 0; font-size: 13.5px; }
-.whatif .wi-blocs div { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }
-.whatif .wi-blocs div:last-child { border-bottom: 1px solid var(--line); }
-.whatif .wi-blocs dt { display: flex; align-items: center; gap: 8px; color: var(--text); }
-.whatif .wi-blocs dd { margin-block: 0; margin-inline: auto 0; font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; display: flex; gap: 6px; align-items: baseline; }
-.whatif .wi-blocs dd small { font-family: var(--body); font-weight: 600; font-size: 12px; color: var(--ink-2); }
-.whatif .wi-waste { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
-.whatif .wi-waste b { color: var(--ink); }
-@media (max-width: 760px) {
-  .whatif .wi-body { grid-template-columns: minmax(0, 1fr); }
-  .whatif .wi-toggles li { grid-template-columns: 11px minmax(0, 1fr) auto; }
-  .whatif .wi-toggles .avg { grid-column: 2; font-size: 12.5px; }
-}
+/* The recount tool in the seats guide: the threshold above, the 120 seats and the lists below. */
+.whatif { margin: 1.6em 0; padding: 14px 0 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-family: var(--body); }
+.whatif figcaption { font-size: 15.5px; line-height: 1.5; color: var(--text); margin: 0 0 14px; max-width: 70ch; }
+.whatif figcaption b { color: var(--ink); }
+.whatif .wi-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 36px; align-items: start; }
+.whatif .wi-controls { grid-column: 1 / -1; }
+.whatif .wi-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; font-weight: 600; font-size: 16px; color: var(--ink); }
+.whatif .wi-line output { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; }
+.whatif .wi-line input { flex: 1 0 100%; block-size: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.whatif .wi-pairs { display: flex; align-items: center; gap: 10px; min-block-size: 44px; font-size: 15px; color: var(--ink); cursor: pointer; }
+.whatif .wi-pairs input { inline-size: 20px; block-size: 20px; margin: 0; accent-color: var(--ink); }
+.whatif .wi-waste, .whatif .wi-reset { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); min-block-size: 1.45em; }
+.whatif .wi-reset { color: var(--ink-2); display: flex; align-items: center; min-block-size: 40px; }
+.whatif .wi-reset button { font: 600 15px var(--body); color: var(--ink); background: none; border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.whatif .sg { inline-size: 100%; }
+.whatif ul.wi-lists.wi-lists { list-style: none; margin: 0; padding: 0; }
+.whatif ul.wi-lists li { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto 2ch 3ch; gap: 10px; align-items: baseline; margin: 0; padding: 5px 0; border-top: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
+.whatif .wi-lists li:first-child { border-top: 0; }
+.whatif .wi-lists .sw { inline-size: 11px; block-size: 11px; }
+.whatif .wi-lists .nm { font-weight: 600; color: var(--ink); }
+.whatif .wi-lists .sh { font-size: 13px; color: var(--ink-2); }
+.whatif .wi-lists b { font: 700 18px/1 var(--display); color: var(--ink); text-align: end; }
+.whatif .wi-lists small { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.whatif .wi-lists .out .nm, .whatif .wi-lists .out b { color: var(--ink-2); font-weight: 400; }
+.whatif .wi-lists .out .sw { opacity: .35; }
+.whatif .wi-note { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); max-width: 70ch; }
+@media (max-width: 700px) { .whatif .wi-body { grid-template-columns: minmax(0, 1fr); } }

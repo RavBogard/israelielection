@@ -3,13 +3,17 @@ import { agreements as a, budgetDeadline, clausesFor, docOf, GRADES, ladderSteps
 import type { IssueSlug } from "@/lib/articles";
 import { mediumDate, shortDate } from "@/lib/format";
 import type { GovSource } from "@/lib/government-in-office";
+import { addDays } from "@/lib/formation";
 import { israelDate } from "@/lib/home-since";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import { SourceItems, SourceLink } from "@/components/SourceList";
 import ClauseLinks from "./ClauseLinks";
+import { PromiseFilter, PromiseLink } from "./PromiseTools";
 import "./agreements.css";
 
+/** "Due in the next 30 days" on the list of dated promises. */
+const SOON = 30;
 type State = Grade | "passed";
 const ORDER: State[] = ["done", "partly", "begun", "none", "missed", "passed"];
 const MARK: Record<State, string> = { done: "✓", partly: "", begun: "", none: "", missed: "✕", passed: "?" };
@@ -68,7 +72,8 @@ function Ladder({ lang }: { lang: Lang }) {
 /** The coalition agreements: dated promises, the penalty clock, each clause in plain words, and where they clash. */
 export default function Agreements({ now, lang = "en" }: { now: number; lang?: Lang }) {
   const t = pageText(lang);
-  const today = israelDate(now);
+  const today = israelDate(now), horizon = addDays(today, SOON);
+  const soon = promises.filter((p) => p.date >= today && p.date <= horizon && !["done", "missed"].includes(p.grade));
   return (
     <div className="agr" data-testid="coalition-agreements">
       <Score today={today} lang={lang} />
@@ -82,17 +87,19 @@ export default function Agreements({ now, lang = "en" }: { now: number; lang?: L
 
       <section aria-labelledby="agr-promises">
         <h2 id="agr-promises">{t("Promises with a date")}</h2>
+        <PromiseFilter all={t("All {0}", promises.length)} soon={t("Due in the next 30 days: {0}", soon.length)}>
         <ol className="agr-list">
           {promises.map((p) => {
             const state = promiseState(p, today);
             return (
-              <li key={p.id} id={`p-${p.id}`} className={state}>
+              <li key={p.id} id={`p-${p.id}`} className={state} data-soon={soon.includes(p) || undefined}>
                 <time dateTime={p.date}>{mediumDate(p.date, lang)}</time>
-                <div><h3>{t(p.title)}</h3><p>{p.texts.map((x) => t(x)).join(" ")}</p><p className="agr-src"><span className={`agr-sq agr-sw ${state}`} aria-hidden="true">{MARK[state]}</span><b>{t(gradeOf(state).name)}</b> · <ClauseLinks refs={p.refs} lang={lang} /><Sources list={p.sources} lang={lang} /></p></div>
+                <div><h3>{t(p.title)}</h3><p>{p.texts.map((x) => t(x)).join(" ")}</p><p className="agr-src"><span className={`agr-sq agr-sw ${state}`} aria-hidden="true">{MARK[state]}</span><b>{t(gradeOf(state).name)}</b> · <ClauseLinks refs={p.refs} lang={lang} /><Sources list={p.sources} lang={lang} /></p><PromiseLink id={`p-${p.id}`} label={t("Copy the link")} copied={t("Link copied")} about={t(p.title)} /></div>
               </li>
             );
           })}
         </ol>
+        </PromiseFilter>
       </section>
 
       <section aria-labelledby="agr-clauses">

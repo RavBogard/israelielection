@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { KeyDates } from "@/components/gov-graphics";
+import CalendarLinks from "@/components/government/CalendarLinks";
 import PageHead from "@/components/PageHead";
 import EmailSignup from "@/components/weekly/EmailSignup";
 import { SourceItems } from "@/components/SourceList";
@@ -138,6 +139,7 @@ export default function ThisWeekPage({ lang = "en", now }: { lang?: Lang; now?: 
         <section aria-labelledby="tw-dates">
           <h2 id="tw-dates" className="sec-h">{t("Deadlines coming up")}</h2>
           <KeyDates lang={lang} today={today} ids={ahead} heading={false} past={false} />
+          <CalendarLinks lang={lang} />
         </section>
       )}
 
