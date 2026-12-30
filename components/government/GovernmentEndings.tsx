@@ -5,7 +5,7 @@ import { israelDate } from "@/lib/home-since";
 import { budgetDeadline, budgetElection, coalitionWith, dissolvedOn, endings, fullRoute, placedStep, REGULAR_ELECTION } from "@/lib/government-endings";
 import { governmentInOffice as g } from "@/lib/government-in-office";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
-import { sourceForPath } from "@/lib/reference/catalog";
+import { sourceForPath, translatedReference } from "@/lib/reference/catalog";
 import { referenceTitle } from "@/lib/reference/title";
 import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { voteTestStrings } from "./vote-test-strings";
@@ -60,13 +60,14 @@ function Clocks({ today, lang }: { today: string; lang: Lang }) {
   );
 }
 
-/** The articles behind the dates on the calendar. */
-const BACKGROUND = ["/issues/haredi-draft", "/issues/economy", "/how-it-works/forming-a-government"];
+/** The articles behind the dates on the calendar. An edition links only those it has. */
+const BACKGROUND = ["/issues/haredi-draft", "/how-it-works/minority-government", "/issues/economy", "/how-it-works/forming-a-government"];
 
 /** /government/how-it-could-end: the votes, the routes, the calendar and what would steady the government. */
 export default function GovernmentEndings({ now, lang = "en" }: { now: number; lang?: Lang }) {
   const t = pageText(lang);
   const to = (path: string) => editionPath(path, lang) ?? path;
+  const background = BACKGROUND.filter((path) => lang === "en" || translatedReference(path, lang)?.state === "ready");
   return (
     <div className="wrap article-page gov">
       <PageHead title={t(endings.title)} standfirst={t(endings.standfirst)} />
@@ -99,7 +100,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
           <h2 id="ge-spring">{t("Why the spring is the test")}</h2>
           <p className="gio-lead">{t("The coalition agreement bars the final budget votes until the Basic Law on service passes. A fight over the draft can therefore run out the budget clock.")}</p>
           <Clocks today={israelDate(now)} lang={lang} />
-          <p className="ge-next">{BACKGROUND.map((path) => <Link key={path} href={to(path)}>{referenceTitle(sourceForPath(path)!, lang)}</Link>)}</p>
+          {background.length > 0 && <p className="ge-next">{background.map((path) => <Link key={path} href={to(path)}>{referenceTitle(sourceForPath(path)!, lang)}</Link>)}</p>}
           <details><summary>{t("Why some reports say May 4 or May 8")}</summary><p>{t(endings.deadline.text)}</p><SourceList list={endings.deadline.sources} lang={lang} /></details>
         </section>
 

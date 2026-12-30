@@ -13,9 +13,9 @@ import { Chart, Positions } from "@/components/article/Article";
 import { allCharts } from "@/lib/articles";
 import { LANGS } from "@/lib/i18n";
 describe("trusted widget label editions", () => {
-  it("registers21chart files independently of22prose documents and binds actualsource bytes", () => {
-    expect(referenceDocuments).toHaveLength(22);
-    expect(widgetDocuments).toHaveLength(21);
+  it("registers22chart files independently of23prose documents and binds actualsource bytes", () => {
+    expect(referenceDocuments).toHaveLength(23);
+    expect(widgetDocuments).toHaveLength(22);
     expect(generationDocuments.length).toBeGreaterThanOrEqual(43);
     for (const doc of widgetDocuments) {
       expect(doc.revision).toBe(sourceRevision(readFileSync(doc.file)));

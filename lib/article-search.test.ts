@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ARTICLE_SEARCH_TITLES, articleData } from "./article-search";
+import { ARTICLE_SEARCH_TITLES, articleData, DATASETS, datasetData, newsData } from "./article-search";
+import { buildExport } from "./export-data";
 import { COMMUNITIES, GUIDES, ISSUES } from "./articles";
 
 const paths = [...ISSUES.map((s) => `/issues/${s}`), ...COMMUNITIES.map((s) => `/communities/${s}`), ...GUIDES.map((s) => `/how-it-works/${s}`)];
@@ -21,5 +22,20 @@ describe("article search titles", () => {
   });
   it("leave other pages alone", () => {
     expect(articleData("/about", meta, { href: "/about", title: "About" })).toBeNull();
+  });
+});
+
+describe("news and data labels", () => {
+  it("name the site as the author of a briefing", () => {
+    const news = JSON.parse(newsData("2026-10-20", "Briefing, October 20, 2026", "First sentence.", "2026-10-20T05:00:00Z"));
+    expect(news).toMatchObject({ "@type": "NewsArticle", url: "https://www.israelvotes.org/news/2026-10-20", datePublished: "2026-10-20T05:00:00Z", author: { "@type": "Organization" } });
+  });
+  it("point each data table at a download that exists", async () => {
+    for (const kind of Object.keys(DATASETS) as (keyof typeof DATASETS)[]) {
+      const data = JSON.parse(datasetData(kind)), url = new URL(data.distribution[0].contentUrl);
+      expect(url.searchParams.get("kind")).toBe(kind);
+      expect(data.description.length).toBeGreaterThanOrEqual(50);
+      expect((await buildExport(kind, url.searchParams))?.headers).toContain("Seats");
+    }
   });
 });

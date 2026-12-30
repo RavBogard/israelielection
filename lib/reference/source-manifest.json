@@ -10631,6 +10631,452 @@
       ]
     },
     {
+      "id": "guides:minority-government",
+      "path": "/how-it-works/minority-government",
+      "file": "content/guides/minority-government.mdx",
+      "revision": "cdc7612a491ff1d392dd68510dcb9e672cdabec8d68a88c0e0d6a99a4471cc01",
+      "title": "Minority government",
+      "checked": "2026-12-30",
+      "blocks": [
+        {
+          "kind": "title",
+          "text": "Minority government",
+          "id": "block-0-a5fb0acc0847",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "summary",
+          "text": "How an Israeli government can rule with fewer than 61 seats, what it can and cannot get through the Knesset, and what became of the earlier ones.",
+          "id": "block-1-b966738d7196",
+          "numbers": [
+            "61"
+          ],
+          "links": [],
+          "names": [],
+          "negated": true
+        },
+        {
+          "kind": "heading",
+          "text": "The short answer",
+          "id": "block-2-2bca89dcaa0d",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "A minority government is one whose parties hold fewer than 61 of the Knesset's 120 seats. It is legal in Israel, and the country has one now. Gadi Eisenkot's five parties hold 54 seats, and the Knesset approved their government on December 10, 2026 by 58 votes to 50 ([Times of Israel, Dec 11, 2026](https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/)).",
+          "id": "block-3-b1f5d3eb59c0",
+          "numbers": [
+            "10",
+            "11",
+            "12",
+            "12",
+            "120",
+            "15",
+            "2026",
+            "2026",
+            "50",
+            "54",
+            "58",
+            "61"
+          ],
+          "links": [
+            "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+          ],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "The law asks for the Knesset's confidence, not for a majority of its members. The Israel Democracy Institute (IDI) puts it this way: \"The Basic Law does not explicitly state that the proposed government must enjoy the support of an absolute majority\" ([IDI, Ofer Kenig, Apr 15, 2026](https://en.idi.org.il/articles/63976)). More votes for than against is enough. Members who abstain or stay away make the target lower.",
+          "id": "block-4-6fe9195ae755",
+          "numbers": [
+            "15",
+            "2026",
+            "4",
+            "63976"
+          ],
+          "links": [
+            "https://en.idi.org.il/articles/63976"
+          ],
+          "names": [],
+          "negated": true
+        },
+        {
+          "kind": "text",
+          "text": "So a minority government lives on two kinds of help from outside. Some members vote for it without joining it, as Ra'am's eight did in December. Others hold back from voting against it, as the Joint List's 11 did when they abstained. Had either party voted against, the government would have lost.",
+          "id": "block-5-29028158bbb6",
+          "numbers": [
+            "11"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "heading",
+          "text": "Why it is hard to remove",
+          "id": "block-6-8e1ca71e3c7a",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "It takes fewer votes to run the government than to bring it down.",
+          "id": "block-7-6174771980a0",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "- **To pass an ordinary law or a budget,** the government needs more votes for than against.\n- **To replace it,** the opposition needs 61 members who agree on another government, named in the same motion ([Basic Law: The Government, art. 28](https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf)).\n- **To force an election,** 61 members have to pass a law dissolving the Knesset ([Basic Law: The Knesset](https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf)).",
+          "id": "block-8-f8af79818896",
+          "numbers": [
+            "28",
+            "61",
+            "61"
+          ],
+          "links": [
+            "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf",
+            "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf"
+          ],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "A government can therefore lose a vote, or many votes, and stay in office. The first two no-confidence motions against Eisenkot's government, on December 21, drew 40 and 41 votes ([Yeshiva World News, Dec 21, 2026](https://www.theyeshivaworld.com/news/israel-news/2639728/motions-rejected-knesset-turns-back-first-opposition-bids-to-topple-eisenkot-government.html)).",
+          "id": "block-9-3fd8508cbbc2",
+          "numbers": [
+            "12",
+            "12",
+            "2026",
+            "21",
+            "21",
+            "2639728",
+            "40",
+            "41"
+          ],
+          "links": [
+            "https://www.theyeshivaworld.com/news/israel-news/2639728/motions-rejected-knesset-turns-back-first-opposition-bids-to-topple-eisenkot-government.html"
+          ],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "The budget is the exception, because there the government has to win. If the 2027 budget has not passed by May 9, 2027, the Knesset dissolves by law and nobody has to vote for it ([Israel National News, Dec 16, 2026](https://www.israelnationalnews.com/news/438815)). [How the government could fall](/government/how-it-could-end) sets out the votes and the dates.",
+          "id": "block-10-d083d7aead8d",
+          "numbers": [
+            "12",
+            "16",
+            "2026",
+            "2027",
+            "2027",
+            "438815",
+            "5",
+            "9"
+          ],
+          "links": [
+            "https://www.israelnationalnews.com/news/438815"
+          ],
+          "names": [],
+          "negated": true
+        },
+        {
+          "kind": "heading",
+          "text": "The earlier ones",
+          "id": "block-11-61872b37682f",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "Until 2026, Israel's minority governments came about in the middle of a term, when partners left a government that had started with a majority. In 2020 IDI's Assaf Shapira wrote that none had ever been established immediately after an election ([Times of Israel Blogs, Mar 9, 2020](https://blogs.timesofisrael.com/a-minority-government-in-israel/)). Jewish Insider called Eisenkot's \"the first minority government formed directly after an election\" ([Jewish Insider, Dec 2026](https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/)).",
+          "id": "block-12-01ca216a1952",
+          "numbers": [
+            "12",
+            "12",
+            "2020",
+            "2020",
+            "2026",
+            "2026",
+            "2026",
+            "3",
+            "9"
+          ],
+          "links": [
+            "https://blogs.timesofisrael.com/a-minority-government-in-israel/",
+            "https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/"
+          ],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "widget",
+          "text": "<Chart id=\"minority-government.past\" />",
+          "widget": {
+            "name": "Chart",
+            "attrs": {
+              "id": "minority-government.past"
+            }
+          },
+          "id": "block-13-62ca75afd8cf",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "Shapira says they have been rare and short, and that the longest was the one Yitzhak Rabin led from 1993 ([Times of Israel, Dec 3, 2026](https://www.timesofisrael.com/how-long-could-an-eisenkot-minority-government-last-and-what-could-bring-it-down/)). Being short of a majority did not keep them from large decisions. Rabin's passed the second Oslo agreement, 61 to 59, in October 1995, with the votes of Arab-led parties outside the coalition ([JNS, Nov 15, 2026](https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government)). Ariel Sharon's plan to leave Gaza passed 67 to 45 in October 2004 with the opposition's help ([JNS, Dec 24, 2026](https://www.jns.org/analysis/how-israels-minority-governments-shaped-the-middle-east)).",
+          "id": "block-14-6179022820b1",
+          "numbers": [
+            "10",
+            "10",
+            "11",
+            "12",
+            "12",
+            "15",
+            "1993",
+            "1995",
+            "2004",
+            "2026",
+            "2026",
+            "2026",
+            "24",
+            "3",
+            "45",
+            "59",
+            "61",
+            "67"
+          ],
+          "links": [
+            "https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government",
+            "https://www.jns.org/analysis/how-israels-minority-governments-shaped-the-middle-east",
+            "https://www.timesofisrael.com/how-long-could-an-eisenkot-minority-government-last-and-what-could-bring-it-down/"
+          ],
+          "names": [
+            "Yitzhak Rabin"
+          ],
+          "negated": true
+        },
+        {
+          "kind": "text",
+          "text": "The clearest lesson in the arithmetic comes from July 2000. More members voted against Ehud Barak's government than for it, 54 to 52, and he stayed in office, because the motion needed 61 ([JTA, July 11, 2000](https://www.jta.org/archive/israeli-prime-minister-ehud-barak-survived-a-no-confidence)).",
+          "id": "block-15-3c46255fc696",
+          "numbers": [
+            "11",
+            "2000",
+            "2000",
+            "52",
+            "54",
+            "61",
+            "7",
+            "7"
+          ],
+          "links": [
+            "https://www.jta.org/archive/israeli-prime-minister-ehud-barak-survived-a-no-confidence"
+          ],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "heading",
+          "text": "What to watch this time",
+          "id": "block-16-4f519d876a75",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "- **Ra'am.** Its eight votes bring the government's side to 62 on paper. Four members of coalition parties voted against the government on its first day, which is why it got 58. Ra'am's leader, Mansour Abbas, has reportedly given Eisenkot a month to bring the party in ([Times of Israel, Dec 29, 2026](https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/)).\n- **The Joint List.** Its 11 members decide some votes by abstaining. If they voted against, 58 votes would no longer be enough.\n- **The partners.** A party that leaves takes its votes with it but does not end the government. The [coalition agreements](/government/agreements) show what each was promised.",
+          "id": "block-17-dd611e873875",
+          "numbers": [
+            "11",
+            "12",
+            "2026",
+            "29",
+            "58",
+            "58",
+            "62"
+          ],
+          "links": [
+            "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+          ],
+          "names": [],
+          "negated": true
+        },
+        {
+          "kind": "text",
+          "text": "The [Coalition Builder](/coalition-builder) starts from today's Knesset and shows how the total moves when a party joins or leaves.",
+          "id": "block-18-54c481cd767e",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "heading",
+          "text": "Misreadings",
+          "id": "block-19-9b610ba5d1fc",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "**\"A government without 61 seats is illegal or temporary.\"** It has the same legal standing as any other government. It is not a caretaker, which is a government that stays on after an election or a resignation until a new one is formed (art. 30).",
+          "id": "block-20-b2fa04d33be6",
+          "numbers": [
+            "30",
+            "61"
+          ],
+          "links": [],
+          "names": [],
+          "negated": true
+        },
+        {
+          "kind": "text",
+          "text": "**\"Losing a no-confidence vote brings the government down.\"** Only 61 votes for a named alternative do that. A motion that wins more votes than it loses, but fewer than 61, changes nothing in law.",
+          "id": "block-21-43faf757eb19",
+          "numbers": [
+            "61",
+            "61"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "kind": "text",
+          "text": "**\"Voting for the government makes a party part of it.\"** Ra'am voted for this government and has no ministers in it. The [government page](/government) lists the five parties that do.",
+          "id": "block-22-4cec4c11ea96",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": true
+        }
+      ],
+      "links": [
+        "https://blogs.timesofisrael.com/a-minority-government-in-israel/",
+        "https://en.idi.org.il/articles/63976",
+        "https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/",
+        "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf",
+        "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf",
+        "https://www.israelnationalnews.com/news/438815",
+        "https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government",
+        "https://www.jns.org/analysis/how-israels-minority-governments-shaped-the-middle-east",
+        "https://www.jta.org/archive/israeli-prime-minister-ehud-barak-survived-a-no-confidence",
+        "https://www.theyeshivaworld.com/news/israel-news/2639728/motions-rejected-knesset-turns-back-first-opposition-bids-to-topple-eisenkot-government.html",
+        "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/",
+        "https://www.timesofisrael.com/how-long-could-an-eisenkot-minority-government-last-and-what-could-bring-it-down/",
+        "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+      ],
+      "numbers": [
+        "10",
+        "10",
+        "10",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "120",
+        "15",
+        "15",
+        "15",
+        "16",
+        "1993",
+        "1995",
+        "2000",
+        "2000",
+        "2004",
+        "2020",
+        "2020",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2027",
+        "2027",
+        "21",
+        "21",
+        "24",
+        "2639728",
+        "28",
+        "29",
+        "3",
+        "3",
+        "30",
+        "30",
+        "4",
+        "40",
+        "41",
+        "438815",
+        "45",
+        "5",
+        "50",
+        "52",
+        "54",
+        "54",
+        "58",
+        "58",
+        "58",
+        "59",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "61",
+        "62",
+        "63976",
+        "67",
+        "7",
+        "7",
+        "9",
+        "9"
+      ]
+    },
+    {
       "id": "guides:seats",
       "path": "/how-it-works/seats",
       "file": "content/guides/seats.mdx",

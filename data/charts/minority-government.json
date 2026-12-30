@@ -1,0 +1,43 @@
+{
+  "past": {
+    "title": "Six governments that ran without a majority, 1993–2026",
+    "kind": "table",
+    "columns": ["Prime minister", "How it lost its majority", "What followed"],
+    "rows": [
+      {
+        "label": "Yitzhak Rabin, from September 1993",
+        "cells": ["Shas left, and 56 members remained; five from Hadash and the Arab Democratic Party backed it from outside", "It governed until Rabin was assassinated in November 1995"],
+        "source": "JNS", "url": "https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government", "date": "Nov 15, 2026"
+      },
+      {
+        "label": "Ehud Barak, from July 2000",
+        "cells": ["Shas, Yisrael B'Aliyah and the National Religious Party left just before the Camp David summit", "Sharon replaced him in March 2001"],
+        "source": "JNS", "url": "https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government", "date": "Nov 15, 2026"
+      },
+      {
+        "label": "Ariel Sharon, from June 2004",
+        "cells": ["Ministers were removed or resigned over the plan to leave Gaza", "Labor joined, and the Knesset approved the new government 58–56 in January 2005"],
+        "source": "JTA", "url": "https://www.jta.org/2005/01/11/lifestyle/sharon-gets-his-unity-government", "date": "Jan 11, 2005"
+      },
+      {
+        "label": "Naftali Bennett, June 2022",
+        "cells": ["Nir Orbach of Bennett's own party quit, and 59 members remained", "The Knesset dissolved itself on June 30, 2022"],
+        "source": "Times of Israel", "url": "https://www.timesofisrael.com/yamina-mk-nir-orbach-quits-coalition-dropping-ruling-bloc-into-minority/", "date": "June 13, 2022"
+      },
+      {
+        "label": "Benjamin Netanyahu, from July 2025",
+        "cells": ["United Torah Judaism and Shas left over the draft, and 50 seats remained; Shas said it would not work to bring the government down", "It passed the 2026 budget 62–55; the Knesset dissolved itself in July 2026"],
+        "source": "AP, via PBS News", "url": "https://www.pbs.org/newshour/world/another-netanyahu-ally-quits-governing-coalition-leaving-israeli-leader-with-minority-in-parliament", "date": "July 16, 2025"
+      },
+      {
+        "label": "Gadi Eisenkot, from December 2026",
+        "cells": ["It never had one: five parties with 54 seats, approved 58–50 with Ra'am's votes", "In office"],
+        "source": "Times of Israel", "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/", "date": "Dec 11, 2026"
+      }
+    ],
+    "source": "News reports, one for each row",
+    "url": "https://www.jns.org/analysis/how-israels-minority-governments-shaped-the-middle-east",
+    "date": "1993–2026",
+    "note": "Not a full list: Yitzhak Shamir, Menachem Begin and others also spent time short of 61 seats. Sharon's lost majority: Forward, June 11, 2004. The 2022 dissolution: Times of Israel, June 30, 2022. The 2026 budget: Times of Israel, March 30, 2026. The 2026 dissolution: Ynet, July 17, 2026."
+  }
+}

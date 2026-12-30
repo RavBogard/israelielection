@@ -5304,6 +5304,377 @@
       ]
     },
     {
+      "id": "charts:minority-government",
+      "path": "/reference",
+      "file": "data/charts/minority-government.json",
+      "revision": "77eca21a6fdc7369e7aac4167dc01a3967bb62cd5208deb6c710cd7affe7248a",
+      "title": "Chart labels: minority-government",
+      "checked": "Source dates are retained in the original chart data.",
+      "blocks": [
+        {
+          "id": "chart-label-686c6a6fbea881b9",
+          "kind": "text",
+          "field": "past.title",
+          "text": "Six governments that ran without a majority, 1993–2026",
+          "numbers": [
+            "1993",
+            "2026"
+          ],
+          "links": [],
+          "names": [],
+          "negated": true
+        },
+        {
+          "id": "chart-label-8fa9ccbc23ddff1b",
+          "kind": "text",
+          "field": "past.note",
+          "text": "Not a full list: Yitzhak Shamir, Menachem Begin and others also spent time short of 61 seats. Sharon's lost majority: Forward, June 11, 2004. The 2022 dissolution: Times of Israel, June 30, 2022. The 2026 budget: Times of Israel, March 30, 2026. The 2026 dissolution: Ynet, July 17, 2026.",
+          "numbers": [
+            "11",
+            "17",
+            "2004",
+            "2022",
+            "2022",
+            "2026",
+            "2026",
+            "2026",
+            "2026",
+            "3",
+            "30",
+            "30",
+            "6",
+            "6",
+            "61",
+            "7"
+          ],
+          "links": [],
+          "names": [],
+          "negated": true
+        },
+        {
+          "id": "chart-label-ec6ad177ef6fd07b",
+          "kind": "text",
+          "field": "past.columns.0",
+          "text": "Prime minister",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-03f3e86daa62b934",
+          "kind": "text",
+          "field": "past.columns.1",
+          "text": "How it lost its majority",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-c0e472d3eb921131",
+          "kind": "text",
+          "field": "past.columns.2",
+          "text": "What followed",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-8ad4612e5b936a86",
+          "kind": "text",
+          "field": "past.rows.0.label",
+          "text": "Yitzhak Rabin, from September 1993",
+          "numbers": [
+            "1993",
+            "9"
+          ],
+          "links": [],
+          "names": [
+            "Yitzhak Rabin"
+          ],
+          "negated": false
+        },
+        {
+          "id": "chart-label-9d498825448b2982",
+          "kind": "text",
+          "field": "past.rows.0.cells.0",
+          "text": "Shas left, and 56 members remained; five from Hadash and the Arab Democratic Party backed it from outside",
+          "numbers": [
+            "56"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-4908c79bcae50aef",
+          "kind": "text",
+          "field": "past.rows.0.cells.1",
+          "text": "It governed until Rabin was assassinated in November 1995",
+          "numbers": [
+            "11",
+            "1995"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-d0e56bd253871f6b",
+          "kind": "text",
+          "field": "past.rows.1.label",
+          "text": "Ehud Barak, from July 2000",
+          "numbers": [
+            "2000",
+            "7"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-6b3ef92f4d3fdb9e",
+          "kind": "text",
+          "field": "past.rows.1.cells.0",
+          "text": "Shas, Yisrael B'Aliyah and the National Religious Party left just before the Camp David summit",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-154ef64ed85b1f14",
+          "kind": "text",
+          "field": "past.rows.1.cells.1",
+          "text": "Sharon replaced him in March 2001",
+          "numbers": [
+            "2001",
+            "3"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-62c53e7332532522",
+          "kind": "text",
+          "field": "past.rows.2.label",
+          "text": "Ariel Sharon, from June 2004",
+          "numbers": [
+            "2004",
+            "6"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-3b97666997ab9a60",
+          "kind": "text",
+          "field": "past.rows.2.cells.0",
+          "text": "Ministers were removed or resigned over the plan to leave Gaza",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-6b2bbef52e2b3d66",
+          "kind": "text",
+          "field": "past.rows.2.cells.1",
+          "text": "Labor joined, and the Knesset approved the new government 58–56 in January 2005",
+          "numbers": [
+            "1",
+            "2005",
+            "56",
+            "58"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-9361b7984e9d7971",
+          "kind": "text",
+          "field": "past.rows.3.label",
+          "text": "Naftali Bennett, June 2022",
+          "numbers": [
+            "2022",
+            "6"
+          ],
+          "links": [],
+          "names": [
+            "Naftali Bennett"
+          ],
+          "negated": false
+        },
+        {
+          "id": "chart-label-787c16d4e576a941",
+          "kind": "text",
+          "field": "past.rows.3.cells.0",
+          "text": "Nir Orbach of Bennett's own party quit, and 59 members remained",
+          "numbers": [
+            "59"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-ffefd2fd3863b73a",
+          "kind": "text",
+          "field": "past.rows.3.cells.1",
+          "text": "The Knesset dissolved itself on June 30, 2022",
+          "numbers": [
+            "2022",
+            "30",
+            "6"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-afa014b92d031025",
+          "kind": "text",
+          "field": "past.rows.4.label",
+          "text": "Benjamin Netanyahu, from July 2025",
+          "numbers": [
+            "2025",
+            "7"
+          ],
+          "links": [],
+          "names": [
+            "Benjamin Netanyahu",
+            "Netanyahu"
+          ],
+          "negated": false
+        },
+        {
+          "id": "chart-label-c1f0fc66a015adc6",
+          "kind": "text",
+          "field": "past.rows.4.cells.0",
+          "text": "United Torah Judaism and Shas left over the draft, and 50 seats remained; Shas said it would not work to bring the government down",
+          "numbers": [
+            "50"
+          ],
+          "links": [],
+          "names": [],
+          "negated": true
+        },
+        {
+          "id": "chart-label-137e6690f3d01cf8",
+          "kind": "text",
+          "field": "past.rows.4.cells.1",
+          "text": "It passed the 2026 budget 62–55; the Knesset dissolved itself in July 2026",
+          "numbers": [
+            "2026",
+            "2026",
+            "55",
+            "62",
+            "7"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-0e07f090093f03a1",
+          "kind": "text",
+          "field": "past.rows.5.label",
+          "text": "Gadi Eisenkot, from December 2026",
+          "numbers": [
+            "12",
+            "2026"
+          ],
+          "links": [],
+          "names": [],
+          "negated": false
+        },
+        {
+          "id": "chart-label-4c97bb8cadbf5986",
+          "kind": "text",
+          "field": "past.rows.5.cells.0",
+          "text": "It never had one: five parties with 54 seats, approved 58–50 with Ra'am's votes",
+          "numbers": [
+            "50",
+            "54",
+            "58"
+          ],
+          "links": [],
+          "names": [],
+          "negated": true
+        },
+        {
+          "id": "chart-label-a6b49f66d2c06e49",
+          "kind": "text",
+          "field": "past.rows.5.cells.1",
+          "text": "In office",
+          "numbers": [],
+          "links": [],
+          "names": [],
+          "negated": false
+        }
+      ],
+      "links": [],
+      "numbers": [
+        "1",
+        "11",
+        "11",
+        "12",
+        "17",
+        "1993",
+        "1993",
+        "1995",
+        "2000",
+        "2001",
+        "2004",
+        "2004",
+        "2005",
+        "2022",
+        "2022",
+        "2022",
+        "2022",
+        "2025",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "2026",
+        "3",
+        "3",
+        "30",
+        "30",
+        "30",
+        "50",
+        "50",
+        "54",
+        "55",
+        "56",
+        "56",
+        "58",
+        "58",
+        "59",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "61",
+        "62",
+        "7",
+        "7",
+        "7",
+        "7",
+        "9"
+      ]
+    },
+    {
       "id": "charts:palestinian-citizens",
       "path": "/reference",
       "file": "data/charts/palestinian-citizens.json",

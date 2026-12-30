@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import { newsData } from "@/lib/article-search";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import "@/components/interactives.css";
@@ -43,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ date: string 
   const issue = weeklyOn(date), n = issue ? weeklies.indexOf(issue) : -1;
   if (issue) return (
     <div className="ix nw">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: newsData(date, issue.title, issue.lede) }} />
       <div className="wrap">
         <PageHead title={issue.title} standfirst={issue.lede}><p className="ph-meta">{issue.note ? "A short note" : "The weekly summary"}, {weeklySpan(issue)}</p></PageHead>
         <WeeklyIssue w={issue} />
@@ -73,6 +75,7 @@ export default async function Page({ params }: { params: Promise<{ date: string 
   const older = briefings[i + 1];
   return (
     <div className="ix nw">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: newsData(date, `Briefing, ${label(b.date)}`, b.sentences[0]?.text ?? "", b.generatedAt) }} />
       <div className="wrap">
         <PageHead title={<>Briefing, {label(b.date)}</>} standfirst={<>What changed in Israel&apos;s 2026 election that day, in a few sentences. Each sentence links the report it rests on.</>}>
           <p className="ph-meta">

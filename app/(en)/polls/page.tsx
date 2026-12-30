@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import { datasetData } from "@/lib/article-search";
 import PollsPage from "@/components/pages/PollsPage";
 import POLLS from "@/lib/i18n/polls";
 
@@ -8,5 +9,10 @@ export const metadata: Metadata = { title: POLLS.en.meta.title, description: POL
 export const revalidate = 3600;
 
 export default function Page() {
-  return <PollsPage lang="en" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: datasetData("polls") }} />
+      <PollsPage lang="en" />
+    </>
+  );
 }
