@@ -350,6 +350,7 @@
   "dates": [
     {
       "date": "2026-12-14",
+      "id": "inquiry",
       "title": "State inquiry into October 7 approved",
       "text": "Promised within 14 days. The cabinet approved it unanimously on day 4.",
       "status": "done",
@@ -362,6 +363,7 @@
     },
     {
       "date": "2026-12-20",
+      "id": "framework",
       "title": "Draft framework approved by the cabinet",
       "text": "Promised within 15 days. A committee under Maj. Gen. (res.) Eliezer Shkedy is to propose the terms.",
       "status": "done",
@@ -374,6 +376,7 @@
     },
     {
       "date": "2026-12-20",
+      "id": "utj-second",
       "title": "Second UTJ agreement due",
       "text": "Not signed by the deadline, which allows UTJ to leave without notice. UTJ called it a short delay. Still unsigned in a December 27 report.",
       "status": "missed",
@@ -386,6 +389,7 @@
     },
     {
       "date": "2027-01-09",
+      "id": "settlement-admin",
       "title": "Settlement administration to be abolished",
       "text": "Within 30 days, its powers go to the defense minister and professional staff.",
       "status": "ahead",
@@ -398,6 +402,7 @@
     },
     {
       "date": "2027-01-28",
+      "id": "raam",
       "title": "Ra'am's reported deadline",
       "text": "One month from Channel 12's December 28 report. Ra'am has not announced a date itself.",
       "status": "ahead",
@@ -411,6 +416,7 @@
     },
     {
       "date": "2027-02-08",
+      "id": "crime-plan",
       "title": "Plan on crime in Arab communities due",
       "text": "Within 60 days, a 2027–2031 plan covering Arab society and the Negev.",
       "status": "ahead",
@@ -423,6 +429,7 @@
     },
     {
       "date": "2027-03-01",
+      "id": "committee",
       "title": "Shkedy committee reports",
       "text": "Its recommendations are to become the draft bill.",
       "status": "ahead",
@@ -435,6 +442,7 @@
     },
     {
       "date": "2027-03-06",
+      "id": "budget-submit",
       "title": "Budget must reach the Knesset",
       "text": "The last day to submit the 2027 budget.",
       "status": "ahead",
@@ -447,6 +455,7 @@
     },
     {
       "date": "2027-03-10",
+      "id": "service-law",
       "title": "Basic Law: Service due",
       "text": "Within 90 days. Until it passes, the agreement bars the final budget votes.",
       "status": "ahead",
@@ -459,6 +468,7 @@
     },
     {
       "date": "2027-04-09",
+      "id": "draft-bill",
       "title": "Draft bill due for its first vote",
       "text": "Within 120 days, with final passage up to 60 days later, after the budget deadline.",
       "status": "ahead",

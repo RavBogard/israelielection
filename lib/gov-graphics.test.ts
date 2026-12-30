@@ -1,0 +1,58 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { BudgetLink, KeyDates, RoleBar, SeatsByRole, TensionMap } from "@/components/gov-graphics";
+import { budgetLink, houseState, keyDates, tensionColumns, tensionRows } from "./gov-graphics";
+import { governmentInOffice as g, seatsOf } from "./government-in-office";
+import { GOV_GRAPHICS } from "./i18n/gov-graphics";
+import { daysBetween } from "./gov-days";
+import { LANGS } from "./i18n";
+
+const today = "2026-12-30";
+
+describe("government infographics", () => {
+  it("puts every governing party and Ra'am on the tension map, each on one side at most", () => {
+    const expected = g.factions.filter((f) => f.role === "coalition" || f.role === "support").map((f) => f.id);
+    expect([...tensionColumns].sort()).toEqual([...expected].sort());
+    for (const r of tensionRows) {
+      const sides = [...(r.a ?? []), ...(r.b ?? [])];
+      expect(new Set(sides).size, r.id).toBe(sides.length);
+      for (const id of [...sides, ...(r.via ?? []), ...Object.keys(r.counts ?? {})]) expect(tensionColumns, r.id).toContain(id);
+      expect(r.sources.length, r.id).toBeGreaterThan(0);
+    }
+  });
+  it("covers the disputes the government page describes", () => {
+    expect(tensionRows.map((r) => r.id).sort()).toEqual(g.tensions.map((t) => t.id).sort());
+  });
+  it("counts the same coalition rebels as the confidence vote", () => {
+    const rebels = Object.values(tensionRows.find((r) => r.id === "rebels")!.counts!).reduce((a, b) => a + b, 0);
+    expect(seatsOf("coalition") + seatsOf("support") - rebels).toBe(g.vote.for);
+  });
+  it("measures the budget's window from the dates on record", () => {
+    const b = budgetLink();
+    expect(b.window).toBe(daysBetween(b.law, b.budget));
+    expect(daysBetween("2027-03-10", "2027-05-09")).toBe(60);
+    expect(b.billLast > b.budget).toBe(true);
+  });
+  it("says whether the coalition needs outside support", () => {
+    expect(houseState().state).toBe("withSupport");
+    const joined = { ...g, factions: g.factions.map((f) => (f.id === "raam" ? { ...f, role: "coalition" as const } : f)) };
+    expect(houseState(joined).state).toBe("majority");
+  });
+  it.each(LANGS)("words every date and dispute, and draws every figure, in %s", (lang) => {
+    const t = GOV_GRAPHICS[lang];
+    for (const r of tensionRows) expect(t.tensions.rows[r.id]?.title, r.id).toBeTruthy();
+    if (lang !== "en") for (const d of keyDates()) expect(t.dates.titles[d.id], d.id).toBeTruthy();
+    const seats = renderToStaticMarkup(createElement(SeatsByRole, { lang }));
+    expect(seats.match(/class="c gg-/g)).toHaveLength(120);
+    expect(renderToStaticMarkup(createElement(RoleBar, { lang }))).toContain("sb-maj");
+    expect(renderToStaticMarkup(createElement(TensionMap, { lang })).match(/<td/g)).toHaveLength(tensionRows.length * tensionColumns.length);
+    expect(renderToStaticMarkup(createElement(BudgetLink, { lang, today }))).toContain('type="range"');
+    expect(renderToStaticMarkup(createElement(KeyDates, { lang, today }))).not.toContain("undefined");
+  });
+  it("never shows a past deadline as still ahead or as met", () => {
+    const html = renderToStaticMarkup(createElement(KeyDates, { today: "2027-05-10" }));
+    expect(html).toContain(GOV_GRAPHICS.en.dates.state.passed);
+    expect(html).not.toContain("gg-bar");
+  });
+});
