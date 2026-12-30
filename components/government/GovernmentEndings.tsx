@@ -66,8 +66,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
       <PageHead title={t(endings.title)} standfirst={t(endings.standfirst)} />
       <div className="gio ge" data-testid="government-endings">
         <EndPath lang={lang} />
-        {/* English only until its words are approved and translated. */}
-        {lang === "en" && <p className="ge-next"><Link href="/coalition-builder/get-to-may-9">Try it yourself: play “Get to May 9”</Link></p>}
+        <p className="ge-next"><Link href={to("/coalition-builder/get-to-may-9")}>{t("Play “Get to May 9”")}</Link></p>
         <VoteTest dict={pageDict(lang, voteTestStrings())} lang={lang} />
         <PartnerLeaves lang={lang} />
 

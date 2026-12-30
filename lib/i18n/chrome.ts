@@ -106,6 +106,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/government/how-it-could-end", label: "איך הממשלה עלולה ליפול", description: "הדרכים החוקיות לסיום כהונתה, והתאריכים החשובים." },
       { href: "/he/news", label: "התדריך היומי", description: "תדריך מתוארך בכל יום, עם קישורים לדיווחים המקוריים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
+      { href: "/he/coalition-builder/get-to-may-9", label: "להגיע ל־9 במאי", description: "משחק: להעביר את חוק השירות ואת התקציב לפני שהזמן נגמר." },
       { href: "/he/parliament", label: "חברי הכנסת והצבעותיהם", description: "כל 120 חברי הכנסת, הצד שבו כל אחד יושב ומה הצביעו." },
     ],
   },

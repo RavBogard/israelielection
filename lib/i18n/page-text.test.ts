@@ -18,6 +18,8 @@ import PartnerVoters from "@/components/communities/PartnerVoters";
 import { COMMUNITY_TOWNS } from "@/lib/communities-2026";
 import { referenceDocuments } from "@/lib/reference/catalog";
 import { pollSentences } from "@/lib/next-polls-text";
+import { may9Dict } from "@/components/pages/May9Page";
+import { CARD_WORDS, may9Strings, PAGE_WORDS } from "@/components/may-9/words";
 import { nowStrings } from "@/components/coalition/now-strings";
 import { IssueAgreements } from "@/components/government/Agreements";
 import GovernmentEndings from "@/components/government/GovernmentEndings";
@@ -31,6 +33,7 @@ import { ISSUES } from "@/lib/articles";
 import agreementsJson from "@/data/coalition-agreements.json";
 import endingsJson from "@/data/government-endings.json";
 import governmentJson from "@/data/government-in-office.json";
+import may9Json from "@/data/may-9-game.json";
 import oppositionJson from "@/data/opposition.json";
 import rolesJson from "@/data/party-roles.json";
 import recentJson from "@/data/timeline-26.json";
@@ -52,7 +55,7 @@ const BY_STATE = [
   "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote.", "Since 1977",
 ];
 /** Sources named by their publication, which stays as published. Every other source name describes a document and is translated. */
-const OUTLETS = new Set(["Times of Israel", "Jerusalem Post", "Jerusalem Post, via Yahoo News", "Israel National News", "JTA", "Israel.com", "Ynet", "Yeshiva World News", "VINnews", "Israel Hayom", "JNS", "Davar", "International Business Times UK", "N12", "JDN", "Kikar HaShabbat", "Kipa", "i24NEWS", "Walla", "Netunim", "Matzav", "Haaretz", "elections26.app (unofficial)"]);
+const OUTLETS = new Set(["Times of Israel", "Jerusalem Post", "Jerusalem Post, via Yahoo News", "Israel National News", "JTA", "Israel.com", "Ynet", "Yeshiva World News", "VINnews", "Israel Hayom", "JNS", "Davar", "International Business Times UK", "N12", "JDN", "Kikar HaShabbat", "Kipa", "i24NEWS", "Walla", "Netunim", "Matzav", "Haaretz", "elections26.app (unofficial)", "Middle East Council on Global Affairs"]);
 
 const now = Date.parse("2026-12-30T12:00:00Z");
 function render(lang: Lang) {
@@ -64,7 +67,7 @@ function render(lang: Lang) {
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
-  pageDict(lang, [...nowStrings(), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...nowStrings(), ...may9Strings(), ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }
@@ -78,7 +81,7 @@ function sources(node: unknown, out = new Set<string>()): Set<string> {
   }
   return out;
 }
-const DATA = [agreementsJson, endingsJson, governmentJson, oppositionJson, rolesJson, recentJson, votersJson];
+const DATA = [agreementsJson, endingsJson, governmentJson, may9Json, oppositionJson, rolesJson, recentJson, votersJson];
 const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
 
 describe("the pages about the government in office, in six languages", () => {
@@ -91,6 +94,11 @@ describe("the pages about the government in office, in six languages", () => {
     // Changed English needs a new translation: add it to lib/i18n/pages/<lang>.json under the new English text.
     expect(missing).toEqual([]);
   }, 60_000);
+  it("hands the game a dictionary without outlets, whose names stay as published", () => {
+    const dict = may9Dict("de");
+    expect(dict["UTJ agreement (Hebrew)"]).toBe("UTJ-Vertrag (Hebräisch)");
+    expect(dict["Times of Israel"]).toBeUndefined();
+  });
   it.each(Object.keys(PAGES) as (keyof typeof PAGES)[])("keeps every filled-in value in %s", (lang) => {
     const wrong = Object.entries(PAGES[lang]).filter(([en, own]) => String(holes(en)) !== String(holes(own)));
     expect(wrong).toEqual([]);

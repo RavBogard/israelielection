@@ -450,8 +450,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             {T.startOver}
           </button>
         </div>
-        {/* English only until its words are approved and translated. */}
-        {isNow && !embedded && lang === "en" && <div className="scenario-reading"><p><Link href={MAY_9}><b>Play “Get to May 9”</b></Link>. You are Eisenkot, and you need a budget before the Knesset dissolves.</p></div>}
+        {isNow && !embedded && <div className="scenario-reading"><p><Link href={editionPath(MAY_9, lang)!}><b>{textFrom(dict)(NOW_WORDS.play)}</b></Link>. {textFrom(dict)(NOW_WORDS.playText)}</p></div>}
         {isNow && isGovernment && (
           <div className="scenario-reading">
             <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>

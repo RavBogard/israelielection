@@ -65,6 +65,10 @@
 .m9 .m9-limits ul { list-style: disc; padding-inline-start: 20px; max-width: 72ch; }
 .m9-limits li { margin: 7px 0; font-size: 15px; line-height: 1.5; }
 .m9-checked { font-size: 13px; color: var(--ink-2); margin: 14px 0 0; }
+/* Arabic, Persian and Hebrew letters join or sit taller: no tightening, more room. */
+[dir="rtl"] .m9-result h2 { letter-spacing: 0; line-height: 1.15; }
+[dir="rtl"] .m9-step h2 { line-height: 1.25; }
+[dir="rtl"] .m9-row dt { line-height: 1.7; }
 @media (max-width: 600px) {
   .m9-row { grid-template-columns: minmax(0, 1fr); }
   .m9-row dt { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
