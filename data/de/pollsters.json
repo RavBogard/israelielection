@@ -127,7 +127,7 @@
   },
   "Next Data / Filber": {
     "name": {
-      "text": "Nächste Daten/Filter",
+      "text": "Next Data / Filber",
       "src": "d0f4179b",
       "machine": true
     }
@@ -141,7 +141,7 @@
   },
   "Direct Polls": {
     "name": {
-      "text": "Direkte Umfragen",
+      "text": "Direct Polls",
       "src": "029321fe",
       "machine": true
     }

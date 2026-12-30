@@ -7,6 +7,7 @@ import { israelDate } from "@/lib/home-since";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import { SourceItems, SourceLink } from "@/components/SourceList";
+import ClauseLinks from "./ClauseLinks";
 import "./agreements.css";
 
 type State = Grade | "passed";
@@ -14,14 +15,6 @@ const ORDER: State[] = ["done", "partly", "begun", "none", "missed", "passed"];
 const MARK: Record<State, string> = { done: "✓", partly: "", begun: "", none: "", missed: "✕", passed: "?" };
 const gradeOf = (s: State) => (s === "passed" ? { name: "Date passed", rule: "It fell due after our last check, so we have not graded it." } : a.grades[s]);
 
-/** A left-to-right mark after each Hebrew letter keeps "5(א)–(ב)" in reading order. */
-const ltrClause = (n: string) => n.replace(/[\u05d0-\u05ea]+/g, "$&\u200e");
-
-/** "Main agreement 12(ז)", linked to the Hebrew document. */
-function Refs({ refs, lang }: { refs: Ref[]; lang: Lang }) {
-  const t = pageText(lang);
-  return <>{refs.map((r, i) => <span key={r.doc + r.n}>{i > 0 && "; "}<a href={docOf(r.doc).url}>{t(docOf(r.doc).short)}</a> <bdi dir="ltr">{ltrClause(r.n)}</bdi></span>)}</>;
-}
 function Sources({ list, lang }: { list: GovSource[]; lang: Lang }) {
   return <>{list.length > 0 && "; "}<SourceItems list={list} lang={lang} /></>;
 }
@@ -67,7 +60,7 @@ function Ladder({ lang }: { lang: Lang }) {
         ))}
       </ol>
       <p className="agr-end"><time dateTime={end}>{shortDate(end, lang)}</time> {t("Last day to pass the 2027 budget. If it has not passed, the Knesset dissolves.")}</p>
-      <figcaption>{t(a.ladder.extension)} {t("Missing the other service deadlines starts the same steps.")} <span className="fig-src"><Refs refs={a.ladder.refs} lang={lang} /></span></figcaption>
+      <figcaption>{t(a.ladder.extension)} {t("Missing the other service deadlines starts the same steps.")} <span className="fig-src"><ClauseLinks refs={a.ladder.refs} lang={lang} /></span></figcaption>
     </figure>
   );
 }
@@ -95,7 +88,7 @@ export default function Agreements({ now, lang = "en" }: { now: number; lang?: L
             return (
               <li key={p.id} id={`p-${p.id}`} className={state}>
                 <time dateTime={p.date}>{mediumDate(p.date, lang)}</time>
-                <div><h3>{t(p.title)}</h3><p>{p.texts.map((x) => t(x)).join(" ")}</p><p className="agr-src"><span className={`agr-sq agr-sw ${state}`} aria-hidden="true">{MARK[state]}</span><b>{t(gradeOf(state).name)}</b> · <Refs refs={p.refs} lang={lang} /><Sources list={p.sources} lang={lang} /></p></div>
+                <div><h3>{t(p.title)}</h3><p>{p.texts.map((x) => t(x)).join(" ")}</p><p className="agr-src"><span className={`agr-sq agr-sw ${state}`} aria-hidden="true">{MARK[state]}</span><b>{t(gradeOf(state).name)}</b> · <ClauseLinks refs={p.refs} lang={lang} /><Sources list={p.sources} lang={lang} /></p></div>
               </li>
             );
           })}
@@ -113,7 +106,7 @@ export default function Agreements({ now, lang = "en" }: { now: number; lang?: L
                 <li key={c.id} id={`c-${c.id}`}>
                   <h4>{t(c.title)}</h4><p>{t(c.text)}</p>
                   {c.he && <p className="agr-he" lang="he" dir="rtl">{c.he}</p>}
-                  <p className="agr-src"><Refs refs={c.refs} lang={lang} /><Sources list={c.sources} lang={lang} /></p>
+                  <p className="agr-src"><ClauseLinks refs={c.refs} lang={lang} /><Sources list={c.sources} lang={lang} /></p>
                 </li>
               ))}
             </ul>
@@ -126,7 +119,7 @@ export default function Agreements({ now, lang = "en" }: { now: number; lang?: L
         <p className="agr-lead">{t("Eisenkot's party is a side to all of them, so it owes both sides of each pair.")}</p>
         <div className="agr-clash">
           {a.conflicts.map((c) => (
-            <div key={c.title}><h3>{t(c.title)}</h3>{[c.a, c.b].map((s) => <p key={s.ref.doc + s.ref.n}>{t(s.text)} <span className="agr-src"><Refs refs={[s.ref]} lang={lang} /></span></p>)}</div>
+            <div key={c.title}><h3>{t(c.title)}</h3>{[c.a, c.b].map((s) => <p key={s.ref.doc + s.ref.n}>{t(s.text)} <span className="agr-src"><ClauseLinks refs={[s.ref]} lang={lang} /></span></p>)}</div>
           ))}
         </div>
         <p className="agr-src">{t("Compared from machine translations of the Hebrew. A news report listed these and other conflicts:")} <SourceLink s={a.conflictsSource} lang={lang} /></p>
@@ -150,7 +143,7 @@ export function IssueAgreements({ issue, lang = "en" }: { issue: IssueSlug; lang
   return (
     <section className="agr agr-issue" aria-labelledby="agr-issue-h" data-testid="issue-agreements">
       <h2 id="agr-issue-h">{t("What the new government agreed")}</h2>
-      <ul>{list.map((c) => <li key={c.id}><h3>{t(c.title)}</h3><p>{t(c.text)}</p><p className="agr-src"><Refs refs={c.refs} lang={lang} /><Sources list={c.sources} lang={lang} /></p></li>)}</ul>
+      <ul>{list.map((c) => <li key={c.id}><h3>{t(c.title)}</h3><p>{t(c.text)}</p><p className="agr-src"><ClauseLinks refs={c.refs} lang={lang} /><Sources list={c.sources} lang={lang} /></p></li>)}</ul>
       <p className="agr-src">{t("Checked {0}, from machine translations of the published Hebrew.", mediumDate(a.checked, lang))} <Link href={editionPath("/government/agreements", lang)!}>{t("All the coalition agreements, and which promises have been kept")}</Link></p>
     </section>
   );

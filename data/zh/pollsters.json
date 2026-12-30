@@ -1,28 +1,28 @@
 {
   "Channel 12": {
     "name": {
-      "text": "通道12",
+      "text": "第12频道",
       "src": "5bde2ecf",
       "machine": true
     }
   },
   "Channel 13": {
     "name": {
-      "text": "通道13",
+      "text": "第13频道",
       "src": "5ade2d3c",
       "machine": true
     }
   },
   "Channel 14": {
     "name": {
-      "text": "通道14",
+      "text": "第14频道",
       "src": "59de2ba9",
       "machine": true
     }
   },
   "Kan 11": {
     "name": {
-      "text": "坎11",
+      "text": "Kan 11",
       "src": "8830eed9",
       "machine": true
     }
@@ -36,28 +36,28 @@
   },
   "Zman Yisrael": {
     "name": {
-      "text": "兹曼·以色列",
+      "text": "Zman Yisrael",
       "src": "fa401430",
       "machine": true
     }
   },
   "Israel Hayom": {
     "name": {
-      "text": "伊斯雷尔·哈约姆",
+      "text": "今日以色列报",
       "src": "cfd45c27",
       "machine": true
     }
   },
   "i24NEWS": {
     "name": {
-      "text": "我24新闻",
+      "text": "i24NEWS",
       "src": "051febed",
       "machine": true
     }
   },
   "Walla": {
     "name": {
-      "text": "瓦拉",
+      "text": "Walla",
       "src": "21884a3c",
       "machine": true
     }
@@ -71,7 +71,7 @@
   },
   "Ynet": {
     "name": {
-      "text": "互联网",
+      "text": "Ynet",
       "src": "e751195f",
       "machine": true
     }
@@ -106,7 +106,7 @@
   },
   "Midgam R&C": {
     "name": {
-      "text": "米德加姆研发中心",
+      "text": "Midgam R&C",
       "src": "bfc22f61",
       "machine": true
     }
@@ -120,14 +120,14 @@
   },
   "Kantar": {
     "name": {
-      "text": "坎塔尔",
+      "text": "Kantar",
       "src": "3e7c57d4",
       "machine": true
     }
   },
   "Next Data / Filber": {
     "name": {
-      "text": "下一个数据/光纤",
+      "text": "Next Data / Filber",
       "src": "d0f4179b",
       "machine": true
     }
@@ -141,7 +141,7 @@
   },
   "Direct Polls": {
     "name": {
-      "text": "直接民意调查",
+      "text": "Direct Polls",
       "src": "029321fe",
       "machine": true
     }

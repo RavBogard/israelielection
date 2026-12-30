@@ -14608,335 +14608,6 @@
       }
     },
     {
-      "id": "about",
-      "lang": "he",
-      "sourceRevision": "928ad4e3a070ceab2c4134bb9678edb19b82fa6f03acaa74973db31e04502262",
-      "status": "published",
-      "publishedAt": "2026-10-28T20:34:32.996Z",
-      "blocks": [
-        {
-          "id": "block-0-37150c3a9233",
-          "text": "אודות האתר"
-        },
-        {
-          "id": "block-1-48348d7a5568",
-          "text": "פרויקט אישי של הרב דניאל בוגרד: למה הוא קיים, מאיפה המידע שבו מגיע, ואיך מתקנים אותו."
-        },
-        {
-          "id": "block-2-434fe2e9b70c",
-          "text": "האתר צמח מתוך השיעורים שלי על הבחירות. זה פרויקט שלי, עצמאי ונפרד מהקהילה שלי."
-        },
-        {
-          "id": "block-3-f3d1221eac7f",
-          "text": "המטרה היא חינוכית. האתר מסביר את האפשרויות שעל הפתק, מה הבוחרים אומרים שחשוב להם, ומי מושפע מהתוצאות בלי שיש לו זכות הצבעה. האתר אינו תומך באף מפלגה."
-        },
-        {
-          "id": "block-4-a3bda1361318",
-          "text": "מקורות ונקודת מבט"
-        },
-        {
-          "id": "block-5-34e70c808749",
-          "text": "לכל נתון יש תאריך ומקור. ממצאי סקרים מציינים איזו אוכלוסייה נסקרה; ממצא על משיבים יהודים אינו מוצג כממצא על כלל הישראלים. עמדות המפלגות מיוחסות למפלגות עצמן, עם קישורים להצהרות שלהן או לדיווחים על תשובותיהן."
-        },
-        {
-          "id": "block-6-5586f74d8ab4",
-          "text": "למקורות יש מטרות ונקודות מבט שונות. [המכון הישראלי לדמוקרטיה](https://en.idi.org.il/about/about-idi/) מגדיר את עצמו כבלתי מפלגתי וכמחויב לחיזוק הדמוקרטיה הישראלית. [שלום עכשיו](https://peacenow.org.il/en/about-us) תומכת בהסכם שתי מדינות ומתנגדת להרחבת ההתנחלויות. הראיות שהם מביאים נבחנות לצד השיטות והמטרות המוצהרות שלהם. סקרים במימון ארגוני סנגור או מפלגות משמשים רק כשאין ראיה אחרת זמינה, והגורם המממן מצוין."
-        },
-        {
-          "id": "block-7-c01fc6adbb88",
-          "text": "ההחלטות שלי על המינוח [מתועדות בגלוי](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md). טענות, קביעות משפטיות ועמדות פוליטיות מיוחסות למקורותיהן. האחריות למסגור ולניסוח באתר היא שלי."
-        },
-        {
-          "id": "block-8-9533a1e38a70",
-          "text": "איך עובדים הסקרים"
-        },
-        {
-          "id": "block-9-fde8532cf780",
-          "text": "סקרים חדשים מיובאים מטבלאות הסקרים בוויקיפדיה, עם הקישורים לדיווחים המקוריים כשהם קיימים. בדיקות אוטומטיות מסמנות סכומי מנדטים לא עקביים, מפלגות לא מוכרות, כפילויות, בעיות בתאריכים ושינויים גדולים במיוחד. סקרים שנכשלים בבדיקות האלה עוברים לבדיקה ידנית."
-        },
-        {
-          "id": "block-10-7c67c0c3d72d",
-          "text": "הממוצע הנוכחי מבוסס על הסקר האחרון של כל גוף מפרסם במערכת הבחירות, בטווח של 14 ימים מהסקר החדש ביותר. למדגמים גדולים יותר יש משקל רב יותר, לפי השורש הריבועי של גודל המדגם. כשגודל המדגם אינו ידוע, החישוב משתמש בחציון של גודלי המדגם הידועים באותה קבוצה."
-        },
-        {
-          "id": "block-11-31037d748944",
-          "text": "ממוצע המנדטים של כל רשימה מבוסס רק על סקרים שבהם היא עוברת את אחוז החסימה; האתר מציג גם באיזו תדירות היא עוברת. רשימות שעוברות בפחות ממחצית הסקרים שמדווחים עליהן אינן נכללות בסך ברירת המחדל של הכלי מרכיבים קואליציה. כשסכום הממוצעים עולה על 120, חישובי הקואליציה מקטינים אותם באופן יחסי. [עמוד הסקרים](/polls) מציג את הנתונים לפני ההתאמה."
-        },
-        {
-          "id": "block-12-28d2184147dd",
-          "text": "הממוצע הראשי כולל את ערוץ 14. ממוצע חלופי משמיט את ערוץ 14 ואת i24NEWS, כדי שהקוראים יוכלו לראות איך הסוקרים האלה משפיעים על התמונה. סקרים הם הערכות, לא תוצאות בחירות."
-        },
-        {
-          "id": "block-13-f6ab5cf4aafd",
-          "text": "חדשות, פיתוח ובדיקה"
-        },
-        {
-          "id": "block-14-a63da7fa62ce",
-          "text": "הכותרות נאספות אוטומטית מהפידים של כלי התקשורת. Gemini Flash 3.8 כותב את התדריך היומי מתוך הכותרות והתקצירים האלה, עם קישור למקור לכל משפט."
-        },
-        {
-          "id": "block-15-232afea781b4",
-          "text": "התדריך מתפרסם אוטומטית אחרי בדיקות שמוודאות שההפניות למקורות תקינות ושיש התאמה בסיסית בין המשפט לחומר שהוא מצטט. הבדיקות האלה אינן מבטיחות שכל טענה נכונה. אין בדיקה אנושית שגרתית לפני הפרסום; אני יכול לתקן תדריך או להסיר אותו."
-        },
-        {
-          "id": "block-16-8e6b3a42d606",
-          "text": "האתר מפותח בעיקר באמצעות Claude Code, עם Fable 5.1 ו-Opus 5.5. עמודי המידע עברו סבבי בדיקת עובדות נפרדים מול המקורות שצוטטו, ותיעוד האימות נשמר במאגר הקוד."
-        },
-        {
-          "id": "block-17-7c975f737516",
-          "text": "שימוש חוזר"
-        },
-        {
-          "id": "block-18-1fd3ad9b26c8",
-          "text": "הטקסט המקורי של האתר מתפרסם ברישיון [Creative Commons ייחוס–שימוש לא מסחרי 4.0](https://creativecommons.org/licenses/by-nc/4.0/). מותר לשתף ולעבד אותו לשימוש לא מסחרי, בתנאי שמציינים את המקור, מקשרים לרישיון ומציינים את השינויים."
-        },
-        {
-          "id": "block-19-54a57c3147c4",
-          "text": "פרטיות"
-        },
-        {
-          "id": "block-20-9ff5cdd4f1e8",
-          "text": "האתר משתמש ב-Google Analytics כדי להבין את הביקורים ואת השימוש בעמודים. Google Analytics משתמש בקובצי Cookie ואוסף מידע על ביקורים בעמודים, על דפדפנים ומכשירים ועל מיקום משוער. קראו [איך Google אוספת ומעבדת את המידע הזה](https://support.google.com/analytics/answer/6004245). Google מציעה גם [תוסף דפדפן לביטול ההשתתפות ב-Analytics](https://tools.google.com/dlpage/gaoptout) בדפדפנים הנתמכים."
-        },
-        {
-          "id": "block-21-cf1284721aaa",
-          "text": "הצעות הקריאה כבויות כברירת מחדל. אם תפעילו אותן, הדפדפן הזה ישמור מזהים של עמודים ציבוריים מוכרים ואת זמני הקריאה עד 30 ימים. הם משמשים להצעת קריאה קשורה, לא כדי להסיק השתייכות פוליטית או כדי לשנות את סדר הכותרות והראיות העיקריות. אפשר לאפס את היסטוריית הקריאה, או לכבות את ההצעות ולמחוק אותה, דרך פקדי הקריאה המוצעת. ההיסטוריה הזאת אינה מינוי לעדכונים בדוא\"ל."
-        },
-        {
-          "id": "block-22-e749cd7c4632",
-          "text": "כשעדכונים בדוא\"ל זמינים, נדרשים הרשמה נפרדת ואישור. השירות שומר את כתובת הדוא\"ל המאומתת שלכם, את השפה והנושאים שבחרתם, את רישומי האישור וההסכמה, ואת רישומי המשלוח או החסימה שנדרשים לניהול המינוי. קישורים פרטיים מאפשרים לשנות העדפות או לבטל את המינוי. ביטול המינוי עוצר את ההודעות העתידיות; הוא אינו מבטיח מחיקה של כל רישום משלוח, הסכמה או חסימה. עמודי האישור וההעדפות אינם כוללים כלי ניתוח, ומשתמשים במדיניות no-referrer. אל תשתפו את הקישורים הפרטיים שלהם."
-        },
-        {
-          "id": "block-23-443b744e50f5",
-          "text": "תיקונים"
-        },
-        {
-          "id": "block-24-45438b7b2b5e",
-          "text": "אפשר [לדווח על תיקון](/corrections#report) בטיוטת דוא\"ל או ב-[GitHub issue](https://github.com/RavBogard/israelielection/issues); שתי האפשרויות מוצעות שם. שינויים מהותיים, כמו עדכונים בספירה, מתועדים בעמוד [שינויים וראיות](/changes). ציינו את כתובת העמוד, את הניסוח או המספר שבמחלוקת, ואם אפשר, מקור תומך."
-        },
-        {
-          "id": "block-25-8e5e1752ede9",
-          "text": "—הרב דניאל בוגרד"
-        }
-      ],
-      "review": {
-        "sourceRevision": "928ad4e3a070ceab2c4134bb9678edb19b82fa6f03acaa74973db31e04502262",
-        "contentHash": "4265a9d84714f1cc15780504b2c6f8da837b52883327115695523764cb8554be",
-        "model": "claude-opus-5-5",
-        "verdict": "supported",
-        "blocks": [
-          {
-            "id": "block-0-37150c3a9233",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-1-48348d7a5568",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-2-434fe2e9b70c",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-3-f3d1221eac7f",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-4-a3bda1361318",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-5-34e70c808749",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-6-5586f74d8ab4",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-7-c01fc6adbb88",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-8-9533a1e38a70",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-9-fde8532cf780",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-10-7c67c0c3d72d",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-11-31037d748944",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-12-28d2184147dd",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-13-f6ab5cf4aafd",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-14-a63da7fa62ce",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-15-232afea781b4",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-16-8e6b3a42d606",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-17-7c975f737516",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-18-1fd3ad9b26c8",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-19-54a57c3147c4",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-20-9ff5cdd4f1e8",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-21-cf1284721aaa",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-22-e749cd7c4632",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-23-443b744e50f5",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-24-45438b7b2b5e",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          },
-          {
-            "id": "block-25-8e5e1752ede9",
-            "supported": true,
-            "complete": true,
-            "negationPreserved": true,
-            "namesPreserved": true,
-            "reasonCode": "none"
-          }
-        ]
-      }
-    },
-    {
       "id": "communities:druze",
       "lang": "he",
       "sourceRevision": "ac9b286e4330a33c2a8607751406f459967565f27a954748e2f171d127251108",
@@ -56646,6 +56317,1908 @@
           },
           {
             "id": "tool-text-cb9076de59250856",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "lang": "he",
+      "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "blocks": [
+        {
+          "id": "block-0-37150c3a9233",
+          "text": "אודות האתר"
+        },
+        {
+          "id": "block-1-48348d7a5568",
+          "text": "פרויקט אישי של הרב דניאל בוגרד: למה הוא קיים, מאיפה המידע שבו מגיע, ואיך מתקנים אותו."
+        },
+        {
+          "id": "block-2-434fe2e9b70c",
+          "text": "האתר צמח מתוך השיעורים שלי על הבחירות. זה פרויקט שלי, עצמאי ונפרד מהקהילה שלי."
+        },
+        {
+          "id": "block-3-f3d1221eac7f",
+          "text": "המטרה היא חינוכית. האתר מסביר את האפשרויות שעל הפתק, מה הבוחרים אומרים שחשוב להם, ומי מושפע מהתוצאות בלי שיש לו זכות הצבעה. האתר אינו תומך באף מפלגה."
+        },
+        {
+          "id": "block-4-a3bda1361318",
+          "text": "מקורות ונקודת מבט"
+        },
+        {
+          "id": "block-5-34e70c808749",
+          "text": "לכל נתון יש תאריך ומקור. ממצאי סקרים מציינים איזו אוכלוסייה נסקרה; ממצא על משיבים יהודים אינו מוצג כממצא על כלל הישראלים. עמדות המפלגות מיוחסות למפלגות עצמן, עם קישורים להצהרות שלהן או לדיווחים על תשובותיהן."
+        },
+        {
+          "id": "block-6-5586f74d8ab4",
+          "text": "למקורות יש מטרות ונקודות מבט שונות. [המכון הישראלי לדמוקרטיה](https://en.idi.org.il/about/about-idi/) מגדיר את עצמו כבלתי מפלגתי וכמחויב לחיזוק הדמוקרטיה הישראלית. [שלום עכשיו](https://peacenow.org.il/en/about-us) תומכת בהסכם שתי מדינות ומתנגדת להרחבת ההתנחלויות. הראיות שהם מביאים נבחנות לצד השיטות והמטרות המוצהרות שלהם. סקרים במימון ארגוני סנגור או מפלגות משמשים רק כשאין ראיה אחרת זמינה, והגורם המממן מצוין."
+        },
+        {
+          "id": "block-7-c01fc6adbb88",
+          "text": "ההחלטות שלי על המינוח [מתועדות בגלוי](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md). טענות, קביעות משפטיות ועמדות פוליטיות מיוחסות למקורותיהן. האחריות למסגור ולניסוח באתר היא שלי."
+        },
+        {
+          "id": "block-8-9533a1e38a70",
+          "text": "איך עובדים הסקרים"
+        },
+        {
+          "id": "block-9-fde8532cf780",
+          "text": "סקרים חדשים מיובאים מטבלאות הסקרים בוויקיפדיה, עם הקישורים לדיווחים המקוריים כשהם קיימים. בדיקות אוטומטיות מסמנות סכומי מנדטים לא עקביים, מפלגות לא מוכרות, כפילויות, בעיות בתאריכים ושינויים גדולים במיוחד. סקרים שנכשלים בבדיקות האלה עוברים לבדיקה ידנית."
+        },
+        {
+          "id": "block-10-7c67c0c3d72d",
+          "text": "הממוצע הנוכחי מבוסס על הסקר האחרון של כל גוף מפרסם במערכת הבחירות, בטווח של 14 ימים מהסקר החדש ביותר. למדגמים גדולים יותר יש משקל רב יותר, לפי השורש הריבועי של גודל המדגם. כשגודל המדגם אינו ידוע, החישוב משתמש בחציון של גודלי המדגם הידועים באותה קבוצה."
+        },
+        {
+          "id": "block-11-31037d748944",
+          "text": "ממוצע המנדטים של כל רשימה מבוסס רק על סקרים שבהם היא עוברת את אחוז החסימה; האתר מציג גם באיזו תדירות היא עוברת. רשימות שעוברות בפחות ממחצית הסקרים שמדווחים עליהן אינן נכללות בסך ברירת המחדל של הכלי מרכיבים קואליציה. כשסכום הממוצעים עולה על 120, חישובי הקואליציה מקטינים אותם באופן יחסי. [עמוד הסקרים](/polls) מציג את הנתונים לפני ההתאמה."
+        },
+        {
+          "id": "block-12-28d2184147dd",
+          "text": "הממוצע הראשי כולל את ערוץ 14. ממוצע חלופי משמיט את ערוץ 14 ואת i24NEWS, כדי שהקוראים יוכלו לראות איך הסוקרים האלה משפיעים על התמונה. סקרים הם הערכות, לא תוצאות בחירות."
+        },
+        {
+          "id": "block-13-f6ab5cf4aafd",
+          "text": "חדשות, פיתוח ובדיקה"
+        },
+        {
+          "id": "block-14-a63da7fa62ce",
+          "text": "הכותרות נאספות אוטומטית מהפידים של כלי התקשורת. Gemini Flash 3.8 כותב את התדריך היומי מתוך הכותרות והתקצירים האלה, עם קישור למקור לכל משפט."
+        },
+        {
+          "id": "block-15-232afea781b4",
+          "text": "התדריך מתפרסם אוטומטית אחרי בדיקות שמוודאות שההפניות למקורות תקינות ושיש התאמה בסיסית בין המשפט לחומר שהוא מצטט. הבדיקות האלה אינן מבטיחות שכל טענה נכונה. אין בדיקה אנושית שגרתית לפני הפרסום; אני יכול לתקן תדריך או להסיר אותו."
+        },
+        {
+          "id": "block-16-8e6b3a42d606",
+          "text": "האתר מפותח בעיקר באמצעות Claude Code, עם Fable 5.1 ו-Opus 5.5. עמודי המידע עברו סבבי בדיקת עובדות נפרדים מול המקורות שצוטטו, ותיעוד האימות נשמר במאגר הקוד."
+        },
+        {
+          "id": "block-17-7c975f737516",
+          "text": "שימוש חוזר"
+        },
+        {
+          "id": "block-18-1fd3ad9b26c8",
+          "text": "הטקסט המקורי של האתר מתפרסם ברישיון [Creative Commons ייחוס–שימוש לא מסחרי 4.0](https://creativecommons.org/licenses/by-nc/4.0/). מותר לשתף ולעבד אותו לשימוש לא מסחרי, בתנאי שמציינים את המקור, מקשרים לרישיון ומציינים את השינויים."
+        },
+        {
+          "id": "block-19-54a57c3147c4",
+          "text": "פרטיות"
+        },
+        {
+          "id": "block-20-9ff5cdd4f1e8",
+          "text": "האתר משתמש ב-Google Analytics כדי להבין את הביקורים ואת השימוש בעמודים. Google Analytics משתמש בקובצי Cookie ואוסף מידע על ביקורים בעמודים, על דפדפנים ומכשירים ועל מיקום משוער. קראו [איך Google אוספת ומעבדת את המידע הזה](https://support.google.com/analytics/answer/6004245). Google מציעה גם [תוסף דפדפן לביטול ההשתתפות ב-Analytics](https://tools.google.com/dlpage/gaoptout) בדפדפנים הנתמכים."
+        },
+        {
+          "id": "block-21-e749cd7c4632",
+          "text": "כשעדכונים בדוא\"ל זמינים, נדרשים הרשמה נפרדת ואישור. השירות שומר את כתובת הדוא\"ל המאומתת שלכם, את השפה והנושאים שבחרתם, את רישומי האישור וההסכמה, ואת רישומי המשלוח או החסימה שנדרשים לניהול המינוי. קישורים פרטיים מאפשרים לשנות העדפות או לבטל את המינוי. ביטול המינוי עוצר את ההודעות העתידיות; הוא אינו מבטיח מחיקה של כל רישום משלוח, הסכמה או חסימה. עמודי האישור וההעדפות אינם כוללים כלי ניתוח, ומשתמשים במדיניות no-referrer. אל תשתפו את הקישורים הפרטיים שלהם."
+        },
+        {
+          "id": "block-22-443b744e50f5",
+          "text": "תיקונים"
+        },
+        {
+          "id": "block-23-bd0c239e4e2e",
+          "text": "אפשר [לדווח על תיקון](/corrections#report) בטיוטת דוא\"ל או ב-[GitHub issue](https://github.com/RavBogard/israelielection/issues); שתי האפשרויות מוצעות שם. שינויים מהותיים, כמו עדכונים בספירה, מתועדים בעמוד [התוצאות](/results#count-log-h). ציינו את כתובת העמוד, את הניסוח או המספר שבמחלוקת, ואם אפשר, מקור תומך."
+        },
+        {
+          "id": "block-24-8e5e1752ede9",
+          "text": "—הרב דניאל בוגרד"
+        }
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-30T15:07:27.285Z",
+      "review": {
+        "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+        "contentHash": "5c8f92ccbeec8eddf1ffbec5781208acd254895654291fd28795a09ec59a8ea3",
+        "model": "claude-opus-5-6",
+        "verdict": "supported",
+        "blocks": [
+          {
+            "id": "block-0-37150c3a9233",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-1-48348d7a5568",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-2-434fe2e9b70c",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-3-f3d1221eac7f",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-4-a3bda1361318",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-5-34e70c808749",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-6-5586f74d8ab4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-7-c01fc6adbb88",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-8-9533a1e38a70",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-9-fde8532cf780",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-10-7c67c0c3d72d",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-11-31037d748944",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-12-28d2184147dd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-13-f6ab5cf4aafd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-14-a63da7fa62ce",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-15-232afea781b4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-16-8e6b3a42d606",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-17-7c975f737516",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-18-1fd3ad9b26c8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-19-54a57c3147c4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-20-9ff5cdd4f1e8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-21-e749cd7c4632",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-22-443b744e50f5",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-23-bd0c239e4e2e",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-24-8e5e1752ede9",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "lang": "ar",
+      "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "blocks": [
+        {
+          "id": "block-0-37150c3a9233",
+          "text": "عن هذا الموقع"
+        },
+        {
+          "id": "block-1-48348d7a5568",
+          "text": "مشروع شخصي للحاخام دانيال بوغارد: لماذا وُجد، ومن أين تأتي معلوماته، وكيف يمكن تصحيحه."
+        },
+        {
+          "id": "block-2-434fe2e9b70c",
+          "text": "نشأ الموقع من دروسي عن الانتخابات. وهو مشروعي الخاص، مستقل عن الجماعة الدينية التي أخدمها."
+        },
+        {
+          "id": "block-3-f3d1221eac7f",
+          "text": "الغاية تعليمية. يشرح الموقع الخيارات المطروحة في ورقة الاقتراع، وما يقول الناخبون إنه يهمهم، ومن تتأثر حياته من دون أن يكون له صوت. وهو لا يؤيد أي حزب."
+        },
+        {
+          "id": "block-4-a3bda1361318",
+          "text": "المصادر والمنظور"
+        },
+        {
+          "id": "block-5-34e70c808749",
+          "text": "لكل رقم تاريخ ومصدر. وتحدد نتائج الاستطلاعات الفئة التي شملتها؛ فالنتيجة الخاصة بمشاركين يهود لا تُعرض على أنها نتيجة عن جميع الإسرائيليين. وتُنسب مواقف الأحزاب إلى الأحزاب نفسها، مع روابط إلى تصريحاتها أو إلى تقارير عن إجاباتها."
+        },
+        {
+          "id": "block-6-5586f74d8ab4",
+          "text": "للمصادر غايات ووجهات نظر مختلفة. يصف [المعهد الإسرائيلي للديمقراطية](https://en.idi.org.il/about/about-idi/) نفسه بأنه غير حزبي وملتزم بتعزيز الديمقراطية الإسرائيلية. وتدعو حركة [السلام الآن](https://peacenow.org.il/en/about-us) إلى اتفاق على أساس دولتين وتعارض توسيع الاستيطان. وتُقيَّم أدلة كل منهما إلى جانب منهجه وغاياته المعلنة. ولا تُستخدم الاستطلاعات التي ترعاها جهات مناصرة أو أحزاب إلا حين تقدّم أدلة لا تتوفر بغيرها، مع ذكر الجهة الراعية."
+        },
+        {
+          "id": "block-7-c01fc6adbb88",
+          "text": "قراراتي بشأن المصطلحات [موثّقة علنًا](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md). وتُنسب الادعاءات والاستنتاجات القانونية والمواقف السياسية إلى مصادرها. وأتحمل أنا المسؤولية عن صياغة الموقع ولغته."
+        },
+        {
+          "id": "block-8-9533a1e38a70",
+          "text": "كيف تعمل الاستطلاعات"
+        },
+        {
+          "id": "block-9-fde8532cf780",
+          "text": "تُستورد الاستطلاعات الجديدة من جداول استطلاعات الانتخابات في ويكيبيديا، مع الاحتفاظ بروابط التقارير الأصلية حيثما توفرت. وتنبّه فحوص آلية إلى مجاميع المقاعد غير المتسقة والأحزاب غير المعروفة والإدخالات المكررة ومشكلات التواريخ والتغيرات الكبيرة غير المعتادة. وتُحال الاستطلاعات التي لا تجتاز هذه الفحوص إلى المراجعة."
+        },
+        {
+          "id": "block-10-7c67c0c3d72d",
+          "text": "يستخدم المتوسط الحالي أحدث استطلاع لكل جهة ناشرة خلال الحملة، ضمن 14 يومًا من أحدث استطلاع. وتحصل العينات الأكبر على وزن أكبر، بحسب الجذر التربيعي لحجم العينة. وحين لا يتوفر حجم العينة، يُستخدم وسيط أحجام العينات المعروفة في المجموعة نفسها."
+        },
+        {
+          "id": "block-11-31037d748944",
+          "text": "يعتمد متوسط مقاعد كل قائمة على الاستطلاعات التي تجتاز فيها نسبة الحسم فقط؛ ويبيّن الموقع أيضًا كم مرة تجتازها. وتُستبعد القوائم التي تجتازها في أقل من نصف الاستطلاعات التي تذكرها من المجموع التلقائي في أداة تشكيل الائتلاف. وحين يزيد مجموع هذه المتوسطات على 120، تخفّضها حسابات الائتلاف بالتناسب. وتعرض [صفحة الاستطلاعات](/polls) الأرقام قبل هذا التعديل."
+        },
+        {
+          "id": "block-12-28d2184147dd",
+          "text": "يشمل المتوسط الرئيسي القناة 14. ويستثني متوسط بديل القناة 14 وi24NEWS، ليرى القراء كيف تؤثر هاتان الجهتان في الصورة. الاستطلاعات تقديرات، وليست نتائج انتخابات."
+        },
+        {
+          "id": "block-13-f6ab5cf4aafd",
+          "text": "الأخبار والتطوير والتحقق"
+        },
+        {
+          "id": "block-14-a63da7fa62ce",
+          "text": "تُجلب العناوين آليًا من خلاصات وسائل الإعلام. ويكتب Gemini Flash 3.8 الموجز اليومي من تلك العناوين والملخصات، مع رابط للمصدر لكل جملة."
+        },
+        {
+          "id": "block-15-232afea781b4",
+          "text": "يُنشر الموجز آليًا بعد فحوص تتأكد من صحة الإحالات إلى المصادر ومن تطابق أساسي بين الجملة والمادة التي تستشهد بها. ولا تثبت هذه الفحوص أن كل ادعاء صحيح. ولا توجد مراجعة بشرية معتادة قبل النشر؛ ويمكنني تصحيح أي موجز أو إزالته."
+        },
+        {
+          "id": "block-16-8e6b3a42d606",
+          "text": "يجري تطوير الموقع أساسًا عبر Claude Code باستخدام Fable 5.1 وOpus 5.5. وخضعت الصفحات المرجعية لجولات منفصلة من تدقيق الحقائق مقابل المصادر المذكورة، وسجلات التحقق محفوظة في مستودع الشيفرة."
+        },
+        {
+          "id": "block-17-7c975f737516",
+          "text": "إعادة الاستخدام"
+        },
+        {
+          "id": "block-18-1fd3ad9b26c8",
+          "text": "النص الأصلي للموقع مرخّص بموجب [رخصة المشاع الإبداعي: النَّسب–غير التجاري 4.0](https://creativecommons.org/licenses/by-nc/4.0/). يجوز لك مشاركته وتعديله للاستخدام غير التجاري، مع ذكر المصدر ووضع رابط للرخصة وبيان التغييرات."
+        },
+        {
+          "id": "block-19-54a57c3147c4",
+          "text": "الخصوصية"
+        },
+        {
+          "id": "block-20-9ff5cdd4f1e8",
+          "text": "يستخدم هذا الموقع Google Analytics لفهم الزيارات واستخدام الصفحات. ويستخدم Google Analytics ملفات تعريف الارتباط ويجمع معلومات عن زيارات الصفحات والمتصفحات والأجهزة والموقع التقريبي. اقرأ [كيف تجمع Google هذه المعلومات وتعالجها](https://support.google.com/analytics/answer/6004245). وتوفر Google أيضًا [إضافة للمتصفح لإلغاء الاشتراك في Analytics](https://tools.google.com/dlpage/gaoptout) للمتصفحات المدعومة."
+        },
+        {
+          "id": "block-21-e749cd7c4632",
+          "text": "حيثما تتوفر التحديثات بالبريد الإلكتروني، يلزم اشتراك منفصل وتأكيده. وتحفظ الخدمة عنوان بريدك الإلكتروني المؤكَّد، واللغة والموضوعات التي اخترتها، وسجلات التأكيد والموافقة، وسجلات الإرسال أو المنع اللازمة لإدارة الاشتراك. وتتيح لك روابط خاصة تغيير التفضيلات أو إلغاء الاشتراك. يوقف إلغاء الاشتراك رسائل الاشتراك المستقبلية؛ ولا يَعِد بحذف كل سجل إرسال أو موافقة أو منع. ولا تتضمن صفحات التأكيد والتفضيلات أدوات تحليل، وتستخدم سياسة عدم إرسال عنوان الصفحة المُحيلة. لا تشارك روابطها الخاصة."
+        },
+        {
+          "id": "block-22-443b744e50f5",
+          "text": "التصحيحات"
+        },
+        {
+          "id": "block-23-bd0c239e4e2e",
+          "text": "يُرجى [الإبلاغ عن تصحيح](/corrections#report) بمسودة بريد إلكتروني أو عبر [GitHub issue](https://github.com/RavBogard/israelielection/issues)؛ وكلا الخيارين متاح هناك. وتُسجَّل التغييرات الجوهرية، مثل تحديثات الفرز، في [صفحة النتائج](/results#count-log-h). اذكر عنوان الصفحة، والصياغة أو الرقم موضع السؤال، ومصدرًا داعمًا إن أمكن."
+        },
+        {
+          "id": "block-24-8e5e1752ede9",
+          "text": "—الحاخام دانيال بوغارد"
+        }
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-30T15:07:27.297Z",
+      "review": {
+        "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+        "contentHash": "0016413061839c012e4ea33160fa6b5d809797eafd9c4c94967e52a2980465ee",
+        "model": "claude-opus-5-6",
+        "verdict": "supported",
+        "blocks": [
+          {
+            "id": "block-0-37150c3a9233",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-1-48348d7a5568",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-2-434fe2e9b70c",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-3-f3d1221eac7f",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-4-a3bda1361318",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-5-34e70c808749",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-6-5586f74d8ab4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-7-c01fc6adbb88",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-8-9533a1e38a70",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-9-fde8532cf780",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-10-7c67c0c3d72d",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-11-31037d748944",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-12-28d2184147dd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-13-f6ab5cf4aafd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-14-a63da7fa62ce",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-15-232afea781b4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-16-8e6b3a42d606",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-17-7c975f737516",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-18-1fd3ad9b26c8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-19-54a57c3147c4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-20-9ff5cdd4f1e8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-21-e749cd7c4632",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-22-443b744e50f5",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-23-bd0c239e4e2e",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-24-8e5e1752ede9",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "lang": "fa",
+      "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "blocks": [
+        {
+          "id": "block-0-37150c3a9233",
+          "text": "دربارهٔ این سایت"
+        },
+        {
+          "id": "block-1-48348d7a5568",
+          "text": "پروژه‌ای شخصی از ربای دانیل بوگارد: چرا به وجود آمده، اطلاعاتش از کجا می‌آید و چگونه می‌توان آن را تصحیح کرد."
+        },
+        {
+          "id": "block-2-434fe2e9b70c",
+          "text": "این سایت از کلاس‌های من دربارهٔ انتخابات پدید آمد. پروژهٔ خود من است و از جماعت دینی من مستقل است."
+        },
+        {
+          "id": "block-3-f3d1221eac7f",
+          "text": "هدف آن آموزش است. سایت گزینه‌های روی برگهٔ رأی، آنچه رأی‌دهندگان می‌گویند برایشان مهم است، و کسانی را که زندگی‌شان بدون داشتن حق رأی تأثیر می‌پذیرد توضیح می‌دهد. از هیچ حزبی حمایت نمی‌کند."
+        },
+        {
+          "id": "block-4-a3bda1361318",
+          "text": "منابع و دیدگاه"
+        },
+        {
+          "id": "block-5-34e70c808749",
+          "text": "هر عدد تاریخ و منبع دارد. یافته‌های نظرسنجی‌ها جمعیت بررسی‌شده را مشخص می‌کنند؛ یافته‌ای دربارهٔ پاسخ‌دهندگان یهودی به عنوان یافته‌ای دربارهٔ همهٔ اسرائیلی‌ها عرضه نمی‌شود. موضع حزب‌ها به خود حزب‌ها نسبت داده می‌شود، با پیوند به بیانیه‌هایشان یا گزارش پاسخ‌هایشان."
+        },
+        {
+          "id": "block-6-5586f74d8ab4",
+          "text": "منابع هدف‌ها و دیدگاه‌های متفاوتی دارند. [مؤسسهٔ دموکراسی اسرائیل](https://en.idi.org.il/about/about-idi/) خود را غیرحزبی و متعهد به تقویت دموکراسی اسرائیل معرفی می‌کند. [صلح اکنون](https://peacenow.org.il/en/about-us) از توافقی بر پایهٔ دو دولت حمایت می‌کند و با گسترش شهرک‌ها مخالف است. شواهد آن‌ها در کنار روش‌ها و هدف‌های اعلام‌شده‌شان ارزیابی می‌شود. نظرسنجی‌هایی که گروه‌های مدافع یک موضع یا حزب‌ها هزینه‌شان را داده‌اند فقط وقتی به کار می‌روند که شواهدی بدهند که جای دیگری در دسترس نیست، و حامی آن‌ها نام برده می‌شود."
+        },
+        {
+          "id": "block-7-c01fc6adbb88",
+          "text": "تصمیم‌های من دربارهٔ اصطلاحات [آشکارا ثبت شده‌اند](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md). ادعاها، یافته‌های حقوقی و موضع‌های سیاسی به منابعشان نسبت داده می‌شوند. مسئولیت چارچوب و زبان سایت با من است."
+        },
+        {
+          "id": "block-8-9533a1e38a70",
+          "text": "نظرسنجی‌ها چگونه کار می‌کنند"
+        },
+        {
+          "id": "block-9-fde8532cf780",
+          "text": "نظرسنجی‌های تازه از جدول‌های نظرسنجی انتخابات در ویکی‌پدیا وارد می‌شوند و پیوند گزارش‌های اصلی، هر جا موجود باشد، حفظ می‌شود. بررسی‌های خودکار مجموع‌های ناسازگار کرسی، حزب‌های ناشناخته، موارد تکراری، مشکل تاریخ و تغییرهای غیرعادی بزرگ را مشخص می‌کنند. نظرسنجی‌هایی که از این بررسی‌ها رد می‌شوند به بازبینی می‌روند."
+        },
+        {
+          "id": "block-10-7c67c0c3d72d",
+          "text": "میانگین کنونی تازه‌ترین نظرسنجی انتخاباتی هر ناشر را در فاصلهٔ 14 روز از جدیدترین نظرسنجی به کار می‌برد. نمونه‌های بزرگ‌تر، بر پایهٔ جذر حجم نمونه، وزن بیشتری می‌گیرند. وقتی حجم نمونه در دسترس نیست، میانهٔ حجم نمونه‌های معلوم در همان مجموعه به کار می‌رود."
+        },
+        {
+          "id": "block-11-31037d748944",
+          "text": "میانگین کرسی هر فهرست فقط از نظرسنجی‌هایی به دست می‌آید که در آن‌ها از حد نصاب می‌گذرد؛ سایت این را هم نشان می‌دهد که چند بار از آن می‌گذرد. فهرست‌هایی که در کمتر از نیمی از نظرسنجی‌های گزارش‌دهندهٔ آن‌ها از حد نصاب می‌گذرند در مجموع پیش‌فرض ائتلاف‌ساز نمی‌آیند. وقتی جمع این میانگین‌ها از 120 بیشتر شود، محاسبه‌های ائتلاف آن‌ها را به تناسب کوچک می‌کنند. [صفحهٔ نظرسنجی‌ها](/polls) ارقام بدون این تعدیل را نشان می‌دهد."
+        },
+        {
+          "id": "block-12-28d2184147dd",
+          "text": "میانگین اصلی کانال 14 را در بر دارد. میانگینی دیگر کانال 14 و i24NEWS را کنار می‌گذارد تا خوانندگان ببینند این نظرسنج‌ها چه اثری بر تصویر دارند. نظرسنجی برآورد است، نه نتیجهٔ انتخابات."
+        },
+        {
+          "id": "block-13-f6ab5cf4aafd",
+          "text": "خبر، توسعه و بررسی"
+        },
+        {
+          "id": "block-14-a63da7fa62ce",
+          "text": "تیترها خودکار از خوراک رسانه‌های خبری گرفته می‌شوند. Gemini Flash 3.8 گزارش روزانه را از همان تیترها و خلاصه‌ها می‌نویسد، با پیوند منبع برای هر جمله."
+        },
+        {
+          "id": "block-15-232afea781b4",
+          "text": "گزارش پس از بررسی درستی ارجاع به منابع و همخوانی پایه‌ای جمله با مطلب استنادشده، خودکار منتشر می‌شود. این بررسی‌ها ثابت نمی‌کنند که هر ادعا درست است. پیش از انتشار بازبینی انسانی معمولی انجام نمی‌شود؛ من می‌توانم گزارشی را اصلاح یا حذف کنم."
+        },
+        {
+          "id": "block-16-8e6b3a42d606",
+          "text": "توسعهٔ سایت عمدتاً با Claude Code و با Fable 5.1 و Opus 5.5 انجام می‌شود. صفحه‌های مرجع دورهای جداگانهٔ راستی‌آزمایی را در برابر منابع ذکرشده گذرانده‌اند و سوابق آن در مخزن کد نگهداری می‌شود."
+        },
+        {
+          "id": "block-17-7c975f737516",
+          "text": "استفادهٔ دوباره"
+        },
+        {
+          "id": "block-18-1fd3ad9b26c8",
+          "text": "متن اصلی سایت با مجوز [کریتیو کامنز انتساب–غیرتجاری 4.0](https://creativecommons.org/licenses/by-nc/4.0/) منتشر می‌شود. می‌توانید آن را برای استفادهٔ غیرتجاری به اشتراک بگذارید و اقتباس کنید، به شرط ذکر منبع، پیوند به مجوز و مشخص کردن تغییرها."
+        },
+        {
+          "id": "block-19-54a57c3147c4",
+          "text": "حریم خصوصی"
+        },
+        {
+          "id": "block-20-9ff5cdd4f1e8",
+          "text": "این سایت برای فهم بازدیدها و استفاده از صفحه‌ها از Google Analytics استفاده می‌کند. Google Analytics از کوکی استفاده می‌کند و اطلاعاتی دربارهٔ بازدید صفحه‌ها، مرورگرها و دستگاه‌ها و مکان تقریبی گرد می‌آورد. بخوانید [Google چگونه این اطلاعات را گرد می‌آورد و پردازش می‌کند](https://support.google.com/analytics/answer/6004245). Google برای مرورگرهای پشتیبانی‌شده [افزونه‌ای برای خروج از Analytics](https://tools.google.com/dlpage/gaoptout) هم دارد."
+        },
+        {
+          "id": "block-21-e749cd7c4632",
+          "text": "هر جا به‌روزرسانی ایمیلی موجود باشد، ثبت‌نام و تأیید جداگانه لازم است. این خدمت نشانی ایمیل تأییدشدهٔ شما، زبان و موضوع‌های انتخابی، سوابق تأیید و رضایت، و سوابق ارسال یا مسدودسازی لازم برای مدیریت اشتراک را نگه می‌دارد. پیوندهای خصوصی به شما امکان می‌دهند ترجیح‌ها را تغییر دهید یا اشتراک را لغو کنید. لغو اشتراک پیام‌های آینده را متوقف می‌کند؛ وعدهٔ حذف همهٔ سوابق ارسال، رضایت یا مسدودسازی را نمی‌دهد. صفحه‌های تأیید و ترجیح‌ها ابزار تحلیل ندارند و از سیاست نفرستادن نشانی صفحهٔ ارجاع‌دهنده استفاده می‌کنند. پیوندهای خصوصی آن‌ها را به اشتراک نگذارید."
+        },
+        {
+          "id": "block-22-443b744e50f5",
+          "text": "تصحیح‌ها"
+        },
+        {
+          "id": "block-23-bd0c239e4e2e",
+          "text": "لطفاً [تصحیحی را گزارش کنید](/corrections#report)، با پیش‌نویس ایمیل یا با [GitHub issue](https://github.com/RavBogard/israelielection/issues)؛ هر دو گزینه آنجا هست. تغییرهای مهم، مانند به‌روزرسانی شمارش، در [صفحهٔ نتایج](/results#count-log-h) ثبت می‌شوند. نشانی صفحه، عبارت یا عدد مورد پرسش و در صورت امکان منبعی پشتیبان را بنویسید."
+        },
+        {
+          "id": "block-24-8e5e1752ede9",
+          "text": "—ربای دانیل بوگارد"
+        }
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-30T15:07:27.299Z",
+      "review": {
+        "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+        "contentHash": "5db57813b46a8c05e6e54be7eefbc5a178fad82bcb4f85882b6abf7490e30900",
+        "model": "claude-opus-5-6",
+        "verdict": "supported",
+        "blocks": [
+          {
+            "id": "block-0-37150c3a9233",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-1-48348d7a5568",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-2-434fe2e9b70c",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-3-f3d1221eac7f",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-4-a3bda1361318",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-5-34e70c808749",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-6-5586f74d8ab4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-7-c01fc6adbb88",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-8-9533a1e38a70",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-9-fde8532cf780",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-10-7c67c0c3d72d",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-11-31037d748944",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-12-28d2184147dd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-13-f6ab5cf4aafd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-14-a63da7fa62ce",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-15-232afea781b4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-16-8e6b3a42d606",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-17-7c975f737516",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-18-1fd3ad9b26c8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-19-54a57c3147c4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-20-9ff5cdd4f1e8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-21-e749cd7c4632",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-22-443b744e50f5",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-23-bd0c239e4e2e",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-24-8e5e1752ede9",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "lang": "de",
+      "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "blocks": [
+        {
+          "id": "block-0-37150c3a9233",
+          "text": "Über diese Website"
+        },
+        {
+          "id": "block-1-48348d7a5568",
+          "text": "Ein persönliches Projekt von Rabbi Daniel Bogard: warum es sie gibt, woher ihre Informationen stammen und wie man sie berichtigt."
+        },
+        {
+          "id": "block-2-434fe2e9b70c",
+          "text": "Sie ist aus meinen Kursen zur Wahl entstanden. Sie ist mein eigenes Projekt und unabhängig von meiner Gemeinde."
+        },
+        {
+          "id": "block-3-f3d1221eac7f",
+          "text": "Der Zweck ist Bildung. Die Website erklärt, was auf dem Stimmzettel zur Wahl steht, was den Wählern nach eigener Aussage wichtig ist und wessen Leben betroffen ist, ohne dass er eine Stimme hat. Sie unterstützt keine Partei."
+        },
+        {
+          "id": "block-4-a3bda1361318",
+          "text": "Quellen und Perspektive"
+        },
+        {
+          "id": "block-5-34e70c808749",
+          "text": "Zahlen tragen Datum und Quelle. Umfrageergebnisse nennen die befragte Gruppe; ein Befund über jüdische Befragte wird nicht als Befund über alle Israelis dargestellt. Positionen der Parteien werden den Parteien zugeschrieben, mit Links zu ihren Aussagen oder zu Berichten über ihre Antworten."
+        },
+        {
+          "id": "block-6-5586f74d8ab4",
+          "text": "Quellen haben unterschiedliche Zwecke und Perspektiven. Das [Israel Democracy Institute](https://en.idi.org.il/about/about-idi/) beschreibt sich als überparteilich und der Stärkung der israelischen Demokratie verpflichtet. [Peace Now](https://peacenow.org.il/en/about-us) tritt für ein Zweistaatenabkommen ein und lehnt den Ausbau der Siedlungen ab. Ihre Belege werden zusammen mit ihren Methoden und erklärten Zielen bewertet. Umfragen im Auftrag von Interessengruppen oder Parteien werden nur verwendet, wenn sie sonst nicht verfügbare Belege liefern, und der Auftraggeber wird genannt."
+        },
+        {
+          "id": "block-7-c01fc6adbb88",
+          "text": "Meine Entscheidungen zur Wortwahl sind [offen dokumentiert](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md). Behauptungen, rechtliche Feststellungen und politische Positionen werden ihren Quellen zugeschrieben. Für Darstellung und Sprache der Website bin ich verantwortlich."
+        },
+        {
+          "id": "block-8-9533a1e38a70",
+          "text": "Wie die Umfragen funktionieren"
+        },
+        {
+          "id": "block-9-fde8532cf780",
+          "text": "Neue Umfragen werden aus den Umfragetabellen der Wikipedia übernommen; Links zu den zugrunde liegenden Berichten bleiben erhalten, wo es sie gibt. Automatische Prüfungen markieren widersprüchliche Sitzsummen, unbekannte Parteien, doppelte Einträge, Datumsprobleme und ungewöhnlich große Veränderungen. Umfragen, die diese Prüfungen nicht bestehen, werden gesondert überprüft."
+        },
+        {
+          "id": "block-10-7c67c0c3d72d",
+          "text": "Der aktuelle Durchschnitt nutzt die jeweils letzte Wahlkampfumfrage jedes Herausgebers innerhalb von 14 Tagen vor der neuesten Umfrage. Größere Stichproben zählen mehr, und zwar nach der Quadratwurzel der Stichprobengröße. Fehlt die Stichprobengröße, wird der Median der bekannten Größen in dieser Gruppe verwendet."
+        },
+        {
+          "id": "block-11-31037d748944",
+          "text": "Der Sitzdurchschnitt jeder Liste beruht nur auf Umfragen, in denen sie die Sperrklausel überwindet; die Website zeigt auch, wie oft ihr das gelingt. Listen, die sie in weniger als der Hälfte der Umfragen überwinden, die sie ausweisen, fehlen in der voreingestellten Summe des Koalitionsrechners. Ergeben diese Durchschnitte zusammen mehr als 120, verkleinern die Koalitionsberechnungen sie anteilig. Die [Umfrageseite](/polls) zeigt die Zahlen ohne diese Anpassung."
+        },
+        {
+          "id": "block-12-28d2184147dd",
+          "text": "Der Hauptdurchschnitt enthält Kanal 14. Eine Alternative lässt Kanal 14 und i24NEWS weg, damit Leser sehen, wie diese Umfragen das Bild beeinflussen. Umfragen sind Schätzungen, keine Wahlergebnisse."
+        },
+        {
+          "id": "block-13-f6ab5cf4aafd",
+          "text": "Nachrichten, Entwicklung und Prüfung"
+        },
+        {
+          "id": "block-14-a63da7fa62ce",
+          "text": "Schlagzeilen werden automatisch aus den Feeds der Nachrichtenmedien abgerufen. Gemini Flash 3.8 schreibt aus diesen Schlagzeilen und Zusammenfassungen das tägliche Briefing, mit einem Quellenlink zu jedem Satz."
+        },
+        {
+          "id": "block-15-232afea781b4",
+          "text": "Es erscheint automatisch, nachdem geprüft wurde, ob die Quellenverweise gültig sind und ob der Satz im Wesentlichen zum zitierten Material passt. Diese Prüfungen belegen nicht, dass jede Aussage stimmt. Eine regelmäßige Prüfung durch Menschen vor der Veröffentlichung gibt es nicht; ich kann ein Briefing berichtigen oder entfernen."
+        },
+        {
+          "id": "block-16-8e6b3a42d606",
+          "text": "Die Website wird überwiegend mit Claude Code entwickelt, mit Fable 5.1 und Opus 5.5. Die Nachschlageseiten wurden in getrennten Durchgängen anhand der zitierten Quellen auf Fakten geprüft; die Prüfprotokolle liegen im Repository."
+        },
+        {
+          "id": "block-17-7c975f737516",
+          "text": "Weiterverwendung"
+        },
+        {
+          "id": "block-18-1fd3ad9b26c8",
+          "text": "Der Originaltext der Website steht unter der Lizenz [Creative Commons Namensnennung–Nicht kommerziell 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Sie dürfen ihn für nicht kommerzielle Zwecke teilen und bearbeiten, wenn Sie die Quelle nennen, auf die Lizenz verlinken und Änderungen kenntlich machen."
+        },
+        {
+          "id": "block-19-54a57c3147c4",
+          "text": "Datenschutz"
+        },
+        {
+          "id": "block-20-9ff5cdd4f1e8",
+          "text": "Diese Website nutzt Google Analytics, um Besuche und die Nutzung der Seiten zu verstehen. Google Analytics verwendet Cookies und erfasst Informationen über Seitenaufrufe, Browser und Geräte sowie den ungefähren Standort. Lesen Sie, [wie Google diese Informationen erfasst und verarbeitet](https://support.google.com/analytics/answer/6004245). Google bietet für unterstützte Browser auch ein [Add-on zum Deaktivieren von Analytics](https://tools.google.com/dlpage/gaoptout) an."
+        },
+        {
+          "id": "block-21-e749cd7c4632",
+          "text": "Wo E-Mail-Updates angeboten werden, sind eine gesonderte Anmeldung und eine Bestätigung nötig. Der Dienst speichert Ihre bestätigte E-Mail-Adresse, die gewählte Sprache und die gewählten Themen, Nachweise über Bestätigung und Einwilligung sowie Versand- oder Sperrdaten, die zur Verwaltung des Abonnements nötig sind. Über private Links können Sie Einstellungen ändern oder sich abmelden. Die Abmeldung beendet künftige Nachrichten; sie verspricht nicht, dass jeder Versand-, Einwilligungs- oder Sperrdatensatz gelöscht wird. Die Bestätigungs- und Einstellungsseiten enthalten keine Analysewerkzeuge und übermitteln keine verweisende Adresse (No-Referrer-Richtlinie). Geben Sie deren private Links nicht weiter."
+        },
+        {
+          "id": "block-22-443b744e50f5",
+          "text": "Berichtigungen"
+        },
+        {
+          "id": "block-23-bd0c239e4e2e",
+          "text": "Bitte [melden Sie eine Berichtigung](/corrections#report) per E-Mail-Entwurf oder als [GitHub issue](https://github.com/RavBogard/israelielection/issues); beides wird dort angeboten. Wesentliche Änderungen, etwa Aktualisierungen der Auszählung, sind auf der [Ergebnisseite](/results#count-log-h) verzeichnet. Nennen Sie die Adresse der Seite, die fragliche Formulierung oder Zahl und möglichst eine Quelle, die Ihre Berichtigung stützt."
+        },
+        {
+          "id": "block-24-8e5e1752ede9",
+          "text": "—Rabbi Daniel Bogard"
+        }
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-30T15:07:27.301Z",
+      "review": {
+        "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+        "contentHash": "4928be9d6591e794eb8fbc274805494443d628541740ae8b66ac4367e792225e",
+        "model": "claude-opus-5-6",
+        "verdict": "supported",
+        "blocks": [
+          {
+            "id": "block-0-37150c3a9233",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-1-48348d7a5568",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-2-434fe2e9b70c",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-3-f3d1221eac7f",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-4-a3bda1361318",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-5-34e70c808749",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-6-5586f74d8ab4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-7-c01fc6adbb88",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-8-9533a1e38a70",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-9-fde8532cf780",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-10-7c67c0c3d72d",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-11-31037d748944",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-12-28d2184147dd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-13-f6ab5cf4aafd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-14-a63da7fa62ce",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-15-232afea781b4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-16-8e6b3a42d606",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-17-7c975f737516",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-18-1fd3ad9b26c8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-19-54a57c3147c4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-20-9ff5cdd4f1e8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-21-e749cd7c4632",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-22-443b744e50f5",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-23-bd0c239e4e2e",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-24-8e5e1752ede9",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "lang": "fr",
+      "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "blocks": [
+        {
+          "id": "block-0-37150c3a9233",
+          "text": "À propos de ce site"
+        },
+        {
+          "id": "block-1-48348d7a5568",
+          "text": "Un projet personnel du rabbin Daniel Bogard : pourquoi il existe, d'où viennent ses informations et comment le corriger."
+        },
+        {
+          "id": "block-2-434fe2e9b70c",
+          "text": "Il est né de mes cours sur les élections. C'est mon propre projet, indépendant de ma communauté."
+        },
+        {
+          "id": "block-3-f3d1221eac7f",
+          "text": "Son but est éducatif. Le site explique les choix proposés aux électeurs, ce qui compte pour eux selon leurs propres dires, et qui voit sa vie affectée sans avoir le droit de vote. Il ne soutient aucun parti."
+        },
+        {
+          "id": "block-4-a3bda1361318",
+          "text": "Sources et point de vue"
+        },
+        {
+          "id": "block-5-34e70c808749",
+          "text": "Les chiffres sont datés et sourcés. Les résultats d'enquête précisent la population interrogée ; un résultat portant sur des personnes juives n'est pas présenté comme valable pour tous les Israéliens. Les positions des partis leur sont attribuées, avec des liens vers leurs déclarations ou vers des articles rapportant leurs réponses."
+        },
+        {
+          "id": "block-6-5586f74d8ab4",
+          "text": "Les sources ont des buts et des points de vue différents. L'[Israel Democracy Institute](https://en.idi.org.il/about/about-idi/) se décrit comme non partisan et attaché au renforcement de la démocratie israélienne. [Peace Now](https://peacenow.org.il/en/about-us) défend un accord à deux États et s'oppose à l'extension des colonies. Leurs éléments sont évalués en tenant compte de leurs méthodes et de leurs buts déclarés. Les enquêtes financées par des groupes militants ou des partis ne sont utilisées que lorsqu'elles apportent des éléments introuvables ailleurs, et le commanditaire est indiqué."
+        },
+        {
+          "id": "block-7-c01fc6adbb88",
+          "text": "Mes choix de terminologie sont [documentés publiquement](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md). Les affirmations, les conclusions juridiques et les positions politiques sont attribuées à leurs sources. J'assume la responsabilité du cadrage et de la langue du site."
+        },
+        {
+          "id": "block-8-9533a1e38a70",
+          "text": "Comment fonctionnent les sondages"
+        },
+        {
+          "id": "block-9-fde8532cf780",
+          "text": "Les nouveaux sondages sont importés des tableaux de sondages électoraux de Wikipédia, en conservant les liens vers les articles d'origine lorsqu'ils existent. Des contrôles automatiques signalent les totaux de sièges incohérents, les partis inconnus, les doublons, les problèmes de date et les variations inhabituellement fortes. Les sondages qui échouent à ces contrôles sont soumis à vérification."
+        },
+        {
+          "id": "block-10-7c67c0c3d72d",
+          "text": "La moyenne actuelle utilise le dernier sondage de campagne de chaque organisme de publication, dans les 14 jours précédant le sondage le plus récent. Les échantillons plus grands pèsent davantage, selon la racine carrée de leur taille. Lorsque la taille de l'échantillon n'est pas disponible, le calcul utilise la médiane des tailles connues dans cet ensemble."
+        },
+        {
+          "id": "block-11-31037d748944",
+          "text": "La moyenne en sièges de chaque liste ne repose que sur les sondages où elle franchit le seuil électoral ; le site indique aussi combien de fois elle le franchit. Les listes qui le franchissent dans moins de la moitié des sondages qui les mentionnent sont exclues du total par défaut du Simulateur de coalition. Lorsque ces moyennes dépassent 120 au total, les calculs de coalition les réduisent proportionnellement. La [page des sondages](/polls) montre les chiffres avant cet ajustement."
+        },
+        {
+          "id": "block-12-28d2184147dd",
+          "text": "La moyenne principale inclut le Canal 14. Une autre moyenne écarte le Canal 14 et i24NEWS, pour que les lecteurs voient l'effet de ces sondages sur le tableau d'ensemble. Les sondages sont des estimations, pas des résultats électoraux."
+        },
+        {
+          "id": "block-13-f6ab5cf4aafd",
+          "text": "Actualités, développement et vérification"
+        },
+        {
+          "id": "block-14-a63da7fa62ce",
+          "text": "Les titres sont récupérés automatiquement dans les flux des médias. Gemini Flash 3.8 rédige le point quotidien à partir de ces titres et résumés, avec un lien vers la source pour chaque phrase."
+        },
+        {
+          "id": "block-15-232afea781b4",
+          "text": "Il est publié automatiquement après des contrôles portant sur la validité des références et sur une correspondance élémentaire entre la phrase et le texte cité. Ces contrôles n'établissent pas que chaque affirmation est exacte. Il n'y a pas de relecture humaine systématique avant la publication ; je peux corriger ou retirer un point quotidien."
+        },
+        {
+          "id": "block-16-8e6b3a42d606",
+          "text": "Le site est développé principalement avec Claude Code, à l'aide de Fable 5.1 et Opus 5.5. Les pages de référence ont fait l'objet de vérifications distinctes par rapport aux sources citées, et les comptes rendus de vérification sont conservés dans le dépôt."
+        },
+        {
+          "id": "block-17-7c975f737516",
+          "text": "Réutilisation"
+        },
+        {
+          "id": "block-18-1fd3ad9b26c8",
+          "text": "Le texte original du site est publié sous licence [Creative Commons Attribution–Pas d'utilisation commerciale 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Vous pouvez le partager et l'adapter à des fins non commerciales, en citant la source, en renvoyant à la licence et en signalant les modifications."
+        },
+        {
+          "id": "block-19-54a57c3147c4",
+          "text": "Confidentialité"
+        },
+        {
+          "id": "block-20-9ff5cdd4f1e8",
+          "text": "Ce site utilise Google Analytics pour comprendre les visites et l'utilisation des pages. Google Analytics utilise des cookies et recueille des informations sur les visites, les navigateurs et les appareils, ainsi que la localisation approximative. Lisez [comment Google recueille et traite ces informations](https://support.google.com/analytics/answer/6004245). Google propose aussi un [module de désactivation d'Analytics](https://tools.google.com/dlpage/gaoptout) pour les navigateurs pris en charge."
+        },
+        {
+          "id": "block-21-e749cd7c4632",
+          "text": "Lorsque des mises à jour par e-mail sont proposées, une inscription distincte et une confirmation sont nécessaires. Le service conserve votre adresse e-mail vérifiée, la langue et les sujets choisis, les traces de confirmation et de consentement, ainsi que les données d'envoi ou de blocage nécessaires à la gestion de l'abonnement. Des liens privés vous permettent de modifier vos préférences ou de vous désabonner. Le désabonnement met fin aux messages futurs ; il ne garantit pas la suppression de toutes les données d'envoi, de consentement ou de blocage. Les pages de confirmation et de préférences n'utilisent pas d'outil d'analyse et ne transmettent pas l'adresse de provenance (politique no-referrer). Ne partagez pas leurs liens privés."
+        },
+        {
+          "id": "block-22-443b744e50f5",
+          "text": "Corrections"
+        },
+        {
+          "id": "block-23-bd0c239e4e2e",
+          "text": "Merci de [signaler une correction](/corrections#report) par brouillon d'e-mail ou par [GitHub issue](https://github.com/RavBogard/israelielection/issues) ; les deux sont proposés sur cette page. Les changements importants, comme les mises à jour du dépouillement, sont consignés sur [la page des résultats](/results#count-log-h). Indiquez l'adresse de la page, la formulation ou le chiffre en question et, si possible, une source à l'appui."
+        },
+        {
+          "id": "block-24-8e5e1752ede9",
+          "text": "—Rabbin Daniel Bogard"
+        }
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-30T15:07:27.302Z",
+      "review": {
+        "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+        "contentHash": "7f57942d617e0587d9f43d7a03212378476faec2e4098f85cb9d725fcd03b73c",
+        "model": "claude-opus-5-6",
+        "verdict": "supported",
+        "blocks": [
+          {
+            "id": "block-0-37150c3a9233",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-1-48348d7a5568",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-2-434fe2e9b70c",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-3-f3d1221eac7f",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-4-a3bda1361318",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-5-34e70c808749",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-6-5586f74d8ab4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-7-c01fc6adbb88",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-8-9533a1e38a70",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-9-fde8532cf780",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-10-7c67c0c3d72d",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-11-31037d748944",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-12-28d2184147dd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-13-f6ab5cf4aafd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-14-a63da7fa62ce",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-15-232afea781b4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-16-8e6b3a42d606",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-17-7c975f737516",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-18-1fd3ad9b26c8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-19-54a57c3147c4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-20-9ff5cdd4f1e8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-21-e749cd7c4632",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-22-443b744e50f5",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-23-bd0c239e4e2e",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-24-8e5e1752ede9",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "lang": "zh",
+      "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+      "blocks": [
+        {
+          "id": "block-0-37150c3a9233",
+          "text": "关于本站"
+        },
+        {
+          "id": "block-1-48348d7a5568",
+          "text": "丹尼尔·博加德拉比的个人项目：为何创建，信息从何而来，以及如何更正。"
+        },
+        {
+          "id": "block-2-434fe2e9b70c",
+          "text": "本站源自我讲授的选举课程。这是我自己的项目，独立于我所在的会众。"
+        },
+        {
+          "id": "block-3-f3d1221eac7f",
+          "text": "宗旨是教育。本站解释选票上的选择、选民所说的他们关心的事，以及谁的生活受到影响却没有投票权。本站不支持任何政党。"
+        },
+        {
+          "id": "block-4-a3bda1361318",
+          "text": "来源与视角"
+        },
+        {
+          "id": "block-5-34e70c808749",
+          "text": "数字均注明日期和来源。调查结果会说明受访人群；关于犹太受访者的结论不会当作关于全体以色列人的结论。政党立场归于各党自身，并附上其声明或有关其答复的报道的链接。"
+        },
+        {
+          "id": "block-6-5586f74d8ab4",
+          "text": "各来源的目的和视角不同。[以色列民主研究所](https://en.idi.org.il/about/about-idi/)称自己无党派，致力于加强以色列民主。[现在就和平](https://peacenow.org.il/en/about-us)主张达成两国协议，反对扩建定居点。对它们提供的证据，会结合其方法和公开宗旨来评估。由倡导团体或政党出资的调查，只有在提供其他地方得不到的证据时才会使用，并注明出资方。"
+        },
+        {
+          "id": "block-7-c01fc6adbb88",
+          "text": "我在用语上的决定都[公开记录](https://github.com/RavBogard/israelielection/blob/main/docs/research/RULINGS.md)。各种说法、法律认定和政治立场都注明出处。本站的叙述角度和语言由我负责。"
+        },
+        {
+          "id": "block-8-9533a1e38a70",
+          "text": "民调如何运作"
+        },
+        {
+          "id": "block-9-fde8532cf780",
+          "text": "新的民调从维基百科的选举民调表导入，并在有原始报道时保留其链接。自动检查会标出不一致的席位总数、未知政党、重复条目、日期问题和异常大的变动。未通过这些检查的民调会转入审核。"
+        },
+        {
+          "id": "block-10-7c67c0c3d72d",
+          "text": "目前的平均值采用每家发布机构在竞选期间的最新民调，范围是最新一项民调之前的14天内。样本越大权重越高，按样本量的平方根计算。样本量不明时，采用该组已知样本量的中位数。"
+        },
+        {
+          "id": "block-11-31037d748944",
+          "text": "每个名单的平均席位只用它越过选举门槛的民调计算；本站也显示它越过门槛的频率。如果一个名单在报告它的民调中只有不到半数越过门槛，就不计入组阁模拟器的默认总数。当这些平均值相加超过120时，联盟计算会按比例缩减。[民调页面](/polls)显示未缩减的数字。"
+        },
+        {
+          "id": "block-12-28d2184147dd",
+          "text": "主平均值包括第14频道。另一种平均值不含第14频道和i24NEWS，让读者看到这些民调机构对整体情况的影响。民调是估计，不是选举结果。"
+        },
+        {
+          "id": "block-13-f6ab5cf4aafd",
+          "text": "新闻、开发与核查"
+        },
+        {
+          "id": "block-14-a63da7fa62ce",
+          "text": "标题自动取自新闻媒体的订阅源。Gemini Flash 3.8根据这些标题和摘要撰写每日简报，每句话都附有来源链接。"
+        },
+        {
+          "id": "block-15-232afea781b4",
+          "text": "简报先经检查，确认来源引用有效，且句子与所引材料基本相符，然后自动发布。这些检查不能证明每项说法都正确。发布前没有例行的人工审核；我可以更正或撤下简报。"
+        },
+        {
+          "id": "block-16-8e6b3a42d606",
+          "text": "网站开发主要通过Claude Code进行，使用Fable 5.1和Opus 5.5。参考页面对照所引来源经过了单独的多轮事实核查，核查记录保存在代码库中。"
+        },
+        {
+          "id": "block-17-7c975f737516",
+          "text": "再利用"
+        },
+        {
+          "id": "block-18-1fd3ad9b26c8",
+          "text": "本站原创文字采用[知识共享 署名–非商业性使用 4.0](https://creativecommons.org/licenses/by-nc/4.0/)许可。您可以为非商业目的分享和改编，但须注明出处、附上许可链接并说明所作的改动。"
+        },
+        {
+          "id": "block-19-54a57c3147c4",
+          "text": "隐私"
+        },
+        {
+          "id": "block-20-9ff5cdd4f1e8",
+          "text": "本站使用Google Analytics了解访问和页面使用情况。Google Analytics使用Cookie，并收集有关页面访问、浏览器和设备以及大致位置的信息。请阅读[Google如何收集和处理这些信息](https://support.google.com/analytics/answer/6004245)。Google还为受支持的浏览器提供[停用Analytics的浏览器插件](https://tools.google.com/dlpage/gaoptout)。"
+        },
+        {
+          "id": "block-21-e749cd7c4632",
+          "text": "在提供电子邮件更新的地方，需要单独订阅并确认。该服务保存您经过验证的电子邮件地址、所选语言和主题、确认与同意记录，以及管理订阅所需的投递或屏蔽记录。您可以通过专用链接更改偏好或退订。退订会停止今后的订阅邮件；但不承诺删除每一条投递、同意或屏蔽记录。确认页面和偏好页面不含分析工具，并采用不发送来源地址（no-referrer）的策略。请不要分享这些专用链接。"
+        },
+        {
+          "id": "block-22-443b744e50f5",
+          "text": "更正"
+        },
+        {
+          "id": "block-23-bd0c239e4e2e",
+          "text": "请通过电子邮件草稿或[GitHub issue](https://github.com/RavBogard/israelielection/issues)[报告更正](/corrections#report)；两种方式那里都有。重大变更，例如计票更新，记录在[结果页面](/results#count-log-h)。请写明页面地址、有疑问的措辞或数字，并尽可能附上佐证来源。"
+        },
+        {
+          "id": "block-24-8e5e1752ede9",
+          "text": "——丹尼尔·博加德拉比"
+        }
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-30T15:07:27.304Z",
+      "review": {
+        "sourceRevision": "14a318d6ad2cebaa7fa1f6f7963f776328c9bae9902463bf550cd09db5f62a83",
+        "contentHash": "cbf64cf8c354fb74e48e7f0cf284d958a95397640941842b95dafb8a70dfa686",
+        "model": "claude-opus-5-6",
+        "verdict": "supported",
+        "blocks": [
+          {
+            "id": "block-0-37150c3a9233",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-1-48348d7a5568",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-2-434fe2e9b70c",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-3-f3d1221eac7f",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-4-a3bda1361318",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-5-34e70c808749",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-6-5586f74d8ab4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-7-c01fc6adbb88",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-8-9533a1e38a70",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-9-fde8532cf780",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-10-7c67c0c3d72d",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-11-31037d748944",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-12-28d2184147dd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-13-f6ab5cf4aafd",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-14-a63da7fa62ce",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-15-232afea781b4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-16-8e6b3a42d606",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-17-7c975f737516",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-18-1fd3ad9b26c8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-19-54a57c3147c4",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-20-9ff5cdd4f1e8",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-21-e749cd7c4632",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-22-443b744e50f5",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-23-bd0c239e4e2e",
+            "supported": true,
+            "complete": true,
+            "negationPreserved": true,
+            "namesPreserved": true,
+            "reasonCode": "none"
+          },
+          {
+            "id": "block-24-8e5e1752ede9",
             "supported": true,
             "complete": true,
             "negationPreserved": true,

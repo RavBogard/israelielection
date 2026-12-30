@@ -11,7 +11,7 @@ it("covers every partner and Ra'am, with a source behind each position and a cla
   expect(new Set(partners.map((p) => p.id))).toEqual(wanted);
   for (const p of partners) for (const t of p.topics) {
     if (t.asked) expect(t.source?.url, `${p.id} ${t.id}`).toMatch(/^https:/);
-    if (t.got) expect(t.clauses.length, `${p.id} ${t.id}`).toBeGreaterThan(0);
+    if (t.got) expect(t.refs.length, `${p.id} ${t.id}`).toBeGreaterThan(0);
   }
   expect(partners.reduce((n, p) => n + (p.inCoalition ? p.seats : 0), 0)).toBe(54);
 });
