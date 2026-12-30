@@ -3,6 +3,7 @@ import { getSharedSeatContext } from "./election-lifecycle/server";
 import { lifecycleStore } from "./election-lifecycle/store";
 import { geographyToElection } from "./geography-view";
 import { forecastPoll } from "./forecast";
+import { rosterOf, SITTING_ID, sittingPoll, sittingRules } from "./sitting-house";
 import { resolveSeatSelection } from "./seat-selection";
 import { contextRoleTotals, pinnedSeatHref } from "./seat-context";
 import { LIFECYCLE } from "./i18n/election-lifecycle";
@@ -184,12 +185,14 @@ async function buildSourceExport(
         view: pinnedSeatHref(`/coalition-builder?${q}`, c),
       };
     }
+    const requestedId = q.get("poll") ?? averagePoll.id;
+    const roster = rosterOf({ id: requestedId }), rules = requestedId === SITTING_ID ? sittingRules : pledgeRules;
     const roles = restoreRoles(
       q,
-      parties.map((p) => p.id),
+      roster.map((p) => p.id),
     );
     const requested = q.get("poll") ?? averagePoll.id;
-    let poll = [forecastPoll, averagePoll, ...exitPolls, ...mainPolls].find(
+    let poll = [sittingPoll, forecastPoll, averagePoll, ...exitPolls, ...mainPolls].find(
       (p) => p.id === requested,
     );
     const assumptions: string[] = [];
@@ -201,7 +204,7 @@ async function buildSourceExport(
           asOf: resultsConfig.election,
           assumptions: [t.countUnavailable],
           headers: ["List", "Assigned role"],
-          rows: parties.map((p) => [
+          rows: roster.map((p) => [
             p.name,
             ROLE_LABELS[roleOf(p.id, roles.cabinet, roles.overrides)],
           ]),
@@ -221,7 +224,7 @@ async function buildSourceExport(
       );
     }
     if (!poll) return null;
-    const vote = arrangement(roles.cabinet, roles.overrides, parties, poll);
+    const vote = arrangement(roles.cabinet, roles.overrides, roster, poll);
     const averaged = poll.id === averagePoll.id;
     if (lang !== "en")
       assumptions.push(
@@ -246,8 +249,8 @@ async function buildSourceExport(
     for (const warning of arrangementWarnings(
       roles.cabinet,
       roles.overrides,
-      parties,
-      pledgeRules,
+      roster,
+      rules,
       lang === "en"
         ? undefined
         : {
@@ -281,7 +284,7 @@ async function buildSourceExport(
       asOf: poll.resultState?.capturedAt ?? poll.published,
       assumptions,
       headers: ["List", "Assigned role", "Seats / coverage"],
-      rows: parties.map((p) => [
+      rows: roster.map((p) => [
         p.name,
         ROLE_LABELS[roleOf(p.id, roles.cabinet, roles.overrides)],
         poll.results[p.id]?.seats ??

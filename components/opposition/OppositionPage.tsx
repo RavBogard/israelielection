@@ -74,7 +74,7 @@ function Arithmetic() {
         <li><i className="opp-sw gap" aria-hidden="true" />Missing <b>{MAJORITY - total}</b></li>
       </ul>
       <p>{o.math.text}</p>
-      <p>Bringing the government down is easier than replacing it. <Link href="/government">The government page</Link> sets out each way it could end.</p>
+      <p>Bringing the government down is easier than replacing it. <Link href="/government/how-it-could-end">Each way it could end</Link>.</p>
       <SourceLine list={o.math.sources} />
     </section>
   );

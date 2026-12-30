@@ -41,6 +41,7 @@ describe("pledges the Coalition Builder also records", () => {
     const ids = roles.flatMap(([, r]) => r.pledges.flatMap((p) => p.rule ?? []));
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(pledgeRules.map((r) => r.id)).toContain(id);
+    for (const [, r] of roles) for (const p of r.pledges) if (p.rule) { expect(p.short, p.rule).toBeTruthy(); expect(["dropped", "kept"], p.rule).toContain(p.outcome); }
   });
 });
 

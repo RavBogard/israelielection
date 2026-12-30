@@ -109,15 +109,16 @@
               "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
             }
           ],
+          "label": "Kept in its words",
           "rule": "eisenkot-no-raam",
-          "label": "Kept in its words"
+          "short": "Ra'am will not be part of the government"
         },
         {
           "text": "“I will not serve under Netanyahu, not even in a rotation agreement.”",
           "said": "Eisenkot, Jerusalem Post, Oct 21, 2026",
           "saidUrl": null,
           "outcome": "kept",
-          "what": "On November 28 Netanyahu offered him the first turn as prime minister in a rotation. Eisenkot turned it down.",
+          "what": "On November 28 Netanyahu offered Eisenkot the first turn as prime minister in a rotation. He turned it down.",
           "sources": [
             {
               "name": "Times of Israel",
@@ -130,7 +131,8 @@
               "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916614"
             }
           ],
-          "rule": "yashar-no-netanyahu"
+          "rule": "yashar-no-netanyahu",
+          "short": "No government with Netanyahu"
         }
       ]
     },
@@ -196,7 +198,8 @@
             }
           ],
           "label": "Dropped by 11 of 12",
-          "rule": "byachad-zionist-only"
+          "rule": "byachad-zionist-only",
+          "short": "Govern only with Zionist parties, and rely only on them"
         },
         {
           "text": "Military or national service for every citizen, “without exemptions.”",
@@ -236,7 +239,8 @@
               "url": "https://www.theyeshivaworld.com/news/israel-news/2639750/bennett-abstains-former-premier-tells-likud-lawmakers-eisenkot-never-wanted-unity.html"
             }
           ],
-          "rule": "byachad-no-netanyahu"
+          "rule": "byachad-no-netanyahu",
+          "short": "No government with Netanyahu"
         }
       ]
     },
@@ -300,7 +304,8 @@
               "url": "https://www.jpost.com/israel-news/article-917592"
             }
           ],
-          "rule": "dem-no-haredi"
+          "rule": "dem-no-haredi",
+          "short": "The Haredi parties stay out of the government"
         },
         {
           "text": "Never with Likud, Religious Zionism or Otzma Yehudit.",
@@ -315,7 +320,8 @@
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
           ],
-          "rule": "dem-no-likud-rz-otzma"
+          "rule": "dem-no-likud-rz-otzma",
+          "short": "No Likud, Religious Zionism or Otzma Yehudit"
         },
         {
           "text": "Public transportation on Shabbat and a Western Wall open to all streams of Judaism.",
@@ -410,7 +416,8 @@
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
           ],
-          "rule": "lieberman-no-arab-no-haredi"
+          "rule": "lieberman-no-arab-no-haredi",
+          "short": "No Arab or Haredi parties"
         },
         {
           "text": "Service for everyone at 18: “No exemptions, no quotas and no deals.”",
@@ -445,7 +452,7 @@
           "said": "Liberman, Jerusalem Post, May 6, 2026",
           "saidUrl": null,
           "outcome": "kept",
-          "what": "He called a unity government with Netanyahu “impossible” and recommended Eisenkot to the president.",
+          "what": "Liberman called a unity government with Netanyahu “impossible” and recommended Eisenkot to the president.",
           "sources": [
             {
               "name": "Jerusalem Post",
@@ -458,7 +465,8 @@
               "url": "https://www.ynetnews.com/article/ryuqebc6zg"
             }
           ],
-          "rule": "yb-no-netanyahu"
+          "rule": "yb-no-netanyahu",
+          "short": "No government with Netanyahu"
         },
         {
           "text": "A state inquiry into October 7, a two-term limit for prime ministers, core studies and a constitution.",
@@ -548,8 +556,9 @@
               "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
             }
           ],
+          "label": "Dropped for a promise",
           "rule": "utj-yeshiva-status-law",
-          "label": "Dropped for a promise"
+          "short": "No government before a law on yeshiva students"
         }
       ]
     },
@@ -636,7 +645,8 @@
               "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
             }
           ],
-          "rule": "joint-list-no-netanyahu"
+          "rule": "joint-list-no-netanyahu",
+          "short": "No support for Netanyahu"
         },
         {
           "text": "Backing for an Eisenkot bloc depends on equality, a development plan, action on crime and “a clear position against settlements.”",
