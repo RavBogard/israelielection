@@ -46,8 +46,6 @@ export default function PendingEditionHome({
             {[
               ["/government", FORMATION[lang].title],
               ["/parliament", r.parliament],
-              ["/policies", r.policies],
-              ["/changes", r.changes],
             ].map(([path, label]) => (
               <li key={path}>
                 <Link href={href(path)}>

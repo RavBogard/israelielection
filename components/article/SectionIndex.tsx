@@ -11,6 +11,7 @@ export default function SectionIndex({
   extra,
   foot,
   band,
+  records,
 }: {
   title: string;
   intro: string;
@@ -20,6 +21,8 @@ export default function SectionIndex({
   foot?: string;
   /** A figure band between the head and the items (How it works: the election on one page). */
   band?: ReactNode;
+  /** Dated records that belong to the section, folded after the items. */
+  records?: ReactNode;
 }) {
   return (
     <div className="wrap article-page">
@@ -37,6 +40,7 @@ export default function SectionIndex({
             </li>
           ))}
         </ul>
+        {records}
         {foot && <p className="sindex-foot">{foot}</p>}
         {extra && (
           <div className="extra">

@@ -4,6 +4,7 @@
  * Hebrew is written fresh in Israeli political-media Hebrew (STYLE.md; Daniel, 2026-10-06), doing each English
  * element's job. Daniel reviews it here, in one place. `he` is typed as `typeof en`, so both carry the same keys.
  */
+import { currentElection } from "@/lib/political-record/elections";
 import type { Lang } from "./index";
 import { editionText } from "./edition-text";
 import { heText } from "./he-text";
@@ -94,7 +95,7 @@ export type Chrome = typeof en;
  * step), plus the parties by name (filled in by the layout from the party data). Results joins once polls close, as
  * in English.
  */
-type HeItem = { href: string; label: string; description: string; short?: string; hrefLang?: Lang; afterClose?: true };
+type HeItem = { href: string; label: string; description: string; short?: string; hrefLang?: Lang; afterClose?: true; menu?: "campaign" | "governing" };
 export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
   {
     id: "government",
@@ -104,8 +105,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/news", label: "התדריך היומי", description: "תדריך מתוארך בכל יום, עם קישורים לדיווחים המקוריים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
       { href: "/he/parliament", label: "הכנסת", description: "חלוקת המנדטים, בנפרד מרשימת חברי הכנסת המאומתת." },
-      { href: "/he/policies", label: "מדיניות", description: "רקע מתועד במקורות ומה ידוע על הביצוע." },
-      { href: "/he/changes", label: "שינויים ומקורות", description: "אירועים מאומתים, מקורות וגרסאות קודמות של המנדטים." },
     ],
   },
   {
@@ -135,9 +134,10 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "בחירות וסקרים",
     items: [
       { href: "/he/results", label: "תוצאות", afterClose: true, description: "ספירת הקולות בליל הבחירות, עם המקור ושעת העדכון." },
-      { href: "/he/polls", label: "סקרים", description: "כל סקרי המנדטים של מערכת הבחירות וממוצע הסקרים העדכני." },
-      { href: "/he/forecast", label: "התחזית", description: "תחזית המנדטים של האתר, איך חישבנו אותה ואיך היא תיבחן." },
-      { href: "/he/ballot", label: "כל הרשימות שהוגשו", description: "כל הרשימות שהגישו מועמדות, גם הקטנות, ומצב כל אחת." },
+      { href: `/he/elections/${currentElection().id}`, label: "ארכיון בחירות 2026", menu: "governing", description: "סקרי מערכת הבחירות, התחזית שלנו וכל הרשימות." },
+      { href: "/he/polls", label: "סקרים", menu: "campaign", description: "כל סקרי המנדטים של מערכת הבחירות וממוצע הסקרים העדכני." },
+      { href: "/he/forecast", label: "התחזית", menu: "campaign", description: "תחזית המנדטים של האתר, איך חישבנו אותה ואיך היא תיבחן." },
+      { href: "/he/ballot", label: "כל הרשימות שהוגשו", menu: "campaign", description: "כל הרשימות שהגישו מועמדות, גם הקטנות, ומצב כל אחת." },
       { href: "/he/elections", label: "מערכות הבחירות", description: "דף קבוע לכל מערכת בחירות, עם הנתונים שנשמרו." },
     ],
   },
@@ -148,7 +148,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/how-it-works", label: "איך הבחירות עובדות", description: "הפתק, זכות הבחירה, חלוקת המנדטים והרכבת הממשלה." },
       { href: "/he/timeline", label: "ציר זמן", description: "בחירות, ראשי ממשלה ואירועי מפתח מ-1977 עד 2026." },
       { href: "/he/glossary", label: "מילון מונחים", description: "מונחי הבחירות, עם התעתיק וההגייה באנגלית." },
-      { href: "/he/reference", label: "ספריית העיון", description: "מדריכים, קהילות וסוגיות, ומצב התרגום של כל אחד." },
     ],
   },
 ];

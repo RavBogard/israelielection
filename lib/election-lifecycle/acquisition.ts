@@ -100,7 +100,7 @@ export async function fetchPrimaryDetailed(
           current,
         );
       if (
-        /sucuri_cloudproxy_js|enable javascript and cookies|checking your browser|cf-chl-|Incapsula incident ID/i.test(
+        /sucuri_cloudproxy_js|window\.rbzns\s*=|enable javascript and cookies|checking your browser|cf-chl-|Incapsula incident ID/i.test(
           body,
         )
       )

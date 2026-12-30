@@ -61,8 +61,20 @@ describe("edition pages", () => {
   });
   it("keeps the live basis while the count is open", async () => {
     data.model = model(context({ seatStatus: "estimated", basis: "partial_count", evidenceStage: "counting", statutoryPublication: undefined }));
+    const clock = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-10-30T12:00:00Z"));
     const html = await render(ELECTIONS[0].id);
+    clock.mockRestore();
     expect(html).not.toContain('data-testid="edition-frozen"');
+    expect(html).not.toContain('data-testid="campaign-archive"');
+  });
+  it("becomes the campaign's archive once the result is final, even if the automatic record is still a count", async () => {
+    data.model = model(context({ seatStatus: "estimated", basis: "partial_count", evidenceStage: "counting", statutoryPublication: undefined }));
+    for (const lang of ["en", "he"] as const) {
+      const html = await render(ELECTIONS[0].id, lang), prefix = lang === "en" ? "" : "/he";
+      expect(html).toContain('data-testid="edition-frozen"');
+      expect(html).toContain('data-testid="campaign-archive"');
+      for (const p of ["/polls", "/forecast", "/ballot"]) expect(html).toContain(`href="${prefix}${p}"`);
+    }
   });
   it("localizes the election date", async () => {
     data.model = model(context());

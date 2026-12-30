@@ -1,4 +1,7 @@
 import { seatContextForRender } from "@/lib/seat-context-server";
+import { decidedSeats } from "@/lib/campaign-archive";
+import { resultsNow } from "@/lib/results-live";
+import { ArchiveNote } from "@/components/CampaignArchive";
 import { countMethod } from "@/components/CountMethod";
 import ElectionRecord from "@/components/seat-context/ElectionRecord";
 import ForecastScorecard from "@/components/forecast/ForecastScorecard";
@@ -36,7 +39,7 @@ const signed = (x: number) => (x === 0 ? "0" : `${x > 0 ? "+" : "−"}${Math.abs
  * follows each day's run; the words are in lib/i18n/forecast.ts.
  */
 export default async function ForecastPage({ lang }: { lang: Lang }) {
-  const context = await seatContextForRender();
+  const context = decidedSeats(await seatContextForRender(), resultsNow());
   const t = FORECAST[lang], he = lang !== "en", f = forecast, p = f.parameters, days = pollsData.config.currentWindowDays;
   const runs = f.runs.toLocaleString(locale(lang));
   const totals = blocTotals(forecastPoll, parties);
@@ -65,6 +68,7 @@ export default async function ForecastPage({ lang }: { lang: Lang }) {
   const method = await countMethod(lang);
   return (
     <div className="wrap forecast-page">
+      <ArchiveNote lang={lang} />
       {/* Hidden until the seats are official; then the scorecard leads the page (Daniel, 2026-10-28). */}
       <ForecastScorecard context={context} lang={lang}/>
       {/* Once the seats are official the scorecard supersedes the record of the Oct 26 campaign snapshot (Daniel, 2026-10-28). */}

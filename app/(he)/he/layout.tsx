@@ -140,7 +140,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
                   <div key={g.id}>
                     <p className="lbl">{g.label}</p>
                     <ul>
-                      {visibleNavItems(g.items, closedBy(pollsClose), "").map((n) => (
+                      {visibleNavItems(g.items, closedBy(pollsClose), "", !!government).map((n) => (
                         <li key={n.href}>
                           <Link href={n.href} hrefLang={n.hrefLang}>
                             {n.lang === "en" ? <span lang="en" dir="ltr">{n.label}</span> : n.label}

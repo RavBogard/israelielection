@@ -83,7 +83,7 @@ function Turnout() {
         ))}
       </ul>
       <p className="fig-note">Hollow dot 2022, solid dot 2026. These figures count votes cast at local polling stations. They leave out the 450,074 valid double-envelope votes (soldiers, hospital patients, prisoners, diplomats), which is why they sit below the national 78.0%.</p>
-      <p className="fig-src">2022 computed from the <Src ids={["cec22"]} /> file. 2026 from <a href={voters.sources["elections26-turnout"].url}>elections26.app</a>, an unofficial site that computes from the committee&apos;s final file, and for Netivot the <Src ids={["toi-shas"]} />.</p>
+      <p className="fig-src">2022 computed from the <Src ids={["cec22"]} /> file. 2026 from <a href={voters.sources["elections26-turnout"].url}>elections26.app</a>, an unofficial site that computes from the committee&apos;s final file, and for Netivot the <Src ids={["toi-shas"]} />. Double envelopes: <Src ids={["netunim"]} />.</p>
     </figure>
   );
 }
