@@ -135,6 +135,6 @@
     {"id":30804,"name":"Haim Biton","he":"חיים ביטון","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
     {"id":30765,"name":"Uriel Buso","he":"אוריאל בוסו","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
     {"id":30770,"name":"Yosef Taieb","he":"יוסף טייב","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
-    {"id":31007,"name":"מורן זר קצנשטיין","he":"מורן זר קצנשטיין","faction":"dem","officialFaction":1112,"from":"2026-12-30","to":null}
+    {"id":31007,"name":"Moran Zer Katzenstein","he":"מורן זר קצנשטיין","faction":"dem","officialFaction":1112,"from":"2026-12-30","to":null,"replaced":30743}
   ]
 }

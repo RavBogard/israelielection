@@ -409,6 +409,9 @@ Four figures about the sworn-in government, all read from data/government-in-off
 - **BudgetLink:** the service law and the budget on one time axis; blocked votes are hatched in side-b (cannot), allowed votes solid side-a, drafting work grey. UTJ's release from backing the budget is in its party stroke, an outline until the slider passes its day, because it happens only if the law is still missing. A slider moves the day the law passes and restates the days left. It is arithmetic, not a forecast, and says so.
 - **KeyDates:** days left as bars on one scale. The fill says who set the date: law side-a, coalition agreement side-b, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
 
+### Promises by grade (components/government/Agreements.tsx, /government/agreements)
+- One 44px square per dated promise, in a row under its grade, with the count, the grade's name and the rule it was counted by. Done is full side-a with a tick, partly half full on the diagonal, begun a 28% tint, not begun empty with an ink-3 edge, missed an open side-b square with a cross, and one that fell due after the last check dashed with a question mark. The heading gives done out of the total; the caption gives the date checked.
+
 ### Members and votes (components/knesset, /parliament)
 - **VoteBars:** one pair of bars per contested vote, for over against on one scale. For is split by role with the government figures' fills; Bennett's single vote is hatched. The heading counts the votes the coalition's own members would not have carried.
 - **MemberTable:** members by party against numbered votes. For is a solid square, against open, abstained a bar, present a dot, no vote recorded a dotted outline, not yet a member hatched. A vote against the member's own party sits on warn-bg. Never colour a blank: the record gives no reason for one.

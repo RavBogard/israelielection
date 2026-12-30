@@ -4,6 +4,28 @@
   "title": "The coalition agreements",
   "standfirst": "What Israel's governing parties promised each other, clause by clause, and what they have done so far.",
   "basis": "This page rests on machine translation of Hebrew PDFs published by Israeli news sites. We read every clause cited here twice and compared the main ones with Israeli press reports. No Hebrew-reading lawyer has reviewed it. The annexes on the military draft are missing from those PDFs, so what we say about them comes from press reports.",
+  "grades": {
+    "done": {
+      "name": "Done",
+      "rule": "What was promised has happened, on time or late."
+    },
+    "partly": {
+      "name": "Partly done",
+      "rule": "Some of what was promised has happened, and some was changed or left out."
+    },
+    "begun": {
+      "name": "Begun",
+      "rule": "An official step has been taken, such as a decision or a first meeting. A minister saying it will happen does not count."
+    },
+    "none": {
+      "name": "Not begun",
+      "rule": "We found no report of an official step."
+    },
+    "missed": {
+      "name": "Missed",
+      "rule": "The date passed and it had not happened."
+    }
+  },
   "docs": [
     {
       "id": "main",
@@ -600,10 +622,10 @@
           "n": "14(ה)(1)"
         }
       ],
+      "grade": "done",
       "title": "Repeal the law weakening the attorney general",
       "text": "Promised before the government was formed. The Knesset repealed it on December 15.",
       "date": "2026-12-10",
-      "status": "late",
       "source": {
         "name": "N12",
         "date": "2026-12-17",
@@ -618,6 +640,7 @@
           "n": "10(א)"
         }
       ],
+      "grade": "done",
       "step": "State inquiry into October 7 approved"
     },
     {
@@ -632,7 +655,14 @@
           "n": "3(ג)"
         }
       ],
-      "step": "Draft framework approved by the cabinet"
+      "grade": "partly",
+      "step": "Draft framework approved by the cabinet",
+      "note": "The version the cabinet approved dropped one agreed clause and turned another, on a service authority, into a question for the committee.",
+      "noteSource": {
+        "name": "Israel Hayom",
+        "date": "2026-12-20",
+        "url": "https://www.israelhayom.co.il/news/politics/article/22100155"
+      }
     },
     {
       "id": "service-committee",
@@ -646,10 +676,10 @@
           "n": "3(ד)"
         }
       ],
+      "grade": "done",
       "title": "Appoint the public committee on service",
       "text": "Due within seven days of the cabinet decision. The Defense Ministry named the committee the same day.",
       "date": "2026-12-27",
-      "status": "done",
       "source": {
         "name": "JDN",
         "date": "2026-12-20",
@@ -664,6 +694,7 @@
           "n": "8(ג)–(ד)"
         }
       ],
+      "grade": "missed",
       "step": "Second UTJ agreement due"
     },
     {
@@ -674,14 +705,14 @@
           "n": "14(ב)"
         }
       ],
+      "grade": "none",
       "title": "Convene the constitutional committee",
-      "text": "Within 21 days. The justice minister said on December 29 that the team would be set up in the coming week.",
+      "text": "Within 21 days. The justice minister said on December 29 that a constitutional team would be set up in the coming week.",
       "days": 21,
-      "status": "ahead",
       "source": {
-        "name": "i24NEWS",
+        "name": "Davar",
         "date": "2026-12-29",
-        "url": "https://www.i24news.tv/he/news/opinion-and-analysis/israel-constitution-kahana-forer"
+        "url": "https://www.davar1.co.il/715899/"
       }
     },
     {
@@ -692,6 +723,7 @@
           "n": "11(יז)"
         }
       ],
+      "grade": "none",
       "step": "Settlement administration to be abolished"
     },
     {
@@ -702,10 +734,10 @@
           "n": "11(יט)"
         }
       ],
+      "grade": "none",
       "title": "Bring settlement policy to the security cabinet",
       "text": "Within 30 days, decisions on planning, land and enforcement in the occupied West Bank.",
-      "days": 30,
-      "status": "ahead"
+      "days": 30
     },
     {
       "id": "crime-committee",
@@ -715,10 +747,10 @@
           "n": "15(ב)"
         }
       ],
+      "grade": "none",
       "title": "Set up a ministerial committee on organized crime",
-      "text": "Within 30 days, chaired by the prime minister. The public security minister said on December 20 that it would come soon.",
+      "text": "Within 30 days, chaired by the prime minister. The public security minister said on December 20 that one would be set up soon.",
       "days": 30,
-      "status": "ahead",
       "source": {
         "name": "Walla",
         "date": "2026-12-20",
@@ -733,10 +765,10 @@
           "n": "2(ה)(2)"
         }
       ],
+      "grade": "none",
       "title": "Name a coordinator for Bedouin communities in the Negev",
       "text": "Within 30 days, to lead work on settling land and planning.",
-      "days": 30,
-      "status": "ahead"
+      "days": 30
     },
     {
       "id": "enforcement",
@@ -750,10 +782,10 @@
           "n": "3(ד)"
         }
       ],
+      "grade": "begun",
       "title": "Set interim priorities for draft enforcement",
-      "text": "Within 21 days of the December 20 decision. The attorney general, police commissioner and chief military prosecutor present them.",
+      "text": "Within 21 days of the December 20 decision, which told the attorney general, police commissioner and chief military prosecutor to present them.",
       "date": "2027-01-10",
-      "status": "ahead",
       "source": {
         "name": "JDN",
         "date": "2026-12-20",
@@ -772,6 +804,7 @@
           "n": "2(ד)(2)"
         }
       ],
+      "grade": "none",
       "step": "Plan on crime in Arab communities due"
     },
     {
@@ -782,10 +815,10 @@
           "n": "20(ג)"
         }
       ],
+      "grade": "none",
       "title": "Propose equal funding per pupil in state schools",
       "text": "Within 60 days, a cabinet resolution covering the state school streams, with a source of funding.",
-      "days": 60,
-      "status": "ahead"
+      "days": 60
     },
     {
       "id": "conversion-therapy",
@@ -795,10 +828,10 @@
           "n": "2(יד)(5)"
         }
       ],
+      "grade": "none",
       "title": "Propose a ban on conversion therapy for minors",
       "text": "Within 60 days, a bill brought to the cabinet.",
-      "days": 60,
-      "status": "ahead"
+      "days": 60
     },
     {
       "id": "shkedy",
@@ -812,12 +845,13 @@
           "n": "3(ז)"
         }
       ],
+      "grade": "begun",
       "step": "Shkedy committee reports",
-      "note": "The agreements allow two months from its appointment, which would be February 20. The Defense Ministry set March 1.",
+      "note": "It held its first meeting on December 24. The agreements allow two months from its appointment, which would be February 20. The Defense Ministry set March 1.",
       "noteSource": {
         "name": "JDN",
-        "date": "2026-12-20",
-        "url": "https://www.jdn.co.il/news/2790169/"
+        "date": "2026-12-24",
+        "url": "https://www.jdn.co.il/news/2793460/"
       }
     },
     {
@@ -832,6 +866,7 @@
           "n": "3(ו)"
         }
       ],
+      "grade": "none",
       "step": "Basic Law: Service due"
     },
     {
@@ -842,10 +877,10 @@
           "n": "2(ג)(3)"
         }
       ],
+      "grade": "none",
       "title": "Approve a plan for 5,000 more police officers",
       "text": "Within 90 days, a buildup spread over 2027–2031.",
-      "days": 90,
-      "status": "ahead"
+      "days": 90
     },
     {
       "id": "draft-first",
@@ -859,7 +894,14 @@
           "n": "3(ז)"
         }
       ],
-      "step": "Draft bill due for its first vote"
+      "grade": "begun",
+      "step": "Draft bill due for its first vote",
+      "note": "The committee that is to propose its terms has started work.",
+      "noteSource": {
+        "name": "JDN",
+        "date": "2026-12-24",
+        "url": "https://www.jdn.co.il/news/2793460/"
+      }
     },
     {
       "id": "budget",
@@ -869,10 +911,15 @@
           "n": "17(ב)"
         }
       ],
+      "grade": "begun",
       "title": "Approve the 2027 and 2028 budgets",
-      "text": "Within 145 days. The legal deadline for the 2027 budget is May 9.",
+      "text": "Within 145 days. On December 27 the prime minister chose a single budget for both years. The legal deadline for the 2027 budget is May 9.",
       "days": 145,
-      "status": "ahead"
+      "source": {
+        "name": "N12",
+        "date": "2026-12-27",
+        "url": "https://www.mako.co.il/news-money/2026_q4/Article-5c7291c13e8b2a1033.htm"
+      }
     },
     {
       "id": "strategy",
@@ -886,10 +933,10 @@
           "n": "7"
         }
       ],
+      "grade": "none",
       "title": "Approve a national security strategy",
       "text": "Within five months.",
-      "date": "2027-05-10",
-      "status": "ahead"
+      "date": "2027-05-10"
     },
     {
       "id": "draft-final",
@@ -903,10 +950,15 @@
           "n": "3(ח)"
         }
       ],
+      "grade": "begun",
       "title": "Pass the draft law",
-      "text": "Within 60 days of its first vote. This is the latest date if the first vote comes on its deadline.",
+      "text": "Within 60 days of its first vote. This is the latest date if the first vote comes on its deadline. The committee that is to propose its terms has started work.",
       "days": 180,
-      "status": "ahead"
+      "source": {
+        "name": "JDN",
+        "date": "2026-12-24",
+        "url": "https://www.jdn.co.il/news/2793460/"
+      }
     }
   ],
   "conflicts": [
@@ -1039,10 +1091,11 @@
   },
   "limits": [
     "The clauses were read in the PDFs that Israeli news sites published on December 9, with automated reading and translation tools. Each clause cited here was read a second time, and the main agreement was checked in a second published copy.",
-    "The other agreements were read in one published copy each. The copies show blank signature lines, and we found no copy published by the Knesset to compare them with.",
+    "The other agreements were read in one published copy each. The copies show blank signature lines. Makor Rishon reported on December 15 that the agreements were on the Knesset's website, but we could not find that copy to compare.",
     "The annexes on the draft are not in the PDFs. What this page says about them comes from press reports of the outline published on December 9.",
     "The main agreement leaves blank the list of its core clauses. The UTJ agreement names them as 12, 19 and 25.",
     "A few cross-references in the UTJ agreement are broken, including one in the list of failures that start its penalty clock.",
-    "The second UTJ agreement has not been published."
+    "The second UTJ agreement has not been published.",
+    "Promises are graded from published reports. A step that nobody reported would show here as not begun."
   ]
 }
