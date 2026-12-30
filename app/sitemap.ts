@@ -3,6 +3,7 @@ import path from "node:path";
 import type { MetadataRoute } from "next";
 import agreementsJson from "@/data/coalition-agreements.json";
 import ballotJson from "@/data/ballot-directory.json";
+import agendaJson from "@/data/knesset-agenda.json";
 import briefingsJson from "@/data/briefings/_index.json";
 import comparisonJson from "@/data/comparison-questions.json";
 import correctionsJson from "@/data/corrections.json";
@@ -27,6 +28,7 @@ import { COMMUNITIES, GUIDES, ISSUES } from "@/lib/articles";
 import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
 import { NAV } from "@/lib/site";
 import { languages } from "@/lib/canonical";
+import { weeklies, weeklyOn } from "@/lib/weekly";
 import { ELECTIONS } from "@/lib/political-record/elections";
 import { members } from "@/lib/knesset";
 import { posts } from "@/lib/knesset-posts";
@@ -53,7 +55,7 @@ const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
   "/": governmentJson.checked, "/polls": polls, "/polls-now": nextPollsJson.updated, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
-  "/news": briefingDates.at(-1),
+  "/news": latest(weeklies[0]?.date, briefingDates.at(-1)), "/this-week": agendaJson.checked,
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/glossary": glossaryJson.checked,
   "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
@@ -63,7 +65,7 @@ const DATED: Record<string, string | undefined> = {
   "/issues": latest(...Object.values(issues)), "/communities": latest(...Object.values(communities)), "/how-it-works": latest(...Object.values(guides)),
   "/parliament": posts.checked, ...Object.fromEntries(members.map((m) => [memberPath(m), posts.checked])),
   ...issues, ...communities, ...guides,
-  ...Object.fromEntries(briefingDates.map((d) => [`/news/${d}`, d])),
+  ...Object.fromEntries([...briefingDates, ...weeklies.map((w) => w.date)].map((d) => [`/news/${d}`, d])),
   ...Object.fromEntries(partiesJson.parties.map((p) => [`/parties/${p.id}`, profiles])),
 };
 
@@ -93,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/coalition-builder/get-to-may-9",
   ];
   const dynamic = [
+    ...weeklies.map((w) => `/news/${w.date}`),
     ...briefingDates.map(date=>`/news/${date}`),
     ...partiesJson.parties.map((p) => `/parties/${p.id}`),
     ...members.map(memberPath),
@@ -108,7 +111,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) => {
     const modified = lastModified(path);
     // The editions the page itself links to with hreflang, so one still waiting for its translation is left out.
-    const editions = languages(path);
+    // A weekly summary is in English only, whichever edition it is opened from.
+    const editions = weeklyOn(path.replace("/news/", "")) ? null : languages(path);
     if (!editions) return [{ url: url(path), lastModified: modified }];
     const alternates = { languages: Object.fromEntries(Object.entries(editions).map(([lang, p]) => [lang, url(p)])) };
     return Object.entries(editions).filter(([lang]) => lang !== "x-default").map(([, p]) => ({ url: url(p), lastModified: modified, alternates }));

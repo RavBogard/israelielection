@@ -1,5 +1,5 @@
 /**
- * Read-only check of the sources the automatic updates depend on: what the briefing can read, what the elections
+ * Read-only check of the sources the automatic updates depend on: what the news page can read, what the elections
  * committee and the Knesset publish, and (--live) whether the site's own record has kept up. No secrets, no model calls,
  * no writes. Prints status only, never article text. Exits 1 when something needs a person. Run by source-check.yml.
  */
@@ -28,9 +28,7 @@ for (const outlet of new Set(FEEDS.map((f) => f.outlet))) {
 }
 const reading = await captureAcrossOutlets(news.items);
 console.log(JSON.stringify({ attempted: reading.attempted, captured: reading.articles.length, outlets: reading.outlets }));
-// Two outlets are what lets a briefing corroborate a fact instead of only attributing it.
-const readable = reading.outlets.filter((o) => o.captured).map((o) => o.outlet);
-if (readable.length < 2) problems.push(`Only ${readable.length} news outlet(s) could be read for the briefing.`);
+if (!news.items.length) problems.push("No headlines came back, so /news has none and the party register check has nothing to read.");
 
 console.log("\n## Primary sources");
 let official: ReturnType<typeof parseOfficialSeats> | null = null, formed: ReturnType<typeof governmentsFormed> | null = null;

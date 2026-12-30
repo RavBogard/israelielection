@@ -105,7 +105,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/government/agreements", label: "ההסכמים הקואליציוניים", description: "על מה חתמו השותפות, ואילו הבטחות קוימו." },
       { href: "/he/this-week", label: "השבוע בכנסת", description: "ישיבות הוועדות הקרובות, ואילו מהן חשובות." },
       { href: "/he/government/how-it-could-end", label: "האם היא תחזיק מעמד?", description: "המועדים שעלולים לסיים את כהונתה, וכל הדרכים החוקיות לכך." },
-      { href: "/he/news", label: "התדריך היומי", description: "תדריך מתוארך בכל יום, עם קישורים לדיווחים המקוריים." },
+      { href: "/he/news", label: "חדשות וסיכום שבועי", description: "מה השתנה בכל שבוע, וארכיון התדריכים היומיים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
       { href: "/he/coalition-builder/get-to-may-9", label: "להגיע ל־9 במאי", description: "משחק: להעביר את חוק השירות ואת התקציב לפני שהזמן נגמר." },
       { href: "/he/parliament", label: "חברי הכנסת והצבעותיהם", description: "כל 120 חברי הכנסת, הצד שבו כל אחד יושב ומה הצביעו." },
