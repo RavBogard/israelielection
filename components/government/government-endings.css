@@ -1,0 +1,71 @@
+/* How the government could fall: a vote to try, the routes, and four clocks on one calendar. */
+.vt { margin: 24px 0 0; }
+.vt button { font: 600 14px/1.25 var(--body); min-height: 44px; padding: 6px 14px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 4px; cursor: pointer; }
+.vt button:hover { border-color: var(--ink); }
+.vt button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vt-tabs, .vt-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.gio .vt-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 22px 0 0; font: 400 18px/1.25 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); max-width: none; }
+.vt-verdict b { font-size: clamp(32px, 4vw, 44px); line-height: 1; letter-spacing: -.02em; }
+.vt-verdict b.yes { background: var(--ink); color: var(--bg); padding: 2px 10px 4px; }
+.vt-bar { position: relative; display: flex; height: 64px; background: var(--cell); margin: 28px 0 16px; }
+.vt-bar > span { display: flex; align-items: center; padding-inline-start: 10px; min-width: 0; overflow: hidden; }
+.vt-bar > span b { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; }
+.vt-bar .for { background: var(--ink); color: var(--bg); }
+.vt-bar .abstain { background: var(--cell); color: var(--ink); }
+.vt-bar .against { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.vt-bar > i { position: absolute; inset-block: -8px; width: 3px; margin-inline-start: -1.5px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); }
+.vt-bar > i span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 700 15px/1.3 var(--display); } /* physical: chart geometry */
+.gio .vt-ask { margin-bottom: 14px; }
+.gio .vt-read { margin: 14px 0 0; font: 400 18px/1.5 var(--display); min-height: 4.5em; }
+.vt-set { margin-top: 10px; }
+.vt-set summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.vt-set ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 40px; }
+.vt-set li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.vt-n { font-size: 15px; color: var(--text); }
+.vt-n b { font: 700 18px/1 var(--display); color: var(--ink); margin-inline-start: 4px; }
+.vt-set small { flex-basis: 100%; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.vt-seg { display: inline-flex; }
+.vt .vt-seg button { font-size: 13px; padding: 4px 10px; border-radius: 0; margin-inline-start: -1px; }
+.vt figcaption { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 12px; }
+
+.ge-routes { list-style: none; margin: 0; padding: 0; }
+.ge-routes li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 40px; padding: 18px 0; border-top: 1px solid var(--line); }
+.ge-routes li:first-child { border-top: 0; padding-top: 4px; }
+.ge-routes li > .fig-src { grid-column: 1 / -1; max-width: none; }
+.gio .ge-happens { font: 700 var(--fs-sec3)/1.2 var(--display); color: var(--ink); margin-bottom: 6px; }
+.gio .ge-lead { margin: 14px 0 0; }
+
+.ge-clocks { margin: 0; }
+.ge-months { position: relative; height: 20px; margin-inline-start: 0; }
+.ge-months span { position: absolute; font-size: 13px; color: var(--ink-2); padding-inline-start: 4px; }
+.ge-plot { position: relative; border-block: 1px solid var(--ink); }
+.ge-plot > i { position: absolute; inset-block: 0; }
+.ge-grid { width: 1px; background: var(--line); }
+.ge-today { width: 2px; background: var(--line-2); }
+.ge-end { width: 3px; margin-inline-start: -1.5px; background: var(--ink); }
+.ge-after { background: var(--cell); }
+.ge-lane { position: relative; height: 66px; border-top: 1px solid var(--line); }
+.ge-lane:first-of-type { border-top: 0; }
+.ge-lt { position: absolute; top: 6px; inset-inline-start: 4px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--bg); padding-inline-end: 4px; }
+.ge-lane b, .ge-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; font: 700 13px/1 var(--body); font-variant-numeric: tabular-nums; background: var(--ink); color: var(--bg); }
+.ge-lane b { position: absolute; bottom: 8px; margin-inline-start: -12px; box-shadow: 0 0 0 1.5px var(--bg); }
+.ge-lane b.calculated, .ge-lane b.reported { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 1.5px var(--bg); }
+.ge-keys { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 40px; }
+.ge-keys li { display: grid; grid-template-columns: 24px 8.6em minmax(0, 1fr); gap: 0 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+.ge-keys time { font-weight: 600; color: var(--ink); }
+.ge-keys em { font-style: normal; color: var(--ink-2); font-size: 13px; }
+.ge-clocks figcaption { font-size: 14.5px; line-height: 1.5; color: var(--text); margin-top: 14px; max-width: 74ch; }
+.ge details { margin-top: 16px; }
+.ge details:not(.vt-set) summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.gio .ge-next { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; }
+.ge-next a { color: var(--ink); }
+@media (max-width: 600px) {
+  .ge-routes li { grid-template-columns: minmax(0, 1fr); }
+  .ge-then { margin-top: 8px; padding-inline-start: 14px; }
+  .vt-bar > span { padding-inline-start: 5px; }
+  .vt-bar > span b { font-size: 20px; }
+  .ge-lane b:nth-of-type(even) { bottom: 36px; }
+  .ge-months span:last-child { display: none; }
+  .ge-keys li { grid-template-columns: 24px minmax(0, 1fr); }
+  .ge-keys li span { grid-column: 2; }
+}

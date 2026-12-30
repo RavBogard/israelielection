@@ -11,6 +11,7 @@ import historyJson from "@/data/party-history.json";
 import journeysJson from "@/data/journeys.json";
 import partiesJson from "@/data/parties.json";
 import pollsJson from "@/data/polls.json";
+import endingsJson from "@/data/government-endings.json";
 import forecastJson from "@/data/forecast.json";
 import resultsJson from "@/data/results.json";
 import votersJson from "@/data/voters-2026.json";
@@ -45,7 +46,7 @@ const DATED: Record<string, string | undefined> = {
   "/news": briefingDates.at(-1),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": timelineJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked,
+  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": formationJson.checked, "/government/how-it-could-end": endingsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/results/voters": votersJson.checked,
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
@@ -76,6 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/issues",
     "/communities",
     "/coalition-builder",
+    "/government/how-it-could-end",
   ];
   const dynamic = [
     ...briefingDates.map(date=>`/news/${date}`),

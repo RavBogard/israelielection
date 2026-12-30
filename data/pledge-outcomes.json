@@ -1,0 +1,136 @@
+{
+  "checked": "2026-12-30",
+  "about": "What became of each Coalition Builder pledge (data/pledge-rules.json, by rule id) once the government was sworn in on December 10, 2026. dropped: the party did what it said it would not. kept: not contradicted. label replaces the plain word where it needs qualifying. Verdicts and labels match the party pages.",
+  "outcomes": {
+    "lieberman-no-arab-no-haredi": {
+      "who": "Yisrael Beiteinu",
+      "pledge": "No Arab or Haredi parties",
+      "status": "dropped",
+      "text": "Liberman is defense minister in a government with UTJ, and it took office on Ra'am's votes.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "dem-no-haredi": {
+      "who": "The Democrats",
+      "pledge": "The Haredi parties stay out of the government",
+      "status": "dropped",
+      "text": "Golan is a minister in a government with UTJ.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-09",
+          "url": "https://www.timesofisrael.com/meet-the-25-ministers-in-gadi-eisenkots-emerging-government/"
+        },
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "byachad-zionist-only": {
+      "who": "B'Yachad",
+      "pledge": "Govern only with Zionist parties, and rely only on them",
+      "status": "dropped",
+      "label": "Dropped by 11 of 12",
+      "text": "Eleven of its twelve members backed a government with UTJ that relied on Ra'am: five as Yesh Atid, and six who joined Yashar!. Naftali Bennett voted against.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "utj-yeshiva-status-law": {
+      "who": "UTJ",
+      "pledge": "No government before a law on yeshiva students",
+      "status": "dropped",
+      "label": "Dropped for a promise",
+      "text": "UTJ joined on a promise of the law, with a March 10 deadline. It had not passed by December 30.",
+      "sources": [
+        {
+          "name": "Jerusalem Post, via Yahoo News",
+          "date": "2026-12-11",
+          "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+        }
+      ]
+    },
+    "eisenkot-no-raam": {
+      "who": "Yashar!",
+      "pledge": "Ra'am will not be part of the government",
+      "status": "kept",
+      "label": "Kept in its words",
+      "text": "Ra'am is outside the coalition, but its eight votes put the government in office.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "yashar-no-netanyahu": {
+      "who": "Yashar!",
+      "pledge": "No government with Netanyahu",
+      "status": "kept",
+      "text": "Netanyahu leads the opposition.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "yb-no-netanyahu": {
+      "who": "Yisrael Beiteinu",
+      "pledge": "No government with Netanyahu",
+      "status": "kept",
+      "text": "Netanyahu leads the opposition.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "dem-no-likud-rz-otzma": {
+      "who": "The Democrats",
+      "pledge": "No Likud, Religious Zionism or Otzma Yehudit",
+      "status": "kept",
+      "text": "All three are in opposition.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    },
+    "joint-list-no-netanyahu": {
+      "who": "Joint List",
+      "pledge": "No support for Netanyahu",
+      "status": "kept",
+      "text": "It abstained on December 10, which let Netanyahu be replaced.",
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    }
+  }
+}

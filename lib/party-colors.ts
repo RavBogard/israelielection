@@ -5,6 +5,8 @@ const PARTY_COLORS:Record<string,string>={
   shas:"#147c88",utj:"#65adb5",
   byachad:"#ce542d",yashar:"#ed9859",dem:"#a72f65",yb:"#9e3826",bw:"#db7898",
   res:"#b48727",jl:"#267b44",raam:"#80b667",
+  // A faction that ran inside another list keeps that list's colour (lib/sitting-house.ts).
+  "yesh-atid":"#ce542d",zehut:"#7d67b3",
 };
 /** The grey for a list with no editorial colour; a hex (not var(--party-fallback)) because partyInk() reads its luminance and SVG and image cards take it. Keep equal to --party-fallback. */
 export const PARTY_FALLBACK="#8c939b";

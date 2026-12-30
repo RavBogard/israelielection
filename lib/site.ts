@@ -19,6 +19,7 @@ export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
 export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
   {href:"/government",label:"The government",aliases:["Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
+  {href:"/government/how-it-could-end",label:"How it could fall",description:"The legal routes out of office, and the dates that matter."},
   {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
   {href:"/parliament",label:"Parliament",description:"Seat allocation, separated from verified membership records."},

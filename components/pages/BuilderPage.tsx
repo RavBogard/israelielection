@@ -11,6 +11,9 @@ import questions from "@/data/comparison-questions.json";
 import { allPolls, parties } from "@/lib/data";
 import { comparisonIssues } from "@/lib/positions";
 import { outgoingGovernment } from "@/lib/outgoing-government";
+import { governmentInOffice } from "@/lib/government-in-office";
+import { currentElection } from "@/lib/political-record/elections";
+import { profileIdOf, sittingParties } from "@/lib/sitting-house";
 import { resultsAsPoll } from "@/lib/results";
 import { fetchCount, resultsConfig } from "@/lib/results-live";
 import { listSharesForRender } from "@/lib/list-shares-server";
@@ -45,6 +48,12 @@ function stancesIn(lang: Lang): StanceMap {
     const file = issues.find((i) => i.key === key)?.file;
     return file && FILE_OF[key] ? positionText(FILE_OF[key], file, field, lang) : { text: english, lang: "en" };
   });
+}
+
+/** Factions that ran inside another list answer with that list's recorded positions. */
+function withSitting(map: StanceMap): StanceMap {
+  const heirs = sittingParties.filter((p) => profileIdOf(p.id) !== p.id);
+  return Object.fromEntries(Object.entries(map).map(([key, m]) => [key, { ...m, byParty: { ...m.byParty, ...Object.fromEntries(heirs.flatMap((p) => { const s = m.byParty[profileIdOf(p.id)]; return s ? [[p.id, s]] : []; })) } }]));
 }
 
 /** The unstated notes in the Hebrew edition, from the comparison-questions overlay ("unstated.<party>.text"). */
@@ -96,11 +105,13 @@ export default async function BuilderPage({ lang, revalidate, revision }: { lang
   const [live, context, shares] = await Promise.all([fetchCount(revalidate), seatContextForRender(revision), listSharesForRender()]);
   if (revision && !context) return <div className="wrap"><SeatBasis context={null} lang={lang} pinned={!!revision} /></div>;
   const results = live.state === "open" ? resultsAsPoll(live.count, resultsConfig, live.fetchedAt, live) : null;
+  // Today's factions lead until the next election; the page stays on a shared link's own seats. English until translated.
+  const sitting = lang === "en" && !revision && governmentInOffice.electionId === currentElection().id;
   return (
     <div className="ix builder-page">
       <div className="wrap">
         <ListSharesProvider shares={shares}>
-          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} stances={stancesIn(lang)} unstated={unstatedIn(lang)} />
+          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} />
         </ListSharesProvider>
 
         <SourcesBox count={allPolls.length + 10} lang={lang}>
