@@ -186,7 +186,7 @@
 .cb .po-tag { display: inline-block; font: 700 13px/1.3 var(--body); padding: 1px 7px; border: 1px solid var(--ink); color: var(--ink); background: var(--sheet); }
 .cb .warn .since .po-tag { display: inline-block; margin-inline-end: 4px; }
 .cb .arrangement-scenarios .scenario-reading { margin-top: 14px; }
-.cb .po-tag.broken { background: var(--ink); color: var(--bg); }
+.cb .po-tag.dropped { background: var(--ink); color: var(--bg); }
 .cb .po-tag.kept { border-color: var(--line-2); }
 .cb .pledge-record { margin: 44px 0 26px; }
 .cb .pledge-record ul { list-style: none; margin: 14px 0 0; padding: 0; }

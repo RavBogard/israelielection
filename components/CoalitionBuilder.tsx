@@ -26,7 +26,7 @@ import { forecast, FORECAST_ID, forecastPoll } from "@/lib/forecast";
 import { MAJORITY, KNESSET, pledgeConflicts, tally, type TallyText, type Warning, type WarningText } from "@/lib/coalition";
 import type { UnstatedMap } from "@/lib/coalition-governing";
 import { arrangement, arrangementWarnings, initialVoteDependence, restoreRoles, roleOf, ROLE_LABELS, writeRoles, type RoleOverrides, type SupportRole } from "@/lib/coalition-arrangement";
-import { OUTCOME_LABEL, pledgeOutcomes, profileIdOf, rosterOf, SITTING_ID, sittingCabinet, sittingGroups, sittingPoll, sittingRoles, sittingRules } from "@/lib/sitting-house";
+import { outcomeLabel, pledgeOutcomes, profileIdOf, rosterOf, SITTING_ID, sittingCabinet, sittingGroups, sittingPoll, sittingRoles, sittingRules } from "@/lib/sitting-house";
 import { governmentInOffice } from "@/lib/government-in-office";
 import PledgeRecord from "./coalition/PledgeRecord";
 import scenarioData from "@/data/coalition-scenarios.json";
@@ -215,7 +215,7 @@ function Warns({ warns, lang, outcomes = false }: { warns: Warning[]; lang: Lang
           <b>{w.kind === "condition" ? T.warnCondition : T.warnPledge}</b>
           <Loc v={{ text: w.message, lang: w.lang ?? "en" }} page={lang} />
           <cite><En page={lang}>{w.source}</En></cite>
-          {outcomes && pledgeOutcomes[w.id] && <span className="since"><b className={`po-tag ${pledgeOutcomes[w.id].status}`}>{OUTCOME_LABEL[pledgeOutcomes[w.id].status]}</b> {pledgeOutcomes[w.id].text}</span>}
+          {outcomes && pledgeOutcomes[w.id] && <span className="since"><b className={`po-tag ${pledgeOutcomes[w.id].status}`}>{outcomeLabel(pledgeOutcomes[w.id])}</b> {pledgeOutcomes[w.id].text}</span>}
         </div>
       ))}
     </div>

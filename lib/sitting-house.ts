@@ -49,7 +49,7 @@ function resplit(c: Condition, heirs: string[]): Condition {
 }
 export const sittingRules: PledgeRule[] = pledgeRules.map((r) => ({ ...r, when: resplit(r.when, LIST_PLEDGES.has(r.id) ? ["yesh-atid", "bennett"] : ["bennett"]) }));
 
-export type OutcomeStatus = "broken" | "tested" | "unmet" | "kept";
-export type PledgeOutcome = { who: string; pledge: string; status: OutcomeStatus; text: string; sources: GovSource[] };
+export type OutcomeStatus = "dropped" | "kept";
+export type PledgeOutcome = { who: string; pledge: string; status: OutcomeStatus; label?: string; text: string; sources: GovSource[] };
 export const pledgeOutcomes = outcomesFile.outcomes as Record<string, PledgeOutcome>;
-export const OUTCOME_LABEL: Record<OutcomeStatus, string> = { broken: "Broken", tested: "Tested", unmet: "Not met first", kept: "Kept so far" };
+export const outcomeLabel = (o: PledgeOutcome) => o.label ?? { dropped: "Dropped", kept: "Kept" }[o.status];

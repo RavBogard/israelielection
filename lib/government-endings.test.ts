@@ -86,11 +86,11 @@ describe("the sitting house in the Coalition Builder", () => {
   it("fires the pledges this government broke, and each has a recorded outcome", () => {
     const ids = arrangementWarnings(cabinet, sittingRoles, sittingParties, sittingRules).map((w) => w.id);
     expect(ids).toEqual(["byachad-zionist-only", "lieberman-no-arab-no-haredi", "dem-no-haredi", "utj-yeshiva-status-law"]);
-    for (const id of ids) expect(["broken", "unmet"]).toContain(pledgeOutcomes[id].status);
+    for (const id of ids) expect(pledgeOutcomes[id].status).toBe("dropped");
   });
   it("records outcomes only for known rules, and never calls a pledge kept while the government breaks it", () => {
     const fired = new Set(arrangementWarnings(cabinet, sittingRoles, sittingParties, sittingRules).map((w) => w.id));
-    for (const [id, o] of Object.entries(pledgeOutcomes)) { expect(pledgeRules.some((r) => r.id === id), id).toBe(true); if (o.status === "kept" || o.status === "tested") expect(fired.has(id), id).toBe(false); }
+    for (const [id, o] of Object.entries(pledgeOutcomes)) { expect(pledgeRules.some((r) => r.id === id), id).toBe(true); if (o.status === "kept") expect(fired.has(id), id).toBe(false); }
   });
   it("holds Bennett, not Yesh Atid, to what Bennett said himself", () => {
     const with_ = (id: string) => arrangementWarnings(new Set([id, "likud"]), {}, sittingParties, sittingRules).map((w) => w.id);
