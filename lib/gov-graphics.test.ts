@@ -33,6 +33,7 @@ describe("government infographics", () => {
     expect(b.window).toBe(daysBetween(b.law, b.budget));
     expect(daysBetween("2027-03-10", "2027-05-09")).toBe(60);
     expect(b.billLast > b.budget).toBe(true);
+    expect(b.released).toBe("2027-04-23");
   });
   it("says whether the coalition needs outside support", () => {
     expect(houseState().state).toBe("withSupport");

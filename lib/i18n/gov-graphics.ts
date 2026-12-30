@@ -22,6 +22,8 @@ export type GovGraphicsText = {
     from: (a: string, b: string) => string;
     slider: string; due: string; left: (n: number, f: string) => string; none: string;
     ends: (d: string) => string; today: string; note: string;
+    /** UTJ's last penalty step: free of its duty to vote for the budget if the law still has not passed by then. */
+    released: string; since: (d: string) => string; releasedToo: string;
   };
   dates: {
     title: string; days: (n: number, f: string) => string; today: string; about: string;
@@ -62,7 +64,8 @@ const en: GovGraphicsText = {
     slider: "If Basic Law: Service passes on", due: "the agreed deadline",
     left: (n, f) => (n === 1 ? "1 day left to pass the budget" : `${f} days left to pass the budget`), none: "No days left to pass the budget",
     ends: (d) => `${d}: with no budget, the Knesset dissolves`, today: "Today",
-    note: "The agreement with UTJ bars the budget's second and third votes until the Basic Law passes. The law sets the budget deadline. Move the slider to see what a delay costs; it is not a forecast.",
+    note: "The coalition agreement bars the budget's second and third votes until the Basic Law passes. The law sets the budget deadline. Move the slider to see what a delay costs; it is not a forecast.",
+    released: "If the law is still not passed, UTJ need not back the budget", since: (d) => `from ${d}`, releasedToo: "UTJ no longer has to vote for it",
   },
   dates: {
     title: "Days left on each deadline", days: (n, f) => (n === 1 ? "1 day" : `${f} days`), today: "Today", about: "about",
@@ -103,7 +106,8 @@ const he: GovGraphicsText = {
     slider: "אם חוק־יסוד: השירות יעבור ב־", due: "המועד שבהסכם",
     left: (n, f) => (n === 1 ? "נשאר יום אחד להעביר את התקציב" : n === 2 ? "נשארו יומיים להעביר את התקציב" : `נשארו ${f} ימים להעביר את התקציב`), none: "לא נשארו ימים להעביר את התקציב",
     ends: (d) => `${d}: בלי תקציב, הכנסת מתפזרת`, today: "היום",
-    note: "ההסכם עם יהדות התורה אוסר להצביע על התקציב בקריאה שנייה ושלישית עד שחוק־היסוד יעבור. המועד האחרון לתקציב קבוע בחוק. הזיזו את הסמן כדי לראות מה עולה כל עיכוב. זו אינה תחזית.",
+    note: "ההסכם הקואליציוני אוסר להצביע על התקציב בקריאה שנייה ושלישית עד שחוק־היסוד יעבור. המועד האחרון לתקציב קבוע בחוק. הזיזו את הסמן כדי לראות מה עולה כל עיכוב. זו אינה תחזית.",
+    released: "אם החוק עוד לא עבר, יהדות התורה פטורה מתמיכה בתקציב", since: (d) => `מ־${d}`, releasedToo: "ויהדות התורה כבר לא חייבת לתמוך בו",
   },
   dates: {
     title: "כמה ימים נשארו לכל מועד", days: (n, f) => (n === 1 ? "יום אחד" : n === 2 ? "יומיים" : n <= 10 ? `${f} ימים` : `${f} יום`), today: "היום", about: "בערך",
@@ -145,7 +149,8 @@ const ar: GovGraphicsText = {
     slider: "إذا أُقر قانون الأساس: الخدمة في", due: "الموعد المتفق عليه",
     left: (_n, f) => `الأيام المتبقية لإقرار الميزانية: ${f}`, none: "لم يبقَ وقت لإقرار الميزانية",
     ends: (d) => `${d}: من دون ميزانية يُحل الكنيست`, today: "اليوم",
-    note: "يمنع الاتفاق مع يهدوت هتوراه التصويت على الميزانية بالقراءتين الثانية والثالثة حتى يُقر قانون الأساس. أما موعد الميزانية الأخير فيحدده القانون. حرّكوا المؤشر لرؤية كلفة التأخير. هذا ليس توقعًا.",
+    note: "يمنع اتفاق الائتلاف التصويت على الميزانية بالقراءتين الثانية والثالثة حتى يُقر قانون الأساس. أما موعد الميزانية الأخير فيحدده القانون. حرّكوا المؤشر لرؤية كلفة التأخير. هذا ليس توقعًا.",
+    released: "إذا لم يُقر القانون بعد، لا تُلزم يهدوت هتوراه بدعم الميزانية", since: (d) => `من ${d}`, releasedToo: "ولم تعد يهدوت هتوراه ملزمة بالتصويت لها",
   },
   dates: {
     title: "الأيام المتبقية لكل موعد", days: (n, f) => (n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n % 100 >= 3 && n % 100 <= 10 ? `${f} أيام` : n % 100 >= 11 ? `${f} يومًا` : `${f} يوم`), today: "اليوم", about: "نحو",
@@ -187,7 +192,8 @@ const fa: GovGraphicsText = {
     slider: "اگر قانون پایه: خدمت تصویب شود در", due: "موعد توافق‌شده",
     left: (_n, f) => `${f} روز برای تصویب بودجه می‌ماند`, none: "روزی برای تصویب بودجه نمی‌ماند",
     ends: (d) => `${d}: بدون بودجه، کنست منحل می‌شود`, today: "امروز",
-    note: "توافق با یهودیت متحد تورات رأی‌گیری دوم و سوم بودجه را تا تصویب قانون پایه منع می‌کند. مهلت بودجه را قانون تعیین کرده است. نشانگر را جابه‌جا کنید تا هزینهٔ تأخیر را ببینید. این پیش‌بینی نیست.",
+    note: "توافق ائتلافی رأی‌گیری دوم و سوم بودجه را تا تصویب قانون پایه منع می‌کند. مهلت بودجه را قانون تعیین کرده است. نشانگر را جابه‌جا کنید تا هزینهٔ تأخیر را ببینید. این پیش‌بینی نیست.",
+    released: "اگر قانون هنوز تصویب نشده باشد، یهودیت متحد تورات ملزم به حمایت از بودجه نیست", since: (d) => `از ${d}`, releasedToo: "و یهودیت متحد تورات دیگر ملزم به رأی دادن به آن نیست",
   },
   dates: {
     title: "روزهای مانده تا هر موعد", days: (_n, f) => `${f} روز`, today: "امروز", about: "حدود",
@@ -229,7 +235,8 @@ const de: GovGraphicsText = {
     slider: "Wenn das Grundgesetz: Dienst verabschiedet wird am", due: "vereinbarte Frist",
     left: (n, f) => (n === 1 ? "Noch 1 Tag für den Haushalt" : `Noch ${f} Tage für den Haushalt`), none: "Keine Zeit mehr für den Haushalt",
     ends: (d) => `${d}: Ohne Haushalt löst sich die Knesset auf`, today: "Heute",
-    note: "Der Vertrag mit UTJ sperrt die zweite und dritte Haushaltsabstimmung, bis das Grundgesetz verabschiedet ist. Die Haushaltsfrist setzt das Gesetz. Der Regler zeigt, was eine Verzögerung kostet. Er ist keine Prognose.",
+    note: "Der Koalitionsvertrag sperrt die zweite und dritte Haushaltsabstimmung, bis das Grundgesetz verabschiedet ist. Die Haushaltsfrist setzt das Gesetz. Der Regler zeigt, was eine Verzögerung kostet. Er ist keine Prognose.",
+    released: "Fehlt das Gesetz noch, muss UTJ den Haushalt nicht mehr stützen", since: (d) => `ab ${d}`, releasedToo: "UTJ muss nicht mehr dafür stimmen",
   },
   dates: {
     title: "Verbleibende Tage bis zu jeder Frist", days: (n, f) => (n === 1 ? "1 Tag" : `${f} Tage`), today: "Heute", about: "etwa",
@@ -271,7 +278,8 @@ const fr: GovGraphicsText = {
     slider: "Si la Loi fondamentale : le service est adoptée le", due: "l'échéance convenue",
     left: (n, f) => (n === 1 ? "Il reste 1 jour pour voter le budget" : `Il reste ${f} jours pour voter le budget`), none: "Il ne reste aucun jour pour voter le budget",
     ends: (d) => `${d} : sans budget, la Knesset est dissoute`, today: "Aujourd'hui",
-    note: "L'accord avec UTJ interdit les deuxième et troisième votes du budget tant que la Loi fondamentale n'est pas adoptée. L'échéance du budget est fixée par la loi. Déplacez le curseur pour voir le coût d'un retard. Ce n'est pas une prévision.",
+    note: "L'accord de coalition interdit les deuxième et troisième votes du budget tant que la Loi fondamentale n'est pas adoptée. L'échéance du budget est fixée par la loi. Déplacez le curseur pour voir le coût d'un retard. Ce n'est pas une prévision.",
+    released: "Si la loi n'est toujours pas adoptée, UTJ n'a plus à soutenir le budget", since: (d) => `à partir du ${d}`, releasedToo: "UTJ n'est plus tenu de le voter",
   },
   dates: {
     title: "Jours restants avant chaque échéance", days: (n, f) => (n === 1 ? "1 jour" : `${f} jours`), today: "Aujourd'hui", about: "environ",
@@ -313,7 +321,8 @@ const zh: GovGraphicsText = {
     slider: "如果《基本法：兵役》通过的日期是", due: "协议约定的期限",
     left: (_n, f) => `还剩 ${f} 天通过预算`, none: "没有时间通过预算",
     ends: (d) => `${d}：若无预算，议会解散`, today: "今天",
-    note: "与 UTJ 的协议规定，在该基本法通过之前，预算不得进行二读和三读表决。预算期限由法律规定。移动滑块可查看延误的代价。这不是预测。",
+    note: "联盟协议规定，在该基本法通过之前，预算不得进行二读和三读表决。预算期限由法律规定。移动滑块可查看延误的代价。这不是预测。",
+    released: "若该法仍未通过，UTJ 无须再支持预算", since: (d) => `${d}起`, releasedToo: "UTJ 不再有义务投票支持",
   },
   dates: {
     title: "距各期限的剩余天数", days: (_n, f) => `${f} 天`, today: "今天", about: "约",
