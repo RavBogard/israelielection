@@ -54,6 +54,9 @@ it("a French first of the month reads as the same date", () => {
 it("reads Chinese 亿 sums against English billions", () => {
   expect(numericTokens("约530亿新谢克尔", "zh")).toEqual(numericTokens("NIS 53 billion"));
   expect(numericTokens("近13亿美元", "zh")).toEqual(numericTokens("almost $1.3B"));
+  expect(numericTokens("8亿新谢克尔", "zh")).toEqual(numericTokens("NIS 800 million"));
+  expect(numericTokens("约126万人", "zh")).toEqual(numericTokens("about 1.26 million"));
+  expect(numericTokens("约126万人", "zh")).not.toEqual(numericTokens("about 12.6 million"));
 });
 it("reads English p.m. times on the 24-hour clock", () => {
   expect(numericTokens("until 10:00 p.m.")).toEqual(numericTokens("until 22:00", "he"));
