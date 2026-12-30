@@ -23,7 +23,7 @@ export default function MemberTable({ groups, columns, shown, t }: { groups: Mem
   }, [groups, q, party, broke]);
   const total = visible.reduce((n, g) => n + g.rows.length, 0), filtered = q.trim() !== "" || broke;
   return (
-    <div className="kn-members">
+    <div className="kn-members" data-usage="members">
       <div className="kn-tools">
         <label><span>{t.search}</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" /></label>
         <label><span>{t.party}</span>

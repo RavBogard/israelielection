@@ -21,7 +21,7 @@ export default function VoteTest({ dict, lang }: { dict: PageDict; lang: Lang })
   const line = tx("For {0}, against {1}, abstaining {2}", c.for, c.against, c.abstain);
   const pick = (id: TestId) => { setTest(id); setVotes(first(id).votes); };
   return (
-    <figure className="vt" data-testid="vote-test" aria-labelledby="vt-h">
+    <figure className="vt" data-usage="vote_test" data-testid="vote-test" aria-labelledby="vt-h">
       <h2 id="vt-h" className="sr-only">{tx("Try the votes")}</h2>
       <div className="vt-tabs" role="group" aria-label={tx("Which vote")}>
         {endings.tests.map((x) => <button key={x.id} type="button" aria-pressed={x.id === test} onClick={() => pick(x.id)}>{tx(x.label)}</button>)}

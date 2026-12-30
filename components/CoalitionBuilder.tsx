@@ -1,5 +1,6 @@
 "use client";
 
+import { countShare } from "@/lib/usage";
 import SeatBasis from "./seat-context/SeatBasis";
 import { useSeatContext } from "./seat-context/SeatContextProvider";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
@@ -392,6 +393,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
       const url = new URL(window.location.href);
       if (selectedContext) { url.searchParams.set("context", selectedContext.revision); url.searchParams.set("poll", "current"); }
       await navigator.clipboard.writeText(url.href);
+      countShare("link");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {}
@@ -414,7 +416,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
 
   if(!context&&pollId==="current")return <SeatBasis context={null} lang={lang} pinned={pinned}/>;
   return (
-    <div className="cb">
+    <div className="cb" data-usage="builder">
       <PageHead as={embedded ? "h2" : "h1"} title={T.title} standfirst={<>{rich(T.standfirst(MAJORITY, KNESSET))}</>}
         aside={
         <label className="poll-pick">{T.pickLabel}

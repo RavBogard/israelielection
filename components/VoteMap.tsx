@@ -1,5 +1,6 @@
 "use client";
 
+import { countShare } from "@/lib/usage";
 import { currentElection } from "@/lib/political-record/elections";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./votemap.css";
@@ -555,6 +556,7 @@ export default function VoteMap() {
   return (
     <div
       className="vm"
+      data-usage="vote_map"
       style={
         mode === "single"
           ? {
@@ -656,6 +658,7 @@ export default function VoteMap() {
                 `https://www.israelvotes.org${path}`,
               );
               setCopied(true);
+              countShare("link");
             } catch {
               setCopied(false);
             }

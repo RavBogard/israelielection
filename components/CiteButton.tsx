@@ -1,5 +1,6 @@
 "use client";
 
+import { countShare } from "@/lib/usage";
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n/lang";
 import chrome from "@/lib/i18n/chrome";
@@ -19,6 +20,7 @@ export default function CiteButton({ text, label, copied, failed }: { text: stri
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
+      countShare("citation");
       setState("copied");
     } catch {
       setState("failed");
