@@ -65,6 +65,7 @@ export default function Agreements({ now }: { now: number }) {
   return (
     <div className="agr" data-testid="coalition-agreements">
       <Score today={today} />
+      <p className="agr-note" data-testid="agr-note"><b>How this was read.</b> {a.basis} <a href="#agr-docs">What we could not check</a></p>
 
       <section aria-labelledby="agr-late">
         <h2 id="agr-late">If the draft law is late</h2>
@@ -114,7 +115,7 @@ export default function Agreements({ now }: { now: number }) {
             <div key={c.title}><h3>{c.title}</h3>{[c.a, c.b].map((s) => <p key={s.ref.doc + s.ref.n}>{s.text} <span className="agr-src"><Refs refs={[s.ref]} /></span></p>)}</div>
           ))}
         </div>
-        <p className="agr-src">Clauses compared in the Hebrew. The <a href={a.conflictsSource.url}>{a.conflictsSource.name}</a> listed these and other conflicts on {mediumDate(a.conflictsSource.date!)}.</p>
+        <p className="agr-src">Compared from machine translations of the Hebrew. The <a href={a.conflictsSource.url}>{a.conflictsSource.name}</a> listed these and other conflicts on {mediumDate(a.conflictsSource.date!)}.</p>
       </section>
 
       <section aria-labelledby="agr-docs">
@@ -135,7 +136,7 @@ export function IssueAgreements({ issue }: { issue: IssueSlug }) {
     <section className="agr agr-issue" aria-labelledby="agr-issue-h" data-testid="issue-agreements">
       <h2 id="agr-issue-h">What the new government agreed</h2>
       <ul>{list.map((c) => <li key={c.id}><h3>{c.title}</h3><p>{c.text}</p><p className="agr-src"><Refs refs={c.refs} /><Sources list={c.sources} /></p></li>)}</ul>
-      <p className="agr-src">Checked {mediumDate(a.checked)}. <Link href="/government/agreements">All the coalition agreements, and which promises have been kept</Link></p>
+      <p className="agr-src">Checked {mediumDate(a.checked)}, from machine translations of the published Hebrew. <Link href="/government/agreements">All the coalition agreements, and which promises have been kept</Link></p>
     </section>
   );
 }

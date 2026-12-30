@@ -46,5 +46,6 @@ describe("coalition agreements", () => {
       expect(s.url).toMatch(/^https:\/\//); expect(s.url).not.toMatch(/wikipedia/); expect(s.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
+  it("tells readers what it rests on", () => { expect(a.basis).toMatch(/machine translation/); expect(a.basis).toMatch(/annexes on the military draft are missing/); });
   it("uses the house terms", () => expect(JSON.stringify(a)).not.toMatch(/Lieberman|ultra-Orthodox|Judea and Samaria|judicial reform/i));
 });

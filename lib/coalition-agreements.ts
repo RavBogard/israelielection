@@ -26,6 +26,8 @@ export type Promised = { id: string; refs: Ref[]; title: string; text: string; d
 type Side = { ref: Ref; text: string };
 export type Agreements = {
   checked: string; electionId: string; title: string; standfirst: string;
+  /** What the page rests on, shown under its opening figure. */
+  basis: string;
   docs: AgreementDoc[]; topics: { id: string; name: string }[]; clauses: Clause[]; commitments: RawPromise[];
   conflicts: { title: string; a: Side; b: Side }[]; conflictsSource: GovSource;
   ladder: { trigger: string; refs: Ref[]; steps: { after: number; title: string; text: string }[]; extension: string };

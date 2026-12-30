@@ -24,6 +24,9 @@
 .agr-key li { display: flex; align-items: center; gap: 7px; }
 .agr-sw { width: 18px; height: 18px; font-size: 12px; }
 
+.agr .agr-note { margin-top: 20px; padding: 12px 14px; background: var(--info-bg); color: var(--info-ink); max-width: 74ch; }
+.agr-note a { color: inherit; }
+
 .agr-ladder { margin: 0; }
 .agr-ladder ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--agr-cols); }
 .agr-ladder li { padding-inline-end: 14px; min-width: 0; }
