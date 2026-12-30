@@ -19,10 +19,10 @@ describe.each(LANGS)("%s government home", (lang) => {
     const html = render(lang);
     for (const id of ["gh-who", "gh-holds", "gh-strains", "gh-next", "gh-ends", "gg-seats", "gg-leaves", "gg-tensions", "gg-dates", "gh-meter"]) expect(html).toContain(`data-testid="${id}"`);
     expect(html.match(/<h1/g)).toHaveLength(1);
-    const original = lang === "en" ? "" : "?original=en";
-    for (const page of ["/government/agreements", "/government/how-it-could-end", "/opposition"]) expect(html).toContain(`href="${page}${original}"`);
-    expect(html).toContain(`href="/government${original}#gio-tensions"`);
-    expect(html).toContain(`href="${lang === "en" ? "" : `/${lang}`}/coalition-builder"`);
+    const edition = lang === "en" ? "" : `/${lang}`;
+    for (const page of ["/government/agreements", "/government/how-it-could-end", "/opposition"]) expect(html).toContain(`href="${edition}${page}"`);
+    expect(html).toContain(`href="${edition}/government#gio-tensions"`);
+    expect(html).toContain(`href="${edition}/coalition-builder"`);
     expect(html).not.toMatch(/undefined|NaN/);
   });
   it("drops the budget route once its last day has passed", () => {

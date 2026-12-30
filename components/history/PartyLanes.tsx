@@ -13,7 +13,7 @@ import {
 const years = (d: string): [number, number] => {
   const ys = [...d.matchAll(/(19|20)\d{2}/g)].map((m) => Number(m[0]));
   // A change after the October election sits at the end of the year, clear of the ballot list it changed.
-  const late = /December|דצמבר|كانون الأول|دسامبر|Dezember|décembre|12 月/.test(d) ? 0.85 : 0;
+  const late = /December|דצמבר|ديسمبر|دسامبر|Dezember|décembre|12 月/.test(d) ? 0.85 : 0;
   return [ys[0] + late, ys.at(-1)! + late];
 };
 /* The axis starts at the earliest recorded event. Most of the record falls after 2005, so the axis gives

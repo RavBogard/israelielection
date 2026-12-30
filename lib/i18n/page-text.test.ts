@@ -1,0 +1,85 @@
+import { writeFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import "./ar/register";
+import "./de/register";
+import "./fa/register";
+import "./fr/register";
+import "./zh/register";
+import AgreementsPage from "@/components/pages/AgreementsPage";
+import { nowStrings } from "@/components/coalition/now-strings";
+import { IssueAgreements } from "@/components/government/Agreements";
+import GovernmentEndings from "@/components/government/GovernmentEndings";
+import GovernmentInOffice from "@/components/government/GovernmentInOffice";
+import AfterTheVote from "@/components/history/AfterTheVote";
+import OppositionPage from "@/components/opposition/OppositionPage";
+import PartiesNow from "@/components/parties/PartiesNow";
+import PartyNow from "@/components/profile/PartyNow";
+import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
+import { ISSUES } from "@/lib/articles";
+import agreementsJson from "@/data/coalition-agreements.json";
+import endingsJson from "@/data/government-endings.json";
+import governmentJson from "@/data/government-in-office.json";
+import oppositionJson from "@/data/opposition.json";
+import rolesJson from "@/data/party-roles.json";
+import recentJson from "@/data/timeline-26.json";
+import votersJson from "@/data/voters-2026.json";
+import { partyNow, partyRoles } from "@/lib/party-now";
+import { TOOL_LANGS, type Lang } from "./index";
+import { recentIn } from "./recent-timeline";
+import { PAGES, pageDict, pageText, sourceName, untranslated } from "./page-text";
+
+/** Words that a page picks by date or outcome, so one rendering does not show them all; and those of pages too heavy to render here. */
+const BY_STATE = [
+  "Done", "Missed", "Deadline missed", "Ahead", "Date passed, not yet checked", "Kept", "Partly kept", "Dropped", "Did not happen", "Not settled",
+  "seats now, in separate factions", "seat now", "seats now", "About {0}", "After {0}", "From {0}", "undated", VOTERS_DESCRIPTION,
+  "Automatic record of the count and the talks", "The parties",
+  "A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.",
+  "Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges.",
+  "Elections, prime ministers and turning points since 1977, and day by day since the 2026 vote.", "Since 1977",
+];
+/** Sources named by their publication, which stays as published. Every other source name describes a document and is translated. */
+const OUTLETS = new Set(["Times of Israel", "Jerusalem Post", "Jerusalem Post, via Yahoo News", "Israel National News", "JTA", "Israel.com", "Ynet", "Yeshiva World News", "VINnews", "Israel Hayom", "JNS", "Davar", "International Business Times UK", "N12", "JDN", "Kikar HaShabbat", "Kipa", "i24NEWS", "Walla", "Netunim", "Matzav", "Haaretz", "elections26.app (unofficial)"]);
+
+const now = Date.parse("2026-12-30T12:00:00Z");
+function render(lang: Lang) {
+  const html = [
+    createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
+    createElement(OppositionPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
+    ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
+    ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
+  ].map((e) => renderToStaticMarkup(e));
+  recentIn(lang);
+  pageDict(lang, [...nowStrings(), ...BY_STATE]);
+  Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
+  return html;
+}
+/** Every { name, url } in the data files. */
+function sources(node: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(node)) node.forEach((x) => sources(x, out));
+  else if (node && typeof node === "object") {
+    const o = node as Record<string, unknown>;
+    if (typeof o.url === "string") [o.name, o.outlet, o.title].forEach((s) => typeof s === "string" && !("parties" in o) && out.add(s));
+    Object.values(o).forEach((x) => sources(x, out));
+  }
+  return out;
+}
+const DATA = [agreementsJson, endingsJson, governmentJson, oppositionJson, rolesJson, recentJson, votersJson];
+const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
+
+describe("the pages about the government in office, in six languages", () => {
+  it("every string has a translation in every language", () => {
+    untranslated.clear();
+    for (const lang of TOOL_LANGS) render(lang);
+    const names = [...sources(DATA)].filter((s) => !OUTLETS.has(s) && TOOL_LANGS.some((l) => sourceName(s, l) === null));
+    const missing = [...untranslated, ...names];
+    if (process.env.PAGE_TEXT_OUT) writeFileSync(process.env.PAGE_TEXT_OUT, JSON.stringify([...new Set(missing)], null, 1));
+    // Changed English needs a new translation: add it to lib/i18n/pages/<lang>.json under the new English text.
+    expect(missing).toEqual([]);
+  }, 60_000);
+  it.each(Object.keys(PAGES) as (keyof typeof PAGES)[])("keeps every filled-in value in %s", (lang) => {
+    const wrong = Object.entries(PAGES[lang]).filter(([en, own]) => String(holes(en)) !== String(holes(own)));
+    expect(wrong).toEqual([]);
+  });
+});

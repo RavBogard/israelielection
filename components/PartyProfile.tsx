@@ -26,6 +26,7 @@ import StrongholdsMap from "./profile/StrongholdsMap";
 import VoterBaseBar from "./profile/VoterBaseBar";
 import SeatBar from "./SeatBar";
 import PartyNow from "./profile/PartyNow";
+import { pageText } from "@/lib/i18n/page-text";
 import { partyNow } from "@/lib/party-now";
 import ListStatusChip from "./list-status/ListStatusChip";
 import { shareOf, type ListShares } from "@/lib/list-status";
@@ -141,8 +142,8 @@ export default function PartyProfile({ party: p, lang = "en", context,unavailabl
   const partnerName = partner ? (() => { const q = partiesData.parties.find((x) => x.id === partner.partnerId); return q ? (he ? partyText(q, "name", lang).text : q.name) : partner.partnerName; })() : "";
   const surplusLine = partner ? fill(partner.both ? (partner.official ? R.surplusBothOfficial : R.surplusBoth) : partner.official ? R.surplusNotOfficial : R.surplusNot, { partner: partnerName }) : null;
   const markWords = { onTrack: R.onTrack, elected: R.elected, notElected: R.notElected };
-  // Once a government is in office the English profile opens with the party's part now; the campaign profile follows.
-  const now = lang === "en" ? partyNow(p.id) : null;
+  // Once a government is in office the profile opens with the party's part now; the campaign profile follows.
+  const now = partyNow(p.id), words = pageText(lang);
   const hasNumbered = !!context && !!p.names?.some((n) => /^\d+$/.test(n.slot));
   return (
     <article className="pp" style={{ ["--pc" as string]: color, ["--pc-ink" as string]: ink }}>
@@ -159,13 +160,13 @@ export default function PartyProfile({ party: p, lang = "en", context,unavailabl
           </div>
           <div className="bloc">
             <span className="chip"><i style={{ background: `var(--b-${p.bloc})` }} /><Loc v={bloc} /></span>
-            <span className="total">{now ? (now.seats > 0 ? <><b>{now.seats}</b> {now.factions.length > 1 ? "seats now, in separate factions" : now.seats === 1 ? "seat now" : "seats now"}</> : now.status) : unavailable ? LIFECYCLE[lang].sourceUnavailable : context ? (countSeats > 0 ? <><b>{countSeats}</b> {LIFECYCLE[lang].seats} · {LIFECYCLE[lang][context.seatStatus]} {chip}</> : chip) : g.avg === null ? (unpolled ? P.head.noPolls : status ? <Loc v={status} /> : P.head.notPolledSeparately) : g.below ? P.head.belowAverage : <><b>{one(g.avg)}</b>{P.head.seatsAverage}</>}</span>
+            <span className="total">{now ? (now.seats > 0 ? <><b>{now.seats}</b> {words(now.factions.length > 1 ? "seats now, in separate factions" : now.seats === 1 ? "seat now" : "seats now")}</> : words(now.status)) : unavailable ? LIFECYCLE[lang].sourceUnavailable : context ? (countSeats > 0 ? <><b>{countSeats}</b> {LIFECYCLE[lang].seats} · {LIFECYCLE[lang][context.seatStatus]} {chip}</> : chip) : g.avg === null ? (unpolled ? P.head.noPolls : status ? <Loc v={status} /> : P.head.notPolledSeparately) : g.below ? P.head.belowAverage : <><b>{one(g.avg)}</b>{P.head.seatsAverage}</>}</span>
           </div>
         </div>
       </header>
 
       <div className="wrap">
-        {now && <PartyNow now={now} name={p.name} />}
+        {now && <PartyNow now={now} name={lang === "en" ? p.name : partyText(p, "name", lang).text} lang={lang} />}
         {(context||unavailable) && <SeatBasis context={context??null} lang={lang} />}
         <div className="pp-grid">
           <div className="pp-col pp-col-f">

@@ -5,7 +5,6 @@ import { CHAMBER } from "@/lib/i18n/chamber";
 import { FACTION_NAMES, personName, STANDING } from "@/lib/i18n/standing-home";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { listName } from "@/components/results/names";
-import chrome from "@/lib/i18n/chrome";
 import { parties } from "@/lib/data";
 import { longDate } from "@/lib/format";
 import { currentElection } from "@/lib/political-record/elections";
@@ -95,7 +94,7 @@ export default function StandingHome({ government, lang, news }: { government: S
               </li>
             ))}
           </ul>
-          {checked && <p className="sh-more"><Link href={lang === "en" ? "/government" : "/government?original=en"} hrefLang={lang === "en" ? undefined : "en"}>{t.more}</Link>{lang !== "en" && <> {chrome[lang].inEnglish}</>}</p>}
+          {checked && <p className="sh-more"><Link href={href("/government")}>{t.more}</Link></p>}
           <section className="sh-next" aria-labelledby="standing-next-h" data-testid="standing-next">
             <h2 id="standing-next-h">{t.nextH}</h2>
             <p className="sh-due"><time dateTime={due}>{t.nextDue(longDate(due, lang))}</time></p>

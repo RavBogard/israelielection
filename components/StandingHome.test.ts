@@ -42,8 +42,7 @@ describe.each(LANGS)("%s standing-reference home", (lang) => {
     const html = renderToStaticMarkup(createElement(StandingHome, { government: fromHandRecord(governmentInOffice, "2026-12-30"), lang }));
     for (const role of ["coalition", "support", "abstained", "opposition"] as const) expect(html.match(new RegExp(`data-side="${role}"`, "g")) ?? []).toHaveLength(seatsOf(role));
     expect(html).toContain('class="sh-note sh-budget"');
-    // Without the parameter the site sends a reader with a saved language back to their own edition.
-    expect(html).toContain(`href="/government${lang === "en" ? "" : "?original=en"}"`);
+    expect(html).toContain(`href="${lang === "en" ? "" : `/${lang}`}/government"`);
     // Yesh Atid split from its list, so it has no party page to link to.
     expect(html).not.toContain("/parties/yesh-atid");
   });

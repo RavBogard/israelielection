@@ -33,7 +33,7 @@ export const rosterOf = (poll: { id: string }): Party[] => (poll.id === SITTING_
 const ids = (role: Role) => g.factions.filter((f) => f.role === role).map((f) => f.id);
 export const sittingCabinet = ids("coalition");
 export const sittingRoles: RoleOverrides = Object.fromEntries([...ids("support").map((id) => [id, "support"]), ...ids("abstained").map((id) => [id, "abstain"])]);
-/** The Coalition Builder with today's roles, less one partner: that party then votes against. English until the builder's sitting view is translated. */
+/** The Coalition Builder with today's roles, less one partner: that party then votes against. */
 export function withoutPartner(id: string): string {
   const cabinet = new Set(sittingCabinet.filter((x) => x !== id)), roles = Object.fromEntries(Object.entries(sittingRoles).filter(([k]) => k !== id));
   return `/coalition-builder?${writeRoles(new URLSearchParams({ poll: SITTING_ID }), cabinet, roles, g.factions.map((f) => f.id)).toString().replace(/%2C/g, ",")}`;

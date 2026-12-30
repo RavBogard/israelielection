@@ -1,11 +1,10 @@
 import { factionName } from "@/components/gov-graphics/names";
 import type { HouseMap } from "@/components/PartyMap";
 import final from "@/data/final-result.json";
-import { parties } from "./data";
 import { governmentInOffice as g, ROLES, seatsOf } from "./government-in-office";
 import { locale, type Lang } from "./i18n";
 import { GOV_GRAPHICS } from "./i18n/gov-graphics";
-import { partyText } from "./i18n/overlay-text";
+import { pageText } from "./i18n/page-text";
 
 const WORDS: Record<Lang, { intro: (n: string) => string; note: string }> = {
   en: { intro: (n) => `The ${n} factions in the Knesset, grouped by what each does for the government.`, note: "Each area is a faction's seats in today's Knesset. The groups follow the vote that swore the government in. A faction that left its list opens the profile of the list it was elected on." },
@@ -22,12 +21,7 @@ export function houseMap(lang: Lang): HouseMap {
   const t = GOV_GRAPHICS[lang];
   return {
     groups: ROLES.map((id) => ({ id, label: t.roles[id], seats: seatsOf(id) })),
-    factions: g.factions.map((f) => {
-      const list = parties.find((p) => p.id === (f.partyId ?? f.id));
-      // An edition's leader name belongs to the list, so it is used only where the faction has the same leader.
-      const leader = lang === "en" ? f.leader : list?.leader.startsWith(f.leader) ? partyText(list, "leader", lang).text : "";
-      return { id: f.id, list: f.partyId ?? f.id, group: f.role, seats: f.seats, name: factionName(f.id, lang), leader: leader === f.name ? "" : leader };
-    }),
+    factions: g.factions.map((f) => ({ id: f.id, list: f.partyId ?? f.id, group: f.role, seats: f.seats, name: factionName(f.id, lang), leader: f.leader === f.name ? "" : pageText(lang)(f.leader) })),
     intro: WORDS[lang].intro(g.factions.length.toLocaleString(locale(lang))), note: WORDS[lang].note, seats: t.seats,
     below: final.lists.filter((l) => l.seats === 0).map((l) => ({ id: l.id, share: (l.votes / final.valid).toLocaleString(locale(lang), { style: "percent", minimumFractionDigits: 2 }) })),
   };

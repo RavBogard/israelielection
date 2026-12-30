@@ -21,7 +21,7 @@ const WORDS: Record<Lang, Words> = {
   fa: { standfirst: "شریکان دولت، حامیان بیرونی و اپوزیسیون کجا هم‌نظرند و کجا نه، بر پایهٔ پاسخ‌های فهرست‌ها در کارزار. برای خواندن سخن هر حزب یک ردیف را باز کنید.", knesset: "در کنست", split: "پس از انتخابات تقسیم شد", none: "بدون کرسی", key: "نوارهای بالای ستون‌ها جایگاه کنونی هر فهرست را نشان می‌دهند:", seats: "کرسی‌های امروز" },
   de: { standfirst: "Worin sich Regierungspartner, Unterstützer von außen und Opposition einig sind und worin nicht, nach den Wahlkampfantworten der Listen. Zeile öffnen, um die Worte jeder Partei zu lesen.", knesset: "In der Knesset", split: "Seit der Wahl gespalten", none: "Ohne Sitze", key: "Balken über den Spalten zeigen, wo jede Liste heute steht:", seats: "Sitze heute" },
   fr: { standfirst: "Où les partenaires du gouvernement, ses soutiens extérieurs et l'opposition s'accordent ou divergent, selon les réponses des listes pendant la campagne. Ouvrez une ligne pour lire chaque parti.", knesset: "À la Knesset", split: "Divisée depuis le vote", none: "Sans siège", key: "Les barres au-dessus des colonnes indiquent la position actuelle de chaque liste :", seats: "sièges aujourd'hui" },
-  zh: { standfirst: "按各名单竞选时的回答，查看执政伙伴、外部支持者与反对派的共识和分歧。展开一行可阅读各党原话。", knesset: "议会内名单", split: "选后分裂", none: "无席位", key: "各列上方的色条表示该名单目前的立场：", seats: "当前席位" },
+  zh: { standfirst: "按各名单竞选时的回答，查看执政伙伴、外部支持者与反对派的共识和分歧。展开一行可阅读各党原话。", knesset: "议会内名单", split: "选后分裂", none: "无席位", key: "各列上方的色条表示该名单目前站在哪一边：", seats: "当前席位" },
 };
 export const compareWords = (lang: Lang) => WORDS[lang];
 export const sideLabel = (s: ListSide, lang: Lang) => (s === "split" ? WORDS[lang].split : s === "none" ? WORDS[lang].none : GOV_GRAPHICS[lang].roles[s]);

@@ -294,7 +294,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "ehemaliger Likud-Abgeordneter",
+      "text": "ehemalige Likud-Abgeordnete",
       "src": "4cdae54b",
       "machine": true
     },
@@ -505,7 +505,7 @@
       "machine": true
     },
     "leader": {
-      "text": "Yaakov Asher (Goldknopf Nr. 2)",
+      "text": "Yaakov Asher (Goldknopf auf Platz 2)",
       "src": "67b8e877",
       "machine": true
     },
@@ -626,7 +626,7 @@
       "translated": true
     },
     "quote.speaker": {
-      "text": "Yaakov Asher über religiösen Zionismus und Otzma, der Haredi-Wähler umwirbt",
+      "text": "Yaakov Asher darüber, wie Religiöser Zionismus und Otzma um Haredi-Wähler werben",
       "src": "e6836b31",
       "machine": true
     },
@@ -791,12 +791,12 @@
   },
   "poi": {
     "name": {
-      "text": "Volk Israel",
+      "text": "Volk Israels",
       "src": "15f727e1",
       "machine": true
     },
     "short": {
-      "text": "Leute von Isr.",
+      "text": "Volk Israels",
       "src": "3dd4c6f5",
       "machine": true
     },
@@ -861,7 +861,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Arabisch-orthodoxer Christ; Golani-Freiwilliger im 2006 verwundet",
+      "text": "arabischer orthodoxer Christ; Freiwilliger der Golani-Brigade, 2006 verwundet",
       "src": "b5a37f9f",
       "machine": true
     },
@@ -871,7 +871,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "Journalist",
+      "text": "Journalistin",
       "src": "63392b6c",
       "machine": true
     },
@@ -881,7 +881,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "Stellvertretender Bürgermeister von Jerusalem 2018–24",
+      "text": "stellvertretende Bürgermeisterin von Jerusalem 2018–24",
       "src": "9dd354ba",
       "machine": true
     },
@@ -1061,7 +1061,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "designierter Bildungsminister",
+      "text": "designierte Bildungsministerin",
       "src": "c7274938",
       "machine": true
     },
@@ -1087,7 +1087,7 @@
       "translated": true
     },
     "quote.speaker": {
-      "text": "Gadi Eisenkot, wie er die Geiseln zu einem Kriegsziel machte",
+      "text": "Gadi Eisenkot über die Geiseln als Kriegsziel",
       "src": "2efdf6bf",
       "machine": true
     },
@@ -1204,7 +1204,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ehemaliger Generaldirektor für Finanzen und Verkehr",
+      "text": "ehemalige Generaldirektorin für Finanzen und Verkehr",
       "src": "8906646f",
       "machine": true
     },
@@ -1357,7 +1357,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "ehemaliger Meretz MK",
+      "text": "ehemalige Meretz-Abgeordnete",
       "src": "9a73a7bb",
       "machine": true
     },
@@ -1500,7 +1500,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "ehemaliger Likud-Abgeordneter",
+      "text": "ehemalige Likud-Abgeordnete",
       "src": "4cdae54b",
       "machine": true
     },
@@ -1548,7 +1548,7 @@
       "machine": true
     },
     "short": {
-      "text": "Schwarzweiß",
+      "text": "Blau-Weiß",
       "src": "b81c374a",
       "machine": true
     },
@@ -1585,7 +1585,7 @@
   },
   "res": {
     "name": {
-      "text": "Reservisten – Wirtschaft",
+      "text": "Reservisten – Wirtschaftspartei",
       "src": "7ee5176b",
       "machine": true
     },
@@ -1660,7 +1660,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Buchhalter-General 2003–07",
+      "text": "Generalrechnungsprüfer 2003–07",
       "src": "2af37e49",
       "machine": true
     },
@@ -1670,7 +1670,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ehemaliger Labour-Abgeordneter; ist im September 7 beigetreten",
+      "text": "ehemalige Abgeordnete der Arbeitspartei; seit 7. September dabei",
       "src": "f309e9ed",
       "machine": true
     },
@@ -1690,7 +1690,7 @@
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Keiner unterschrieben. Hendel bot Ofer Winter ein Zusatzangebot an; Winter antwortete nicht.",
+      "text": "Keiner unterschrieben. Hendel bot Ofer Winter ein Überhangstimmenabkommen an; Winter antwortete nicht.",
       "src": "a1d939d3",
       "machine": true
     },
@@ -1833,7 +1833,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "Hadash; vom Gericht wieder eingesetzt 7–2",
+      "text": "Hadash; vom Gericht mit 7 zu 2 wieder zugelassen",
       "src": "e5778dcd",
       "machine": true
     },
@@ -1859,7 +1859,7 @@
       "translated": true
     },
     "quote.speaker": {
-      "text": "Die Gemeinsame Liste, über die Abstimmung des Ausschusses, sie zu verbieten",
+      "text": "Die Gemeinsame Liste über das Votum des Ausschusses, sie auszuschließen",
       "src": "9814db52",
       "machine": true
     },
@@ -1976,7 +1976,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "jüdischer ehemaliger Polizeikommandant; ist im August 31 beigetreten",
+      "text": "jüdischer ehemaliger Polizeikommandeur; seit 31. August dabei",
       "src": "9cd17a1b",
       "machine": true
     },
@@ -1986,7 +1986,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "auf der Aug.-Schiefertafel 22; Endgültiger Slot nicht bestätigt",
+      "text": "auf der Liste vom 22. August; endgültiger Platz nicht bestätigt",
       "src": "35b0035e",
       "machine": true
     },

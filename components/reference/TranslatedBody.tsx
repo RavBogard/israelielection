@@ -44,11 +44,14 @@ export default function TranslatedBody({
   translation,
   lang,
   title,
+  foreword,
 }: {
   source: SourceDocument;
   translation: TranslationDocument;
   lang: Lang;
   title?: string;
+  /** A block set before the body, as on the English page. */
+  foreword?: ReactNode;
 }) {
   const t = referenceText(lang);
   const heading = source.blocks.findIndex((b) => b.kind === "title"),
@@ -80,6 +83,7 @@ export default function TranslatedBody({
             </>
           )}
         </p>
+        {foreword}
         <div className="body">
           {source.blocks.map((block, i) => {
             const text = translation.blocks[i].text;

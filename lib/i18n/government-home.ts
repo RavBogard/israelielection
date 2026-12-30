@@ -52,7 +52,7 @@ const he: GovernmentHomeText = {
   sworn: (d, c) => `הממשלה הושבעה ב־${d}. המנדטים והמועדים נבדקו ב־${c}.`,
   holds: {
     q: "מה מחזיק אותה?", answer: (v, s, m) => `עם ${s} יש לממשלה ${v} קולות. בלי אחת המפלגות, לא משנה איזו, יש לה פחות מ־${m}.`,
-    dealsH: "ההסכמים", deals: (u) => `${u} הצטרפה תמורת חוק שישמור על פטור ללומדי תורה. ההסכם המרכזי חוסם את ההצבעות הסופיות על התקציב עד שיעבור חוק־יסוד: השירות.`,
+    dealsH: "ההסכמים", deals: (u) => `${u} הצטרפה תמורת חוק שישמור על פטור ללומדי תורה. ההסכם הראשי חוסם את ההצבעות הסופיות על התקציב עד שיעבור חוק־יסוד: השירות.`,
     supportH: (r) => `הקולות של ${r}`, support: (r) => `${r} הצביעה בעד הממשלה בלי להצטרף אליה, ומבקשת להיכנס.`,
     abstainH: (j) => `ההימנעות של ${j}`, abstain: (n, y, no) => `${n} חבריה נמנעו בהצבעה על הקמת הממשלה. אילו הצביעו נגד, הממשלה הייתה מפסידה ${no} מול ${y}.`,
   },
@@ -75,7 +75,7 @@ const ar: GovernmentHomeText = {
   sworn: (d, c) => `أدت الحكومة اليمين في ${d}. جرى التحقق من المقاعد والمواعيد في ${c}.`,
   holds: {
     q: "ما الذي يبقيها متماسكة؟", answer: (v, s, m) => `مع ${s} تملك الحكومة ${v} صوتًا. وإذا خرج أي حزب منها هبطت إلى أقل من ${m}.`,
-    dealsH: "الاتفاقات", deals: (u) => `انضمت ${u} مقابل قانون يُبقي على إعفاء طلاب المعاهد الدينية. ويمنع الاتفاق الرئيسي التصويت النهائي على الميزانية إلى أن يُقرّ قانون الأساس: الخدمة.`,
+    dealsH: "الاتفاقات", deals: (u) => `انضمت ${u} مقابل قانون يُبقي على إعفاء طلاب المدارس الدينية. ويمنع الاتفاق الرئيسي التصويت النهائي على الميزانية إلى أن يُقرّ قانون الأساس: الخدمة.`,
     supportH: (r) => `أصوات ${r}`, support: (r) => `صوتت ${r} لصالح الحكومة من دون أن تنضم إليها، وهي تطلب الانضمام.`,
     abstainH: (j) => `امتناع ${j}`, abstain: (n, y, no) => `امتنع أعضاؤها، وعددهم ${n}، عند التصويت على تنصيب الحكومة. لو صوتوا ضدها لخسرت: ${y} مع و${no} ضد.`,
   },
@@ -144,7 +144,7 @@ const fr: GovernmentHomeText = {
   sworn: (d, c) => `Investi le ${d}. Sièges et dates vérifiés le ${c}.`,
   holds: {
     q: "Qu'est-ce qui le fait tenir ?", answer: (v, s, m) => `Avec ${s}, le gouvernement dispose de ${v} voix. Qu'un seul parti s'en aille, n'importe lequel, et il passe sous les ${m}.`,
-    dealsH: "Les accords", deals: (u) => `${u} est entré en échange d'une loi qui maintient une exemption pour les étudiants de yeshiva. L'accord principal bloque les derniers votes du budget jusqu'à l'adoption de la Loi fondamentale : le service.`,
+    dealsH: "Les accords", deals: (u) => `${u} a rejoint la coalition en échange d'une loi qui maintient une exemption pour les étudiants de yeshiva. L'accord principal bloque les derniers votes du budget jusqu'à l'adoption de la Loi fondamentale : le service.`,
     supportH: (r) => `Les voix de ${r}`, support: (r) => `${r} a voté pour le gouvernement sans y entrer, et demande à le rejoindre.`,
     abstainH: (j) => `L'abstention de la ${j}`, abstain: (n, y, no) => `Ses ${n} députés se sont abstenus lors du vote d'investiture. S'ils avaient voté contre, le gouvernement aurait perdu, ${y} voix contre ${no}.`,
   },
@@ -167,7 +167,7 @@ const zh: GovernmentHomeText = {
   sworn: (d, c) => `政府于${d}宣誓就职。席位与日期核对于${c}。`,
   holds: {
     q: "靠什么维持？", answer: (v, s, m) => `加上${s}，政府有${v}票。无论哪个党离开，都会不足${m}票。`,
-    dealsH: "执政协议", deals: (u) => `${u}加入的条件是立法保留对犹太经学院学生的豁免。主协议规定，在《基本法：服役》通过之前，不得对预算进行最后表决。`,
+    dealsH: "联盟协议", deals: (u) => `${u}加入的条件是立法保留对犹太经学院学生的豁免。主协议规定，在《基本法：兵役》通过之前，不得对预算进行最后表决。`,
     supportH: (r) => `${r}的选票`, support: (r) => `${r}投票支持政府但没有入阁，目前要求加入。`,
     abstainH: (j) => `${j}弃权`, abstain: (n, y, no) => `政府就职表决时，其${n}名议员弃权。如果他们投反对票，政府就会以${y}比${no}落败。`,
   },
@@ -182,7 +182,7 @@ const zh: GovernmentHomeText = {
     partnerH: "一个伙伴退出", partner: "不会自动产生后果。少数派政府可以继续执政，逐项法案争取选票。",
     noneH: "以上都没有发生", none: (d) => `如果议会任满全期，下届选举应于${d}举行。`,
   },
-  links: { who: "谁在政府中", opposition: "谁在政府外", agreements: "逐条解读执政协议", disputes: "逐一解释各项分歧", dates: "所有日期", timeline: "如何走到今天", ends: "政府终结的各种方式", builder: "尝试其他联盟组合", voters: "以色列人如何投票", votes: "议员与表决" },
+  links: { who: "谁在政府中", opposition: "谁在政府外", agreements: "逐条解读联盟协议", disputes: "逐一解释各项分歧", dates: "所有日期", timeline: "如何走到今天", ends: "政府终结的各种方式", builder: "尝试其他联盟组合", voters: "以色列人如何投票", votes: "议员与表决" },
 };
 
 export const GOVERNMENT_HOME: Record<Lang, GovernmentHomeText> = { en, he, ar, fa, de, fr, zh };

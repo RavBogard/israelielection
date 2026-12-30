@@ -67,8 +67,7 @@ describe("government infographics", () => {
     for (const lang of LANGS) {
       const html = renderToStaticMarkup(createElement(PartnerLeaves, { lang }));
       expect(html).not.toContain("undefined");
-      // The Coalition Builder opens on today's Knesset in English only.
-      expect(html.includes("coalition-builder"), lang).toBe(lang === "en");
+      expect(html).toContain(`href="${lang === "en" ? "" : `/${lang}`}/coalition-builder?`);
     }
   });
   it("opens the builder without the partner that left, and with everyone else in place", () => {

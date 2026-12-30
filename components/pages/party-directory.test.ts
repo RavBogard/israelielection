@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { campaignContext } from "@/lib/election-lifecycle/resolver";
 import { LANGS, type Lang } from "@/lib/i18n";
+import { pageText } from "@/lib/i18n/page-text";
 import { partyDirectoryText } from "@/lib/i18n/party-directory";
 import { houseMap } from "@/lib/house-map";
 const state = vi.hoisted(() => ({
@@ -64,7 +65,7 @@ describe("seven-edition party and ballot routes", () => {
       );
       expect(ballot).toContain('lang="he"');
       // The map is today's Knesset, so it carries its own note and not the seat allocation's.
-      expect(map).toContain(lang === "en" ? "The parties" : t.map);
+      expect(map).toContain(pageText(lang)("The parties"));
       expect(map).toContain(houseMap(lang).note.replaceAll("'", "&#x27;"));
       if (lang !== "en") {
         expect(ballot).toContain("/ballot?original=en");

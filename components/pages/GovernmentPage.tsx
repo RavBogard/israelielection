@@ -14,6 +14,7 @@ import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
 import { resultsNow } from "@/lib/results-live";
 import ChangeRecord from "../government/ChangeRecord";
+import { pageText } from "@/lib/i18n/page-text";
 import NextSteps from "../government/NextSteps";
 import { ELECTION_NIGHT } from "@/lib/i18n/election-night";
 import "../article/article.css";
@@ -22,10 +23,9 @@ export default async function GovernmentPage({ lang }: { lang: Lang }) {
   const snapshot = await lifecycleForRender();
   const model = await referenceReadModel();
   const t = FORMATION[lang];
-  // A hand-checked record of the sworn-in government retires the "what happens next" steps in every edition; the
-  // section itself is English until its translations are written.
+  // A hand-checked record of the sworn-in government retires the "what happens next" steps in every edition.
+  const p = pageText(lang);
   const inOffice = governmentInOffice.electionId === currentElection().id;
-  const lead = inOffice && lang === "en";
   const automatic = (
     <>
       <QualifiedRecords global={model.global} lang={lang} view="government" />
@@ -42,14 +42,14 @@ export default async function GovernmentPage({ lang }: { lang: Lang }) {
   );
   return (
     <div className="wrap article-page gov">
-      <PageHead title={lead ? governmentInOffice.title : t.title} standfirst={lead ? governmentInOffice.standfirst : t.intro} />
-      {lead && <GovernmentInOffice now={resultsNow()} />}
+      <PageHead title={inOffice ? p(governmentInOffice.title) : t.title} standfirst={inOffice ? p(governmentInOffice.standfirst) : t.intro} />
+      {inOffice && <GovernmentInOffice now={resultsNow()} lang={lang} />}
       {!inOffice && snapshot && <NextSteps snapshot={snapshot} lang={lang} reliable={snapshot.politics.status !== "source_unavailable"} />}
       {!inOffice && <ul className="gl-next-fallback">{ELECTION_NIGHT[lang].formation.slice(3).map((line) => <li key={line}>{line}</li>)}</ul>}
-      {lead ? (
+      {inOffice ? (
         <details>
-          <summary>Automatic record of the count and the talks</summary>
-          <p className="gov-context">A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.</p>
+          <summary>{p("Automatic record of the count and the talks")}</summary>
+          <p className="gov-context">{p("A separate process collects this from official sources, and it can lag behind the page above. Where the two differ, the dated record above is the newer one.")}</p>
           {automatic}
         </details>
       ) : automatic}
