@@ -114,7 +114,7 @@ function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, 
   const letters = lettersOf[p.id];
   const name = nameIn(p, lang);
   const nm = <span className="nm"><Loc v={partyText(p, "name", lang)} page={lang} /></span>;
-  const ld = <span className="ld"><Loc v={partyText(p, "leader", lang)} page={lang} /></span>;
+  const ld = <span className="ld"><Loc v={dict[p.leader] ? { text: dict[p.leader], lang } : partyText(p, "leader", lang)} page={lang} /></span>;
   const profile = (
     <button type="button" className="prof" aria-haspopup="dialog" aria-label={T.profileLabel(name)} onClick={(e) => onProfile(e.currentTarget)}>
       {T.profile}
@@ -402,7 +402,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
   const presetIds = preset ? preset.ids.filter((id) => cardsFor(poll).some((p) => p.id === id && (p.coalitionCard === "active" || (poll.results[id]?.seats ?? 0) > 0))) : [];
   const presetOn = preset ? presetIds.length > 0 && sel.size === presetIds.length && presetIds.every((id) => sel.has(id)) : false;
   // On today's seats the government that lost the election has already gone.
-  const presetLabel = isNow ? "The previous government" : preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
+  const presetLabel = isNow ? textFrom(dict)("The previous government") : preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
   const isGovernment = arrangementKey("", sel, roles) === arrangementKey("", new Set(sittingCabinet), sittingRoles);
   const atRest = !sel.size && !Object.keys(roles).length;
   // What the reader has changed from today's arrangement, faction by faction. Only on today's seats: other sources have no such starting point.

@@ -66,7 +66,7 @@ function sources(node: unknown, out = new Set<string>()): Set<string> {
   return out;
 }
 const DATA = [agreementsJson, endingsJson, governmentJson, oppositionJson, rolesJson, recentJson, votersJson];
-const holes = (s: string) => (s.match(/\{\d+\}/g) ?? []).sort();
+const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
 
 describe("the pages about the government in office, in six languages", () => {
   it("every string has a translation in every language", () => {
