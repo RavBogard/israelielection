@@ -7,7 +7,6 @@ import SeatBar from "@/components/SeatBar";
 import { longDate } from "@/lib/format";
 import { governmentInOffice as g, shortOfMajority, stepState, type Role } from "@/lib/government-in-office";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
-import chrome from "@/lib/i18n/chrome";
 import { fill, TOUR } from "@/lib/i18n/government-tour";
 import { PERSON_NAMES } from "@/lib/i18n/standing-home";
 import "./government-tour.css";
@@ -44,8 +43,6 @@ export default function GovernmentTour({ lang = "en", today }: { lang?: Lang; to
     { id: "end", h: t.end, figure: <KeyDates lang={lang} today={today} past={false} ids={["raam", "budget-submit", "service-law", "budget"]} />, text: budget && stepState(budget, today) === "ahead" ? t.endT : t.endN },
   ];
   const local = (path: string) => editionPath(path, lang) ?? path;
-  // The government page is written up in English only so far, so other editions link there and say so.
-  const english = lang !== "en";
   return (
     <div className="gov-tour" data-testid="gov-tour">
       <ol>
@@ -58,7 +55,7 @@ export default function GovernmentTour({ lang = "en", today }: { lang?: Lang; to
         ))}
       </ol>
       <ul className="gt-next">
-        <li><Link href={english ? "/government?original=en" : "/government"} hrefLang={english ? "en" : undefined}>{t.more}</Link>{english && ` ${chrome[lang].inEnglish}`}</li>
+        <li><Link href={local("/government")}>{t.more}</Link></li>
         <li><Link href={local("/issues/haredi-draft")}>{t.draft}</Link></li>
         <li><Link href={local("/parties")}>{t.parties}</Link></li>
       </ul>

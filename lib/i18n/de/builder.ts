@@ -27,7 +27,7 @@ const en: BuilderText = {
     tipBelow: (src: string) => `Unterhalb des Schwellenwerts in ${src}`,
     tipSeats: (seats: string, src: string) => `${seats} Sitze in ${src}`,
     tipConflict: (tip: string) => `${tip}. In einem Versprechenskonflikt mit dieser Koalition`,
-    pledgeMark: "Versprechenskonflikt",
+    pledgeMark: "Gegen Zusage",
     roleFor: (name: string) => `Rolle f\u00FCr ${name}`,
     roles: { cabinet: "Kabinettskoalition", support: "Unterst\u00FCtzung von au\u00DFen", opposition: "Opposition", abstain: "Hypothetische Enthaltung" } as Record<RoleKey, string>,
     outsideWord: { opposition: "Gegen", support: "Unterst\u00FCtzung von au\u00DFen", abstain: "Enth\u00E4lt sich", cabinet: "Kabinett" } as Record<RoleKey, string>,

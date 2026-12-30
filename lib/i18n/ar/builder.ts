@@ -27,7 +27,7 @@ const en: BuilderText = {
     tipBelow: (src: string) => `أقل من العتبة في ${src}`,
     tipSeats: (seats: string, src: string) => `مقاعد ${seats} في ${src}`,
     tipConflict: (tip: string) => `${tip}. وفي تعهد يتعارض مع هذا التحالف`,
-    pledgeMark: "صراع التعهدات",
+    pledgeMark: "يخالف تعهدًا",
     roleFor: (name: string) => `دور ${name}`,
     roles: { cabinet: "ائتلاف مجلس الوزراء", support: "الدعم الخارجي", opposition: "معارضة", abstain: "الامتناع الافتراضي" } as Record<RoleKey, string>,
     outsideWord: { opposition: "ضد", support: "الدعم الخارجي", abstain: "يمتنع", cabinet: "مجلس الوزراء" } as Record<RoleKey, string>,

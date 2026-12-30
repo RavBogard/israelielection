@@ -85,7 +85,7 @@ describe("seven-language learning routes", () => {
       expect(html.indexOf("gov-tour")).toBeLessThan(html.indexOf("journey-routes"));
       // The count-to-talks route is over; an old link to it lands on the first route.
       expect(html).not.toContain("route=result");
-      expect(html).toContain(lang === "en" ? 'href="/government"' : 'href="/government?original=en"');
+      expect(html).toContain(`href="${editionPath("/government", lang)}"`);
     }
     state.query = new URLSearchParams("route=five&step=2");
     const govern = renderToStaticMarkup(await StartPage({ lang: "en" }));

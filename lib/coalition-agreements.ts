@@ -24,7 +24,7 @@ type RawPromise = {
   /** A fixed date, or days counted from the swearing-in. */
   date?: string; days?: number;
 };
-export type Promised = { id: string; refs: Ref[]; title: string; text: string; date: string; grade: Grade; sources: GovSource[] };
+export type Promised = { id: string; refs: Ref[]; title: string; text: string; /** The sentences `text` joins, each with its own translation. */ texts: string[]; date: string; grade: Grade; sources: GovSource[] };
 type Side = { ref: Ref; text: string };
 export type Agreements = {
   checked: string; electionId: string; title: string; standfirst: string;
@@ -47,9 +47,9 @@ function resolve(p: RawPromise): Promised {
   if (p.step) {
     const step = governmentInOffice.dates.find((d) => d.title === p.step);
     if (!step) throw new Error(`coalition-agreements.json: no dated step "${p.step}" in government-in-office.json`);
-    return { id: p.id, refs: p.refs, title: step.title, text: p.note ? `${step.text} ${p.note}` : step.text, date: step.date, grade: p.grade, sources: [step.source, ...extra] };
+    return { id: p.id, refs: p.refs, title: step.title, text: p.note ? `${step.text} ${p.note}` : step.text, texts: p.note ? [step.text, p.note] : [step.text], date: step.date, grade: p.grade, sources: [step.source, ...extra] };
   }
-  return { id: p.id, refs: p.refs, title: p.title!, text: p.text!, date: p.date ?? addDays(governmentInOffice.sworn, p.days!), grade: p.grade, sources: p.source ? [p.source] : [] };
+  return { id: p.id, refs: p.refs, title: p.title!, text: p.text!, texts: [p.text!], date: p.date ?? addDays(governmentInOffice.sworn, p.days!), grade: p.grade, sources: p.source ? [p.source] : [] };
 }
 
 /** Every dated promise, in date order. */

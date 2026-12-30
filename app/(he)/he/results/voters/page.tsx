@@ -1,0 +1,10 @@
+import "@/lib/i18n/he/register";
+import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
+import { localizedAlternates } from "@/lib/canonical";
+import { pageText } from "@/lib/i18n/page-text";
+
+const t = pageText("he");
+export const metadata = { title: t("How Israel voted"), description: t(VOTERS_DESCRIPTION), alternates: localizedAlternates("/he/results/voters") };
+export default function Page() {
+  return <VotersPage lang="he" />;
+}

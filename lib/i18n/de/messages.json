@@ -712,7 +712,7 @@
   "Bio source: ZXPH0XZ": "Bioquelle: ZXPH0XZ",
   "We have not yet found a sourced biography of ZXPH0XZ.": "Wir haben noch keine Quellenbiografie von ZXPH0XZ gefunden.",
   "Surplus-vote partner: ": "Überzahlpartner: ",
-  "Party family tree": "Party-Stammbaum",
+  "Party family tree": "Parteienstammbaum",
   "Official ballot entry": "Offizieller Stimmzetteleintrag",
   "Courts": "Gerichte",
   "October 7 inquiry": "Oktober 7 Anfrage",
@@ -1005,7 +1005,7 @@
   "{0}T00:00:00+02:00": "{0}T00:00:00+02:00",
   "Final poll average": "Endgültiger Umfragedurchschnitt",
   "Polling average, {0}": "Umfragedurchschnitt, {0}",
-  "Home": "Zuhause",
+  "Home": "Startseite",
   "Average without {0}": "Durchschnitt ohne {0}",
   "Party profiles": "Parteiprofile",
   "Machine-translated edition. Source material that has changed or has no translation is shown in English.": "Maschinell übersetzte Ausgabe. Geänderte oder noch nicht übersetzte Quelltexte werden auf Englisch angezeigt.",
@@ -1132,8 +1132,8 @@
   "Seat polls taken since the election, beside the real result.": "Sitzumfragen seit der Wahl, neben dem tatsächlichen Ergebnis.",
   "The opposition": "Die Opposition",
   "The four camps outside the government and what divides them.": "Die vier Lager außerhalb der Regierung und was sie trennt.",
-  "The parties": "Parteien im Überblick",
-  "Which side each party in the Knesset is on, with sources.": "Profilierte Listen, nach gemeinsamer Sitzbelegung dimensioniert, mit Quellen.",
+  "The parties": "Die Parteien",
+  "Which side each party in the Knesset is on, with sources.": "Auf welcher Seite jede Partei in der Knesset steht, mit Quellen.",
   "How it could fall": "Wie sie stürzen könnte",
   "The legal routes out of office, and the dates that matter.": "Die rechtlichen Wege aus dem Amt und die wichtigen Termine."
 }

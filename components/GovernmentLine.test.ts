@@ -24,10 +24,10 @@ describe("the masthead's government line", () => {
     expect(html).toContain('href="/fr/government"');
     expect(html.match(/<li>/g)).toHaveLength(2);
   });
-  it("sends other editions to the English page, marked, while the hand-checked record is only written up there", () => {
+  it("links the hand-checked record within the reader's edition too", () => {
     const g = standingGovernment(null, Date.parse("2026-12-30T12:00:00Z"))!;
     const html = renderToStaticMarkup(createElement(GovernmentLine, { government: g, lang: "fr" }));
-    expect(html).toContain('href="/government?original=en"');
-    expect(html).toContain('hrefLang="en"');
+    expect(html).toContain('href="/fr/government"');
+    expect(html).not.toContain("original=en");
   });
 });

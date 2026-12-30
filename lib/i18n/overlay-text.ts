@@ -1,3 +1,4 @@
+import { factionNameOf } from "./faction-names";
 import type { Lang } from "./index";
 import { localize, localizeText, type HeField, type HeOverlay, type Localized } from "./localize";
 
@@ -32,7 +33,11 @@ export function setOverlays(data: Overlays, lang: Lang = "he"): void {
 }
 
 /** A party field ("name", "short", "leader", "who.0.text", "issues.draft.text", "bios.1.text", "quote.text"...). Key: party id. */
-export const partyText = (party: { id: string }, field: string, lang: Lang): Localized => localize(party, field, overlays(lang).parties, lang);
+export function partyText(party: { id: string; name?: string }, field: string, lang: Lang): Localized {
+  // A faction that split from its list has its own name (lib/sitting-house.ts); its other fields are the list's.
+  const faction = field === "name" || field === "short" ? factionNameOf(party.name, lang) : undefined;
+  return faction ? { text: faction, lang } : localize(party, field, overlays(lang).parties, lang);
+}
 
 /** A bloc's label. Key in data/he/parties.json: "bloc:<id>", field "label". */
 export const blocText = (bloc: { id: string; label: string }, lang: Lang): Localized =>

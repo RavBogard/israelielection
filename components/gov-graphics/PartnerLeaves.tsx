@@ -3,7 +3,7 @@ import { MAJORITY } from "@/lib/coalition";
 import { withoutPartner } from "@/lib/sitting-house";
 import { partnerLoss, rebels } from "@/lib/gov-graphics";
 import { governmentInOffice as g } from "@/lib/government-in-office";
-import { locale, type Lang } from "@/lib/i18n";
+import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
 import "@/components/party-stroke.css";
 import { factionName } from "./names";
@@ -30,7 +30,7 @@ export default function PartnerLeaves({ lang = "en", heading = true }: { lang?: 
           const gone = all.find((f) => f.id === r.id);
           return (
             <li key={r.id ?? "today"} className={r.id ? undefined : "gg-now-row"}>
-              <span className="gg-lab">{!r.id ? t.today : t.try ? <Link href={withoutPartner(r.id)} title={t.try}>{t.without(factionName(r.id, lang))}</Link> : t.without(factionName(r.id, lang))}</span>
+              <span className="gg-lab">{!r.id ? t.today : <Link href={editionPath(withoutPartner(r.id), lang)!} title={t.try}>{t.without(factionName(r.id, lang))}</Link>}</span>
               <span className="gg-lv" aria-hidden="true">
                 {all.filter((f) => f.id !== r.id).map((f) => <span key={f.id} className={`gg-lv-seg pstroke gg-${f.role}`} style={{ ...paint(f), inlineSize: w(f.seats) }} title={factionName(f.id, lang)} />)}
                 {gone && <span className="gg-lv-seg pstroke gg-gone" style={{ ...paint(gone), inlineSize: w(gone.seats) }} />}

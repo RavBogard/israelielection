@@ -29,6 +29,8 @@ import { arrangement, arrangementWarnings, initialVoteDependence, restoreRoles, 
 import { outcomeLabel, pledgeOutcomes, profileIdOf, rosterOf, SITTING_ID, sittingCabinet, sittingGroups, sittingPoll, sittingRoles, sittingRules } from "@/lib/sitting-house";
 import { governmentInOffice } from "@/lib/government-in-office";
 import PledgeRecord from "./coalition/PledgeRecord";
+import { comma, textFrom, type PageDict } from "@/lib/i18n/page-text-client";
+import { NOW_WORDS } from "./coalition/now-words";
 import scenarioData from "@/data/coalition-scenarios.json";
 import { fmt, mediumDate, shortDate } from "@/lib/format";
 import { lettersOf } from "@/lib/letters";
@@ -68,12 +70,12 @@ function seatLabel(p: Party, poll: Poll, T: BuilderText = builder.en) {
 /** A party's name as this edition shows it, as text (for titles, labels and sentences). */
 const nameIn = (p: Party, lang: Lang) => partyText(p, "name", lang).text;
 
-function PollNote({ poll, lang }: { poll: Poll; lang: Lang }) {
+function PollNote({ poll, lang, dict }: { poll: Poll; lang: Lang; dict: PageDict }) {
   const T = builder[lang];
   const t = blocTotals(poll, parties);
   const shown = BLOC_ORDER.filter((b) => t[b] > 0).map((b) => blocs.find((x) => x.id === b)!);
   const lumped = poll.combined.map((c) => c.parties.map((id) => { const p = parties.find((x) => x.id === id); return p ? nameIn(p, lang) : id; }));
-  if (poll.id === SITTING_ID) return <p className="pollnote">Seats are the <b>Knesset factions as of {mediumDate(poll.published, lang)}</b>, after B&apos;Yachad and Religious Zionism–Zehut split. The six B&apos;Yachad members who joined Yashar! are counted there. Positions shown for Yesh Atid, Naftali Bennett and Zehut are the ones their joint lists ran on. <Link href="/government#gio-who">Who is in and who is out</Link></p>;
+  if (poll.id === SITTING_ID) return <p className="pollnote">{textFrom(dict)(NOW_WORDS.note, mediumDate(poll.published, lang))} <Link href={editionPath("/government#gio-who", lang)!}>{textFrom(dict)(NOW_WORDS.who)}</Link></p>;
   return (
     <p className="pollnote">
       {poll.id === RESULTS_ID ? (
@@ -107,12 +109,12 @@ function PollNote({ poll, lang }: { poll: Poll; lang: Lang }) {
 }
 
 /** A party card drawn as its ballot slip: the letters a voter picks, the name, the seats. */
-function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, context, changedFrom }: { /** The part this faction plays today, when the reader has given it another. */ changedFrom?: SupportRole; p: Party; poll: Poll; on: boolean; onToggle: () => void; onProfile: (el: HTMLButtonElement) => void; role: SupportRole; onRole: (role: SupportRole) => void; conflict: boolean; lang: Lang;context?:SharedSeatContext|null }) {
+function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, context, changedFrom, dict }: { dict: PageDict; /** The part this faction plays today, when the reader has given it another. */ changedFrom?: SupportRole; p: Party; poll: Poll; on: boolean; onToggle: () => void; onProfile: (el: HTMLButtonElement) => void; role: SupportRole; onRole: (role: SupportRole) => void; conflict: boolean; lang: Lang;context?:SharedSeatContext|null }) {
   const T = builder[lang];
   const letters = lettersOf[p.id];
   const name = nameIn(p, lang);
   const nm = <span className="nm"><Loc v={partyText(p, "name", lang)} page={lang} /></span>;
-  const ld = <span className="ld"><Loc v={partyText(p, "leader", lang)} page={lang} /></span>;
+  const ld = <span className="ld"><Loc v={dict[p.leader] ? { text: dict[p.leader], lang } : partyText(p, "leader", lang)} page={lang} /></span>;
   const profile = (
     <button type="button" className="prof" aria-haspopup="dialog" aria-label={T.profileLabel(name)} onClick={(e) => onProfile(e.currentTarget)}>
       {T.profile}
@@ -133,7 +135,7 @@ function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, 
     );
   }
   const s = seatLabel(p, poll, T);
-  const src = context ? `${LIFECYCLE[lang][context.basis]} · ${LIFECYCLE[lang][context.seatStatus]}` : poll.id === SITTING_ID ? "the Knesset today" : poll.id === RESULTS_ID ? countPhrase(poll, T) : poll.id === AVERAGE_ID ? T.averageSource(mainPolls.length) : poll.id === FORECAST_ID ? T.forecastSource(mediumDate(poll.published, lang)) : T.pollWithDate(pollLabel(poll, lang), mediumDate(poll.published, lang));
+  const src = context ? `${LIFECYCLE[lang][context.basis]} · ${LIFECYCLE[lang][context.seatStatus]}` : poll.id === SITTING_ID ? textFrom(dict)(NOW_WORDS.source) : poll.id === RESULTS_ID ? countPhrase(poll, T) : poll.id === AVERAGE_ID ? T.averageSource(mainPolls.length) : poll.id === FORECAST_ID ? T.forecastSource(mediumDate(poll.published, lang)) : T.pollWithDate(pollLabel(poll, lang), mediumDate(poll.published, lang));
   const tip0 = s.na ? T.tipNA(poll.pollster, name, src) : s.below ? T.tipBelow(src) : T.tipSeats(s.txt, src);
   const tip = conflict ? T.tipConflict(tip0) : tip0;
   return (
@@ -151,7 +153,7 @@ function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, 
         {profile}
         {conflict && <span className="pmark">{T.pledgeMark}</span>}
       </div>
-      {changedFrom && <p className="changed-from">Changed. Today: {TODAY_ROLE[changedFrom]}</p>}
+      {changedFrom && <p className="changed-from">{textFrom(dict)("Changed. Today: {0}", textFrom(dict)(NOW_WORDS.roles[changedFrom]))}</p>}
       {role !== "opposition" && (
         <label className="role-picker">{T.roleFor(name)}
           <select value={role} onChange={(e) => onRole(e.target.value as SupportRole)}>
@@ -206,7 +208,7 @@ function Drawer({ party, onClose, lang, context }: { party: Party; onClose: () =
 }
 
 /** The pledge and condition notes for the chosen parties: yellow goes against a recorded pledge, grey is a stated condition. */
-function Warns({ warns, lang, outcomes = false }: { warns: Warning[]; lang: Lang; outcomes?: boolean }) {
+function Warns({ warns, lang, dict, outcomes = false }: { warns: Warning[]; lang: Lang; dict: PageDict; outcomes?: boolean }) {
   if (!warns.length) return null;
   const T = builder[lang];
   return (
@@ -216,7 +218,7 @@ function Warns({ warns, lang, outcomes = false }: { warns: Warning[]; lang: Lang
           <b>{w.kind === "condition" ? T.warnCondition : T.warnPledge}</b>
           <Loc v={{ text: w.message, lang: w.lang ?? "en" }} page={lang} />
           <cite><En page={lang}>{w.source}</En></cite>
-          {outcomes && pledgeOutcomes[w.id] && <span className="since"><b className={`po-tag ${pledgeOutcomes[w.id].status}`}>{outcomeLabel(pledgeOutcomes[w.id])}</b> {pledgeOutcomes[w.id].text}</span>}
+          {outcomes && pledgeOutcomes[w.id] && <span className="since"><b className={`po-tag ${pledgeOutcomes[w.id].status}`}>{textFrom(dict)(outcomeLabel(pledgeOutcomes[w.id]))}</b> {textFrom(dict)(pledgeOutcomes[w.id].text)}</span>}
         </div>
       ))}
     </div>
@@ -229,24 +231,23 @@ export type Preset = { ids: string[]; label: string; seats: number; year: number
 /** One-tap line-ups on today's factions: the government, and the changes most talked about. */
 const without = (roles: RoleOverrides, id: string): RoleOverrides => Object.fromEntries(Object.entries(roles).filter(([k]) => k !== id));
 const NOW_PRESETS: { label: string; cabinet: string[]; roles: RoleOverrides }[] = [
-  { label: "The government in office", cabinet: sittingCabinet, roles: sittingRoles },
-  { label: "If Ra'am joins", cabinet: [...sittingCabinet, "raam"], roles: without(sittingRoles, "raam") },
-  { label: "If Shas joins", cabinet: [...sittingCabinet, "shas"], roles: sittingRoles },
-  { label: "If UTJ leaves", cabinet: sittingCabinet.filter((id) => id !== "utj"), roles: sittingRoles },
+  { label: NOW_WORDS.presets[0], cabinet: sittingCabinet, roles: sittingRoles },
+  { label: NOW_WORDS.presets[1], cabinet: [...sittingCabinet, "raam"], roles: without(sittingRoles, "raam") },
+  { label: NOW_WORDS.presets[2], cabinet: [...sittingCabinet, "shas"], roles: sittingRoles },
+  { label: NOW_WORDS.presets[3], cabinet: sittingCabinet.filter((id) => id !== "utj"), roles: sittingRoles },
 ];
 
 const SITTING_SET = new Set(sittingCabinet);
-const TODAY_ROLE: Record<SupportRole, string> = { cabinet: "in the cabinet", support: "supports from outside", abstain: "abstained", opposition: "in opposition" };
 
 /** How the current poll is named in a sentence. */
-const pollPhrase = (poll: Poll, T: BuilderText, lang: Lang) =>
-  poll.id === SITTING_ID ? "today's Knesset" : poll.id === RESULTS_ID ? countPhrase(poll, T) : poll.id === AVERAGE_ID ? T.averagePhrase(mainPolls.length) : poll.id === FORECAST_ID ? T.forecastPhrase(mediumDate(poll.published, lang)) : T.pollWithDate(pollLabel(poll, lang), mediumDate(poll.published, lang));
+const pollPhrase = (poll: Poll, T: BuilderText, lang: Lang, dict: PageDict) =>
+  poll.id === SITTING_ID ? textFrom(dict)(NOW_WORDS.phrase) : poll.id === RESULTS_ID ? countPhrase(poll, T) : poll.id === AVERAGE_ID ? T.averagePhrase(mainPolls.length) : poll.id === FORECAST_ID ? T.forecastPhrase(mediumDate(poll.published, lang)) : T.pollWithDate(pollLabel(poll, lang), mediumDate(poll.published, lang));
 
 /** Against in the first vote: a grey between ink-3 and the empty track, so it reads as filled but not as a list. */
 const AGAINST = "color-mix(in srgb, var(--ink-3) 65%, var(--cell))";
 const OUTSIDE_NEXT: Record<SupportRole, SupportRole> = { opposition: "support", support: "abstain", abstain: "opposition", cabinet: "cabinet" };
 
-export default function CoalitionBuilder({ results = null, embedded = false, preset, stances, unstated, initialContext = null, pinned = false, sitting = false }: { /** Offer today's factions and open on the government in office (English until translated). */ sitting?: boolean;  results?: Poll | null; embedded?: boolean; preset?: Preset; stances?: StanceMap; unstated?: UnstatedMap; initialContext?: SharedSeatContext | null; pinned?: boolean }) {
+export default function CoalitionBuilder({ results = null, embedded = false, preset, stances, unstated, initialContext = null, pinned = false, sitting = false, dict = {} }: { /** Offer today's factions and open on the government in office . */ sitting?: boolean; /** The words `sitting` needs, in the page's language (coalition/now-strings.ts). */ dict?: PageDict;  results?: Poll | null; embedded?: boolean; preset?: Preset; stances?: StanceMap; unstated?: UnstatedMap; initialContext?: SharedSeatContext | null; pinned?: boolean }) {
   // On the home page the builder sits under the page's own heading, so its title is an h2.
   const lang = useLang();
   const T = builder[lang];
@@ -401,7 +402,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
   const presetIds = preset ? preset.ids.filter((id) => cardsFor(poll).some((p) => p.id === id && (p.coalitionCard === "active" || (poll.results[id]?.seats ?? 0) > 0))) : [];
   const presetOn = preset ? presetIds.length > 0 && sel.size === presetIds.length && presetIds.every((id) => sel.has(id)) : false;
   // On today's seats the government that lost the election has already gone.
-  const presetLabel = isNow ? "The previous government" : preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
+  const presetLabel = isNow ? textFrom(dict)("The previous government") : preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
   const isGovernment = arrangementKey("", sel, roles) === arrangementKey("", new Set(sittingCabinet), sittingRoles);
   const atRest = !sel.size && !Object.keys(roles).length;
   // What the reader has changed from today's arrangement, faction by faction. Only on today's seats: other sources have no such starting point.
@@ -420,7 +421,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
           <select value={pollId} onChange={(e) => choosePoll(e.target.value)}>
             {choices.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.id === SITTING_ID ? `Today's Knesset, ${mediumDate(p.published, lang)}` : p.id === "current" && context ? C[context.basis] : p.id === AVERAGE_ID ? PC.finalAverage : p.id === FORECAST_ID ? fill(PC.pickForecast, { date: mediumDate(p.published, lang) }) : `${pollLabel(p, lang)}, ${p.id === RESULTS_ID ? T.pickCount(p.resultState?.freshness === "stale") : mediumDate(p.published, lang)}`}
+                {p.id === SITTING_ID ? textFrom(dict)(NOW_WORDS.pick, mediumDate(p.published, lang)) : p.id === "current" && context ? C[context.basis] : p.id === AVERAGE_ID ? PC.finalAverage : p.id === FORECAST_ID ? fill(PC.pickForecast, { date: mediumDate(p.published, lang) }) : `${pollLabel(p, lang)}, ${p.id === RESULTS_ID ? T.pickCount(p.resultState?.freshness === "stale") : mediumDate(p.published, lang)}`}
               </option>
             ))}
           </select>
@@ -435,7 +436,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
         {(isNow || (preset && presetIds.length > 0)) && <p>{T.scenariosLead}</p>}
         <div>
           {isNow && NOW_PRESETS.map((x) => (
-            <button key={x.label} type="button" className="btn" aria-pressed={arrangementKey("", sel, roles) === arrangementKey("", new Set(x.cabinet), x.roles)} onClick={() => { setSel(new Set(x.cabinet)); setRoles(x.roles); setSaid(T.saidLoaded(x.label)); }}>{x.label}</button>
+            <button key={x.label} type="button" className="btn" aria-pressed={arrangementKey("", sel, roles) === arrangementKey("", new Set(x.cabinet), x.roles)} onClick={() => { setSel(new Set(x.cabinet)); setRoles(x.roles); setSaid(T.saidLoaded(textFrom(dict)(x.label))); }}>{textFrom(dict)(x.label)}</button>
           ))}
           {preset && presetIds.length > 0 && (
             <button type="button" className="btn" aria-pressed={presetOn} onClick={() => { load(presetIds, []);  setSaid(T.saidLoaded(presetLabel)); }}>
@@ -448,18 +449,18 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
         </div>
         {isNow && isGovernment && (
           <div className="scenario-reading">
-            <p>The government in office since {mediumDate(governmentInOffice.sworn, lang)}. The totals below count whole factions. In the real vote it won {governmentInOffice.vote.for} to {governmentInOffice.vote.against}, because four coalition members voted no and one Likud member was absent. <Link href="/government/how-it-could-end">See how it could fall</Link></p>
+            <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>
           </div>
         )}
         {changes.length > 0 && (
           <div className="scenario-reading">
-            <p className="changed-key"><i aria-hidden="true" />{changes.length === 1 ? "One faction is" : `${changes.length} factions are`} not where {changes.length === 1 ? "it stands" : "they stand"} today: {changes.map((p) => nameIn(p, lang)).join(", ")}. A dotted outline marks {changes.length === 1 ? "it" : "each one"} below.</p>
+            <p className="changed-key"><i aria-hidden="true" />{textFrom(dict)(changes.length === 1 ? NOW_WORDS.changed[0] : NOW_WORDS.changed[1], changes.length, changes.map((p) => nameIn(p, lang)).join(comma(lang)))}</p>
           </div>
         )}
         {preset && presetOn && (
           <div className="scenario-reading">
             <p className="thennow">
-              {rich(T.thenNow(presetLabel, presetIds.map(nameOf).join(", "), preset.seats, preset.year, sn(t.total), pollPhrase(poll, T, lang)))}
+              {rich(T.thenNow(presetLabel, presetIds.map(nameOf).join(", "), preset.seats, preset.year, sn(t.total), pollPhrase(poll, T, lang, dict)))}
               {preset.note ? <> <Loc v={{ text: preset.note, lang: preset.noteLang ?? "en" }} page={lang} /></> : null}
             </p>
           </div>
@@ -475,16 +476,16 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
           <SeatBar className="ma-bar" total={KNESSET} majority={MAJORITY} segments={empty ? [] : voteSegs} />
         </div>
         <div className="blocs">
-          <h2 className="sr-only">{isNow ? "The factions, by where they stand today" : T.listsByBloc}</h2>
+          <h2 className="sr-only">{isNow ? textFrom(dict)(NOW_WORDS.factions) : T.listsByBloc}</h2>
           {(isNow
-            ? sittingGroups.map((x) => ({ id: x.role as string, head: <>{x.label}</>, has: (p: Party) => x.ids.includes(p.id) }))
+            ? sittingGroups.map((x) => ({ id: x.role as string, head: <>{textFrom(dict)(x.label)}</>, has: (p: Party) => x.ids.includes(p.id) }))
             : BLOC_ORDER.map((id) => blocs.find((b) => b.id === id)!).map((b) => ({ id: b.id as string, head: <><span className="sw" style={{ background: blocColorStrip(b.id) }} /><Loc v={blocText(b, lang)} page={lang} /></>, has: (p: Party) => p.bloc === b.id }))
           ).map((group) => (
             <section className="bloc" key={group.id}>
               <h3>{group.head}</h3>
               <div className="slips">
                 {cardsFor(poll).filter(group.has).map((p) => (
-                  <div key={p.id} className={selectedContext && shared.changes.some((change) => change.id === p.id) ? "seat-changed" : undefined}><Slip context={selectedContext} p={p} poll={poll} on={sel.has(p.id)} onToggle={() => toggle(p.id)} changedFrom={changedFrom(p.id)}
+                  <div key={p.id} className={selectedContext && shared.changes.some((change) => change.id === p.id) ? "seat-changed" : undefined}><Slip dict={dict} context={selectedContext} p={p} poll={poll} on={sel.has(p.id)} onToggle={() => toggle(p.id)} changedFrom={changedFrom(p.id)}
                     role={roleOf(p.id, sel, roles)} onRole={(role) => assignRole(p.id, role)} conflict={conflictIds.has(p.id)}
                     onProfile={(el) => { opener.current = el; setProfile(p.id); }} lang={lang} /></div>
                 ))}
@@ -522,7 +523,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
           <div className="pbody">
           {t.groupNote && <p className="naflag">{t.groupNote}</p>}
           {!vote.complete && !empty && <p className="naflag">{vote.crossed ? T.crossed : ""}{vote.notReported.length ? T.notReported(vote.notReported.map((p) => nameIn(p, lang))) : ""}{T.accounted(sn(vote.represented))}</p>}
-          <Warns warns={warns} lang={lang} outcomes={isNow} />
+          <Warns warns={warns} lang={lang} dict={dict} outcomes={isNow} />
           {voteNeeded.length > 0 && <p className="needed">{T.needed(voteNeeded.map(nameOf))}</p>}
           {sel.size > 0 && outside.length > 0 && (
             <section className="outside" aria-labelledby="outside-h">
@@ -576,8 +577,8 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
           </div>
         </aside>
       </div>
-      {isNow && <PledgeRecord />}
-      {!selectedContext && <PollNote poll={poll} lang={lang} />}
+      {isNow && <PledgeRecord dict={dict} lang={lang} />}
+      {!selectedContext && <PollNote poll={poll} lang={lang} dict={dict} />}
       <p><Link href={editionPath(`/export/coalition?${writeRoles(new URLSearchParams({poll:poll.id,...(selectedContext ? {context:selectedContext.revision} : {})}),sel,roles,allPartyIds)}`,lang)!}>{T.exportLink}</Link></p>
 
       {profileParty && <Drawer context={selectedContext} party={profileParty} onClose={closeProfile} lang={lang} />}

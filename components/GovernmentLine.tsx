@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { listName } from "@/components/results/names";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
-import { governmentLink } from "@/lib/government-links";
-import chrome from "@/lib/i18n/chrome";
 import { FACTION_NAMES, personName, STANDING } from "@/lib/i18n/standing-home";
 import type { StandingGovernment } from "@/lib/standing-home";
 
@@ -17,12 +15,10 @@ export default function GovernmentLine({ government, lang = "en" }: { government
   const seats = (role: string) => lists(role).reduce((a, l) => a + l.seats, 0);
   const total = government.lists.reduce((a, l) => a + l.seats, 0), support = lists("support");
   const name = (l: { id: string; name: string }) => FACTION_NAMES[l.id]?.[lang] ?? listName(l, lang).text;
-  // The hand-checked record is written up on the English government page only, so other editions link there and say so.
-  const auto = { href: editionPath("/government", lang) ?? "/government", english: false }, { href, english } = government.checked ? governmentLink("/government", lang) : auto;
   return (
     <div className="exit-line gov-line">
-      <Link href={href} hrefLang={english ? "en" : undefined} className="row">
-        <span className="el-lead">{t.heading}{english && ` ${chrome[lang].inEnglish}`}</span>
+      <Link href={editionPath("/government", lang) ?? "/government"} className="row">
+        <span className="el-lead">{t.heading}</span>
         <ul>
           <li><bdi>{personName(government.person, lang)}</bdi></li>
           <li>{t.coalition} <b>{t.seatsOf(n(seats("coalition")), n(total))}</b></li>

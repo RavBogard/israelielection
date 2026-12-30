@@ -16,6 +16,8 @@ import SeatGrid from "@/components/SeatGrid";
 import SeatBasis from "@/components/seat-context/SeatBasis";
 import CoalitionBuilder from "@/components/CoalitionBuilder";
 import { SeatsByRole } from "@/components/gov-graphics";
+import { nowStrings } from "@/components/coalition/now-strings";
+import { pageDict } from "@/lib/i18n/page-text";
 import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
 import { STANDING } from "@/lib/i18n/standing-home";
@@ -52,13 +54,13 @@ export default async function EmbedPage({
       </div>
     );
   if (kind === "builder") {
-    const sitting = lang === "en" && !revision && inOffice;
+    const sitting = !revision && inOffice;
     const context = await seatContextForRender(revision);
     if (!context)
       return <SeatBasis context={null} lang={lang} pinned={!!revision} />;
     return (
       <div className="embed-page ix">
-        <CoalitionBuilder initialContext={context} pinned={!!revision} sitting={sitting} />
+        <CoalitionBuilder initialContext={context} pinned={!!revision} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} />
         <EmbedFooter
           lang={lang}
           path="/coalition-builder"
