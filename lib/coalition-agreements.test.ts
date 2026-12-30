@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import election from "../data/election.json";
 import { ISSUES } from "./articles";
-import { agreements as a, budgetDeadline, clausesFor, docOf, GRADES, ladderSteps, promises, promiseState } from "./coalition-agreements";
+import { agreements as a, budgetDeadline, clausesFor, docOf, GRADES, ladderSteps, promises, promiseState, SIGNED, signedClauses } from "./coalition-agreements";
 import { governmentInOffice as g } from "./government-in-office";
 
 const refs = [...a.clauses.flatMap((c) => c.refs), ...a.commitments.flatMap((c) => c.refs), ...a.conflicts.flatMap((c) => [c.a.ref, c.b.ref]), ...a.ladder.refs];
@@ -59,4 +59,19 @@ describe("coalition agreements", () => {
   });
   it("tells readers what it rests on", () => { expect(a.basis).toMatch(/machine translation/); expect(a.basis).toMatch(/annexes on the military draft are missing/); });
   it("uses the house terms", () => expect(JSON.stringify(a)).not.toMatch(/Lieberman|ultra-Orthodox|Judea and Samaria|judicial reform/i));
+});
+
+describe("what each governing list signed", () => {
+  it("keeps a list to the agreements it signed, and leaves out what came after the signing", () => {
+    for (const [party, docs] of Object.entries(SIGNED)) for (const issue of ISSUES) for (const c of signedClauses(party, issue)) {
+      expect(c.refs.every((r) => docs.includes(r.doc))).toBe(true);
+      expect(c.id).not.toBe("service-cabinet");
+    }
+    // UTJ did not sign the main agreement, which alone carries the inquiry.
+    expect(signedClauses("utj", "war-hostages")).toEqual([]);
+    expect(signedClauses("dem", "war-hostages").map((c) => c.id)).toContain("inquiry");
+  });
+  it("covers the governing lists of the government in office", () => {
+    expect(Object.keys(SIGNED).sort()).toEqual([...new Set(g.factions.filter((f) => f.role === "coalition").map((f) => f.partyId ?? f.id))].sort());
+  });
 });

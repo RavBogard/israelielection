@@ -69,3 +69,15 @@ export const ladderSteps = () => {
 export const budgetDeadline = () => governmentInOffice.dates.find((d) => d.id === "budget")!.date;
 
 export const clausesFor = (issue: IssueSlug) => agreements.clauses.filter((c) => c.issues.includes(issue));
+
+/** Which agreements each governing list signed, main agreement first; UTJ signed only its own with Yashar!. */
+export const SIGNED: Record<string, DocId[]> = {
+  yashar: ["main", "utj", "dem", "yb", "ya"], byachad: ["main", "ya"], dem: ["main", "dem"], yb: ["main", "yb"], utj: ["utj"],
+};
+/** Records what the cabinet did after the signing, so it is not a promise any party signed. */
+const AFTER_SIGNING = ["service-cabinet"];
+/** The clauses on one issue in the agreements a list signed, each with only the references that list is bound by. */
+export const signedClauses = (party: string, issue: IssueSlug): Clause[] =>
+  clausesFor(issue).filter((c) => !AFTER_SIGNING.includes(c.id))
+    .map((c) => ({ ...c, refs: c.refs.filter((r) => SIGNED[party]?.includes(r.doc)) }))
+    .filter((c) => c.refs.length > 0);
