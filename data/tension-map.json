@@ -1,0 +1,140 @@
+{
+  "checked": "2026-12-30",
+  "about": "Which side each governing party, and Ra'am, takes in the disputes of data/government-in-office.json, for the tension map. A side rests on the party's own campaign answer or its record in data/positions/*.json; a party with no clear position is left out of the row, never guessed. `via` marks a side taken from the joint list a faction ran on.",
+  "columns": [
+    "yashar",
+    "dem",
+    "yb",
+    "utj",
+    "yesh-atid",
+    "raam"
+  ],
+  "rows": [
+    {
+      "id": "draft",
+      "a": [
+        "utj"
+      ],
+      "b": [
+        "yashar",
+        "dem",
+        "yb",
+        "yesh-atid"
+      ],
+      "via": [
+        "yesh-atid"
+      ],
+      "sources": [
+        {
+          "name": "Ynet",
+          "date": "2026-09-16",
+          "url": "https://www.ynetnews.com/article/sjph72wyzx"
+        }
+      ]
+    },
+    {
+      "id": "raam",
+      "a": [
+        "raam",
+        "dem"
+      ],
+      "b": [
+        "yashar",
+        "yb"
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel (French)",
+          "date": "2026-09-26",
+          "url": "https://fr.timesofisrael.com/eisenkot-exclut-raam-de-son-gouvernement-et-traite-netanyahu-de-menteur-pathologique/"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2025-09-21",
+          "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-868296"
+        },
+        {
+          "name": "JNS",
+          "date": "2026-10-28",
+          "url": "https://www.jns.org/news/israel-news/golan-calls-to-form-coalition-in-partnership-with-israels-arab-citizens"
+        }
+      ]
+    },
+    {
+      "id": "religion",
+      "a": [
+        "utj"
+      ],
+      "b": [
+        "yashar",
+        "dem",
+        "yb",
+        "yesh-atid"
+      ],
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-07-14",
+          "url": "https://www.timesofisrael.com/knesset-passes-contentious-basic-law-declaring-torah-study-a-constitutional-value/"
+        },
+        {
+          "name": "The Jewish Chronicle",
+          "date": "2026-10-04",
+          "url": "https://www.thejc.com/news/israel/israel-election-yashar-party-eisenkoft-chance-winning-netanyahu-likud-f0jv6m9n"
+        },
+        {
+          "name": "Israel Democracy Institute",
+          "date": null,
+          "url": "https://en.idi.org.il/israeli-elections-and-parties/parties/the-democrats/"
+        },
+        {
+          "name": "Ynet",
+          "date": "2025-12-01",
+          "url": "https://www.ynetnews.com/article/b1cr1ogzzl"
+        },
+        {
+          "name": "Jerusalem Post",
+          "date": "2026-09-15",
+          "url": "https://www.jpost.com/israel-election-2026/article-908711"
+        }
+      ]
+    },
+    {
+      "id": "west-bank",
+      "a": [
+        "yashar",
+        "yb",
+        "yesh-atid"
+      ],
+      "b": [
+        "dem",
+        "raam"
+      ],
+      "via": [
+        "yesh-atid"
+      ],
+      "sources": [
+        {
+          "name": "Ynet",
+          "date": "2026-09-30",
+          "url": "https://www.ynetnews.com/article/h1dpvu9cgl"
+        }
+      ]
+    },
+    {
+      "id": "rebels",
+      "counts": {
+        "utj": 2,
+        "yashar": 1,
+        "yb": 1
+      },
+      "sources": [
+        {
+          "name": "Times of Israel",
+          "date": "2026-12-11",
+          "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"
+        }
+      ]
+    }
+  ]
+}
