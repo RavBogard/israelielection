@@ -1,0 +1,287 @@
+{
+  "about": "Seat polls taken since the October 27, 2026 election, for /polls-now. Separate from polls.json, which is the frozen record of the campaign. scripts/jobs/update-polls.mts --next adds the ones it finds on Wikipedia (.github/workflows/next-polls.yml); others are entered by hand. party ids as in parties.json, plus yesh-atid, which ran inside byachad in October. unallocated: seats the publisher printed for a list it also puts below the threshold.",
+  "updated": "2026-12-30",
+  "checkedByHand": "2026-12-30",
+  "config": {
+    "dissolved": "2026-10-28",
+    "currentWindowDays": 30,
+    "inclusionRule": "Every published seat poll is listed, whoever took it. There is no average.",
+    "withoutVariant": {
+      "label": "",
+      "note": "",
+      "pollsters": []
+    },
+    "maxSeatMove": 5,
+    "pollsters": [
+      "Maariv",
+      "Channel 12",
+      "Channel 13",
+      "Kan 11",
+      "Channel 14",
+      "Zman Yisrael",
+      "Israel Hayom",
+      "i24NEWS",
+      "Walla",
+      "Yedioth Ahronoth",
+      "Ynet",
+      "Makor Rishon",
+      "Haaretz",
+      "Amit Segal"
+    ]
+  },
+  "polls": [
+    {
+      "id": "amit-segal-2026-12-09",
+      "pollster": "Amit Segal",
+      "firm": "Kantar",
+      "fieldwork": "Dec 8, 2026",
+      "published": "2026-12-09",
+      "via": "Kipa",
+      "url": "https://kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238443-0",
+      "n": null,
+      "margin": null,
+      "note": "Taken by Dudi Hasid of Kantar and published by the political commentator Amit Segal. The reports we read give no sample size and no figure for Bennett.",
+      "results": {
+        "likud": {
+          "seats": 31
+        },
+        "yashar": {
+          "seats": 24
+        },
+        "jl": {
+          "seats": 10
+        },
+        "dem": {
+          "seats": 10
+        },
+        "yb": {
+          "seats": 10
+        },
+        "raam": {
+          "seats": 9
+        },
+        "rz": {
+          "seats": 8
+        },
+        "otzma": {
+          "seats": 7
+        },
+        "utj": {
+          "seats": 6
+        },
+        "shas": {
+          "seats": 5
+        },
+        "yesh-atid": {
+          "seats": 0,
+          "belowThreshold": true,
+          "pct": "2.9%"
+        },
+        "res": {
+          "seats": 0,
+          "belowThreshold": true,
+          "pct": "3.1%"
+        },
+        "poi": {
+          "seats": 0,
+          "belowThreshold": true,
+          "pct": "1.9%"
+        }
+      },
+      "combined": [],
+      "sources": [
+        {
+          "name": "Kipa",
+          "date": "2026-12-09",
+          "url": "https://kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238443-0",
+          "lang": "he"
+        },
+        {
+          "name": "Kikar HaShabbat",
+          "date": "2026-12-09",
+          "url": "https://www.kikar.co.il/political-news/poll-majority-oppose-eisenkot-government-netanyahu",
+          "lang": "he"
+        },
+        {
+          "name": "Emess",
+          "date": "2026-12-09",
+          "url": "https://www.emess.co.il/radio/1978703",
+          "lang": "he"
+        }
+      ]
+    },
+    {
+      "id": "dri-2026-12-09",
+      "pollster": "DRI",
+      "firm": null,
+      "fieldwork": "Dec 7, 2026",
+      "published": "2026-12-09",
+      "via": "World Israel News",
+      "url": "https://worldisraelnews.com/eisenkots-coalition-collapses-in-new-poll-giving-right-wing-bloc-majority/",
+      "n": 710,
+      "margin": "±4.4",
+      "note": "The reports do not say who paid for it, and we have no earlier poll by this institute to check it against. Its figures give Yisrael Beiteinu 2 seats while placing it below the threshold. A list below the threshold gets none, so the other lists' seats add up to 118, not 120.",
+      "results": {
+        "likud": {
+          "seats": 32
+        },
+        "jl": {
+          "seats": 13
+        },
+        "yashar": {
+          "seats": 11
+        },
+        "shas": {
+          "seats": 10
+        },
+        "byachad": {
+          "seats": 10
+        },
+        "dem": {
+          "seats": 10
+        },
+        "rz": {
+          "seats": 9
+        },
+        "raam": {
+          "seats": 7
+        },
+        "otzma": {
+          "seats": 6
+        },
+        "utj": {
+          "seats": 6
+        },
+        "yesh-atid": {
+          "seats": 4
+        },
+        "yb": {
+          "seats": 0,
+          "belowThreshold": true
+        }
+      },
+      "combined": [],
+      "unallocated": 2,
+      "sources": [
+        {
+          "name": "World Israel News",
+          "date": "2026-12-13",
+          "url": "https://worldisraelnews.com/eisenkots-coalition-collapses-in-new-poll-giving-right-wing-bloc-majority/",
+          "lang": "en"
+        },
+        {
+          "name": "Emess",
+          "date": "2026-12-10",
+          "url": "https://www.emess.co.il/radio/1979411",
+          "lang": "he"
+        },
+        {
+          "name": "Rotter",
+          "date": "2026-12-09",
+          "url": "https://rotter.net/forum/scoops1/975259.shtml",
+          "lang": "he"
+        }
+      ]
+    },
+    {
+      "id": "i24news-2026-11-03",
+      "pollster": "i24NEWS",
+      "firm": "Direct Polls",
+      "fieldwork": "Nov 2, 2026",
+      "published": "2026-11-03",
+      "via": "Emess",
+      "url": "https://www.emess.co.il/radio/1955416",
+      "n": 559,
+      "margin": "±4.1",
+      "note": "Taken six days after the election, before Eisenkot had a government and before B'Yachad split, so it has no separate figure for Yesh Atid or Bennett.",
+      "results": {
+        "likud": {
+          "seats": 28
+        },
+        "yashar": {
+          "seats": 20
+        },
+        "byachad": {
+          "seats": 12
+        },
+        "jl": {
+          "seats": 11
+        },
+        "dem": {
+          "seats": 8
+        },
+        "yb": {
+          "seats": 8
+        },
+        "shas": {
+          "seats": 7
+        },
+        "utj": {
+          "seats": 7
+        },
+        "raam": {
+          "seats": 7
+        },
+        "otzma": {
+          "seats": 6
+        },
+        "rz": {
+          "seats": 6
+        }
+      },
+      "combined": [],
+      "sources": [
+        {
+          "name": "Emess",
+          "date": "2026-11-03",
+          "url": "https://www.emess.co.il/radio/1955416",
+          "lang": "he"
+        },
+        {
+          "name": "Kipa",
+          "date": "2026-11-03",
+          "url": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1235505-0/",
+          "lang": "he"
+        },
+        {
+          "name": "Haredim 10",
+          "date": "2026-11-04",
+          "url": "https://ch10.co.il/en/news/1111925/",
+          "lang": "he"
+        }
+      ]
+    }
+  ],
+  "opinion": [
+    {
+      "id": "kan-2026-12-13",
+      "pollster": "Kan News",
+      "firm": "Kantar",
+      "fieldwork": "Dec 13, 2026",
+      "satisfied": 43,
+      "dissatisfied": 47,
+      "note": "The reports we read give no sample size.",
+      "source": {
+        "name": "Kol Rega",
+        "date": "2026-12-13",
+        "url": "https://www.kore.co.il/viewArticle/227616",
+        "lang": "he"
+      }
+    },
+    {
+      "id": "i24news-2026-12-10",
+      "pollster": "i24NEWS",
+      "firm": "Direct Polls",
+      "fieldwork": "Dec 10, 2026",
+      "satisfied": 37,
+      "dissatisfied": 63,
+      "note": "520 adults, ±4.3 points. Taken on the day the government was sworn in; it asked about the government taking shape.",
+      "source": {
+        "name": "i24NEWS",
+        "date": "2026-12-13",
+        "url": "https://www.i24news.tv/he/news/news/politics/i24news-poll-eisenkot-government-satisfaction",
+        "lang": "he"
+      }
+    }
+  ]
+}

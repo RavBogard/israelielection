@@ -36,6 +36,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
  {id:"elections",label:"Elections and polls",items:[
   {href:"/results",label:"Results",afterClose:true,description:"The official count on election night, with its source and time."},
+  {href:"/polls-now",label:"If Israel voted today",afterClose:true,aliases:["Polls since the election"],description:"Seat polls taken since the election, beside the real result."},
   {href:`/elections/${currentElection().id}`,label:"2026 election archive",menu:"governing",description:"The campaign's polls, our forecast and every ballot list."},
   {href:"/polls",label:"Polls",menu:"campaign",description:"Every seat poll of the campaign and the current average."},
   {href:"/forecast",label:"Forecast",menu:"campaign",description:"The site's seat forecast, how it is made and how it is scored."},

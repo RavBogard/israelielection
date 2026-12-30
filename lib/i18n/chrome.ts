@@ -133,6 +133,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "בחירות וסקרים",
     items: [
       { href: "/he/results", label: "תוצאות", afterClose: true, description: "ספירת הקולות בליל הבחירות, עם המקור ושעת העדכון." },
+      { href: "/polls-now", label: "אילו הבחירות נערכו היום", hrefLang: "en", afterClose: true, description: "סקרי מנדטים מאז הבחירות, לצד התוצאות האמיתיות." },
       { href: `/he/elections/${currentElection().id}`, label: "ארכיון בחירות 2026", menu: "governing", description: "סקרי מערכת הבחירות, התחזית שלנו וכל הרשימות." },
       { href: "/he/polls", label: "סקרים", menu: "campaign", description: "כל סקרי המנדטים של מערכת הבחירות וממוצע הסקרים העדכני." },
       { href: "/he/forecast", label: "התחזית", menu: "campaign", description: "תחזית המנדטים של האתר, איך חישבנו אותה ואיך היא תיבחן." },

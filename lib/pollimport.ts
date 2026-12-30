@@ -118,13 +118,15 @@ export function importFromWikitext(
   partyIds: Set<string>,
   today: string,
   /** When this run happened (ISO), the broadcast time given to a revised exit poll. */
-  now: string = new Date().toISOString()
+  now: string = new Date().toISOString(),
+  /** The page's seat tables; by default the 2026 campaign page's. */
+  tables: string[] = seatTables(wikitext)
 ): ImportReport {
   const report: ImportReport = { revision, accepted: [], review: [], blockers: [] };
   const known = new Set([...Object.keys(src.headerMap), ...src.untracked]);
   const ignore = new Set(src.ignore ?? []);
   const candidates: Poll[] = [];
-  for (const [i, table] of seatTables(wikitext).entries()) {
+  for (const [i, table] of tables.entries()) {
     const parsed = parseTable(table);
     const recent = parsed.polls.filter((r) => r.end >= src.importFrom);
     if (!recent.length) continue;

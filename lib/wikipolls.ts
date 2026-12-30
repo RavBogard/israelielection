@@ -280,3 +280,16 @@ export function seatTables(wikitext: string): string[] {
   }
   return tables;
 }
+
+/** Every table on the page whose header names a fieldwork date and a polling firm: the next election's page has no yearly sections yet. */
+export function pollTables(wikitext: string): string[] {
+  const tables: string[] = [];
+  for (let i = wikitext.indexOf("\n{|"); i >= 0; ) {
+    const j = wikitext.indexOf("\n|}", i);
+    const table = wikitext.slice(i + 1, j < 0 ? undefined : j);
+    const kinds = headerColumns(table).map((c) => c.kind);
+    if (kinds.includes("date") && kinds.includes("firm") && kinds.includes("party")) tables.push(table);
+    i = j < 0 ? -1 : wikitext.indexOf("\n{|", j + 3);
+  }
+  return tables;
+}
