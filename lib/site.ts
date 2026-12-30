@@ -23,7 +23,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/government/how-it-could-end",label:"How it could fall",description:"The legal routes out of office, and the dates that matter."},
   {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
-  {href:"/parliament",label:"Parliament",description:"Seat allocation, separated from verified membership records."},
+  {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
  ]},
  {id:"parties",label:"Parties",items:[
   {href:"/parties",label:"The parties",aliases:["Party Map"],description:"Which side each party in the Knesset is on, with sources."},

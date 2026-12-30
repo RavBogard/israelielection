@@ -106,7 +106,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/government/how-it-could-end", label: "איך הממשלה עלולה ליפול", description: "הדרכים החוקיות לסיום כהונתה, והתאריכים החשובים.", hrefLang: "en" },
       { href: "/he/news", label: "התדריך היומי", description: "תדריך מתוארך בכל יום, עם קישורים לדיווחים המקוריים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
-      { href: "/he/parliament", label: "הכנסת", description: "חלוקת המנדטים, בנפרד מרשימת חברי הכנסת המאומתת." },
+      { href: "/he/parliament", label: "חברי הכנסת והצבעותיהם", description: "כל 120 חברי הכנסת, הצד שבו כל אחד יושב ומה הצביעו." },
     ],
   },
   {
