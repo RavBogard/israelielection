@@ -135,7 +135,7 @@ const ar: GovGraphicsText = {
       raam: { title: "القائمة الموحدة في الحكومة", a: "مع مشاركة حزب عربي في الحكومة", b: "عارضوا ذلك في الحملة" },
       religion: { title: "الزواج واعتناق اليهودية", a: "إبقاؤهما بيد المؤسسة الأرثوذكسية", b: "وعدوا في الحملة بالزواج المدني" },
       "west-bank": { title: "الضفة الغربية المحتلة", a: "توسيع المستوطنات أو ضم أراضٍ", b: "الانفصال عن الفلسطينيين" },
-      rebels: { title: "أعضاء صوّتوا ضد الحكومة", count: "عدد المصوّتين ضدها في 10 كانون الأول" },
+      rebels: { title: "أعضاء صوّتوا ضد الحكومة", count: "عدد المصوّتين ضدها في 10 ديسمبر" },
     },
     outside: "دعم من الخارج", none: "لا موقف واضح", dispute: "الخلاف",
     note: "المواقف بحسب ما قاله كل حزب في الحملة الانتخابية. قد تلزمه اتفاقات الائتلاف بغير ذلك.",
@@ -225,7 +225,7 @@ const de: GovGraphicsText = {
     },
     outside: "Unterstützung von außen", none: "Keine klare Position", dispute: "Streitpunkt",
     note: "Die Seiten folgen den Aussagen im Wahlkampf. Die Koalitionsverträge können eine Partei auf anderes festlegen.",
-    via: (p, l) => `Bei Wehrpflicht und Westjordanland gelten für ${p} die Antworten von ${l}, der gemeinsamen Liste.`,
+    via: (p, l) => `Bei Wehrpflicht und Westjordanland gelten für ${p} die Antworten von ${l}, der Liste, auf der sie antrat.`,
   },
   link: {
     title: (d) => `Das Dienstgesetz kann die letzten ${d} Tage für den Haushalt aufbrauchen`,
@@ -268,7 +268,7 @@ const fr: GovGraphicsText = {
     },
     outside: "Soutien extérieur", none: "Pas de position claire", dispute: "Désaccord",
     note: "Les camps suivent les positions de campagne. Les accords de coalition peuvent engager un parti à autre chose.",
-    via: (p, l) => `Sur la conscription et la Cisjordanie, ${p} est classé selon les réponses de ${l}, sa liste commune.`,
+    via: (p, l) => `Sur la conscription et la Cisjordanie, ${p} est classé selon les réponses de ${l}, la liste sur laquelle il s'est présenté.`,
   },
   link: {
     title: (d) => `La loi sur le service peut absorber les ${d} derniers jours du budget`,
@@ -304,7 +304,7 @@ const zh: GovGraphicsText = {
     title: "执政伙伴的分歧",
     rows: {
       draft: { title: "哈雷迪男子征兵", a: "豁免研习《托拉》的学生", b: "竞选时主张全民服役" },
-      raam: { title: "拉阿姆党入阁", a: "支持阿拉伯政党入阁", b: "竞选时反对" },
+      raam: { title: "拉阿姆党参与执政", a: "支持阿拉伯政党参与执政", b: "竞选时反对" },
       religion: { title: "婚姻与皈依", a: "继续由正统派管理", b: "竞选时主张民事婚姻" },
       "west-bank": { title: "被占领的约旦河西岸", a: "扩建定居点或吞并土地", b: "与巴勒斯坦人分离" },
       rebels: { title: "投票反对政府的议员", count: "12 月 10 日投反对票的人数" },

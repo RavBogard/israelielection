@@ -19,6 +19,8 @@ export type DatedStep = {
   /** "law": set by statute; "agreement": counted from the swearing-in; "reported": known only from press reports. */
   basis: "law" | "agreement" | "reported";
   approx?: boolean; source: GovSource;
+  /** A second document the text leans on, such as the agreement that sets the penalty. */
+  also?: GovSource;
 };
 export type GovernmentInOffice = {
   checked: string; electionId: string; sworn: string; pm: string; title: string; standfirst: string;

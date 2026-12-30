@@ -53,7 +53,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
             return (
               <li key={d.date + d.title} className={state}>
                 <time dateTime={d.date}>{d.approx ? t("About {0}", mediumDate(d.date, lang)) : mediumDate(d.date, lang)}</time>
-                <div><h3>{t(d.title)}</h3><p>{t(d.text)}</p><p className="gio-tags"><b>{t(STATE[state])}</b> · {t(BASIS[d.basis])} · <SourceItems list={[d.source]} lang={lang} /></p></div>
+                <div><h3>{t(d.title)}</h3><p>{t(d.text)}</p><p className="gio-tags"><b>{t(STATE[state])}</b> · {t(BASIS[d.basis])} · <SourceItems list={d.also ? [d.source, d.also] : [d.source]} lang={lang} /></p></div>
               </li>
             );
           })}

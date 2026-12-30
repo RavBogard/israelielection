@@ -294,7 +294,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "ancien député du Likoud",
+      "text": "ancienne députée du Likoud",
       "src": "4cdae54b",
       "machine": true
     },
@@ -432,7 +432,7 @@
       "machine": true
     },
     "names.1.name": {
-      "text": "Le lieutenant-colonel. (res.) Dror Amos",
+      "text": "Lieutenant-colonel (rés.) Dror Amos",
       "src": "3ee023ee",
       "machine": true
     },
@@ -467,7 +467,7 @@
       "machine": true
     },
     "quote.text": {
-      "text": "Bibi Netanyahou va-t-il se repentir ? Aucune chance… Eizenkot, peut-être qu’il le fera.",
+      "text": "Bibi Netanyahou va-t-il se repentir ? Aucune chance… Eisenkot, peut-être qu’il le fera.",
       "src": "b3d2635d",
       "machine": true,
       "translated": true
@@ -505,7 +505,7 @@
       "machine": true
     },
     "leader": {
-      "text": "Yaakov Asher (Bouton d'or n° 2)",
+      "text": "Yaakov Asher (Goldknopf n° 2)",
       "src": "67b8e877",
       "machine": true
     },
@@ -658,7 +658,7 @@
       "machine": true
     },
     "short": {
-      "text": "RZ–Zéhut",
+      "text": "RZ–Zehut",
       "src": "e2acaaec",
       "machine": true
     },
@@ -784,7 +784,7 @@
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Il n’exclut pas la possibilité de former un gouvernement avec le candidat au poste de Premier ministre Gadi Eizenkot, mais pas au prix d’un boycott de ses partenaires du bloc de droite.",
+      "text": "Il n’exclut pas la possibilité de former un gouvernement avec le candidat au poste de Premier ministre Gadi Eisenkot, mais pas au prix d’un boycott de ses partenaires du bloc de droite.",
       "src": "4e2a1888",
       "machine": true
     }
@@ -796,12 +796,12 @@
       "machine": true
     },
     "short": {
-      "text": "Les gens d'Isr.",
+      "text": "Peuple d'Israël",
       "src": "3dd4c6f5",
       "machine": true
     },
     "leader": {
-      "text": "Offre hiver",
+      "text": "Ofer Winter",
       "src": "04645e34",
       "machine": true
     },
@@ -816,7 +816,7 @@
       "machine": true
     },
     "who.1.text": {
-      "text": "A refusé l'offre de fusion de Smotrich malgré la pression des rabbins. Hiver : le public veut du « nouveau monde ».",
+      "text": "A refusé l'offre de fusion de Smotrich malgré la pression des rabbins. Winter : le public veut « des gens nouveaux ».",
       "src": "1f88ebca",
       "machine": true
     },
@@ -831,7 +831,7 @@
       "machine": true
     },
     "issues.draft.text": {
-      "text": "« Nous ne rejoindrons pas un gouvernement qui n’adopte pas, avant sa formation, une loi mettant fin à l’évasion fiscale… Point final. »",
+      "text": "« Nous ne rejoindrons pas un gouvernement qui n’adopte pas, avant sa formation, une loi mettant fin à l’insoumission au service militaire… Point final. »",
       "src": "36ee3aaa",
       "machine": true
     },
@@ -861,7 +861,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Chrétien arabe orthodoxe; Un volontaire Golani blessé à 2006",
+      "text": "Arabe chrétien orthodoxe ; volontaire de la brigade Golani, blessé en 2006",
       "src": "b5a37f9f",
       "machine": true
     },
@@ -881,12 +881,12 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "Adjoint au maire de Jérusalem 2018–24",
+      "text": "Adjointe au maire de Jérusalem 2018–24",
       "src": "9dd354ba",
       "machine": true
     },
     "pledges.0.text": {
-      "text": "Recommande uniquement Netanyahu ; veut le ministère de la Défense ; ne s'associera pas avec Bennett ou Eizenkot (JPost signale un conflit).",
+      "text": "Recommande uniquement Netanyahu ; veut le ministère de la Défense ; ne s'associera pas avec Bennett ou Eisenkot (JPost signale un conflit).",
       "src": "6720aa36",
       "machine": true
     },
@@ -912,7 +912,7 @@
       "machine": true
     },
     "bios.0.name": {
-      "text": "Offre hiver",
+      "text": "Ofer Winter",
       "src": "04645e34",
       "machine": true
     },
@@ -956,17 +956,17 @@
   },
   "yashar": {
     "name": {
-      "text": "Yashar !",
+      "text": "Yashar!",
       "src": "84c78212",
       "machine": true
     },
     "short": {
-      "text": "Yashar !",
+      "text": "Yashar!",
       "src": "84c78212",
       "machine": true
     },
     "leader": {
-      "text": "Gadi Eizenkot",
+      "text": "Gadi Eisenkot",
       "src": "dac05998",
       "machine": true
     },
@@ -991,7 +991,7 @@
       "machine": true
     },
     "voters.0.text": {
-      "text": "Nouvelle liste ; aucun résultat 2022. Eizenkot s'est présenté dans 2022 sur l'Unité nationale, qui a remporté 12 sièges.",
+      "text": "Nouvelle liste ; aucun résultat 2022. Eisenkot s'est présenté dans 2022 sur l'Unité nationale, qui a remporté 12 sièges.",
       "src": "028f5f92",
       "machine": true
     },
@@ -1061,7 +1061,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "ministre de l'Éducation désigné",
+      "text": "ministre de l'Éducation désignée",
       "src": "c7274938",
       "machine": true
     },
@@ -1087,12 +1087,12 @@
       "translated": true
     },
     "quote.speaker": {
-      "text": "Gadi Eisenkot, sur la prise d'otages comme objectif de guerre",
+      "text": "Gadi Eisenkot, sur les otages comme but de guerre",
       "src": "2efdf6bf",
       "machine": true
     },
     "bios.0.name": {
-      "text": "Gadi Eizenkot",
+      "text": "Gadi Eisenkot",
       "src": "dac05998",
       "machine": true
     },
@@ -1194,7 +1194,7 @@
       "machine": true
     },
     "names.0.note": {
-      "text": "Le leader de Yesh Atid",
+      "text": "chef de Yesh Atid",
       "src": "a850f749",
       "machine": true
     },
@@ -1204,7 +1204,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ancien directeur général des finances et des transports",
+      "text": "ancienne directrice générale des Finances et des Transports",
       "src": "8906646f",
       "machine": true
     },
@@ -1267,7 +1267,7 @@
   },
   "dem": {
     "name": {
-      "text": "Les démocrates",
+      "text": "Les Démocrates",
       "src": "56621f58",
       "machine": true
     },
@@ -1347,7 +1347,7 @@
       "machine": true
     },
     "names.1.name": {
-      "text": "Guilad Kariv",
+      "text": "Gilad Kariv",
       "src": "530cad63",
       "machine": true
     },
@@ -1357,7 +1357,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "ancien député du Meretz",
+      "text": "ancienne députée du Meretz",
       "src": "9a73a7bb",
       "machine": true
     },
@@ -1500,7 +1500,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "ancien député du Likoud",
+      "text": "ancienne députée du Likoud",
       "src": "4cdae54b",
       "machine": true
     },
@@ -1526,7 +1526,7 @@
       "translated": true
     },
     "quote.speaker": {
-      "text": "Slogan d'Yisrael Beitenou",
+      "text": "Slogan d'Israël Beitenou",
       "src": "af48a93f",
       "machine": true
     },
@@ -1548,7 +1548,7 @@
       "machine": true
     },
     "short": {
-      "text": "N&B",
+      "text": "Bleu et Blanc",
       "src": "b81c374a",
       "machine": true
     },
@@ -1585,7 +1585,7 @@
   },
   "res": {
     "name": {
-      "text": "Réservistes – Économique",
+      "text": "Réservistes – Parti économique",
       "src": "7ee5176b",
       "machine": true
     },
@@ -1670,7 +1670,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ancien député travailliste; rejoint septembre 7",
+      "text": "ancienne députée travailliste ; ralliée le 7 septembre",
       "src": "f309e9ed",
       "machine": true
     },
@@ -1690,7 +1690,7 @@
       "machine": true
     },
     "surplusPartner.text": {
-      "text": "Aucun signé. Hendel a proposé à Ofer Winter un accord excédentaire ; L'hiver n'a pas répondu.",
+      "text": "Aucun signé. Hendel a proposé à Ofer Winter un accord de report des voix excédentaires ; Winter n'a pas répondu.",
       "src": "a1d939d3",
       "machine": true
     },
@@ -1833,7 +1833,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "Hadash ; réintégré par le tribunal 7–2",
+      "text": "Hadash ; rétabli par la Cour à 7 voix contre 2",
       "src": "e5778dcd",
       "machine": true
     },
@@ -1843,7 +1843,7 @@
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Conditions pour soutenir un bloc Eizenkot : l’égalité, un plan de développement, une action réelle contre la criminalité, « une position claire contre les colonies » ; n’exclut pas « un filet de sécurité parlementaire ».",
+      "text": "Conditions pour soutenir un bloc Eisenkot : l’égalité, un plan de développement, une action réelle contre la criminalité, « une position claire contre les colonies » ; n’exclut pas « un filet de sécurité parlementaire ».",
       "src": "91a5d1a8",
       "machine": true
     },
@@ -1859,7 +1859,7 @@
       "translated": true
     },
     "quote.speaker": {
-      "text": "La Liste arabe unie, sur le vote de la commission pour l'interdire",
+      "text": "La Liste commune, sur le vote de la commission pour l'interdire",
       "src": "9814db52",
       "machine": true
     },
@@ -1976,7 +1976,7 @@
       "machine": true
     },
     "names.1.note": {
-      "text": "ancien commandant de police juif; rejoint août 31",
+      "text": "ancien commandant de police, juif ; rallié le 31 août",
       "src": "9cd17a1b",
       "machine": true
     },
@@ -1986,7 +1986,7 @@
       "machine": true
     },
     "names.2.note": {
-      "text": "sur l'ardoise d'août 22 ; créneau final non confirmé",
+      "text": "sur la liste du 22 août ; place définitive non confirmée",
       "src": "35b0035e",
       "machine": true
     },
@@ -1996,7 +1996,7 @@
       "machine": true
     },
     "pledges.1.text": {
-      "text": "Eizenkot a déclaré en septembre 26 qu'Abbas « ne fera pas partie de mon prochain gouvernement ». Segalovitz : « Eisenkot n'aura pas de gouvernement sans Ra'am. »",
+      "text": "Eisenkot a déclaré en septembre 26 qu'Abbas « ne fera pas partie de mon prochain gouvernement ». Segalovitz : « Eisenkot n'aura pas de gouvernement sans Ra'am. »",
       "src": "fd3be613",
       "machine": true
     },
