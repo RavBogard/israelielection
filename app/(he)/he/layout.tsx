@@ -7,7 +7,6 @@ import "@/lib/i18n/he/register";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { IBM_Plex_Sans_Hebrew } from "next/font/google";
 import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import Logo from "@/components/Logo";
 import EditionDescription from "@/components/EditionDescription";
@@ -19,6 +18,7 @@ import SiteNav from "@/components/SiteNav";
 import { LangLink } from "@/components/LangSwitch";
 import { GA_ID } from "@/lib/analytics";
 import { frank, sans } from "@/lib/fonts";
+import { heSans } from "@/lib/fonts-he";
 import chrome, { HE_NAV_BAR, HE_NAV_GROUPS, HE_NAV_UTILITIES } from "@/lib/i18n/chrome";
 import { HebrewProvider } from "@/lib/i18n/HebrewProvider";
 import { HE_PUBLIC } from "@/lib/i18n";
@@ -39,10 +39,6 @@ import "@/components/he-chrome.css";
 // editions is a full page load. The same one-bar masthead as English (components/EnglishShell.tsx): the wordmark
 // פתק with the countdown, the seat meter, four group menus listing the Hebrew pages, the parties and the
 // English guides, then Home, Search and About, and the language toggle. All words come from lib/i18n/chrome.ts.
-
-// IBM Plex Sans Hebrew sets the interface's Hebrew (--font-he; the :root:lang(he) stack in globals.css puts
-// Public Sans first for Latin and digits). Declared only here so English pages never load it.
-const heSans = IBM_Plex_Sans_Hebrew({ variable: "--font-he", subsets: ["hebrew"], weight: ["400", "500", "600", "700"] });
 
 const t = chrome.he;
 

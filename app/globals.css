@@ -25,8 +25,8 @@
      with no editorial colour (PARTY_FALLBACK in lib/party-colors.ts, kept equal). */
   --ramp-a: #8a1c3c; --ramp-mid: #f4cf7e; --tint-base: #e9ecf2; --party-fallback: #8c939b;
   --r: 4px;
-  --display: var(--font-frank), "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
-  --body: var(--font-sans), "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: var(--font-frank-hebrew), var(--font-frank-ext), var(--font-frank-latin), "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
+  --body: var(--font-sans-ext), var(--font-sans-latin), "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* The wrapper and its gutters, shared by every page. */
   --wrap: 1200px; --wide: 1320px; --gutter: clamp(16px, 3vw, 40px);
   /* The section-heading scale: a section head (h2) and a sub-section or item head (h3). Page titles and figure labels are not on it. */
@@ -35,8 +35,8 @@
 }
 /* The Hebrew edition (app/(he)/he/layout.tsx, <html lang="he">): Public Sans keeps Latin and digits, IBM Plex Sans
    Hebrew (--font-he, loaded only there) sets the Hebrew. Frank Ruhl Libre already has Hebrew, so --display is unchanged. */
-:root:lang(he) { --body: var(--font-sans), var(--font-he), sans-serif; }
-:root:lang(ar), :root:lang(fa) { --body: var(--font-sans), var(--font-arabic), sans-serif; --display: var(--font-arabic), sans-serif; }
+:root:lang(he) { --body: var(--font-sans-ext), var(--font-sans-latin), var(--font-he), sans-serif; }
+:root:lang(ar), :root:lang(fa) { --body: var(--font-sans-ext), var(--font-sans-latin), var(--font-arabic-script), var(--font-arabic-math), var(--font-arabic-symbols), var(--font-arabic-ext), var(--font-arabic-latin), sans-serif; --display: var(--font-arabic-script), var(--font-arabic-math), var(--font-arabic-symbols), var(--font-arabic-ext), var(--font-arabic-latin), sans-serif; }
 :is(:lang(ar), :lang(fa)) :is(h1, h2, h3, .nav-panel-label) { letter-spacing: 0; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -290,5 +290,5 @@ a:hover { text-decoration-color: currentColor; }
 @media print { :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { --ramp-edge: transparent; } }
 
 /* System CJK fonts cover Simplified Chinese without downloading a large font bundle. */
-:root:lang(zh) { --body: var(--font-sans), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; --display: var(--body); }
+:root:lang(zh) { --body: var(--font-sans-ext), var(--font-sans-latin), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; --display: var(--body); }
 :lang(zh) :is(h1, h2, h3, .nav-panel-label) { letter-spacing: 0; }
