@@ -186,7 +186,7 @@
       "id": "draft",
       "title": "The draft for Haredi men",
       "between": "UTJ and most of its partners",
-      "text": "UTJ joined in return for a law that keeps an exemption for yeshiva students. Eisenkot had campaigned on ending most exemptions. The High Court ruled in June 2024 that blanket exemptions had no legal basis, so a new law can be challenged there too. The agreement blocks the final budget votes until the Basic Law: Service passes, so a delay on the draft becomes a delay on the budget.",
+      "text": "UTJ joined in return for a law that keeps an exemption for yeshiva students. Eisenkot had campaigned on ending most exemptions. The High Court ruled in June 2024 that blanket exemptions had no legal basis, so a new law can be challenged there too. The main coalition agreement blocks the final votes on the 2027 budget until the Basic Law: Service passes, so a delay on the draft becomes a delay on the budget.",
       "sources": [
         {
           "name": "Jerusalem Post, via Yahoo News",
@@ -202,6 +202,11 @@
           "name": "Congressional Research Service",
           "date": "2026-12-15",
           "url": "https://www.everycrsreport.com/reports/IN12764.html"
+        },
+        {
+          "name": "Main coalition agreement (Hebrew)",
+          "date": "2026-12-09",
+          "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf"
         }
       ]
     },
@@ -209,7 +214,7 @@
       "id": "raam",
       "title": "Ra'am's place",
       "between": "Ra'am, and partners who ruled out governing with Arab parties",
-      "text": "The coalition has 54 seats without Ra'am and 62 with it. Channel 12 reported on December 28 that Mansour Abbas had given Eisenkot a month to bring Ra'am in. Channel 13 reported that Eisenkot does not plan to do so soon. Under the UTJ agreement, adding any faction needs the consent of every founding partner.",
+      "text": "The coalition has 54 seats without Ra'am and 62 with it. Channel 12 reported on December 28 that Mansour Abbas had given Eisenkot a month to bring Ra'am in. Channel 13 reported that Eisenkot does not plan to do so soon. Eisenkot's party promised UTJ that no faction would join without the consent of every founding partner. The main agreement asks it only to consult them.",
       "sources": [
         {
           "name": "Times of Israel",
@@ -225,6 +230,16 @@
           "name": "Jerusalem Post, via Yahoo News",
           "date": "2026-12-11",
           "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+        },
+        {
+          "name": "UTJ agreement (Hebrew)",
+          "date": "2026-12-09",
+          "url": "https://img.mako.co.il/2026/12/09/tora.pdf"
+        },
+        {
+          "name": "Main coalition agreement (Hebrew)",
+          "date": "2026-12-09",
+          "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf"
         }
       ]
     },
@@ -232,7 +247,7 @@
       "id": "religion",
       "title": "Religion and state",
       "between": "UTJ, against the Democrats, Yesh Atid and Yisrael Beiteinu",
-      "text": "UTJ holds a veto on changes to religion and state, and its agreement says it overrides conflicting promises to other partners. The Democrats' agreement includes steps for same-sex couples and non-Orthodox denominations that the veto could block.",
+      "text": "The main agreement, which binds every partner, keeps the religious status quo in full. UTJ also holds a veto on changes to it, and its agreement says its terms on service, education, and religion and state override conflicting promises to others. The Democrats' agreement includes steps for same-sex couples and non-Orthodox denominations that the veto could block.",
       "sources": [
         {
           "name": "Times of Israel",
@@ -248,6 +263,16 @@
           "name": "Israel.com",
           "date": "2026-12-09",
           "url": "https://www.israel.com/news/eisenkot-coalition-deals-promise-a-state-inquiry-and-a-draft-law-within-90-days"
+        },
+        {
+          "name": "Main coalition agreement (Hebrew)",
+          "date": "2026-12-09",
+          "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf"
+        },
+        {
+          "name": "UTJ agreement (Hebrew)",
+          "date": "2026-12-09",
+          "url": "https://img.mako.co.il/2026/12/09/tora.pdf"
         }
       ]
     },
@@ -477,13 +502,13 @@
       "date": "2027-03-10",
       "id": "service-law",
       "title": "Basic Law: Service due",
-      "text": "Within 90 days. Until it passes, the agreement bars the final budget votes.",
+      "text": "Within 90 days. Until it passes, the main agreement bars the final votes on the 2027 budget.",
       "status": "ahead",
       "basis": "agreement",
       "source": {
-        "name": "Jerusalem Post, via Yahoo News",
-        "date": "2026-12-11",
-        "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+        "name": "Main coalition agreement (Hebrew)",
+        "date": "2026-12-09",
+        "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf"
       }
     },
     {
@@ -503,7 +528,7 @@
       "date": "2027-05-09",
       "id": "budget",
       "title": "Last day to pass the budget",
-      "text": "If it has not passed, the Knesset dissolves on May 10. One report of the legal adviser's letter gives May 8.",
+      "text": "If it has not passed, the Knesset dissolves on May 10. One report of the legal adviser's letter gives May 8. The main coalition agreement promises the 2027 and 2028 budgets within 145 days, by May 4.",
       "status": "ahead",
       "basis": "law",
       "source": {
@@ -516,11 +541,11 @@
   "promises": [
     {
       "topic": "Military service",
-      "text": "A Basic Law on service within 90 days, then a draft law. A service authority under the Defense Ministry. Targets, sanctions and the exemption age are left open.",
+      "text": "A Basic Law on service within 90 days, then a draft law. Targets, sanctions and the exemption age are left open. The agreement also promised a service authority under the Defense Ministry; on December 20 the cabinet asked a committee whether one is needed.",
       "source": {
-        "name": "Jerusalem Post, via Yahoo News",
-        "date": "2026-12-11",
-        "url": "https://www.yahoo.com/news/politics/articles/haredi-deal-oct-7-commission-074639288.html"
+        "name": "Israel Hayom",
+        "date": "2026-12-20",
+        "url": "https://www.israelhayom.co.il/news/politics/article/22100155"
       }
     },
     {
