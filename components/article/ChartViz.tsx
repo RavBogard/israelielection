@@ -48,13 +48,13 @@ export function heatMax(c: Chart): number {
   return vals.length ? scaleMax(vals) : 0;
 }
 
-export const rowSource = (r: ChartRow) =>
+export const rowSource = (r: ChartRow, c: LabeledChart) =>
   r.source &&
   r.url && (
     <span className="rs">
       <a href={r.url}>
-        {r.source}
-        {r.date ? `, ${r.date}` : ""}
+        {chartText(c, r.source)}
+        {r.date ? `, ${chartText(c, r.date)}` : ""}
       </a>
     </span>
   );
@@ -161,7 +161,7 @@ export function DotPlot({ c }: { c: LabeledChart }) {
             <li key={r.label}>
               <span className="lab">
                 {chartText(c, r.label)}
-                {rowSource(r)}
+                {rowSource(r, c)}
               </span>
               <span className="track" aria-hidden="true">
                 <span className="tk">
@@ -180,7 +180,7 @@ export function DotPlot({ c }: { c: LabeledChart }) {
                         key={i}
                         className={`cv-m ${MARKS[i]}`}
                         style={{ left: x(v) }}
-                        title={`${cols[i]}: ${chartText(c, r.cells![i])}`}
+                        title={`${chartText(c, cols[i])}: ${chartText(c, r.cells![i])}`}
                       />
                     ),
                   )}
@@ -247,7 +247,7 @@ export function Sparklines({ c }: { c: LabeledChart }) {
           >
             <span className="lab">
               {chartText(c, row.label)}
-              {rowSource(row)}
+              {rowSource(row, c)}
             </span>
             <span className="v0" aria-hidden="true">
               {pts.length > 1 && pts[0].j === 0 ? pts[0].txt : ""}
@@ -278,7 +278,7 @@ export function Sparklines({ c }: { c: LabeledChart }) {
                     key={p.j}
                     className="pt"
                     style={{ left: at(cols[p.j].at), top: top(p.v) }}
-                    title={`${cols[p.j].label}: ${p.raw}`}
+                    title={`${chartText(c, cols[p.j].label)}: ${chartText(c, p.raw)}`}
                   />
                 ))}
                 {/* A line that starts after the first election or stops before the last has its end values printed at its own points, not at the row's ends. */}
@@ -495,7 +495,7 @@ function Plot({
             />
             {pts.map((p) => (
               <circle key={p.i} cx={x(p.i)} cy={y(p.v)} r={3.4}>
-                <title>{`${chartText(c, h)}, ${c.rows[p.i].label}: ${c.rows[p.i].cells![s]}`}</title>
+                <title>{`${chartText(c, h)}, ${chartText(c, c.rows[p.i].label)}: ${c.rows[p.i].cells![s]}`}</title>
               </circle>
             ))}
           </g>
@@ -590,7 +590,7 @@ export function Stacks({ c }: { c: LabeledChart }) {
           <li key={row.label}>
             <span className="lab">
               {chartText(c, row.label)}
-              {rowSource(row)}
+              {rowSource(row, c)}
             </span>
             <span className="bar" aria-hidden="true">
               {values.map((v, i) => (
@@ -602,7 +602,7 @@ export function Stacks({ c }: { c: LabeledChart }) {
                     background: FILLS[i],
                     color: ON_FILL[i],
                   }}
-                  title={`${parts[i]}: ${chartText(c, cells[i])}`}
+                  title={`${chartText(c, parts[i])}: ${chartText(c, cells[i])}`}
                 >
                   <b>{chartText(c, cells[i])}</b>
                 </span>

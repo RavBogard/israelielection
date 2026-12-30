@@ -410,3 +410,9 @@
 /* A list with no seats in the official result keeps its recorded position, greyed, marked as outside the Knesset. */
 .positions li.out { opacity: .62; }
 .positions li.out .ps.below { font-weight: 600; }
+
+/* A chart keeps its left-to-right scale in Hebrew, Arabic and Persian; its words read right to left. */
+.article .rtl-words .cq, .article .rtl-words .fig-src, .article .rtl-words .cv-numbers { direction: rtl; }
+.article .rtl-words .bl, .article .rtl-words .lab, .article .rtl-words .cv-legend > span, .article .rtl-words .cv-axis span, .article .rtl-words .cv-pt { unicode-bidi: plaintext; text-align: left; } /* physical: chart geometry */
+.article .rtl-words .cv-sparks .ls { unicode-bidi: plaintext; text-align: left; } /* physical: chart geometry */
+.article .rtl-words .cv-sparks .ls.end { text-align: right; } /* physical: chart geometry */

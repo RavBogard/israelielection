@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { sourceRevision } from "./source.mjs";
+import { CHART_EXTRAS } from "@/lib/i18n/chart-extras";
 import widgetSources from "./widget-manifest.json";
 import toolSources from "./tool-manifest.json";
 import source from "./source-manifest.json";
@@ -88,5 +89,5 @@ export function chartLabelEdition(chartId: string, lang: Lang) {
         : [],
     ),
   );
-  return { ...selected, labels };
+  return { ...selected, labels: { ...CHART_EXTRAS[lang], ...labels } };
 }

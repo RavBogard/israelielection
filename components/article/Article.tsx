@@ -82,6 +82,18 @@ function SourceLine({
   );
 }
 
+/** A chart's source line in the edition's language: the outlet, the dates and the sample size. */
+function ChartSource({ c }: { c: LabeledChart }) {
+  return (
+    <SourceLine
+      source={chartText(c, c.source)}
+      url={c.url}
+      date={chartText(c, c.date)}
+      sample={c.sample && chartText(c, c.sample)}
+    />
+  );
+}
+
 /** Notes are plain text; a bare URL in one becomes a short link named for its site, so it can wrap. */
 function Linked({ text }: { text: string }) {
   const parts = text.split(/(https:\/\/[^\s)]+[^\s).,;:])/g);
@@ -126,7 +138,7 @@ function NumbersTable({ c, heat }: { c: LabeledChart; heat: boolean }) {
             <tr key={r.label}>
               <th scope="row">
                 {chartText(c, r.label)}
-                {rowSource(r)}
+                {rowSource(r, c)}
               </th>
               {r.cells!.map((x, i) => (
                 <td
@@ -209,7 +221,7 @@ export function Chart({
     form === "pairs" ||
     form === "stack";
   return (
-    <figure className="chart">
+    <figure className={isRtl(lang) ? "chart rtl-words" : "chart"}>
       <figcaption className="ct" dir="auto">
         {chartText(c, c.title)}
       </figcaption>
@@ -241,7 +253,7 @@ export function Chart({
                         : { left: `${xOf(f.value)}%` }
                     }
                   >
-                    {f.label}
+                    {chartText(c, f.label)}
                   </span>
                 ))}
               </span>
@@ -252,7 +264,7 @@ export function Chart({
             <li key={r.label} title={`${chartText(c, r.label)}: ${print(r)}`}>
               <span className="bl">
                 {chartText(c, r.label)}
-                {rowSource(r)}
+                {rowSource(r, c)}
               </span>
               <span className="bt">
                 <span
@@ -310,14 +322,14 @@ export function Chart({
         <p className="fig-src cs">
           {cut > 0 &&
             `${c.rows.length} ${words.of} ${full.rows.length} ${words.rows} `}
-          {words.source}: <SourceLine {...c} />
+          {words.source}: <ChartSource c={c} />
         </p>
       ) : (
         <p className="fig-src cs">
           {form === "heat" &&
             heatMax(c) > 0 &&
             `${words.strongest}: ${heatMax(c)}%${c.columns!.slice(1).some(unshaded) ? "; " + words.turnout : ""}. `}
-          {words.source}: <SourceLine {...c} />
+          {words.source}: <ChartSource c={c} />
           {c.note && (
             <>
               . <Linked text={chartText(c, c.note)} />
