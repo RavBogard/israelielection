@@ -4,6 +4,8 @@ import { longDate } from "@/lib/format";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { SCORECARD } from "@/lib/i18n/scorecard";
 import { seatContextForRender } from "@/lib/seat-context-server";
+import { decidedSeats } from "@/lib/campaign-archive";
+import { resultsNow } from "@/lib/results-live";
 import { scorecardFor } from "./ForecastScorecard";
 
 /** The /about "How our forecast did" note: nothing until the seats are official, then a pointer to the scorecard. */
@@ -23,5 +25,5 @@ export function ForecastScoreNoteView({ context, lang }: { context: SharedSeatCo
 }
 
 export default async function ForecastScoreNote({ lang = "en" }: { lang?: Lang }) {
-  return <ForecastScoreNoteView context={await seatContextForRender()} lang={lang} />;
+  return <ForecastScoreNoteView context={decidedSeats(await seatContextForRender(), resultsNow())} lang={lang} />;
 }

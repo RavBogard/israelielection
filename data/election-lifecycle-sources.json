@@ -31,7 +31,8 @@
       "id": "knesset-government",
       "publisher": "Knesset",
       "authority": "knesset",
-      "index": "https://main.knesset.gov.il/EN/mk/government/Pages/governments.aspx",
+      "adapter": "knesset_prime_ministers",
+      "index": "https://knesset.gov.il/OdataV4/ParliamentInfo/KNS_PersonToPosition?$filter=PositionID%20eq%2045&$orderby=StartDate%20desc&$top=10&$expand=KNS_Person",
       "hosts": [
         "main.knesset.gov.il",
         "m.knesset.gov.il",

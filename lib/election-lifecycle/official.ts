@@ -48,6 +48,8 @@ export function parseOfficialSeats(
     throw new Error("wrong_election");
   const finalHeadings = [
     ...html.matchAll(/<(h[1-6]|span|strong|p)\b[^>]*>([\s\S]*?)<\/\1>/gi),
+    // The 26th Knesset page states finality in a <div> of its own. Only a div holding nothing but that text counts.
+    ...html.matchAll(/<(div)\b[^>]*>([^<]*)<\/div>/gi),
   ].map((m) => textOf(m[2]));
   if (
     !finalHeadings.some((s) =>
@@ -71,7 +73,7 @@ export function parseOfficialSeats(
     votes: Record<string, number> = {},
     parties: SharedSeatContext["parties"] = [],
     seen = new Set<string>();
-  const voteCol = header.findIndex((c) => /מספר.*קולות.*לרשימה/.test(c));
+  const voteCol = header.findIndex((c) => /(?:מספר.*קולות.*|^קולות כשרים )לרשימה/.test(c));
   for (const row of table) {
     if (
       row === header ||

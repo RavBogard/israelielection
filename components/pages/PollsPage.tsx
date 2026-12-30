@@ -20,7 +20,9 @@ import { blocTrend, scaledTrends } from "@/lib/trend";
 import { houseEffects } from "@/lib/house-effects";
 import { newestPoll } from "@/lib/bloc-change";
 import { averageFinding, citeText, counterText, leaderFinding, leanFinding, majorityCounts, moverFinding, raceFinding, spreadFinding, variantFinding } from "@/lib/polls-desk";
-import { resultsConfig } from "@/lib/results-live";
+import { resultsConfig, resultsNow } from "@/lib/results-live";
+import { decidedSeats } from "@/lib/campaign-archive";
+import { ArchiveNote } from "@/components/CampaignArchive";
 import BlocRace from "@/components/polls/BlocRace";
 import HouseEffects from "@/components/polls/HouseEffects";
 import PollsterAccuracy from "@/components/polls/PollsterAccuracy";
@@ -44,7 +46,7 @@ const WIKI = "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Israeli
 
 /** The polls desk, /polls and /he/polls: the bloc race and the facts line, then four tabs. All words in lib/i18n/polls.ts. */
 export default async function PollsPage({ lang }: { lang: Lang }) {
-  const context = await seatContextForRender();
+  const context = decidedSeats(await seatContextForRender(), resultsNow());
   const he = lang !== "en";
   const methodText = lang === "he" ? HE_METHOD : toolMethod(lang);
   const t = POLLS[lang];
@@ -178,6 +180,7 @@ export default async function PollsPage({ lang }: { lang: Lang }) {
   return (
     <div className="ix pl">
       <div className="wrap">
+        <ArchiveNote lang={lang} />
         <ElectionRecord context={context} lang={lang}/>
       <PageHead
           title={context ? R.pollsTitle : t.title}

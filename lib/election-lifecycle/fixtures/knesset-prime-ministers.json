@@ -1,0 +1,86 @@
+{
+ "@odata.context": "https://knesset.gov.il/OdataV4/ParliamentInfo/$metadata#KNS_PersonToPosition(KNS_Person())",
+ "value": [
+  {
+   "Id": 34541,
+   "PersonID": 30836,
+   "PositionID": 45,
+   "KnessetNum": 26,
+   "StartDate": "2026-12-10T00:00:00+02:00",
+   "FinishDate": null,
+   "GovMinistryID": 1479,
+   "GovMinistryName": "משרד ראש הממשלה",
+   "DutyDesc": "ראש הממשלה",
+   "FactionID": null,
+   "FactionName": null,
+   "GovernmentNum": 38,
+   "CommitteeID": null,
+   "CommitteeName": null,
+   "IsCurrent": true,
+   "LastUpdatedDate": "2026-12-10T23:30:04.153+02:00",
+   "KNS_Person": {
+    "Id": 30836,
+    "LastName": "איזנקוט",
+    "FirstName": "גדי",
+    "GenderID": 251,
+    "GenderDesc": "זכר",
+    "IsCurrent": true,
+    "LastUpdatedDate": "2026-11-04T10:13:42.4+02:00"
+   }
+  },
+  {
+   "Id": 34132,
+   "PersonID": 965,
+   "PositionID": 45,
+   "KnessetNum": 26,
+   "StartDate": "2026-11-10T00:00:00+02:00",
+   "FinishDate": "2026-12-10T00:00:00+02:00",
+   "GovMinistryID": 568,
+   "GovMinistryName": "משרד ראש הממשלה",
+   "DutyDesc": "ראש הממשלה",
+   "FactionID": null,
+   "FactionName": null,
+   "GovernmentNum": 37,
+   "CommitteeID": null,
+   "CommitteeName": null,
+   "IsCurrent": false,
+   "LastUpdatedDate": "2026-12-10T23:16:00+02:00",
+   "KNS_Person": {
+    "Id": 965,
+    "LastName": "נתניהו",
+    "FirstName": "בנימין",
+    "GenderID": 251,
+    "GenderDesc": "זכר",
+    "IsCurrent": true,
+    "LastUpdatedDate": "2026-11-04T10:13:42.387+02:00"
+   }
+  },
+  {
+   "Id": 30679,
+   "PersonID": 965,
+   "PositionID": 45,
+   "KnessetNum": 25,
+   "StartDate": "2022-12-29T00:00:00+02:00",
+   "FinishDate": "2026-11-10T00:00:00+02:00",
+   "GovMinistryID": 568,
+   "GovMinistryName": "משרד ראש הממשלה",
+   "DutyDesc": "ראש הממשלה",
+   "FactionID": null,
+   "FactionName": null,
+   "GovernmentNum": 37,
+   "CommitteeID": null,
+   "CommitteeName": null,
+   "IsCurrent": false,
+   "LastUpdatedDate": "2026-11-04T10:00:52.987+02:00",
+   "KNS_Person": {
+    "Id": 965,
+    "LastName": "נתניהו",
+    "FirstName": "בנימין",
+    "GenderID": 251,
+    "GenderDesc": "זכר",
+    "IsCurrent": true,
+    "LastUpdatedDate": "2026-11-04T10:13:42.387+02:00"
+   }
+  }
+ ]
+}
