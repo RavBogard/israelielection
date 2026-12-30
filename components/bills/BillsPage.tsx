@@ -30,7 +30,7 @@ export default function BillsPage({ lang = "en" }: { lang?: Lang }) {
     const v = b.votes[s];
     if (v) {
       const c = countOf(v), lost = !!c && c[0] < c[1];
-      return <td key={s} className={lost ? "lost" : "won"} data-stage={names[s]}><b>{lost ? t("Rejected") : t("Passed")}</b><span>{shortDate(v.date, lang)}{c && <> · <bdi dir="ltr">{n(c[0])}–{n(c[1])}</bdi></>}</span></td>;
+      return <td key={s} className={lost ? "lost" : "won"} data-stage={names[s]}><b>{lost ? t("Rejected") : t("Passed")}</b><span>{shortDate(v.date, lang)}{c && <><i aria-hidden="true"> · </i><bdi dir="ltr">{n(c[0])}–{n(c[1])}</bdi></>}</span></td>;
     }
     if (s === "early" && b.government) return <td key={s} className="na" data-stage={names[s]}><span>{t("Not needed")}</span></td>;
     const open = b.group !== "stopped" && STAGES.find((x) => !b.votes[x] && !(x === "early" && b.government)) === s;

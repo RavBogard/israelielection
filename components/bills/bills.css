@@ -31,5 +31,7 @@
   .bl-track tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-bottom: 14px; }
   .bl-track th { grid-column: 1 / -1; }
   .bl-track td::before { content: attr(data-stage); display: block; font-size: 12px; }
+  .bl-track td i { display: none; }
+  .bl-track td bdi { display: block; }
   .bl-promised li { grid-template-columns: 1fr; }
 }
