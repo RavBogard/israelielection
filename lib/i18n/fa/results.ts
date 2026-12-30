@@ -25,7 +25,7 @@ const en: ResultsText = {
     letters: {
         h: "نامه های رای",
         note: (n: number) => `رای دهندگان برگه ای را انتخاب می کنند که با حروف فهرست چاپ شده است. شمارش کمیته آرا را با آن نامه ها گزارش می کند. اینها حروف لیست های ${n}، مسیرهای این سایت، از 38 در برگه رأی هستند.`,
-        th: { letters: "نامه ها", list: "فهرست کنید", leader: "رهبر" },
+        th: { letters: "حروف", list: "فهرست", leader: "رهبر" },
         source: "منبع: ",
     },
     method: {
@@ -53,7 +53,7 @@ const en: ResultsText = {
     exitTable: {
         pending: "نظرسنجی خروجی سه کانال در هنگام پخش در اینجا اضافه می شود و ائتلاف ساز آنها را به عنوان انتخاب پیشنهاد می کند.",
         h: (beside: boolean) => `نظرسنجی خروجی توسط list${beside ? "، در کنار شمارش" : ""}`,
-        list: "فهرست کنید",
+        list: "فهرست",
         countSoFar: "شمارش تا این لحظه",
         below: "زیر آستانه",
         source: (il: string, polls: string) => `نظرسنجی های خروج به عنوان پخش در ${il} به وقت اسرائیل: ${polls}. آنها برآورد هستند. شمارش مربوط به کمیته است.`,
@@ -84,7 +84,7 @@ const en: ResultsText = {
         prior: (roll: string, eligible: string) => ` این سهم در مقابل ${roll} (واجد شرایط ${eligible}) است تا زمانی که کمیته کل 2026 خود را منتشر کند.`,
         build: "از این نتایج یک ائتلاف بسازید",
         byList: "بر اساس فهرست",
-        th: { list: "فهرست کنید", seats: "کرسی ها", letters: "نامه ها", votes: "آرا", share: "به اشتراک بگذارید", diff: "تفاوت" },
+        th: { list: "فهرست", seats: "کرسی ها", letters: "حروف", votes: "آرا", share: "سهم آرا", diff: "تفاوت" },
         below: "زیر آستانه",
         others: (n: number | null) => `لیست های دیگر${n !== null ? ` (${n})` : ""}`,
         srcThreshold: (votes: string, pct: string) => `آستانه: ${votes} رای (${pct} درصد آرای معتبر تاکنون شمارش شده است). `,
@@ -132,7 +132,7 @@ const en: ResultsText = {
             string,
             string
         ],
-        th: { list: "فهرست کنید", votes: "تغییر رای", seats: "تخمینی تغییر کرسی" },
+        th: { list: "فهرست", votes: "تغییر رای", seats: "تخمینی تغییر کرسی" },
     },
     asPollNote: (localities: number, thresholdVotes: string) => `آرا تا کنون در محلات ${localities} شمارش شده است. کرسی های تخمین زده شده توسط این سایت از آنها (آستانه آرای ${thresholdVotes}).`,
     lists: {} as Record<string, string>,

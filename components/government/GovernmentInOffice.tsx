@@ -29,7 +29,7 @@ function House() {
       </div>
       <ul className="gio-key">{ROLES.map((r) => <li key={r}><span className={`gio-sw ${r}`} aria-hidden="true" />{ROLE[r]} <b>{seatsOf(r)}</b></li>)}</ul>
       <figcaption>
-        The coalition is {shortOfMajority()} seats short of {MAJORITY}. It won its confidence vote {g.vote.for} to {g.vote.against}, with {g.vote.abstained} abstaining and {g.vote.absent} absent. {g.vote.note} Seats are the factions as they sit now, after B&apos;Yachad split.
+        The coalition is {shortOfMajority()} seats short of {MAJORITY}. It won its confidence vote {g.vote.for} to {g.vote.against}, with {g.vote.abstained} abstaining and {g.vote.absent} absent. {g.vote.note} Seats are the factions as they sit now, after B&apos;Yachad and Religious Zionism–Zehut split.
       </figcaption>
       <Srcs list={[g.vote.source]} />
     </figure>

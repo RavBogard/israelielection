@@ -1,0 +1,11 @@
+/* The final result (components/results/FinalResult.tsx). The seat grid and legend are the count board's own (results.css). */
+.rs .fr-totals { margin: 18px 0 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.rs .fr-totals div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.rs .fr-totals dt { color: var(--ink-2); }
+.rs .fr-totals dd { margin: 0; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rs .fr-table th[scope="row"] { font-weight: 400; text-align: start; }
+.rs .fr-table .sw { margin-inline-end: 8px; }
+.rs .fr-table .fr-seats { font: 700 18px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.rs .fr-table .now-chip { margin-inline-start: 0; }
+@media (max-width: 640px) { .rs .fr-table th, .rs .fr-table td { font-size: 13px; padding-inline-end: 6px; } }
+.rs .fr-since { margin-top: 18px; }

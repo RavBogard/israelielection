@@ -25,7 +25,7 @@ const en: ResultsText = {
     letters: {
         h: "Die Wahlbriefe",
         note: (n: number) => `W\u00E4hler w\u00E4hlen einen Zettel, auf dem die Buchstaben einer Liste gedruckt sind. Die Ausz\u00E4hlung des Ausschusses gibt die Stimmen dieser Briefe an. Dies sind die Buchstaben der ${n}-Listen, die diese Website verfolgt, von 38 auf dem Stimmzettel.`,
-        th: { letters: "Briefe", list: "Liste", leader: "Anf\u00FChrer" },
+        th: { letters: "Buchstaben", list: "Liste", leader: "Anf\u00FChrer" },
         source: "Quelle: ",
     },
     method: {
@@ -84,7 +84,7 @@ const en: ResultsText = {
         prior: (roll: string, eligible: string) => ` Der Anteil ist gegen ${roll} (${eligible} berechtigt), bis der Ausschuss seine 2026-Gesamtsumme ver\u00F6ffentlicht.`,
         build: "Bilden Sie aus diesen Ergebnissen eine Koalition",
         byList: "Nach Liste",
-        th: { list: "Liste", seats: "Sitze", letters: "Briefe", votes: "Stimmen", share: "Teilen", diff: "Unterschied" },
+        th: { list: "Liste", seats: "Sitze", letters: "Buchstaben", votes: "Stimmen", share: "Anteil", diff: "Unterschied" },
         below: "unter dem Schwellenwert",
         others: (n: number | null) => `Andere Listen${n !== null ? ` (${n})` : ""}`,
         srcThreshold: (votes: string, pct: string) => `Schwellenwert: ${votes} Stimmen (${pct} % der bisher gez\u00E4hlten g\u00FCltigen Stimmen). `,
