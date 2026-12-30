@@ -54,7 +54,7 @@ function Ladder() {
         ))}
       </ol>
       <p className="agr-end"><time dateTime={end}>{shortDate(end)}</time> Last day to pass the 2027 budget. If it has not passed, the Knesset dissolves.</p>
-      <figcaption>{a.ladder.extension} The same steps follow if other service deadlines are missed. <span className="fig-src"><Refs refs={a.ladder.refs} /></span></figcaption>
+      <figcaption>{a.ladder.extension} Missing the other service deadlines starts the same steps. <span className="fig-src"><Refs refs={a.ladder.refs} /></span></figcaption>
     </figure>
   );
 }
