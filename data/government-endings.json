@@ -3,6 +3,85 @@
   "electionId": "il-knesset-26",
   "title": "How the government could fall",
   "standfirst": "Eisenkot's government can lose its majority and stay in office. It ends when the budget misses its deadline, when 61 members act together, or when the prime minister goes.",
+  "path": {
+    "title": "To last past {budget}, the government has to pass a budget",
+    "lead": "The coalition agreement holds back the final budget votes until a law on military service passes. Paths are not ranked by likelihood.",
+    "nodes": {
+      "now": {
+        "title": "A committee drafts the service law",
+        "sub": "Its report is due {committee}"
+      },
+      "law": {
+        "title": "Does the Basic Law: Service pass?",
+        "sub": "Due {law}. It can still pass later",
+        "go": "If it passes, the final budget votes can open. If not, only the partners can open them, by changing their agreement."
+      },
+      "lift": {
+        "title": "Do the partners open the votes anyway?",
+        "sub": "The bar is in their agreement, not in law",
+        "go": "If they do, the final budget votes can open. If they do not by {budget}, the Knesset dissolves."
+      },
+      "open": {
+        "title": "The final budget votes can open",
+        "sub": "The second and third votes"
+      },
+      "budget": {
+        "title": "Does the budget pass by {budget}?",
+        "sub": "More votes for than against",
+        "go": "If it passes, the government carries on. If not, the Knesset dissolves."
+      },
+      "on": {
+        "title": "The government carries on",
+        "sub": "Until its next test"
+      },
+      "end": {
+        "title": "The Knesset dissolves",
+        "sub": "An election follows, on {election} by our count"
+      }
+    },
+    "anyTitle": "Other ways out, at any time",
+    "any": [
+      {
+        "lead": "61 votes to dissolve the Knesset:",
+        "text": "an election."
+      },
+      {
+        "lead": "61 votes for a named new government:",
+        "text": "it takes over with no election."
+      },
+      {
+        "lead": "The prime minister goes:",
+        "text": "talks on a new government, then possibly an election."
+      },
+      {
+        "lead": "The prime minister dissolves the Knesset, with the president's consent:",
+        "text": "an election, unless 61 members object."
+      }
+    ],
+    "note": "The parties to the main agreement can change it in writing. It also bars changes to its \"core clauses\", but the published text leaves the list of those clauses blank, so it is unclear whether the bar on budget votes is one of them. UTJ's own agreement has a similar bar for later in the spring, and changing that needs UTJ's signature. We read the Hebrew through automated translation.",
+    "sources": [
+      {
+        "name": "Main coalition agreement, clauses 12 and 30 (Hebrew)",
+        "date": "2026-12-09",
+        "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf"
+      },
+      {
+        "name": "UTJ agreement, clauses 7 and 8 (Hebrew)",
+        "date": "2026-12-09",
+        "url": "https://img.mako.co.il/2026/12/09/tora.pdf"
+      },
+      {
+        "name": "Basic Law: The Knesset",
+        "date": null,
+        "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawTheKnesset.pdf"
+      },
+      {
+        "name": "Basic Law: The Government",
+        "date": null,
+        "url": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawTheGovernment.pdf"
+      }
+    ]
+  },
   "dissenters": [
     {
       "name": "Elyasaf Peretz",

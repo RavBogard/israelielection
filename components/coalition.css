@@ -180,6 +180,11 @@
 .cb .together .uns summary { cursor: pointer; min-height: 24px; }
 .cb .together .uns p { margin: 4px 0 0; font-family: var(--display); font-size: 14.5px; line-height: 1.45; color: var(--text); }
 
+/* A faction the reader has moved from where it stands today: a dotted outline outside the card, and words on it. */
+.cb .slip.changed, .cb .pchip.changed { outline: 3px dotted var(--ink); outline-offset: 3px; }
+.cb .slip.changed .face:focus-visible { outline-offset: -4px; }
+.cb .changed-from { margin: 0; padding: 0 14px 10px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.cb .changed-key i { display: inline-block; inline-size: 16px; block-size: 12px; margin-inline-end: 9px; border: 2px dotted var(--ink); vertical-align: -1px; }
 /* What became of a pledge once the government was sworn in. */
 .cb .warn .since { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--warn-line); }
 .cb .warn.info .since { border-top-color: var(--info-line); }
