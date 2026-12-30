@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import election from "../data/election.json";
 import { ISSUES } from "./articles";
-import { agreements as a, budgetDeadline, clausesFor, docOf, ladderSteps, promises, promiseState } from "./coalition-agreements";
+import { agreements as a, budgetDeadline, clausesFor, docOf, GRADES, ladderSteps, promises, promiseState } from "./coalition-agreements";
 import { governmentInOffice as g } from "./government-in-office";
 
 const refs = [...a.clauses.flatMap((c) => c.refs), ...a.commitments.flatMap((c) => c.refs), ...a.conflicts.flatMap((c) => [c.a.ref, c.b.ref]), ...a.ladder.refs];
@@ -31,17 +31,28 @@ describe("coalition agreements", () => {
     expect(budgetDeadline()).toBe("2027-05-09"); // the page says the steps end 16 days before it
   });
   it("never assumes a passed date was met", () => {
-    expect(promiseState({ status: "ahead", date: "2027-01-09" }, "2027-01-09")).toBe("ahead");
-    expect(promiseState({ status: "ahead", date: "2027-01-09" }, "2027-01-10")).toBe("passed");
-    expect(promiseState({ status: "done", date: "2027-01-09" }, "2027-01-10")).toBe("done");
+    expect(promiseState({ grade: "none", date: "2027-01-09" }, "2027-01-09", "2026-12-30")).toBe("none");
+    expect(promiseState({ grade: "none", date: "2027-01-09" }, "2027-01-10", "2026-12-30")).toBe("passed");
+    expect(promiseState({ grade: "begun", date: "2027-01-09" }, "2027-01-10", "2026-12-30")).toBe("passed");
+    expect(promiseState({ grade: "done", date: "2027-01-09" }, "2027-01-10", "2026-12-30")).toBe("done");
+  });
+  it("grades every promise by the printed rules, and agrees with the government record", () => {
+    expect(Object.keys(a.grades)).toEqual([...GRADES]);
+    for (const p of promises) {
+      expect(GRADES, p.id).toContain(p.grade);
+      if (p.date < a.checked) expect(["done", "partly", "missed"], p.id).toContain(p.grade); // a date gone by must be settled at each check
+      if (p.date > a.checked) expect(p.grade, p.id).not.toBe("missed");
+    }
+    const allowed = { done: ["done", "partly"], missed: ["missed"], ahead: ["begun", "none", "partly"] };
+    for (const c of a.commitments) if (c.step) expect(allowed[g.dates.find((d) => d.title === c.step)!.status], c.id).toContain(c.grade);
   });
   it("covers every issue page and every topic", () => {
     for (const i of ISSUES) expect(clausesFor(i).length, i).toBeGreaterThan(0);
     for (const t of a.topics) expect(a.clauses.some((c) => c.topic === t.id), t.id).toBe(true);
     for (const c of a.clauses) expect(a.topics.some((t) => t.id === c.topic), c.id).toBe(true);
   });
-  it("a finished or missed promise carries a source; sources are https and dated", () => {
-    for (const p of promises) if (p.status !== "ahead") expect(p.sources.length, p.id).toBeGreaterThan(0);
+  it("a promise graded above not begun, or missed, carries a source; sources are https and dated", () => {
+    for (const p of promises) if (p.grade !== "none") expect(p.sources.length, p.id).toBeGreaterThan(0);
     for (const s of [...promises.flatMap((p) => p.sources), ...a.clauses.flatMap((c) => c.sources), a.conflictsSource]) {
       expect(s.url).toMatch(/^https:\/\//); expect(s.url).not.toMatch(/wikipedia/); expect(s.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
