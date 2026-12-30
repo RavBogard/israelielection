@@ -11,8 +11,8 @@ vi.mock("./i18n", async (orig) => ({
 describe("alternates", () => {
   it("does not advertise pending source-prose translations as reviewed editions", () => {
     expect(alternates("/party-history")).toEqual({ canonical: "/party-history", types: RSS });
-    // The courts guide has no reviewed translation; /about has all six.
-    expect(Object.keys((alternates("/issues/courts") as { languages?: object }).languages ?? {}).sort()).toEqual([]);
+    // The courts page is checked in Hebrew only so far; /about has all six.
+    expect(Object.keys((alternates("/issues/courts") as { languages?: object }).languages ?? {}).sort()).toEqual(["en", "he", "x-default"]);
     expect(Object.keys((alternates("/about") as { languages?: object }).languages ?? {}).sort()).toEqual([...LANGS, "x-default"].sort());
   });
   it("announces both implemented party-directory tools in all seven locales", () => {
