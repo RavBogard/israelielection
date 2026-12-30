@@ -2,7 +2,7 @@ import type { Lang } from "./index";
 const copy = {
   en: [
     "Email updates",
-    "Choose the updates you want. Email delivery needs a separate confirmation; reading suggestions stay in this browser.",
+    "Choose the updates you want. Email delivery needs a separate confirmation.",
     "Email address",
     "Language",
     "Daily digest",
@@ -30,7 +30,7 @@ const copy = {
   ],
   he: [
     "עדכונים בדוא״ל",
-    "בחרו עדכונים. משלוח בדוא״ל דורש אישור נפרד; הצעות קריאה נשארות בדפדפן הזה.",
+    "בחרו עדכונים. משלוח בדוא״ל דורש אישור נפרד.",
     "כתובת דוא״ל",
     "שפה",
     "סיכום יומי",
@@ -58,7 +58,7 @@ const copy = {
   ],
   ar: [
     "تحديثات بالبريد",
-    "اختر التحديثات. يتطلب البريد تأكيدًا منفصلًا؛ تبقى اقتراحات القراءة في هذا المتصفح.",
+    "اختر التحديثات. يتطلب البريد تأكيدًا منفصلًا.",
     "البريد الإلكتروني",
     "اللغة",
     "ملخص يومي",
@@ -86,7 +86,7 @@ const copy = {
   ],
   fa: [
     "به‌روزرسانی ایمیلی",
-    "موضوع‌ها را انتخاب کنید. ایمیل تأیید جداگانه می‌خواهد؛ پیشنهادهای مطالعه در این مرورگر می‌مانند.",
+    "موضوع‌ها را انتخاب کنید. ایمیل تأیید جداگانه می‌خواهد.",
     "نشانی ایمیل",
     "زبان",
     "خلاصه روزانه",
@@ -114,7 +114,7 @@ const copy = {
   ],
   de: [
     "E-Mail-Updates",
-    "Wählen Sie Themen. E-Mails erfordern eine eigene Bestätigung; Lesevorschläge bleiben in diesem Browser.",
+    "Wählen Sie Themen. E-Mails erfordern eine eigene Bestätigung.",
     "E-Mail-Adresse",
     "Sprache",
     "Tägliche Zusammenfassung",
@@ -142,7 +142,7 @@ const copy = {
   ],
   fr: [
     "Actualités par courriel",
-    "Choisissez vos sujets. Les courriels demandent une confirmation distincte ; les suggestions restent dans ce navigateur.",
+    "Choisissez vos sujets. Les courriels demandent une confirmation distincte.",
     "Adresse électronique",
     "Langue",
     "Résumé quotidien",
@@ -170,7 +170,7 @@ const copy = {
   ],
   zh: [
     "邮件更新",
-    "选择主题。邮件需要单独确认；阅读推荐仅保留在本浏览器。",
+    "选择主题。邮件需要单独确认。",
     "电子邮箱",
     "语言",
     "每日摘要",

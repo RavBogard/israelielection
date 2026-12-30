@@ -26,5 +26,5 @@ function Foreword() {
 }
 
 export default function Page() {
-  return <ArticleShell meta={meta} Body={Body} section={{ href: "/", title: "Israel Votes" }} foreword={<><Foreword /><ForecastScoreNote /><AboutSupport /></>} />;
+  return <ArticleShell meta={meta} Body={Body} section={{ href: "/", title: "Israel Votes" }} foreword={<><Foreword /><ForecastScoreNote /><AboutSupport /></>} current="/about" />;
 }
