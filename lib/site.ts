@@ -18,7 +18,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/government",label:"The government",aliases:["Forming a government","Government and formation"],description:"The government, how it was formed, and the sources for both."},
   {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
-  {href:"/parliament",label:"Parliament",description:"Seat allocation, separated from verified membership records."},
+  {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
   {href:"/policies",label:"Policies",description:"Sourced policy background and documented implementation evidence."},
   {href:"/changes",label:"Changes and evidence",description:"Confirmed events, source evidence and saved seat revisions."},
  ]},
