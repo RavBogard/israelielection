@@ -22,8 +22,13 @@ import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
 import { STANDING } from "@/lib/i18n/standing-home";
 import EmbedFooter from "@/components/EmbedFooter";
+import DeadlineBoard from "@/components/government/DeadlineBoard";
+import { endings } from "@/lib/government-endings";
+import { israelDate } from "@/lib/home-since";
+import { pageText } from "@/lib/i18n/page-text";
+import { resultsNow } from "@/lib/results-live";
 
-export type EmbedKind = "grid" | "average" | "builder";
+export type EmbedKind = "deadlines" | "grid" | "average" | "builder";
 export type EmbedQuery = Promise<Record<string, string | string[] | undefined>>;
 /** The query keys that name a saved set of seats (lib/seat-selection.ts). */
 const SAVED = ["context", "poll"];
@@ -45,6 +50,13 @@ export default async function EmbedPage({
   );
   const revision = q.get("context") ?? undefined;
   const inOffice = governmentInOffice.electionId === currentElection().id;
+  if (kind === "deadlines")
+    return (
+      <div className="embed-page" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
+        <DeadlineBoard lang={lang} today={israelDate(resultsNow())} heading={pageText(lang)("Will Israel's government last?")} sources={false} />
+        <EmbedFooter lang={lang} path="/government/how-it-could-end" asOf={endings.checked} dateLine={STANDING[lang].heading} />
+      </div>
+    );
   // A frame with no saved selection shows today's Knesset, at the address it always had. A pinned one keeps its own seats.
   if (kind === "grid" && inOffice && !SAVED.some((k) => q.has(k)))
     return (

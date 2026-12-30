@@ -18,6 +18,8 @@ export type PathNodeId = "now" | "law" | "lift" | "open" | "budget" | "on" | "en
 type Endings = {
   path: { title: string; lead: string; nodes: Record<PathNodeId, { title: string; sub: string; /** Where each answer leads, in words: what phones and screen readers get instead of the arrows. */ go?: string }>; anyTitle: string; any: { lead: string; text: string }[]; note: string; sources: GovSource[] };
   checked: string; electionId: string; title: string; standfirst: string;
+  /** The dates that could end the government, by id in government-in-office.json, and what follows if each is missed. */
+  watch: { id: string; ifMissed: string }[];
   dissenters: { name: string; faction: string }[];
   tests: VoteTest[]; scenarios: Scenario[]; routes: EndRoute[];
   lanes: { id: string; title: string; steps: LaneStep[] }[]; lanesNote: string; lanesSources: GovSource[];
@@ -79,3 +81,7 @@ export function fullRoute(r: EndRoute) {
 
 /** Coalition seats if the named factions came in. */
 export const coalitionWith = (ids: string[]) => seatsOf("coalition") + governmentInOffice.factions.filter((f) => ids.includes(f.id) && f.role !== "coalition").reduce((n, f) => n + f.seats, 0);
+
+/** UTJ's release steps after a missed service law (its agreement, clause 7): 14 days to repair it, then 30 more. */
+export const utjFree = addDays(pathDates.law, 14), utjReleased = addDays(pathDates.law, 44);
+export const watched = endings.watch.map((w) => ({ ...w, step: dated(w.id) }));

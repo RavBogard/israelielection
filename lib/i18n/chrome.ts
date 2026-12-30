@@ -103,7 +103,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     items: [
       { href: "/he/government", label: "הממשלה והרכבתה", description: "הממשלה, איך הורכבה והמקורות לכך." },
       { href: "/he/government/agreements", label: "ההסכמים הקואליציוניים", description: "על מה חתמו השותפות, ואילו הבטחות קוימו." },
-      { href: "/he/government/how-it-could-end", label: "איך הממשלה עלולה ליפול", description: "הדרכים החוקיות לסיום כהונתה, והתאריכים החשובים." },
+      { href: "/he/government/how-it-could-end", label: "האם היא תחזיק מעמד?", description: "המועדים שעלולים לסיים את כהונתה, וכל הדרכים החוקיות לכך." },
       { href: "/he/news", label: "התדריך היומי", description: "תדריך מתוארך בכל יום, עם קישורים לדיווחים המקוריים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
       { href: "/he/parliament", label: "חברי הכנסת והצבעותיהם", description: "כל 120 חברי הכנסת, הצד שבו כל אחד יושב ומה הצביעו." },
@@ -161,6 +161,7 @@ export const HE_NAV_UTILITIES: HeItem[] = [
   { href: "/he/search", label: "חיפוש", description: "" },
   { href: "/he/about", label: "אודות", description: "" },
   { href: "/he/start", label: "מסלול היכרות", description: "" },
+  { href: "/he/widgets", label: "וידג׳טים לאתר שלכם", description: "" },
   { href: "/he/corrections", label: "תיקונים ופניות", description: "" },
 ];
 export const HE_NAV_BAR = ["/he", "/he/search", "/he/about"];
