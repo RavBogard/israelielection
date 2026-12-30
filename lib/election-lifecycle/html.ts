@@ -158,9 +158,12 @@ export function articleOf(html: string, url?: string): PrimaryArticle {
   )
     .map((b) => textOf(b.html))
     .filter(Boolean);
-  const articles = elementBlocks(html, "article").filter(
-    (b) => !/class=["'][^"']*(?:card|elementor-post|post-card)/i.test(b.open),
-  );
+  const blocksOfArticle = elementBlocks(html, "article").filter(
+      (b) => !/class=["'][^"']*(?:card|elementor-post|post-card)/i.test(b.open),
+    ),
+    // Jewish Insider lists previews in <article> too; the story is the one marked page-content.
+    marked = blocksOfArticle.filter((b) => classHas(b.open, "page-content")),
+    articles = marked.length === 1 ? marked : blocksOfArticle;
   const body =
     content[0] ?? (articles.length === 1 ? textOf(articles[0].html) : "");
   return {
