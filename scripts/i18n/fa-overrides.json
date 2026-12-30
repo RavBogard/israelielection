@@ -1012,5 +1012,8 @@
   "; crosses blocs and is not allocated to one bloc here.": "; از بلوک‌ها عبور می کند و در اینجا به یک بلوک اختصاص داده نمی شود.",
   "the threshold in the central allocation": "حد نصاب در تخصیص مرکزی",
   "the threshold in this poll": "حد نصاب در این نظرسنجی",
-  "Seats from": "کرسی‌ها از"
+  "Seats from": "کرسی‌ها از",
+  "1 incomplete poll is excluded from this denominator.": "1 نظرسنجی ناقص است و در این شمار نیست.",
+  "1 of ZXPH0XZ complete polls": "1 از ZXPH0XZ نظرسنجی کامل",
+  " shows these lists reaching the 61-seat absolute-majority target.": " این فهرست‌ها را دارای اکثریت مطلق، یعنی 61 کرسی، نشان می‌دهد."
 }

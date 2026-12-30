@@ -13,6 +13,7 @@ import SeatBar from "../SeatBar";
 import type { Lang } from "@/lib/i18n";
 import { hePath } from "@/lib/i18n";
 import POLLS, { HE_METHOD } from "@/lib/i18n/polls";
+import { toolMethod } from "@/lib/i18n/tool-method";
 import { blocName, Ltr, partyName, pollsterName, Tx } from "./names";
 import "./polls-now.css";
 
@@ -150,7 +151,7 @@ export function PollsAlternative({ title, lang = "en" }: { title: string; lang?:
           </figure>
         ))}
       </div>
-      <p className="fig-src">{he ? HE_METHOD.variantNote : cfg.withoutVariant.note}</p>
+      <p className="fig-src">{lang === "he" ? HE_METHOD.variantNote : he ? toolMethod(lang).variantNote : cfg.withoutVariant.note}</p>
       <p className="fig-src">{N.forecastNote(forecast.majority.net, forecast.majority.oppZionist, forecast.majority.neither, forecast.runs.toLocaleString(locale(lang)))} <Link href={editionPath("/forecast", lang)!}>{N.forecastMethod}</Link>.</p>
     </section>
   );

@@ -1182,5 +1182,8 @@
   "the threshold, or passes in under half the polls": "نسبة الحسم، أو يمر في أقل من نصف الاستطلاعات",
   "the threshold so far": "نسبة الحسم حتى الآن",
   "the threshold in the central allocation": "نسبة الحسم في التخصيص المركزي",
-  "Seats from": "مقاعد من"
+  "Seats from": "مقاعد من",
+  "1 incomplete poll is excluded from this denominator.": "استطلاع واحد غير كامل لا يدخل في هذا العدد.",
+  "1 of ZXPH0XZ complete polls": "استطلاع واحد من ZXPH0XZ استطلاعات كاملة",
+  " shows these lists reaching the 61-seat absolute-majority target.": " تبلغ فيه هذه القوائم الأغلبية المطلقة، وهي 61 مقعدًا."
 }
