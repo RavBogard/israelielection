@@ -17,3 +17,12 @@
   .cab td:last-child::before { content: attr(data-label); display: block; font-size: 13px; color: var(--ink-2); }
   .cab td.none { display: none; }
 }
+/* What falls to the ministry above, with its date. */
+.cab tr.cab-due > td { border-top: 0; padding-top: 0; }
+.cab-due ul { gap: 4px; border-inline-start: 4px solid var(--role-coalition); padding-inline-start: 12px; }
+.cab-due li { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+.cab-due span { font-weight: 600; margin-inline-end: 6px; }
+@media (max-width: 600px) {
+  .cab tr.cab-due { display: block; border-top: 0; padding: 0 0 10px; }
+  .cab tr.cab-due > td::before { content: none; }
+}
