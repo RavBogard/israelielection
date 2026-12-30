@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import { datasetData } from "@/lib/article-search";
 import ResultsPage from "@/components/pages/ResultsPage";
 import resultsText from "@/lib/i18n/results";
 
@@ -10,5 +11,10 @@ export const metadata: Metadata = { title: t.title, description: t.description, 
 export const revalidate = 60;
 
 export default function Page() {
-  return <ResultsPage lang="en" revalidate={revalidate} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: datasetData("results") }} />
+      <ResultsPage lang="en" revalidate={revalidate} />
+    </>
+  );
 }
