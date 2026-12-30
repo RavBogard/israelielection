@@ -1038,5 +1038,8 @@
   "Every poll and the average": "每次民调和平均值",
   "The Polls": "民调",
   "Poll": "民调",
-  "Publisher": "发布方"
+  "Publisher": "发布方",
+  "1 incomplete poll is excluded from this denominator.": "1份不完整的民调未计入总数。",
+  "1 of ZXPH0XZ complete polls": "ZXPH0XZ份完整民调中有1份",
+  " shows these lists reaching the 61-seat absolute-majority target.": "显示这些名单达到61席的绝对多数。"
 }

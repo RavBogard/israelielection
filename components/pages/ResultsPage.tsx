@@ -66,7 +66,7 @@ const when = (d: Date, lang: Lang, long = false) => (lang !== "en" && lang !== "
 const byId = (id: string | null) => parties.find((p) => p.id === id);
 const name = (id: string, lang: Lang) => listName(byId(id) ?? { id, name: id }, lang);
 const pairName = (ids: string[], lang: Lang) =>
-  lang === "en" ? ids.map((id) => byId(id)?.name ?? id).join(" and ") : resultsText.he.method.pair(name(ids[0], lang).text, name(ids[1], lang).text);
+  lang === "en" ? ids.map((id) => byId(id)?.name ?? id).join(" and ") : resultsText[lang].method.pair(name(ids[0], lang).text, name(ids[1], lang).text);
 /** A table row's swatch, spaced from the name on the inline end side (English keeps its physical margin). */
 const swatch = (id: string, lang: Lang) => (lang !== "en" ? { background: partyColor(id), marginInlineEnd: 8 } : { background: partyColor(id), marginRight: 8 });
 /** A signed figure; in Hebrew it runs left to right inside the line. */

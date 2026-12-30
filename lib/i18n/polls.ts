@@ -239,12 +239,11 @@ const en = {
       `Publication window anchor: ${date ?? "no campaign poll available"}. ${n} included polls from ${days} days ending at that date. These are not necessarily separate research firms or independent samples.`,
     selectOne: "Select at least one list.",
     noPolls: "No current polls remain under these choices. Restore the site method or include a publisher.",
-    majority: (k: number, n: number) => `${k} of ${n} complete polls`,
-    // The English needs no count here; the Hebrew negates for zero.
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    majorityTail: (_k: number): string => " show these lists reaching the 61-seat absolute-majority target.",
+    majority: (k: number, n: number) => (k === 1 ? `1 of ${n} complete polls` : `${k} of ${n} complete polls`),
+    // The verb follows the count; the Hebrew also negates for zero.
+    majorityTail: (k: number): string => (k === 1 ? " shows these lists reaching the 61-seat absolute-majority target." : " show these lists reaching the 61-seat absolute-majority target."),
     observed: (lo: string, hi: string) => ` Their observed range is ${lo}–${hi} seats.`,
-    incomplete: (n: number) => `${n} incomplete polls are excluded from this denominator.`,
+    incomplete: (n: number) => (n === 1 ? "1 incomplete poll is excluded from this denominator." : `${n} incomplete polls are excluded from this denominator.`),
     avgLead: (partial: boolean): string => (partial ? "The known subtotal of the" : "The"),
     avgMid: " normalized coalition average is ",
     avgSeats: (v: string) => `${v} seats`,

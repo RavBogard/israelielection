@@ -902,5 +902,8 @@
   "ZXPH0XZ current ZXPH1XZ.": "ZXPH0XZ aktuelle ZXPH1XZ.",
   "Fails": "Reicht nicht",
   "Alternative average": "Alternativ",
-  "all ": "allen "
+  "all ": "allen ",
+  "1 incomplete poll is excluded from this denominator.": "1 unvollständige Umfrage ist in dieser Grundgesamtheit nicht enthalten.",
+  "1 of ZXPH0XZ complete polls": "1 von ZXPH0XZ vollständigen Umfragen",
+  " shows these lists reaching the 61-seat absolute-majority target.": " sieht diese Listen bei der absoluten Mehrheit von 61 Sitzen."
 }
