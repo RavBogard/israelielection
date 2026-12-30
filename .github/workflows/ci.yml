@@ -17,5 +17,5 @@ jobs:
       - run: npm install --no-audit --no-fund  # not `npm ci`: lockfiles written on Windows drop Linux-only optional deps (npm bug)
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+      - run: bash scripts/ci-build.sh
       - run: npm run typecheck
