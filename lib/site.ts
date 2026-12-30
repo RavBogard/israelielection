@@ -1,11 +1,14 @@
 import type { Lang } from "./i18n";
+import { currentElection } from "./political-record/elections";
 
 /**
  * `short` is the masthead label; `aliases` are former labels search should still find; `afterClose` items join the menus once polls close.
+ * `menu` limits when the menus list an item: "campaign" pages leave for the election archive once a government is in office, and "governing" ones
+ * (the archive) come in their place. Search, the sitemap and All resources list every page regardless.
  * Hebrew menus only: `hrefLang` marks a link to a page in the other edition (an English guide, marked "(באנגלית)");
  * `lang` marks a label still in English (a party name with no Hebrew overlay yet).
  */
-export type NavItem = { href: string; label: string; description: string; short?: string; aliases?: readonly string[]; afterClose?: true; hrefLang?: Lang; lang?: Lang };
+export type NavItem = { href: string; label: string; description: string; short?: string; aliases?: readonly string[]; afterClose?: true; menu?: "campaign" | "governing"; hrefLang?: Lang; lang?: Lang };
 export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
 
 /**
@@ -15,12 +18,10 @@ export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
  */
 export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
-  {href:"/government",label:"The government",aliases:["Forming a government","Government and formation"],description:"The government, how it was formed, and the sources for both."},
+  {href:"/government",label:"The government",aliases:["Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
   {href:"/news",label:"News and briefings",short:"News",description:"Dated daily briefings, linked to the original reporting."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
   {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
-  {href:"/policies",label:"Policies",description:"Sourced policy background and documented implementation evidence."},
-  {href:"/changes",label:"Changes and evidence",description:"Confirmed events, source evidence and saved seat revisions."},
  ]},
  {id:"parties",label:"Parties",items:[
   {href:"/parties",label:"Party Map",description:"Profiled lists sized by shared seat evidence, with sources."},
@@ -28,30 +29,30 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/party-history",label:"Party family tree",description:"Origins, splits, mergers and alliances over time."},
  ]},
  {id:"voters",label:"Issues and voters",items:[
-  {href:"/issues",label:"Issues",description:"The policy questions shaping the election."},
+  {href:"/issues",label:"Issues",aliases:["Policies"],description:"The policy questions shaping the election."},
   {href:"/communities",label:"Communities",aliases:["Voter communities"],description:"Voter communities, their histories and political concerns."},
   {href:"/vote-map",label:"Vote map",aliases:["Historical vote map"],description:"Verified locality results and historical election comparisons."},
   {href:"/american-lens",label:"American lens",aliases:["The American lens"],description:"Where American political categories help or misread Israel."},
  ]},
  {id:"elections",label:"Elections and polls",items:[
   {href:"/results",label:"Results",afterClose:true,description:"The official count on election night, with its source and time."},
-  {href:"/polls",label:"Polls",description:"Every seat poll of the campaign and the current average."},
-  {href:"/forecast",label:"Forecast",description:"The site's seat forecast, how it is made and how it is scored."},
-  {href:"/ballot",label:"Every ballot list",aliases:["Submitted ballot lists"],description:"All submitted lists, minor ones included, with their status."},
+  {href:`/elections/${currentElection().id}`,label:"2026 election archive",menu:"governing",description:"The campaign's polls, our forecast and every ballot list."},
+  {href:"/polls",label:"Polls",menu:"campaign",description:"Every seat poll of the campaign and the current average."},
+  {href:"/forecast",label:"Forecast",menu:"campaign",description:"The site's seat forecast, how it is made and how it is scored."},
+  {href:"/ballot",label:"Every ballot list",menu:"campaign",aliases:["Submitted ballot lists"],description:"All submitted lists, minor ones included, with their status."},
   {href:"/elections",label:"Election editions",description:"Permanent election records with current and saved evidence."},
  ]},
  {id:"how",label:"How it works",items:[
   {href:"/how-it-works",label:"Guides",aliases:["How elections work"],description:"The ballot, who can vote, seats and forming a government."},
   {href:"/timeline",label:"Timeline",aliases:["Political timeline"],description:"Elections, prime ministers and key events from 1977 to 2026."},
   {href:"/glossary",label:"Glossary",description:"Election vocabulary, Hebrew terms and pronunciations."},
-  {href:"/reference",label:"Reference library",description:"Guides, communities and issues with translation status."},
  ]},
 ];
 export const NAV_UTILITIES: readonly NavItem[] = [
  {href:"/subscriptions",label:"Email updates",description:"Choose email topics and confirm your subscription."},
  {href:"/start",label:"Start here",description:"The government in office, in about five minutes and five figures."},
  {href:"/search",label:"Search",description:"Find parties, leaders, issues and terms by name or alias."},
- {href:"/resources",label:"All resources",description:"Every section and tool on one page, with a picture of each."},
+ {href:"/resources",label:"All resources",aliases:["Reference library"],description:"Every section and tool on one page, with a picture of each."},
  {href:"/about",label:"About and method",short:"About",description:"The project, its sourcing, automation and privacy."},
  {href:"/corrections",label:"Media inquiries and corrections",short:"Media and corrections",description:"Contact Rabbi Daniel Bogard, or draft an account-free correction."},
 ];

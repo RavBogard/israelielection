@@ -17,6 +17,7 @@ import {
 } from "./html";
 import { extractEvents, PrimaryExtractionError } from "./extract";
 import { mergeEvents } from "./events";
+import { governmentsFormed } from "./knesset-government";
 import { revalidationPlan } from "./readiness";
 import { officialOptions, OFFICIAL_URLS, parseOfficialSeats } from "./official";
 import type {
@@ -34,6 +35,8 @@ type RegistrySource = {
   index: string;
   hosts: string[];
   partyIds: string[];
+  /** Structured register read without the language model. */
+  adapter?: "knesset_prime_ministers";
 };
 export async function acquireOfficial(ledger: LifecycleLedger, now: string) {
   const previous = ledger.health.find((h) => h.sourceId === "cec-official");
@@ -151,6 +154,27 @@ export async function acquirePoliticalSources(
       const health: SourceHealth[] = [],
         captures: { source: SourceRef; body: string }[] = [],
         events: PoliticalEvent[] = [];
+      if (source.adapter === "knesset_prime_ministers") {
+        const id = source.id + ":" + Buffer.from(source.index).toString("base64url"),
+          prior = (key: string) => ledger.health.find((h) => h.sourceId === key);
+        let status: SourceHealth["status"] = "unavailable";
+        try {
+          const body = await acquire(source.index, source.hosts);
+          status = "invalid";
+          const ref = sourceRecord(id, source.publisher, source.index, source.authority, body, now, "ParliamentInfo: prime ministers");
+          const formed = governmentsFormed(body, ref, now);
+          // A fact the register no longer shows is withdrawn.
+          for (const old of ledger.events)
+            if ((old.status === "confirmed" || old.status === "disputed") && old.sources.some((s) => s.id === id) && !formed.some((e) => e.id === old.id))
+              events.push({ ...old, status: "retracted" });
+          events.push(...formed);
+          captures.push({ source: ref, body });
+          status = "healthy";
+        } catch {}
+        for (const key of [source.id, id])
+          health.push(healthRecord(key, source.authority, status, now, prior(key)));
+        return { events, health, captures };
+      }
       const known = revalidationPlan(ledger, source.id, now).selected.map(
         (x) => x.ref,
       );

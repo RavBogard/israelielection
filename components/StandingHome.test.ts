@@ -85,7 +85,10 @@ describe("forecast page once official", () => {
     const official = renderToStaticMarkup(createElement(LangProvider, { lang: "en" }, await ForecastPage({ lang: "en" })));
     expect(official).not.toContain('class="election-record"');
     lifecycle.current = null;
+    // Before the committee approved the result; after it, the hand-checked result stands in for a missing record.
+    const clock = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-11-01T12:00:00Z"));
     const before = renderToStaticMarkup(createElement(LangProvider, { lang: "en" }, await ForecastPage({ lang: "en" })));
+    clock.mockRestore();
     expect(before).toContain('class="election-record"');
   });
 });

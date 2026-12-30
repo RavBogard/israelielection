@@ -130,7 +130,7 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
     (e) => e.status === "confirmed",
   ) ?? [])
     entries.push({
-      href: href("/changes") + "#event-" + event.id,
+      href: href("/government") + "#event-" + event.id,
       title:
         FORMATION[lang][event.templateKey] +
         (event.person ? ": " + event.person : ""),
@@ -175,9 +175,6 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
   const special: Record<string, string> = {
     "/elections": r.elections,
     "/parliament": r.parliament,
-    "/policies": r.policies,
-    "/changes": r.changes,
-    "/reference": r.reference,
     "/search": t.title,
   };
   for (const nav of NAV)
