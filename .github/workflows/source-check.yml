@@ -1,0 +1,19 @@
+name: Source check
+
+on:
+  pull_request:
+    paths: ["scripts/source-check/**", ".github/workflows/source-check.yml", "lib/news.ts", "lib/briefing-acquisition.ts", "lib/election-lifecycle/**", "data/election-lifecycle-sources.json"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --no-audit --no-fund  # not `npm ci`: lockfiles written on Windows drop Linux-only optional deps (npm bug)
+      - run: npx tsx scripts/source-check/run.mts
