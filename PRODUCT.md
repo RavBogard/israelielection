@@ -63,7 +63,7 @@ Horizon (Daniel, 2026-10-05): the site is a **standing reference for future Isra
 
 - 15 party profiles with sourced positions, pledges, quotes and bios (data/parties.json).
 - 34 polls from 9 pollsters since 6 September 2026 (data/polls.json), growing twice daily.
-- Locality results for the five elections of 2019–2022 with boundaries (public/vote-map/).
+- Locality results for the five elections of 2019–2022 with boundaries (public/vote-map/), and for 2026 from the committee's saved file, shown only when it equals the certified result (lib/certified-localities.ts). The map opens on the sides of the government in office (data/camps.json).
 - 7 issue pages and 9 community pages with survey data by group (data/surveys.json, content/issues, content/groups), backed by research files in docs/research/.
 - Timeline, glossary, charts (data/charts/), ballot directory, voting-rights data.
 - One Session 1 class deck (31 pages, PPTX and PDF) and two packets (system, coalitions); teaching scenarios in data/teach-scenarios.json.

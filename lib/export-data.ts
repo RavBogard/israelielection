@@ -1,7 +1,7 @@
 import { isCurrentElectionRef } from "./political-record/elections";
 import { getSharedSeatContext } from "./election-lifecycle/server";
-import { lifecycleStore } from "./election-lifecycle/store";
-import { geographyToElection } from "./geography-view";
+import { governmentMapText } from "./i18n/vote-map-government";
+import { readCertifiedLocalities } from "./certified-localities";
 import { forecastPoll } from "./forecast";
 import { rosterOf, SITTING_ID, sittingPoll, sittingRules } from "./sitting-house";
 import { resolveSeatSelection } from "./seat-selection";
@@ -320,26 +320,11 @@ async function buildSourceExport(
   if (kind === "locality") {
     let elections = historicalElections;
     const places = historicalPlaces;
-    let selectedGeographyRevision: string | null = null;
     if (isCurrentElectionRef(q.get("election"))) {
-      const revision = q.get("geography") ?? undefined;
-      if (revision && !/^[a-f0-9]{64}$/.test(revision)) return null;
       try {
-        const snapshot = await lifecycleStore()?.geography(revision);
-        const selected = snapshot?.officialSeatRevision
-          ? await getSharedSeatContext({
-              revision: snapshot.officialSeatRevision,
-            })
-          : null;
-        const current = snapshot
-          ? geographyToElection(
-              snapshot,
-              selected?.state === "ready" ? selected.context : null,
-            )
-          : null;
+        const current = await readCertifiedLocalities();
         if (!current) return null;
         elections = [...historicalElections, current];
-        selectedGeographyRevision = snapshot!.revision;
       } catch {
         return null;
       }
@@ -358,18 +343,12 @@ async function buildSourceExport(
       assumptions:
         lang !== "en"
           ? [
-              ...(selectedGeographyRevision
-                ? [`${t.geography}: ${selectedGeographyRevision}.`]
-                : []),
-              `${t.observation}: ${election.label}, ${selected.list}. ${t.locality}: ${state.locality}. ${t[state.mode]}.`,
+              `${t.observation}: ${election.label}, ${selected.list}. ${t.locality}: ${state.locality}. ${state.mode === "government" ? governmentMapText(lang).view : t[state.mode]}.`,
               t.listIdentity,
               t.mapNote,
             ]
           : [
-              ...(selectedGeographyRevision
-                ? [`Geography snapshot revision: ${selectedGeographyRevision}.`]
-                : []),
-              `Selected observation: ${election.label}, ${selected.list}; locality code ${state.locality}; map view ${{ single: "one list’s vote share", mix: "vote mix", leader: "leading list" }[state.mode]}.`,
+              `Selected observation: ${election.label}, ${selected.list}; locality code ${state.locality}; map view ${{ government: "votes by side of the government", single: "one list’s vote share", mix: "vote mix", leader: "leading list" }[state.mode]}.`,
               `Election-specific lists retain original names and ballot letters. Ballot letters do not identify the same political party across elections.`,
               "Shares use valid local votes; turnout is voted / eligible. Missing rows or denominators are unavailable, not zero. Special envelopes have no locality and are excluded. Aggregate changes cannot establish individual voter migration; population, eligibility and boundaries can change.",
             ],
@@ -426,10 +405,7 @@ async function buildSourceExport(
         url: e.source.csv,
       })),
       view:
-        mapHref(state.election, selected.list, state.locality, state.mode) +
-        (selectedGeographyRevision
-          ? `&geography=${encodeURIComponent(selectedGeographyRevision)}`
-          : ""),
+        mapHref(state.election, selected.list, state.locality, state.mode),
     };
   }
   if (kind === "results" || kind === "polls" || kind === "forecast") {

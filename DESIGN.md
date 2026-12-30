@@ -35,6 +35,8 @@ colors:
   role-abstained-ink: "#ffffff"
   role-opposition: "#2c62b5"
   role-opposition-ink: "#ffffff"
+  role-split: "#2f363d"
+  role-split-ink: "#ffffff"
   stance-pomegranate: "#8a1c3c"
   stance-coral: "#e2694f"
   stance-sand: "#f4cf7e"
@@ -71,6 +73,8 @@ colors:
   dark-role-abstained-ink: "#ffffff"
   dark-role-opposition: "#5d8fe0"
   dark-role-opposition-ink: "#000000"
+  dark-role-split: "#e4e7ea"
+  dark-role-split-ink: "#000000"
 typography:
   display-hero:
     fontFamily: "Frank Ruhl Libre, Georgia, Times New Roman, serif"
@@ -261,7 +265,7 @@ Paper and two inks, with colour reserved for data.
 
 - **Side pair** (side-a blue, side-b orange; `--side-a`, `--side-b`, lighter in dark mode): the two answers to a dispute inside the government, allowed against blocked, and law against agreement. Chosen on Daniel's ruling that government figures carry colour (2026-12-30). Blue and orange stay apart in the common forms of colour blindness and both reach 3:1 on their paper; a fill, an outline or hatching always repeats the difference. The pair is keyed in words in every figure and names no party or bloc.
 
-- **Role colours** (`--role-coalition` orange, `--role-support` green, `--role-abstained` plum, `--role-opposition` blue, each with an `-ink`): what a party does for the government, only where one colour must stand for a whole role, such as a map. Where parties are shown, use party colours and the role's fill instead. The coalition is orange and the opposition blue so that neither reverses the campaign's navy and amber. Checked for colour blindness as a set of four in both modes; still key them in words.
+- **Role colours** (`--role-coalition` orange, `--role-support` green, `--role-abstained` plum, `--role-opposition` blue, each with an `-ink`): what a party does for the government, only where one colour must stand for a whole role, such as a map. Where parties are shown, use party colours and the role's fill instead. The coalition is orange and the opposition blue so that neither reverses the campaign's navy and amber. Checked for colour blindness as a set of four in both modes; still key them in words. `--role-split` (near-black, near-white in dark) is for B'Yachad's 2026 votes only: its members have since split between the coalition and the opposition, so its ballots belong to neither colour.
 
 ### Neutral
 - **Cool Paper** (paper): page ground; also the drawer ground.

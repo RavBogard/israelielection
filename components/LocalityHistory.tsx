@@ -1,5 +1,4 @@
 "use client";
-import { isCurrentElectionRef } from "@/lib/political-record/elections";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HISTORY_ELECTIONS, localityHistory } from "@/lib/locality-history";
@@ -14,7 +13,6 @@ export default function LocalityHistory({
   list,
   mode = "single",
   current,
-  geographyRevision,
   lang = "en",
 }: {
   code: number;
@@ -23,7 +21,6 @@ export default function LocalityHistory({
   list: string;
   mode?: MapMode;
   current?: VoteMapElection;
-  geographyRevision?: string;
   lang?: Lang;
 }) {
   const [files, setFiles] = useState<VoteMapElection[]>([]),
@@ -53,7 +50,7 @@ export default function LocalityHistory({
     };
   }, []);
   const exportHref = editionPath(
-    `/export/locality?${new URLSearchParams({ locality: String(code), election, list, mode, ...(isCurrentElectionRef(election) && geographyRevision ? { geography: geographyRevision } : {}) })}`,
+    `/export/locality?${new URLSearchParams({ locality: String(code), election, list, mode })}`,
     lang,
   )!;
   const number = (n: number) => n.toLocaleString("en-US"),

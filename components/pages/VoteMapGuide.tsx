@@ -18,10 +18,13 @@ export default function VoteMapGuide() {
             <h2>Reading the map</h2>
             <p className="vm-checked">
               {facts.snapshot ? `Result files fetched ${longEnglishDate(facts.snapshot)}.` : "Result files as fetched."} Results are the Central Elections
-              Committee&apos;s final files for each election.
+              Committee&apos;s final files for each election; the 2026 file came later, and its date is under the map.
             </p>
             <p>
-              <strong>Three views of the same votes.</strong> In the single-list
+              <strong>Four views of the same votes.</strong> The government view,
+              for 2022 and 2026, groups the lists by where they stand now: in the
+              coalition, Ra&apos;am, the Joint List, or the opposition. Each town
+              is a circle sized by its valid votes. In the single-list
               view, a deeper shade of the list&apos;s own color means a higher
               share of valid votes. Leading-list colors show local plurality,
               which can be below 50%; ties are marked separately. If the
@@ -48,7 +51,7 @@ export default function VoteMapGuide() {
               facilities among others, are counted in one national
               pseudo-locality. They were 5.5% of valid votes in April 2019 and
               9.6% in November 2022 (computed from the committee&apos;s locality
-              files). These ballots go in two envelopes, which attach the
+              files). The map gives the 2026 share beside each national bar. These ballots go in two envelopes, which attach the
               voter&apos;s name so it can be checked against the roll to prevent
               voting twice (<a href={TOI_VOTE}>Times of Israel, Oct 30, 2022</a>
               ). The bars beside the map keep these votes separate from locality
@@ -141,10 +144,9 @@ export default function VoteMapGuide() {
               </li>
             </ul>
             <p>
-              A 2026 map is available only when complete locality results have
-              been verified against published official totals. An accessible or
-              dated source page alone does not establish that results have been
-              published.
+              The 2026 map uses the committee&apos;s file as this site saved it.
+              It is shown only when every list&apos;s total in that file equals
+              the <Link href="/results">certified national result</Link>.
             </p>
           </div>
         </article>
