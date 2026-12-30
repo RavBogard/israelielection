@@ -7,6 +7,7 @@ import type { GovSource } from "@/lib/government-in-office";
 import PageHead from "../PageHead";
 import EndPath from "./EndPath";
 import VoteTest from "./VoteTest";
+import { PartnerLeaves } from "@/components/gov-graphics";
 import "./government-in-office.css";
 import "./government-endings.css";
 
@@ -46,7 +47,7 @@ function Clocks({ today }: { today: string }) {
         </div>
       </div>
       <ol className="ge-keys">
-        {numbered.map((s, i) => <li key={s.lane + s.date}><b className="ge-num">{i + 1}</b><time dateTime={s.date}>{s.approx && "About "}{mediumDate(s.date)}</time><span>{s.title}: {s.short}. <em>{BASIS[s.basis][0].toUpperCase() + BASIS[s.basis].slice(1)}</em></span></li>)}
+        {numbered.map((s, i) => <li key={s.lane + s.date}><b className={`ge-num ${s.basis}`}>{i + 1}</b><time dateTime={s.date}>{s.approx && "About "}{mediumDate(s.date)}</time><span>{s.title}: {s.short}. <em>{BASIS[s.basis][0].toUpperCase() + BASIS[s.basis].slice(1)}</em></span></li>)}
       </ol>
       <figcaption>The heavy line is the budget deadline, {mediumDate(budgetDeadline)}. If it is missed, the shaded stretch is the election campaign, ending on {longDate(budgetElection)}. {endings.lanesNote}</figcaption>
       <Srcs list={endings.lanesSources} />
@@ -62,6 +63,7 @@ export default function GovernmentEndings({ now }: { now: number }) {
       <div className="gio ge" data-testid="government-endings">
         <EndPath />
         <VoteTest />
+        <PartnerLeaves />
 
         <section aria-labelledby="ge-routes">
           <h2 id="ge-routes">Six ways it could go, and what follows</h2>

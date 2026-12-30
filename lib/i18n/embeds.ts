@@ -1,7 +1,7 @@
 import type { Lang } from "./index";
 
 const en = {
-  grid: "The 120 seats by bloc",
+  grid: "All 120 Knesset seats",
   average: "Campaign final poll average (frozen)",
   asOf: "As of",
   builder: "Coalition Builder",
@@ -24,7 +24,7 @@ type Text = typeof en;
 export const EMBEDS: Record<Lang, Text> = {
   en,
   he: {
-    grid: "120 המושבים לפי גושים",
+    grid: "120 מושבי הכנסת",
     average: "ממוצע הסקרים האחרון של הקמפיין (קפוא)",
     asOf: "נכון ל־",
     builder: "בונה הקואליציה",
@@ -44,7 +44,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "ההעתקה נכשלה. אפשר לבחור את הקוד שלהלן.",
   },
   ar: {
-    grid: "المقاعد الـ120 حسب الكتل",
+    grid: "مقاعد الكنيست الـ120",
     average: "المتوسط الأخير لاستطلاعات الحملة (مجمّد)",
     asOf: "حتى",
     builder: "أداة بناء الائتلاف",
@@ -64,7 +64,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "تعذّر النسخ. حدّد الشيفرة أدناه.",
   },
   fa: {
-    grid: "۱۲۰ کرسی به تفکیک بلوک",
+    grid: "۱۲۰ کرسی کنست",
     average: "آخرین میانگین نظرسنجی‌های کارزار (ثابت‌شده)",
     asOf: "تا",
     builder: "ابزار ساخت ائتلاف",
@@ -84,7 +84,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "کپی ناموفق بود. کد زیر را انتخاب کنید.",
   },
   de: {
-    grid: "Die 120 Sitze nach Blöcken",
+    grid: "Die 120 Sitze der Knesset",
     average: "Letzter Umfragedurchschnitt des Wahlkampfs (eingefroren)",
     asOf: "Stand",
     builder: "Koalitionsplaner",
@@ -104,7 +104,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "Kopieren fehlgeschlagen. Den Code unten auswählen.",
   },
   fr: {
-    grid: "Les 120 sièges par bloc",
+    grid: "Les 120 sièges de la Knesset",
     average: "Dernière moyenne des sondages de campagne (figée)",
     asOf: "En date du",
     builder: "Simulateur de coalition",
@@ -124,7 +124,7 @@ export const EMBEDS: Record<Lang, Text> = {
     copyFailed: "Échec de la copie. Sélectionnez le code ci-dessous.",
   },
   zh: {
-    grid: "按阵营划分的120个席位",
+    grid: "议会的120个席位",
     average: "竞选期间最终民调平均值（已冻结）",
     asOf: "截至",
     builder: "联合政府构建器",

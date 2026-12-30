@@ -221,6 +221,13 @@
 /* The issue page's lead figure: the Knesset split by answer, under the title, before the prose. */
 .article .ps-lead { margin: 22px 0 18px; padding: 16px 0 4px; border-top: 1px solid var(--ink); }
 .article .ps-lead .ct { font-size: 16px; }
+/* One bar a side of the Knesset, on one scale. */
+.article .ps-sides { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.article .ps-sides li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 14px; align-items: center; margin: 0; padding: 0; border: 0; }
+.article .ps-side { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.article .ps-side b { font-family: var(--display); font-size: 17px; font-variant-numeric: tabular-nums; }
+.article .ps-track { display: block; }
+@media (max-width: 560px) { .article .ps-sides li { grid-template-columns: minmax(0, 1fr); } .article .ps-side { justify-content: flex-start; } }
 .article .ps-legend { list-style: none; margin: 14px 0 0; padding: 0; }
 .article .ps-legend li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
 .article .ps-legend .key { width: 22px; height: 20px; line-height: 20px; text-align: center; font-size: 12px; font-weight: 700; }

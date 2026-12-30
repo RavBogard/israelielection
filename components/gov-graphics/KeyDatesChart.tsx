@@ -24,7 +24,7 @@ export default function KeyDatesChart({ lang, rendered, heading, past, dates, ch
           const left = daysBetween(today, d.date);
           return (
             <li key={d.id}>
-              <span className="gg-lab">{title(d)}<small>{when(d)}<span className="sr-only">, {t.basis[d.basis]}</span></small></span>
+              <span className="gg-lab">{title(d)}<small>{when(d)}{lang === "zh" ? "，" : lang === "ar" || lang === "fa" ? "، " : ", "}{t.basis[d.basis]}</small></span>
               <span className="gg-track" aria-hidden="true"><span className={`gg-bar gg-b-${d.basis}`} style={{ inlineSize: `${(left / max) * 100}%` }} /></span>
               <b className="gg-days">{left === 0 ? t.today : t.days(left, n(left))}</b>
             </li>

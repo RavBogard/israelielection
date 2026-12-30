@@ -16,10 +16,9 @@ import compareText, { readingHe, readingLocalized, type CompareText } from "@/li
 import { shortLabel } from "@/lib/i18n/compare-short";
 import { useLang } from "@/lib/i18n/lang";
 import { partyColor } from "@/lib/party-colors";
-import { blocRank, seatFigure } from "@/lib/polls";
+import { seatFigure } from "@/lib/polls";
 import { evidenceLabel, isUnstated, stanceText } from "@/lib/positions";
 import { builderHref } from "@/lib/scenarios";
-import type { BlocId } from "@/lib/types";
 import Loc, { plain, SourceHe, type Txt } from "./compare/Loc";
 import { onShade, shade, type MatrixCell, type MatrixRow, type RowText } from "./compare/model";
 import "./compare.css";
@@ -34,10 +33,10 @@ import "./compare.css";
 
 /** `name` and bloc labels are plain strings in English; the Hebrew page passes Localized values (components/compare/Loc). */
 /** `short` labels the pinned column head in English, where the ballot letters would mean nothing to the reader. */
-export type CompareParty = { id: string; name: Txt; short: Txt; bloc: BlocId; letters: string | null; seats: number | null; out?: boolean };
+export type CompareParty = { id: string; name: Txt; short: Txt; /** The column group: a side in today's Knesset, or a campaign bloc. */ bloc: string; letters: string | null; seats: number | null; out?: boolean };
 export type Preset = { label: string; ids: string[] };
-/** `text`: the rows' words in the Hebrew edition (matrixText in ./compare/model); absent in English, which prints the rows' own strings. */
-type Props = { unavailable?:boolean;context?: SharedSeatContext | null; parties: CompareParty[]; blocs: { id: BlocId; label: Txt }[]; rows: MatrixRow[]; presets: Preset[]; defaults: string[]; text?: Record<string, RowText> };
+/** `blocs` are the column groups in order. `sitting` words the seats as today's Knesset, in place of a seat context. `text`: the rows' words in the Hebrew edition (matrixText in ./compare/model); absent in English, which prints the rows' own strings. */
+type Props = { unavailable?:boolean;context?: SharedSeatContext | null; parties: CompareParty[]; sitting?: { seats: string; key: string }; blocs: { id: string; label: Txt }[]; rows: MatrixRow[]; presets: Preset[]; defaults: string[]; text?: Record<string, RowText> };
 
 /** What one edition prints: its UI strings, where its links go, and (Hebrew) the rows' words. */
 type Ed = { lang: Lang; T: CompareText; href: (en: string) => string; text?: Record<string, RowText> };
@@ -46,7 +45,10 @@ const rowLabel = (ed: Ed, row: MatrixRow): Txt => ed.text?.[row.key]?.label ?? r
 const rowQuestion = (ed: Ed, row: MatrixRow): Txt | null => (ed.text ? ed.text[row.key]?.question ?? null : row.question);
 const stanceLabel = (ed: Ed, row: MatrixRow, id: string): Txt => ed.text?.[row.key]?.stances[id] ?? row.stances.find((s) => s.id === id)!.label;
 
-const fill = (bloc: BlocId) => ({ "--fill": `var(--b-${bloc})`, "--fill-ink": `var(--b-${bloc}-ink)` }) as React.CSSProperties;
+const ROLE_GROUPS = ["coalition", "support", "abstained", "opposition"];
+/** A group's colour: the role colours for a side in today's Knesset, ink greys for a list that split or has no seats, else the campaign bloc's. */
+const groupColor = (g: string) => (ROLE_GROUPS.includes(g) ? `var(--role-${g})` : g === "split" ? "var(--ink)" : g === "none" ? "var(--ink-3)" : `var(--b-${g})`);
+const fill = (g: string) => ({ "--fill": groupColor(g), "--fill-ink": ROLE_GROUPS.includes(g) ? `var(--role-${g}-ink)` : g === "split" || g === "none" ? "var(--bg)" : `var(--b-${g}-ink)` }) as React.CSSProperties;
 const swatch = (id: string) => ({ "--sw": partyColor(id) }) as React.CSSProperties;
 const seatsOf = (p: CompareParty) => (p.seats !== null && p.seats > 0 ? p.seats : 0);
 
@@ -223,10 +225,10 @@ function Panel({ ed, row, shown, colSpan }: { ed: Ed; row: MatrixRow; shown: Com
   );
 }
 
-function CompareView({ context, unavailable, parties, blocs, rows, presets, selected, onSelect, text }: Props & { selected: string[]; onSelect?: (ids: string[]) => void }) {
+function CompareView({ context, sitting, unavailable, parties, blocs, rows, presets, selected, onSelect, text }: Props & { selected: string[]; onSelect?: (ids: string[]) => void }) {
   const ed = edition(useLang(), text);
   const { T } = ed;
-  const seatsPhrase = seatBasisPhrase(context ?? null, ed.lang);
+  const seatsPhrase = sitting?.seats ?? seatBasisPhrase(context ?? null, ed.lang), whole = !!context || !!sitting;
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<{ row: string; stance: string } | null>(null);
   // A link to /compare#issue-<key> (from the Builder or a profile tile) opens that row.
@@ -242,11 +244,11 @@ function CompareView({ context, unavailable, parties, blocs, rows, presets, sele
       window.removeEventListener("hashchange", read);
     };
   }, [rows]);
-  const ordered = [...blocs].sort((a, b) => blocRank(a.id) - blocRank(b.id));
+  const rank = (id: string) => blocs.findIndex((b) => b.id === id);
   const shown = parties
     .filter((p) => selected.includes(p.id))
-    .sort((a, b) => blocRank(a.bloc) - blocRank(b.bloc) || Number(!!a.out) - Number(!!b.out) || (b.seats ?? -1) - (a.seats ?? -1));
-  const groups = ordered.map((b) => ({ id: b.id, label: b.label, n: shown.filter((p) => p.bloc === b.id).length })).filter((g) => g.n > 0);
+    .sort((a, b) => rank(a.bloc) - rank(b.bloc) || Number(!!a.out) - Number(!!b.out) || (b.seats ?? -1) - (a.seats ?? -1));
+  const groups = blocs.map((b) => ({ id: b.id, label: b.label, n: shown.filter((p) => p.bloc === b.id).length })).filter((g) => g.n > 0);
   const isPreset = (ids: string[]) => ids.length === selected.length && ids.every((id) => selected.includes(id));
   const custom = !presets.some((pr) => isPreset(pr.ids));
   const atMin = selected.length <= MIN_PICK;
@@ -259,7 +261,7 @@ function CompareView({ context, unavailable, parties, blocs, rows, presets, sele
 
   return (
     <div className="cmp">
-      {context&&Object.entries(context.pointSeats).some(([id,seats])=>seats>0&&!parties.some(p=>p.id===id))&&<p className="fig-note">{LIFECYCLE[ed.lang].unknown}: {Object.entries(context.pointSeats).filter(([id,seats])=>seats>0&&!parties.some(p=>p.id===id)).map(([id,seats])=>`${context.parties.find(p=>p.id===id)?.label??id} (${seats})`).join(" · ")}</p>}
+      {!sitting&&context&&Object.entries(context.pointSeats).some(([id,seats])=>seats>0&&!parties.some(p=>p.id===id))&&<p className="fig-note">{LIFECYCLE[ed.lang].unknown}: {Object.entries(context.pointSeats).filter(([id,seats])=>seats>0&&!parties.some(p=>p.id===id)).map(([id,seats])=>`${context.parties.find(p=>p.id===id)?.label??id} (${seats})`).join(" · ")}</p>}
       <div className="mx-show" role="group" aria-label={T.showGroup}>
         <label className="lbl" htmlFor="mx-showsel">{T.show}</label>
         {/* Phones get one select in place of the segmented control, which would wrap into uneven rows. */}
@@ -287,9 +289,9 @@ function CompareView({ context, unavailable, parties, blocs, rows, presets, sele
       <details className="mx-pick">
         <summary>{T.pickOne}</summary>
         <div className="blocs">
-          {ordered.map((b) => (
+          {blocs.filter((b) => parties.some((p) => p.bloc === b.id)).map((b) => (
             <div key={b.id} className="bg">
-              <p className="bl"><span className="sw" style={{ background: `var(--b-${b.id})` }} aria-hidden="true" /><Loc v={b.label} /></p>
+              <p className="bl"><span className="sw" style={{ background: groupColor(b.id) }} aria-hidden="true" /><Loc v={b.label} /></p>
               <div className="chips">
                 {parties.filter((p) => p.bloc === b.id).map((p) => {
                   const on = selected.includes(p.id);
@@ -323,8 +325,8 @@ function CompareView({ context, unavailable, parties, blocs, rows, presets, sele
         <p className="tap">{T.tap}</p>
         <p className="seatnote">{T.seatnote(seatsPhrase)}</p>
         <p className="blockey">
-          {T.blockey}
-          {groups.map((g) => <span key={g.id}><i style={{ background: `var(--b-${g.id})` }} aria-hidden="true" /><Loc v={g.label} /></span>)}
+          {sitting?.key ?? T.blockey}
+          {groups.map((g) => <span key={g.id}><i style={{ background: groupColor(g.id) }} aria-hidden="true" /><Loc v={g.label} /></span>)}
         </p>
       </div>
 
@@ -350,14 +352,14 @@ function CompareView({ context, unavailable, parties, blocs, rows, presets, sele
             </tr>
             <tr role="row" className="mx-heads">
               <td role="cell" className="mx-corner">
-                <span className="seatlbl">{unavailable ? LIFECYCLE[ed.lang].sourceUnavailable : context ? LIFECYCLE[ed.lang][context.basis] : T.seatsLabel}</span>
+                <span className="seatlbl">{sitting ? sitting.seats : unavailable ? LIFECYCLE[ed.lang].sourceUnavailable : context ? LIFECYCLE[ed.lang][context.basis] : T.seatsLabel}</span>
               </td>
               {shown.map((p, i) => (
                 <td key={p.id} role="cell" className={`mx-head${gapAt(i) ? " gap" : ""}${p.out ? " out" : !seatsOf(p) ? " below" : ""}`} style={swatch(p.id)}>
                   {/* The pinned head: the ballot letters in Hebrew; in English the list's short name, since the letters are no help to an English reader. */}
                   {ed.lang === "en" ? <span className="letters nm">{breakable(plain(p.short))}</span>
                     : p.letters ? <span className="letters" lang="he" dir="rtl" title={T.letters(p.letters)}>{p.letters}</span> : <span className="letters" aria-hidden="true" />}
-                  <span className="seats">{context ? String(seatsOf(p)) : seatsOf(p) ? seatFigure(seatsOf(p)) : p.out ? T.below : p.seats === null ? "–" : T.below}</span>
+                  <span className="seats">{whole ? String(seatsOf(p)) : seatsOf(p) ? seatFigure(seatsOf(p)) : p.out ? T.below : p.seats === null ? "–" : T.below}</span>
                 </td>
               ))}
             </tr>
@@ -384,7 +386,7 @@ function CompareView({ context, unavailable, parties, blocs, rows, presets, sele
                             <li key={s.id} className={active === s.id ? "hi" : undefined}>
                               <span className={`key on-${onShade(s.position)}`} style={{ background: shade(s.position, s.n) }} aria-hidden="true">{s.n}</span>
                               <span className="sl"><Loc v={stanceLabel(ed, row, s.id)} /></span>
-                              <span className="ss" title={T.heldTitle(seatsPhrase)}>{context ? String(holders.reduce((a,p)=>a+seatsOf(p),0)) : seatFigure(holders.reduce((a, p) => a + seatsOf(p), 0))}</span>
+                              <span className="ss" title={T.heldTitle(seatsPhrase)}>{whole ? String(holders.reduce((a,p)=>a+seatsOf(p),0)) : seatFigure(holders.reduce((a, p) => a + seatsOf(p), 0))}</span>
                             </li>
                           ))}
                         </ul>
@@ -442,7 +444,7 @@ function CompareLive(props: Props) {
 /** The comparison. The column set lives in `?p=`; until the URL is read, every list is shown. */
 export default function Compare(props: Props) {
   const { context } = useSeatContext(props.context);
-  const current = context ? { ...props, context, parties: props.parties.map(p => ({...p,seats:context.pointSeats[p.id] ?? 0,out:(context.pointSeats[p.id] ?? 0) === 0 && p.out})) } : props;
+  const current = props.sitting ? { ...props, context: null } : context ? { ...props, context, parties: props.parties.map(p => ({...p,seats:context.pointSeats[p.id] ?? 0,out:(context.pointSeats[p.id] ?? 0) === 0 && p.out})) } : props;
   return (
     <Suspense fallback={<CompareView {...current} selected={props.defaults} />}>
       <CompareLive {...current} />

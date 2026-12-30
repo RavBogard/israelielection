@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import SeatBar from "@/components/SeatBar";
 import SeatGrid from "@/components/SeatGrid";
 import { MAJORITY } from "@/lib/coalition";
@@ -15,10 +16,13 @@ import "./gov-graphics.css";
 /** The 120 seats by what each faction does for the government, with the factions listed under their role. */
 export default function SeatsByRole({ lang = "en", heading = true }: { lang?: Lang; /** Off where the page's own heading says it. */ heading?: boolean }) {
   const t = GOV_GRAPHICS[lang], n = (x: number) => x.toLocaleString(locale(lang));
+  // The role whose seats hold the 61st square: the key explains the line right after it.
+  const crosses = ROLES.find((_, i) => ROLES.slice(0, i + 1).reduce((a, r) => a + seatsOf(r), 0) >= MAJORITY);
   const house = houseState(), names = new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(factions("support").map((f) => factionName(f.id, lang)));
   return (
     <figure className="gg gg-seats" data-testid="gg-seats">
       {heading && <figcaption className="gg-h">{house.state === "withSupport" ? t.house.withSupport(n(house.coalition), n(house.support), names, n(MAJORITY)) : t.house[house.state](n(house.coalition), n(MAJORITY))}</figcaption>}
+      <p className="fig-note gg-under">{t.houseNote}</p>
       <div className="gg-seats-body">
         <SeatGrid lang={lang} rtl={isRtl(lang)} labelRule className="gg-grid"
           title={ROLES.map((r) => `${t.roles[r]}: ${n(seatsOf(r))}`).join("; ")}
@@ -28,14 +32,14 @@ export default function SeatsByRole({ lang = "en", heading = true }: { lang?: La
           segments={ROLES.flatMap((r) => factions(r).map((f) => ({ id: f.id, seats: f.seats, color: r === "support" ? `url(#gg-half-${f.id})` : "var(--pc)", label: `${factionName(f.id, lang)}, ${t.roles[r]}`, className: `pstroke gg-${r}`, style: paint(f), mark: n(f.seats) })))} />
         <ul className="gg-roles">
           {ROLES.filter((r) => seatsOf(r) > 0).map((r) => (
-            <li key={r}>
+            <Fragment key={r}><li>
               <p className="gg-role"><span className={`gg-sw gg-${r}`} aria-hidden="true" /><b>{n(seatsOf(r))}</b> {t.roles[r]}</p>
               <ul className="gg-factions">{factions(r).map((f) => <li key={f.id}><i className={`gg-sw pstroke gg-${r}`} style={paint(f)} aria-hidden="true" /><span>{factionName(f.id, lang)}</span> <b>{n(f.seats)}</b></li>)}</ul>
             </li>
+            {r === crosses && <li className="gg-line"><b>{t.houseLine.title(n(MAJORITY))}</b> {t.houseLine.note}</li>}</Fragment>
           ))}
         </ul>
       </div>
-      <p className="fig-note">{t.houseNote}</p>
       <Src list={[g.vote.source]} lang={lang} />
     </figure>
   );

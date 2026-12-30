@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SeatsByRole } from "@/components/gov-graphics";
+import { BudgetLink, KeyDates, PartnerLeaves, SeatsByRole, TensionMap } from "@/components/gov-graphics";
 import WhatChanged from "@/components/WhatChanged";
 import { MAJORITY } from "@/lib/coalition";
 import { mediumDate } from "@/lib/format";
@@ -42,6 +42,7 @@ export default function GovernmentInOffice({ now }: { now: number }) {
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">How it could end</h2>
         <p className="gio-lead">These are the main routes. A partner leaving does not end the government by itself. <Link href="/government/how-it-could-end">Try the votes and see what follows each</Link>.</p>
+        <PartnerLeaves />
         <ul className="gio-exits">
           {g.exits.map((e) => <li key={e.id}><h3>{e.title}</h3><p className="gio-need">{e.need}</p><p>{e.text}</p><Srcs list={e.sources} /></li>)}
         </ul>
@@ -49,6 +50,8 @@ export default function GovernmentInOffice({ now }: { now: number }) {
 
       <section aria-labelledby="gio-dates">
         <h2 id="gio-dates">The dates to watch</h2>
+        <BudgetLink today={today} />
+        <KeyDates today={today} past={false} />
         <ol className="gio-dates">
           {g.dates.map((d) => {
             const state = stepState(d, today);
@@ -64,6 +67,7 @@ export default function GovernmentInOffice({ now }: { now: number }) {
 
       <section aria-labelledby="gio-tensions">
         <h2 id="gio-tensions">Where it strains</h2>
+        <TensionMap />
         <ul className="gio-tensions">
           {g.tensions.map((t) => <li key={t.id}><h3>{t.title}</h3><p className="gio-need">{t.between}</p><p>{t.text}</p><Srcs list={t.sources} /></li>)}
         </ul>

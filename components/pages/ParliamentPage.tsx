@@ -1,5 +1,6 @@
 import PageHead from "../PageHead";
 import { factionName } from "../gov-graphics/names";
+import { paint } from "../gov-graphics/paint";
 import MemberTable, { type Cell, type MemberGroup } from "../knesset/MemberTable";
 import VoteBars from "../knesset/VoteBars";
 import { longDate, mediumDate, shortDate } from "@/lib/format";
@@ -30,7 +31,7 @@ export default function ParliamentPage({ lang }: { lang: Lang }) {
     const left = members.filter((m) => m.to && m.faction === f.id).map(nameOf);
     // The search page links each elected list to #list-<id>; a list that has split points at the part that kept most of its members.
     const anchors = [`list-${f.id}`, ...(f.id === "yesh-atid" ? ["list-byachad"] : [])];
-    return { id: f.id, anchors, name: factionName(f.id, lang), role, roleLabel: GOV_GRAPHICS[lang].roles[role], count: n(rows.length), rows, left: left.length ? `${t.table.left}: ${list.format(left)}` : null };
+    return { id: f.id, anchors, name: factionName(f.id, lang), role, fill: paint(f), roleLabel: GOV_GRAPHICS[lang].roles[role], count: n(rows.length), rows, left: left.length ? `${t.table.left}: ${list.format(left)}` : null };
   }));
 
   return (
