@@ -69,7 +69,7 @@
     {"id":30854,"name":"Naor Shiri","he":"נאור שירי","faction":"yesh-atid","officialFaction":1111,"from":"2026-12-15","to":null},
     {"id":30776,"name":"Vladimir Beliak","he":"ולדימיר בליאק","faction":"yesh-atid","officialFaction":1111,"from":"2026-12-16","to":null},
     {"id":23511,"name":"Naftali Bennett","he":"נפתלי בנט","faction":"bennett","officialFaction":1111,"from":"2026-11-10","to":null},
-    {"id":30743,"name":"Yair Golan","he":"יאיר גולן","faction":"dem","officialFaction":1112,"from":"2026-11-10","to":null},
+    {"id":30743,"name":"Yair Golan","he":"יאיר גולן","faction":"dem","officialFaction":1112,"from":"2026-11-10","to":"2026-12-30"},
     {"id":30106,"name":"Naama Lazimi","he":"נעמה לזימי","faction":"dem","officialFaction":1112,"from":"2026-11-10","to":"2026-12-13"},
     {"id":30807,"name":"Gilad Kariv","he":"גלעד קריב","faction":"dem","officialFaction":1112,"from":"2026-11-10","to":"2026-12-13"},
     {"id":30808,"name":"Efrat Rayten","he":"אפרת רייטן","faction":"dem","officialFaction":1112,"from":"2026-11-10","to":"2026-12-13"},
@@ -134,6 +134,7 @@
     {"id":28513,"name":"Yoav Ben Tzur","he":"יואב בן צור","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
     {"id":30804,"name":"Haim Biton","he":"חיים ביטון","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
     {"id":30765,"name":"Uriel Buso","he":"אוריאל בוסו","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
-    {"id":30770,"name":"Yosef Taieb","he":"יוסף טייב","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null}
+    {"id":30770,"name":"Yosef Taieb","he":"יוסף טייב","faction":"shas","officialFaction":1116,"from":"2026-11-10","to":null},
+    {"id":31007,"name":"מורן זר קצנשטיין","he":"מורן זר קצנשטיין","faction":"dem","officialFaction":1112,"from":"2026-12-30","to":null}
   ]
 }
