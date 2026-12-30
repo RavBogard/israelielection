@@ -20,6 +20,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
   {href:"/government",label:"The government",aliases:["Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
   {href:"/government/agreements",label:"The coalition agreements",description:"What the partners signed, and which promises have been kept."},
+  {href:"/bills",label:"The bills that matter",short:"Bills",aliases:["Legislation","Laws"],description:"What the new Knesset has passed, what is moving, what was stopped."},
   {href:"/this-week",label:"This week in the Knesset",short:"This week",description:"The committee meetings coming up, and which ones matter."},
   {href:"/government/how-it-could-end",label:"Will it last?",aliases:["How it could fall"],description:"The dates that could end it, and every legal way out of office."},
   {href:"/news",label:"News and weekly summary",short:"News",aliases:["News and briefings"],description:"What changed each week, and the latest headlines."},
@@ -38,6 +39,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/results/voters",label:"How Israel voted",description:"Turnout, party gains and losses, and how towns voted in 2026."},
   {href:"/communities",label:"Communities",aliases:["Voter communities"],description:"Voter communities, their histories and political concerns."},
   {href:"/vote-map",label:"Vote map",aliases:["Historical vote map"],description:"Verified locality results and historical election comparisons."},
+  {href:"/abroad",label:"If you live abroad",aliases:["Diaspora"],description:"What the new government means for Jews and Israelis abroad."},
   {href:"/american-lens",label:"American lens",aliases:["The American lens"],description:"Where American political categories help or misread Israel."},
  ]},
  {id:"elections",label:"Elections and polls",items:[
