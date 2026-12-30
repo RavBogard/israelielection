@@ -16,7 +16,7 @@
   --b-mid: #3fb0a2; --b-mid-ink: #0b1a18;
   --b-arab: #8d4fae; --b-arab-ink: #ffffff;
   /* The two sides of a dispute, and what is allowed or blocked, in government figures. Tell apart by blue and orange, and always by shape too. */
-  --side-a: #2c62b5; --side-b: #c2521c;
+  --side-a: #2c62b5; --side-b: #c2521c; --measure: var(--side-a); --measure-2: var(--side-b);
   /* What a party does for the government, where one colour must stand for the whole role (a map, a bar with no party shown). */
   --role-coalition: #c2521c; --role-coalition-ink: #ffffff; --role-support: #259b74; --role-support-ink: #000000; --role-abstained: #852b80; --role-abstained-ink: #ffffff; --role-opposition: #2c62b5; --role-opposition-ink: #ffffff; --role-split: #2f363d; --role-split-ink: #ffffff;
   --scrim: rgb(0 0 0 / .45); --shadow: rgb(0 0 0 / .22);

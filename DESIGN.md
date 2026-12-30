@@ -265,6 +265,7 @@ Paper and two inks, with colour reserved for data.
 
 - **Side pair** (side-a blue, side-b orange; `--side-a`, `--side-b`, lighter in dark mode): the two answers to a dispute inside the government, allowed against blocked, and law against agreement. Chosen on Daniel's ruling that government figures carry colour (2026-12-30). Blue and orange stay apart in the common forms of colour blindness and both reach 3:1 on their paper; a fill, an outline or hatching always repeats the difference. The pair is keyed in words in every figure and names no party or bloc.
 
+- **Measure pair** (`--measure`, `--measure-2`): the first and second series of a guide's survey chart. The same blue and orange as the side pair, told apart also by filled and outlined marks. Survey bars are blue, not ink.
 - **Role colours** (`--role-coalition` orange, `--role-support` green, `--role-abstained` plum, `--role-opposition` blue, each with an `-ink`): what a party does for the government, only where one colour must stand for a whole role, such as a map. Where parties are shown, use party colours and the role's fill instead. The coalition is orange and the opposition blue so that neither reverses the campaign's navy and amber. Checked for colour blindness as a set of four in both modes; still key them in words. `--role-split` (near-black, near-white in dark) is for B'Yachad's 2026 votes only: its members have since split between the coalition and the opposition, so its ballots belong to neither colour.
 
 ### Neutral
@@ -414,6 +415,7 @@ Figures about the sworn-in government, all read from data/government-in-office.j
 - **PartnerLeaves:** what is left of the government's votes if one partner goes, a bar per partner on one 120-seat scale with the heavy rule at 61, and the shortfall in words. In English each row opens the Coalition Builder with that party out. It prints that falling below 61 does not by itself end a government.
 - **Signed beside promised:** a TensionMap row carries the clause of the coalition agreement that touches it, by number and link (`clause` in data/tension-map.json), under one of three words: still open, partly settled, settled for now.
 - **Fixed cases:** three buttons over the BudgetLink slider set it to the cases a reader asks about first. A slider never opens without them.
+- **PartyInHouse:** one list's place among the 120, at the head of its profile in every edition: its seats in party colour with the role's fill, everyone else on the empty track, the 61 tick, and for a partner the votes left without it. The profile's polls, forecast and 2022 figures sit in the closed campaign record while a government is in office.
 - **KeyDates:** days left as bars on one scale. The fill says who set the date: law side-a, coalition agreement side-b, press reports outlined. A date that passes unchecked says so. `ids` picks dates.
 
 ### Sides everywhere (how other pages use the roles)

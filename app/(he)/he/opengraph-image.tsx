@@ -1,10 +1,9 @@
 import { governmentCard } from "@/lib/og-government";
-import { lifecycleForRender } from "@/lib/seat-context-server";
+import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 import { standingGovernment } from "@/lib/standing-home";
 import { resultsNow } from "@/lib/results-live";
 import { israelTimeLabel } from "@/lib/exit-line";
 import { updatedFromCount } from "@/lib/i18n/strip-fresh";
-import { getSharedSeatContext } from "@/lib/election-lifecycle/server";
 import { contextToPoll } from "@/lib/seat-context";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
 import { ImageResponse } from "next/og";
@@ -34,7 +33,7 @@ const Line = ({ text, style }: { text: string; style?: React.CSSProperties }) =>
 export default async function Image() {
   // Once a government is in office the card shows it; the count is drawn only while one is being formed.
   if (standingGovernment(await lifecycleForRender(), resultsNow())?.checked) return governmentCard("he", size);
-  const selected=await getSharedSeatContext();const context=selected.state==="ready"?selected.context:null;
+  const context=await seatContextForRender();
   if(!context)return new ImageResponse(<div style={{display:"flex",background:PAPER,color:INK,width:"100%",height:"100%",padding:64,fontSize:40,fontFamily:"Frank Ruhl Libre"}}>הספירה אינה זמינה</div>,{...size,fonts:await ogFonts()});
   const poll = contextToPoll(context);
   const totals = blocTotals(poll, parties);

@@ -68,7 +68,7 @@ export default function SeatBasis({
         {context.correctionOf && <> · {t.corrected}</>}
       </p>
       <p className="seat-times">
-        {updatedFromCount(lang, context.updatedAt, context.countSourceUpdatedAt)} · {t.checked}:{" "}
+        {context.seatStatus === "official" ? `${t.published}: ${date(context.publishedAt)}` : updatedFromCount(lang, context.updatedAt, context.countSourceUpdatedAt)} · {t.checked}:{" "}
         {date(context.freshness.checkedAt)}
       </p>
       {share && (
@@ -78,7 +78,7 @@ export default function SeatBasis({
       )}
       <details>
         <summary>{t.source}</summary>
-        <p>{t.point}</p>
+        {context.uncertainty && <p>{t.point}</p>}
         <ul>
           {context.sourceRefs.map((source) => (
             <li key={source.id}>

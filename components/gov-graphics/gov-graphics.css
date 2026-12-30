@@ -14,14 +14,14 @@
 
 /* Roles by fill, in the party's colour or in ink on the key: full in the coalition, half from outside, a tint for
    abstaining, empty in the opposition. */
-.gg-sw, .gg-lv-seg, .gg-rolebar .sb-seg { --fill: var(--pc, var(--ink)); --edge: var(--psx, var(--ink)); }
-.gg-sw.gg-coalition, .gg-lv-seg.gg-coalition, .gg-rolebar .gg-coalition { background: var(--fill) !important; box-shadow: inset 0 0 0 1px var(--edge); } /* the edge keeps pale party colours at 3:1 on paper */
-.gg-sw.gg-support, .gg-lv-seg.gg-support, .gg-rolebar .gg-support { background: linear-gradient(135deg, var(--fill) 50%, var(--sheet) 50%) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
-.gg-lv-seg.gg-support, .gg-rolebar .gg-support { background-size: 22px 100% !important; } /* half squares in a row, as in the grid */
-.gg-rolebar .sb-s .gg-support { background-size: 10px 100% !important; }
-.gg-rolebar .sb-l .gg-support { background-size: 34px 100% !important; }
-.gg-sw.gg-abstained, .gg-rolebar .gg-abstained { background: color-mix(in srgb, var(--fill) 32%, var(--sheet)) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
-.gg-sw.gg-opposition, .gg-rolebar .gg-opposition { background: var(--sheet) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.gg-sw, .gg-lv-seg, .gg-rolebar .sb-seg, .gg-inhouse .sb-seg.pstroke { --fill: var(--pc, var(--ink)); --edge: var(--psx, var(--ink)); }
+.gg-sw.gg-coalition, .gg-lv-seg.gg-coalition, :is(.gg-rolebar, .gg-inhouse) .gg-coalition { background: var(--fill) !important; box-shadow: inset 0 0 0 1px var(--edge); } /* the edge keeps pale party colours at 3:1 on paper */
+.gg-sw.gg-support, .gg-lv-seg.gg-support, :is(.gg-rolebar, .gg-inhouse) .gg-support { background: linear-gradient(135deg, var(--fill) 50%, var(--sheet) 50%) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.gg-lv-seg.gg-support, :is(.gg-rolebar, .gg-inhouse) .gg-support { background-size: 22px 100% !important; } /* half squares in a row, as in the grid */
+:is(.gg-rolebar, .gg-inhouse) .sb-s .gg-support { background-size: 10px 100% !important; }
+:is(.gg-rolebar, .gg-inhouse) .sb-l .gg-support { background-size: 34px 100% !important; }
+.gg-sw.gg-abstained, :is(.gg-rolebar, .gg-inhouse) .gg-abstained { background: color-mix(in srgb, var(--fill) 32%, var(--sheet)) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.gg-sw.gg-opposition, :is(.gg-rolebar, .gg-inhouse) .gg-opposition { background: var(--sheet) !important; box-shadow: inset 0 0 0 1.5px var(--edge); }
 .gg-grid .c.gg-coalition { stroke: var(--psx); stroke-width: .6; }
 .gg-grid .c:not(.gg-coalition) { stroke: var(--psx); stroke-width: 1.2; }
 .gg-grid .c.gg-abstained { fill: color-mix(in srgb, var(--pc) 32%, var(--sheet)); }
@@ -156,3 +156,14 @@
   .gg-count-rows .gg-track { grid-column: 1 / -1; grid-row: 2; block-size: 12px; }
 }
 @media print { .gg, .gg * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .gg-slide input { display: none; } }
+
+/* One list inside the 120 (PartyInHouse): its own seats in colour, everyone else on the empty track. */
+.gg-inhouse { margin: 28px 0 0; }
+.gg-inhouse .gg-other { box-shadow: inset -1px 0 0 var(--bg); }
+.gg-inhouse-l { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: var(--ink); }
+.gg-inhouse .gg-inhouse-l { margin-top: 16px; }
+.gg-inhouse-l li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.gg-inhouse-l b { font: 700 19px/1 var(--display); font-variant-numeric: tabular-nums; }
+.gg-inhouse-l small { font-size: 13.5px; color: var(--ink-2); }
+.gg-inhouse-l li > span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; margin-inline-start: 18px; }
+@media (max-width: 600px) { .gg-inhouse-l li > span { flex-basis: 100%; margin-inline-start: 0; } }
