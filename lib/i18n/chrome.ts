@@ -103,6 +103,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     items: [
       { href: "/he/government", label: "הממשלה והרכבתה", description: "הממשלה, איך הורכבה והמקורות לכך." },
       { href: "/he/government/agreements", label: "ההסכמים הקואליציוניים", description: "על מה חתמו השותפות, ואילו הבטחות קוימו." },
+      { href: "/he/bills", label: "הצעות החוק שחשוב להכיר", description: "מה הכנסת החדשה העבירה, מה מתקדם ומה נעצר." },
       { href: "/he/this-week", label: "השבוע בכנסת", description: "ישיבות הוועדות הקרובות, ואילו מהן חשובות." },
       { href: "/he/government/how-it-could-end", label: "האם היא תחזיק מעמד?", description: "המועדים שעלולים לסיים את כהונתה, וכל הדרכים החוקיות לכך." },
       { href: "/he/news", label: "חדשות וסיכום שבועי", description: "מה השתנה בכל שבוע, וארכיון התדריכים היומיים." },
@@ -131,6 +132,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/results/voters", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב-2026." },
       { href: "/he/communities", label: "קהילות", description: "קהילות הבוחרים, תולדותיהן ומה חשוב להן." },
       { href: "/he/vote-map", label: "מפת ההצבעה", description: "איך הצביע כל יישוב בחמש מערכות הבחירות, 2019 עד 2022." },
+      { href: "/he/abroad", label: "למי שגר בחו״ל", description: "מה הממשלה החדשה אומרת ליהודים ולישראלים שגרים מחוץ לישראל." },
       { href: "/he/american-lens", label: "נקודת המבט האמריקאית", description: "איפה מושגים פוליטיים אמריקאיים עוזרים להבין את ישראל, ואיפה הם מטעים." },
     ],
   },

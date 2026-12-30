@@ -8,7 +8,7 @@ export const RELATED_PAGES: Readonly<Record<string, readonly string[]>> = {
   "/issues/economy": ["/government/how-it-could-end", "/compare", "/communities/russian-speakers"],
   "/issues/haredi-draft": ["/government/how-it-could-end", "/communities/haredim", "/compare"],
   "/issues/palestinian-state": ["/issues/west-bank", "/communities/palestinian-citizens", "/compare"],
-  "/issues/religion-state": ["/communities/haredim", "/communities/masorti", "/compare"],
+  "/issues/religion-state": ["/communities/haredim", "/abroad", "/compare"],
   "/issues/war-hostages": ["/timeline", "/government", "/compare"],
   "/issues/west-bank": ["/communities/settlers", "/government", "/compare"],
   "/communities/druze": ["/communities/palestinian-citizens", "/vote-map", "/how-it-works/who-votes"],
@@ -25,6 +25,6 @@ export const RELATED_PAGES: Readonly<Record<string, readonly string[]>> = {
   "/how-it-works/seats": ["/results", "/parliament", "/coalition-builder"],
   "/how-it-works/voting": ["/results", "/vote-map", "/glossary"],
   "/how-it-works/who-votes": ["/communities", "/communities/palestinian-citizens", "/vote-map"],
-  "/american-lens": ["/start", "/parties", "/glossary"],
+  "/american-lens": ["/abroad", "/start", "/parties"],
   "/about": ["/start", "/corrections", "/how-it-works"],
 };

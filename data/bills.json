@@ -1,0 +1,99 @@
+{
+  "checked": "2026-12-30",
+  "standfirst": "What the new Knesset has passed, what is still moving, what was stopped, and what the government has promised but not yet brought.",
+  "groups": [
+    { "id": "law", "name": "Now law" },
+    { "id": "moving", "name": "On the way" },
+    { "id": "waiting", "name": "Waiting for a committee" },
+    { "id": "stopped", "name": "Stopped" }
+  ],
+  "bills": [
+    {
+      "id": "judges", "group": "law", "bill": 2245672, "title": "Undo the change in how judges are chosen",
+      "votes": { "early": { "date": "2026-11-18" }, "first": { "date": "2026-11-30" }, "final": { "date": "2026-12-09", "for": 65, "against": 44 } },
+      "what": "A 2025 law replaced the Bar Association's two members on the committee that picks judges with lawyers chosen by politicians. The repeal brings back the old committee.",
+      "next": "The Knesset and the cabinet choose their members of the committee.",
+      "sources": [{ "name": "Ynet", "date": "2026-12-09", "url": "https://www.ynetnews.com/article/hjah5quexg" }]
+    },
+    {
+      "id": "attorney-general", "group": "law", "bill": 2245597, "title": "Undo the law weakening the attorney general",
+      "votes": { "early": { "date": "2026-11-18" }, "first": { "date": "2026-11-30", "for": 53, "against": 35 }, "final": { "date": "2026-12-15", "vote": 46914 } },
+      "what": "A 2026 law said the government need not follow the attorney general's legal opinions. It was due to start in early 2027. The repeal came first, so the opinions stay binding.",
+      "next": "Nothing more to vote on.",
+      "sources": [{ "name": "Israel Democracy Institute", "date": null, "url": "https://en.idi.org.il/articles/67375" }, { "name": "Ynet", "date": "2026-12-09", "url": "https://www.ynetnews.com/article/hjah5quexg" }]
+    },
+    {
+      "id": "broadcasting", "group": "law", "bill": 2245767, "title": "Undo the broadcasting law",
+      "votes": { "early": { "date": "2026-11-18" }, "first": { "date": "2026-11-25", "for": 51, "against": 32 }, "final": { "date": "2026-12-17", "vote": 46956 } },
+      "what": "A 2026 law gave the government more say over television ratings and oversight, and dropped rules on journalistic standards and ownership. The repeal restores the earlier rules.",
+      "next": "Nothing more to vote on.",
+      "sources": [{ "name": "JTA", "date": "2026-12-17", "url": "https://www.jta.org/2026/12/17/israel/lawmakers-roll-back-netanyahu-era-judiciary-media-overhauls" }, { "name": "Times of Israel", "date": "2026-11-25", "url": "https://www.timesofisrael.com/knesset-advances-bills-to-form-oct-7-state-commission-of-inquiry-establish-pm-term-limits/" }]
+    },
+    {
+      "id": "war-damage", "group": "moving", "bill": 1058734, "government": true, "title": "More money for war damage",
+      "votes": { "first": { "date": "2026-12-21", "vote": 46960 } },
+      "what": "All of 2026's property and purchase tax would go to the fund that pays for war damage, instead of a quarter of it. That adds about NIS 9 billion.",
+      "next": "The Finance Committee approved it on December 29. The final votes come next.",
+      "sources": [{ "name": "Jerusalem Post", "date": "2026-12-30", "url": "https://www.jpost.com/business-and-innovation/all-news/article-919772" }]
+    },
+    {
+      "id": "parking", "group": "moving", "bill": 1058737, "government": true, "title": "Parking fees",
+      "votes": {},
+      "what": "Garages would charge by the quarter hour after the first hour, not by the minute. Limits on parking discounts for a city's own residents, due on January 1, would start later.",
+      "next": "The first vote.",
+      "sources": [{ "name": "The bill, with its explanation (Hebrew)", "date": "2026-12-28", "url": "https://fs.knesset.gov.il/26/law/26_ls1_17420756.pdf" }]
+    },
+    {
+      "id": "pm-limits", "group": "waiting", "bill": 2247079, "title": "Limits on a prime minister",
+      "votes": { "early": { "date": "2026-11-25", "for": 65, "against": 48 } },
+      "what": "A prime minister could serve eight years in a row, then would have to wait eight. A lawmaker under indictment could not form a government, unless the head of the Central Elections Committee rules that the charges carry no moral turpitude. Oded Forer of Yisrael Beiteinu proposed it.",
+      "next": "A committee has to prepare it for the first vote. It changes a Basic Law, and the coalition agreement gives every partner a veto over that.",
+      "refs": [{ "doc": "main", "n": "14(ו)" }],
+      "sources": [{ "name": "Times of Israel", "date": "2026-11-25", "url": "https://www.timesofisrael.com/knesset-advances-bills-to-form-oct-7-state-commission-of-inquiry-establish-pm-term-limits/" }]
+    },
+    {
+      "id": "police-investigations", "group": "waiting", "bill": 2245583, "title": "Undo the law on who investigates the police",
+      "votes": { "early": { "date": "2026-11-25", "for": 62, "against": 48 } },
+      "what": "A 2026 law moved the unit that investigates police officers from the state prosecution to the Justice Ministry. This bill would cancel the move.",
+      "next": "A committee has to prepare it for the first vote. The law's main parts take effect on February 15. The High Court has already frozen some of them.",
+      "sources": [{ "name": "Israel Democracy Institute", "date": null, "url": "https://en.idi.org.il/articles/67375" }, { "name": "Times of Israel", "date": "2026-11-25", "url": "https://www.timesofisrael.com/knesset-advances-bills-to-form-oct-7-state-commission-of-inquiry-establish-pm-term-limits/" }]
+    },
+    {
+      "id": "hamas-recognition", "group": "waiting", "bill": 2246966, "title": "Pay of members who won't call Hamas a terrorist group",
+      "votes": { "early": { "date": "2026-11-18", "for": 48, "against": 0 } },
+      "what": "Knesset members who refuse to recognize Hamas as a terrorist organization would lose their pay and other rights. Ofir Katz of Likud proposed it.",
+      "next": "A committee has to prepare it for the first vote. Eisenkot's bloc stayed out of the November vote.",
+      "sources": [{ "name": "JNS", "date": "2026-11-19", "url": "https://www.jns.org/news/israel-news/knesset-advances-bill-to-strip-rights-from-mks-who-wont-call-hamas-terror-group" }]
+    },
+    {
+      "id": "tefillin", "group": "waiting", "bill": 2246968, "title": "A right to put on tefillin in public and at school",
+      "votes": { "early": { "date": "2026-11-18", "for": 44, "against": 0 } },
+      "what": "Cities could not limit tefillin stands unless they block the way or endanger people. Schools could not stop students or staff. Interfering would be a crime with a fine. It is a Likud bill.",
+      "next": "A committee has to prepare it for the first vote. Eisenkot's bloc stayed out of the November vote.",
+      "sources": [{ "name": "Israel National News", "date": null, "url": "https://www.israelnationalnews.com/news/436578" }]
+    },
+    {
+      "id": "inquiry", "group": "stopped", "bill": 2245509, "title": "A state inquiry into October 7, by law",
+      "votes": { "early": { "date": "2026-11-25", "for": 65, "against": 50 } },
+      "what": "It would have set up a five-member state commission. The cabinet set one up itself on December 14, under an existing law.",
+      "next": "Stopped when Orit Farkash-Hacohen, who proposed it, became a minister.",
+      "sources": [{ "name": "Times of Israel", "date": "2026-12-14", "url": "https://timesofisrael.com/eisenkots-cabinet-unanimously-approves-state-inquiry-into-october-7-massacre" }]
+    },
+    {
+      "id": "draft-arrests", "group": "stopped", "bill": null, "title": "A pause in arresting yeshiva students who don't enlist",
+      "votes": { "early": { "date": "2026-11-25", "for": 49, "against": 63 } },
+      "what": "Two bills, from United Torah Judaism and from Shas, would have paused arrests for avoiding the draft.",
+      "next": "Voted down together at the first step.",
+      "sources": [{ "name": "Times of Israel", "date": "2026-11-25", "url": "https://www.timesofisrael.com/knesset-advances-bills-to-form-oct-7-state-commission-of-inquiry-establish-pm-term-limits/" }]
+    },
+    {
+      "id": "mosques", "group": "stopped", "bill": null, "title": "Limits on mosque loudspeakers",
+      "votes": { "early": { "date": "2026-11-25", "for": 45, "against": 63 } },
+      "what": "Mosques would have needed a permit to use loudspeakers, with fines of up to NIS 50,000. It was an Otzma Yehudit bill.",
+      "next": "Voted down at the first step.",
+      "sources": [{ "name": "Times of Israel", "date": "2026-11-25", "url": "https://www.timesofisrael.com/knesset-advances-bills-to-form-oct-7-state-commission-of-inquiry-establish-pm-term-limits/" }]
+    }
+  ],
+  "promised": ["conversion-therapy", "basic-law", "draft-first", "budget"],
+  "undated": { "title": "Let same-sex couples register", "text": "The Democrats' agreement promises it, with no date. It needs United Torah Judaism's consent.", "refs": [{ "doc": "dem", "n": "2(יד)(2)" }] }
+}

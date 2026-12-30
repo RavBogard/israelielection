@@ -28,6 +28,8 @@ import GovernmentInOffice from "@/components/government/GovernmentInOffice";
 import AfterTheVote from "@/components/history/AfterTheVote";
 import Signed from "@/components/compare/Signed";
 import { matrixRows, matrixText } from "@/components/compare/model";
+import AbroadPage from "@/components/abroad/AbroadPage";
+import BillsPage from "@/components/bills/BillsPage";
 import OppositionPage from "@/components/opposition/OppositionPage";
 import PartiesNow from "@/components/parties/PartiesNow";
 import PartyNow from "@/components/profile/PartyNow";
@@ -68,7 +70,7 @@ const signedRows = matrixRows(Object.keys(SIGNED));
 function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
-    createElement(OppositionPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
+    createElement(OppositionPage, { lang }), createElement(AbroadPage, { lang }), createElement(BillsPage, { lang }), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
     createElement(PollsNowPage, { lang }), createElement(ThisWeekPage, { lang, now }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     createElement(Signed, { rows: signedRows, text: matrixText(signedRows, lang), lang }),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
