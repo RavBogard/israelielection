@@ -29,7 +29,7 @@ describe.each(LANGS)("%s government home", (lang) => {
   it("puts today's question and answer in the page itself, so the words never wait for the hall's record", () => {
     if (!hallLangs.includes(lang)) return;
     const html = render(lang), now = hallData(lang, "2026-12-30").stops.find((s) => s.id === "now")!;
-    for (const words of [now.t, now.s, now.when]) expect(html).toContain(`>${words}<`);
+    for (const words of [now.t, now.s, now.when]) expect(html).toContain(renderToStaticMarkup(createElement("p", null, words)).slice(2, -3));
   });
   it("draws every seat of the plain hall in the finished picture, so nothing waits for a script", () => {
     if (hallLangs.includes(lang)) return;
