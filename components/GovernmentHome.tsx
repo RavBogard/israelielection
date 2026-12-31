@@ -10,7 +10,7 @@ import { weeklies } from "@/lib/weekly";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
-import { longDate } from "@/lib/format";
+import { longDate, mediumDate } from "@/lib/format";
 import { hallFrame } from "@/lib/hall/frame";
 import { hallLangs } from "@/lib/hall/langs";
 import { houseState, partnerLoss, rebels } from "@/lib/gov-graphics";
@@ -70,10 +70,12 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
       without: row && { left: n(row.left), short: short!, line: `${gg.leaves.without(name(f.id))}: ${n(row.left)} (${short})`, href: editionPath(withoutPartner(f.id), lang)! } };
   }));
   const living = hallLangs.includes(lang) ? hallFrame(lang, today, moment) : null;
+  // If the next edition was held back, the last one stays, under its own dates.
+  const edition = weeklies[0], isLatest = edition && Date.parse(today) - Date.parse(edition.date) <= 8 * 86_400_000;
   const side = (
     <>
       {/* First under the 120 seats, and only when there is an edition to open. Editions are in English. */}
-      {lang === "en" && weeklies[0]?.seats && <p className="gh-week"><Link href={`/news/${weeklies[0].date}`}><span>This week in 120 seats</span> {weeklies[0].title}</Link></p>}
+      {lang === "en" && edition && <p className="gh-week"><Link href={`/news/${edition.date}`}><span>{isLatest ? "This week in 120 seats" : `The week to ${mediumDate(edition.to)}`}</span> {edition.title}</Link></p>}
       <ul className="gh-roles">{ROLES.filter((r) => seatsOf(r) > 0).map((r) => <li key={r} className={`gh-r-${r}`}><i aria-hidden="true" /><b>{n(seatsOf(r))}</b> <span>{gg.roles[r]}</span></li>)}</ul>
       <ul className="gh-links"><To lang={lang} path="/government#gio-who">{t.links.who}</To><To lang={lang} path="/opposition">{t.links.opposition}</To></ul>
       <Src lang={lang} list={[g.vote.source]} />
