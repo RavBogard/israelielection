@@ -53,9 +53,9 @@ const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
   "/": governmentJson.checked, "/parties": profiles, "/coalition-builder": governmentJson.checked,
-  "/news": latest(weeklies[0]?.date, briefingDates.at(-1)), "/this-week": agendaJson.checked,
+  "/this-week": latest(agendaJson.checked, weeklies[0]?.date, billsJson.checked),
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
-  "/vote-map": votersJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/abroad": abroadJson.checked, "/bills": billsJson.checked, "/glossary": glossaryJson.checked,
+  "/vote-map": votersJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/abroad": abroadJson.checked, "/glossary": glossaryJson.checked,
   "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": latest(endingsJson.checked, nextPollsJson.updated), "/coalition-builder/get-to-may-9": may9Json.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
@@ -76,7 +76,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     ...NAV.map((n) => canonicalNavPath(n.href)),
     "/parties",
-    "/news",
     "/results",
     "/timeline",
     "/glossary",

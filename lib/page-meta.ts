@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import governmentJson from "@/data/government-in-office.json";
 import abroadJson from "@/data/abroad.json";
-import billsJson from "@/data/bills.json";
 import { alternates, localizedAlternates } from "./canonical";
 import { editionPath, type Lang } from "./i18n";
 import chrome from "./i18n/chrome";
@@ -18,7 +17,6 @@ export const PAGE_META = {
   "/": { title: "Israel's government explained: who governs, and will it last?", description: "Who governs Israel now, what holds the coalition together, the deadlines it faces and what could end it. Every number dated and sourced." },
   "/government": { title: "Israel's government: Eisenkot's coalition, parties and seats", description: governmentJson.standfirst },
   "/government/how-it-could-end": { title: "Will Israel's government last? The deadlines that matter", description: "The dates that could end Eisenkot's government, what follows if each is missed, and every legal way out of office. Sourced, with no odds." },
-  "/bills": { title: "Israel's new Knesset: the bills that matter", description: billsJson.standfirst },
   "/abroad": { title: "Israel's new government: what changes if you live abroad", description: abroadJson.standfirst },
   "/parties": { title: "Israel's political parties in the Knesset today", description: "Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges." },
   "/coalition-builder": { title: "Israel Coalition Builder: can you reach 61 seats?", description: "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break." },

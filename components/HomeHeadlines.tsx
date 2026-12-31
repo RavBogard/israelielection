@@ -10,7 +10,7 @@ const israel = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jerusalem", ho
 
 /**
  * The newest election headlines beside the hero (Daniel, 2026-10-27): the same feeds, grouping and election filter as
- * /news, cut to the last day and the first few groups. Nothing renders when no election headline came back.
+ * the week's page, cut to the last day and the first few groups. Nothing renders when no election headline came back.
  */
 export async function homeHeadlines(lang: Lang, count = 3) {
   const news = await fetchNews({ sinceHours: 24, revalidate: 300 }).catch(() => null);
@@ -22,7 +22,7 @@ export async function homeHeadlines(lang: Lang, count = 3) {
   return (
     <section key="hero-news" className="hero-news" aria-labelledby="hero-news-h">
       <header>
-        <h2 id="hero-news-h"><Link href="/news" hrefLang={translated ? "en" : undefined}>{t.heading}</Link>{translated && <small> {t.inEnglish}</small>}</h2>
+        <h2 id="hero-news-h"><Link href="/this-week#news" hrefLang={translated ? "en" : undefined}>{t.heading}</Link>{translated && <small> {t.inEnglish}</small>}</h2>
         <span className="hn-zone">{t.israelTime}</span>
       </header>
       <ol lang={translated ? "en" : undefined} dir={translated ? "ltr" : undefined}>

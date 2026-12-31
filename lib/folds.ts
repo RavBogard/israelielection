@@ -19,6 +19,10 @@ export const FOLDS: Readonly<Record<string, string>> = {
   // The government: each dated promise under the government in office, and the polls under whether it lasts.
   "/government/agreements": "/government#agreements",
   "/polls-now": "/government/how-it-could-end#polls",
+  // This week: the weekly edition and headlines, the bills, and the email signup. Each edition and daily briefing keeps /news/<date>.
+  "/news": "/this-week#news",
+  "/bills": "/this-week#bills",
+  "/subscriptions": "/this-week",
 };
 
 /** Pages whose own fragments moved with them, so a link to one still lands on it. */
@@ -40,6 +44,8 @@ export const FOLD_TITLES: Readonly<Record<string, { en: string; he: string }>> =
   "/opposition": { en: "The opposition", he: "האופוזיציה" },
   "/party-history": { en: "Party family tree", he: "אילן היוחסין של המפלגות" },
   "/government/agreements": { en: "The coalition agreements", he: "ההסכמים הקואליציוניים" },
+  "/news": { en: "News and weekly summary", he: "חדשות וסיכום שבועי" },
+  "/bills": { en: "The bills that matter", he: "הצעות החוק שחשוב להכיר" },
   "/polls-now": { en: "If Israel voted today", he: "אילו הבחירות נערכו היום" },
   "/parliament": { en: "Members and votes", he: "חברי הכנסת והצבעותיהם" },
 };

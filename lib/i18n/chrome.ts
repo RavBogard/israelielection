@@ -101,10 +101,8 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "הממשלה",
     items: [
       { href: "/he/government", label: "הממשלה והרכבתה", description: "הממשלה, איך הורכבה והמקורות לכך." },
-      { href: "/he/bills", label: "הצעות החוק שחשוב להכיר", description: "מה הכנסת החדשה העבירה, מה מתקדם ומה נעצר." },
-      { href: "/he/this-week", label: "השבוע בכנסת", description: "ישיבות הוועדות הקרובות, ואילו מהן חשובות." },
+      { href: "/he/this-week", label: "השבוע בכנסת", description: "ישיבות שכדאי לעקוב אחריהן, החדשות, ההצבעות והצעות החוק." },
       { href: "/he/government/how-it-could-end", label: "האם היא תחזיק מעמד?", description: "המועדים שעלולים לסיים את כהונתה, וכל הדרכים החוקיות לכך." },
-      { href: "/he/news", label: "חדשות וסיכום שבועי", description: "מה השתנה בכל שבוע, וארכיון התדריכים היומיים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
       { href: "/he/coalition-builder/get-to-may-9", label: "להגיע ל־9 במאי", description: "משחק: להעביר את חוק השירות ואת התקציב לפני שהזמן נגמר." },
     ],
