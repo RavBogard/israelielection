@@ -17,3 +17,6 @@
 .wp-out .embed-code button { min-block-size: 40px; padding-inline: 18px; }
 .wp-note { margin: 0; padding: 10px 12px 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 @media (max-width: 860px) { .wp { grid-template-columns: minmax(0, 1fr); } }
+.widgets > .sec-h { margin-top: 28px; }
+.corrections { scroll-margin-top: 16px; }
+.corrections p { max-width: 68ch; }

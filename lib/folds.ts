@@ -23,10 +23,17 @@ export const FOLDS: Readonly<Record<string, string>> = {
   "/news": "/this-week#news",
   "/bills": "/this-week#bills",
   "/subscriptions": "/this-week",
+  // The comparison under the issues, life abroad under For Americans, the turning points under How it works.
+  "/compare": "/issues#compare",
+  "/abroad": "/american-lens#abroad",
+  "/timeline": "/how-it-works#timeline",
+  // Every page as a plain list under the search box; media contact and corrections with the widgets, for reporters.
+  "/resources": "/search#pages",
+  "/corrections": "/widgets#corrections",
 };
 
 /** Pages whose own fragments moved with them, so a link to one still lands on it. */
-const KEEPS_FRAGMENTS: readonly string[] = ["/parliament"];
+const KEEPS_FRAGMENTS: readonly string[] = ["/parliament", "/compare", "/abroad", "/corrections"];
 
 /** Where an English address leads now, keeping its query. Most folded pages' own fragments are gone, so the target's is used. */
 export function unfold(href: string): string {
@@ -47,5 +54,9 @@ export const FOLD_TITLES: Readonly<Record<string, { en: string; he: string }>> =
   "/news": { en: "News and weekly summary", he: "חדשות וסיכום שבועי" },
   "/bills": { en: "The bills that matter", he: "הצעות החוק שחשוב להכיר" },
   "/polls-now": { en: "If Israel voted today", he: "אילו הבחירות נערכו היום" },
+  "/compare": { en: "Compare positions", he: "השוואת עמדות" },
+  "/abroad": { en: "If you live abroad", he: "למי שגר בחו״ל" },
+  "/timeline": { en: "Timeline", he: "ציר זמן" },
+  "/corrections": { en: "Media inquiries and corrections", he: "תיקונים ופניות" },
   "/parliament": { en: "Members and votes", he: "חברי הכנסת והצבעותיהם" },
 };

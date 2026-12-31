@@ -112,7 +112,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "מפלגות ועמדות",
     items: [
       { href: "/he/parties", label: "מפת המפלגות", description: "כל הרשימות לפי מספר המנדטים, ולכל אחת פרופיל עם מקורות." },
-      { href: "/he/compare", label: "השוואת עמדות", description: "עמדות המפלגות בסוגיות המרכזיות, זו לצד זו, עם מקורות." },
     ],
   },
   // One link per party to its Hebrew profile, filled in by app/(he)/he/layout.tsx.
@@ -123,7 +122,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     items: [
       { href: "/he/issues", label: "סוגיות", description: "שבע שאלות שמפצלות את ישראל, ועמדות המפלגות בהן." },
       { href: "/he/vote-map", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב־2026." },
-      { href: "/he/abroad", label: "למי שגר בחו״ל", description: "מה הממשלה החדשה אומרת ליהודים ולישראלים שגרים מחוץ לישראל." },
       { href: "/he/american-lens", label: "נקודת המבט האמריקאית", description: "איפה מושגים פוליטיים אמריקאיים עוזרים להבין את ישראל, ואיפה הם מטעים." },
     ],
   },
@@ -139,7 +137,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "מדריכים",
     items: [
       { href: "/he/how-it-works", label: "איך הבחירות עובדות", description: "הפתק, זכות הבחירה, חלוקת המנדטים והרכבת הממשלה." },
-      { href: "/he/timeline", label: "ציר זמן", description: "בחירות, ראשי ממשלה ואירועי מפתח מ-1977 עד 2026." },
       { href: "/he/glossary", label: "מילון מונחים", description: "מונחי הבחירות, עם התעתיק וההגייה באנגלית." },
     ],
   },
@@ -151,6 +148,5 @@ export const HE_NAV_UTILITIES: HeItem[] = [
   { href: "/he/about", label: "אודות", description: "" },
   { href: "/he/start", label: "מסלול היכרות", description: "" },
   { href: "/he/widgets", label: "וידג׳טים לאתר שלכם", description: "" },
-  { href: "/he/corrections", label: "תיקונים ופניות", description: "" },
 ];
 export const HE_NAV_BAR = ["/he", "/he/search", "/he/about"];

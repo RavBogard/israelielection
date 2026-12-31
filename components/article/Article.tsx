@@ -789,7 +789,7 @@ export async function Positions({
       {p.note && <p className="fig-src cs">{field("note")}</p>}
       <p className="fig-src cs">
         <a
-          href={`${editionPath("/compare", lang)}#issue-${AXIS_OF[issue] ?? ""}`}
+          href={`${editionPath("/issues", lang)}#issue-${AXIS_OF[issue] ?? ""}`}
         >
           {words.compare}
         </a>

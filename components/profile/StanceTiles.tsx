@@ -96,7 +96,7 @@ export default function StanceTiles({ tiles, partyName }: { tiles: Tile[]; party
                 ))}
               </p>
             )}
-            <p className="more"><Link href={href(`/compare#issue-${current.key}`)}>{T.more}</Link></p>
+            <p className="more"><Link href={href(`/issues#issue-${current.key}`)}>{T.more}</Link></p>
           </>
         )}
       </div>

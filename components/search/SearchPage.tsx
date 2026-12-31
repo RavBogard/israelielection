@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import { referenceReadModel } from "@/lib/reference/read-model";
@@ -25,6 +26,8 @@ import { members } from "@/lib/knesset";
 import { memberPath, nameIn, officesOf } from "@/lib/knesset-people";
 import { factionName } from "@/components/gov-graphics/names";
 import { currentSeatFigure, type SearchEntry } from "@/lib/search";
+import ReferenceList from "@/components/reference/ReferenceList";
+import { resourcesText } from "@/lib/i18n/resources";
 import SiteSearch from "@/components/SiteSearch";
 import PageHead from "@/components/PageHead";
 import "@/components/interactives.css";
@@ -214,6 +217,14 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
           }))}
         />
       </Suspense>
+      {/* Every page of the site by name; the articles carry their translation status. */}
+      <section id="pages" className="all-pages" aria-labelledby="pages-h">
+        <h2 id="pages-h" className="sec-h3">{resourcesText(lang).title}</h2>
+        <ul>
+          {NAV.filter((n) => n.href !== "/search").map((n) => <li key={n.href}><Link href={href(n.href)}>{localNav(n.href)?.label ?? ui(lang, n.label)}</Link></li>)}
+        </ul>
+        <ReferenceList lang={lang} />
+      </section>
     </div>
   );
 }

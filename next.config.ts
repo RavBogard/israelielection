@@ -5,9 +5,9 @@ import { FOLDS } from "./lib/folds";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/{,he/,ar/,fa/,de/,fr/,zh/}timeline": ["./data/timeline.json"],
+    "/{,he/,ar/,fa/,de/,fr/,zh/}how-it-works": ["./data/timeline.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}parties": ["./data/party-history.json"],
-    "/{,he/,ar/,fa/,de/,fr/,zh/}corrections": ["./data/corrections.json"],
+    "/{,he/,ar/,fa/,de/,fr/,zh/}widgets": ["./data/corrections.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}glossary": ["./data/glossary.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}{start,match}": [
       "./data/quiz.json",
@@ -40,13 +40,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:tool(match|corrections)",
+        source: "/match",
         headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
       },
       {
-        source: "/:lang(he|ar|fa|de|fr|zh)/:tool(match|corrections)",
+        source: "/:lang(he|ar|fa|de|fr|zh)/match",
         headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
       },
+      // A correction report opened from another page carries that page's address.
+      ...["/widgets", "/:lang(he|ar|fa|de|fr|zh)/widgets"].map((source) => ({
+        source,
+        has: [{ type: "query" as const, key: "url" }],
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      })),
       {
         source: "/subscriptions/:path*",
         headers: [
@@ -101,7 +107,7 @@ const nextConfig: NextConfig = {
       { source: "/match", destination: "/parties", permanent: false },
       { source: "/:lang(he|ar|fa|de|fr|zh)/match", destination: "/:lang/parties", permanent: false },
       // Three thin pages were folded into fuller ones (Daniel, 2026-12-30). A link's #event- or #revision- anchor carries over.
-      ...[["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/resources"], ["/elections", "/results"]].flatMap(([source, destination]) => [
+      ...[["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/search#pages"], ["/elections", "/results"]].flatMap(([source, destination]) => [
         { source, destination, permanent: false },
         { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: false },
       ]),

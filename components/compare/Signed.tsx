@@ -9,6 +9,7 @@ import compareText from "@/lib/i18n/compare";
 import { partyText } from "@/lib/i18n/overlays";
 import { pageText } from "@/lib/i18n/page-text";
 import { isUnstated, stanceText } from "@/lib/positions";
+import Fold from "@/components/Fold";
 import ClauseLinks from "@/components/government/ClauseLinks";
 import Loc, { SourceHe } from "./Loc";
 import type { MatrixRow, RowText } from "./model";
@@ -58,11 +59,10 @@ export default function Signed({ rows, text, lang }: { rows: MatrixRow[]; text?:
     return { id, name: lang === "en" ? p.name : <Loc v={partyText(p, "name", lang)} />, panel: panel(id) };
   });
   return (
-    <section id="signed" className="sg" aria-labelledby="signed-h" data-testid="signed">
-      <h2 id="signed-h">{t("What they promised, and what they signed")}</h2>
+    <Fold id="signed" title={t("What they promised, and what they signed")}>
       <p className="sg-lead">{t("Choose a governing party to set its campaign words beside the coalition clauses it signed in December.")}</p>
       <SignedPicker label={t("Governing party")} parties={list} />
       <p className="fig-src">{t("Checked {0}, from machine translations of the published Hebrew.", mediumDate(agreements.checked, lang))} <Link href={editionPath("/government#agreements", lang)!}>{t("All the coalition agreements, and which promises have been kept")}</Link></p>
-    </section>
+    </Fold>
   );
 }

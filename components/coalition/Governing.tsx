@@ -64,7 +64,7 @@ export default function Governing({ sel, parties, poll, map, unstated = {}, with
               const quiet = r.answers.filter((a) => a.unstated);
               return (
                 <li key={r.key} className={r.reach}>
-                  <Link href={`${compareHref(ids, lang)}#issue-${r.key}`}>
+                  <Link href={compareHref(ids, lang, r.key)}>
                     <span className="lbl">{label(r.key)}</span>
                     <Glyph r={r} map={map} />
                     <span className="read">{rowText(r, nameOf, ids.length, T)}</span>

@@ -231,11 +231,14 @@ function CompareView({ context, sitting, unavailable, parties, blocs, rows, pres
   const seatsPhrase = sitting?.seats ?? seatBasisPhrase(context ?? null, ed.lang), whole = !!context || !!sitting;
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<{ row: string; stance: string } | null>(null);
-  // A link to /compare#issue-<key> (from the Builder or a profile tile) opens that row.
+  // A link to /issues#issue-<key> (from the Builder or a profile tile) opens that row.
   useEffect(() => {
     const read = () => {
       const key = window.location.hash.replace(/^#(issue|q)-/, "");
-      if (key && rows.some((r) => r.key === key)) setOpen(key);
+      if (!key || !rows.some((r) => r.key === key)) return;
+      setOpen(key);
+      // The table sits well down the page, and a sub-question's row goes by another id than the link's.
+      requestAnimationFrame(() => (document.getElementById(`q-${key}`) ?? document.getElementById(`issue-${key}`))?.scrollIntoView({ block: "start" }));
     };
     const frame = requestAnimationFrame(read);
     window.addEventListener("hashchange", read);

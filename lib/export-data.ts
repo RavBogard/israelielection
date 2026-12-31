@@ -142,7 +142,7 @@ async function buildSourceExport(
       ],
       rows,
       sources: [...sources].map(([url, label]) => ({ url, label })),
-      view: `/compare?${new URLSearchParams({ p: selected.map((p) => p.id).join(",") })}`,
+      view: `/issues?${new URLSearchParams({ p: selected.map((p) => p.id).join(",") })}#compare`,
     };
   }
   if (kind === "coalition") {

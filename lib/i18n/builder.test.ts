@@ -79,8 +79,8 @@ describe("dependence and links in Hebrew", () => {
     expect(dependenceText({ majority: true, needed: ["c"], spare: ["a", "b"] }, nameOf, he)).toBe(`נשאר עם 61 גם בלי ${list(["הליכוד", "ש\"ס"], "or")}, אבל זקוק לכל אחת מהאחרות.`);
   });
   it("links Compare in the edition", () => {
-    expect(compareHref(["likud", "shas"])).toBe("/compare?p=likud,shas");
-    expect(compareHref(["likud", "shas"], "he")).toBe("/he/compare?p=likud,shas");
+    expect(compareHref(["likud", "shas"])).toBe("/issues?p=likud,shas#compare");
+    expect(compareHref(["likud", "shas"], "he")).toBe("/he/issues?p=likud,shas#compare");
   });
 });
 

@@ -5,6 +5,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { useCallback, useSyncExternalStore } from "react";
 import {
   privateAnalyticsPath,
+  privateAnalyticsUrl,
   privateAnalyticsReferrer,
   installAnalyticsPrivacyGuard,
 } from "@/lib/analytics-privacy";
@@ -18,7 +19,7 @@ export default function PrivacyAwareAnalytics({ gaId }: { gaId: string }) {
   );
   const snapshot = useCallback(
     () =>
-      !privateAnalyticsPath(window.location.pathname) &&
+      !privateAnalyticsUrl(new URL(window.location.href)) &&
       !privateAnalyticsReferrer(document.referrer, window.location.origin) &&
       !(window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`],
     [gaId],

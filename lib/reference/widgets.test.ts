@@ -44,7 +44,7 @@ describe("trusted widget label editions", () => {
       const html = renderToStaticMarkup(
         await Positions({ issue: "courts", lang }),
       );
-      expect(html).toContain("/compare#issue-courts");
+      expect(html).toContain("/issues#issue-courts");
       expect(html).toContain("<figure");
       expect(html).toContain("https://");
     }

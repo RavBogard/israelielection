@@ -10,7 +10,6 @@ describe("the footer's links", () => {
     const [sections, site] = hrefs(footerLinks(NAV_GROUPS, NAV_UTILITIES, true));
     expect(sections).toEqual(["/start", "/government", "/parties", "/issues", "/results", "/how-it-works"]);
     expect(site).toEqual(NAV_UTILITIES.map((n) => n.href).filter((h) => h !== "/start"));
-    expect(site).toContain("/resources");
   });
   it("leaves results out while a campaign is on", () => {
     expect(hrefs(footerLinks(NAV_GROUPS, NAV_UTILITIES, false))[0]).not.toContain("/results");

@@ -12,10 +12,10 @@ import { translatedTool } from "@/lib/reference/catalog";
 import { HE_NAV_GROUPS } from "@/lib/i18n/chrome";
 import { ui } from "@/lib/i18n/ui";
 import "@/lib/i18n/overlays";
-import PageHead from "@/components/PageHead";
 import "@/components/interactives.css";
 import "@/components/corrections.css";
-export default function CorrectionsPage({ lang = "en" }: { lang?: Lang }) {
+/** Media contact, the public register of corrections and the report form: the lower part of the page for reporters. */
+export default function Corrections({ lang = "en" }: { lang?: Lang }) {
   const t = correctionText(lang),
     ref = referenceText(lang),
     edition = translatedTool("tools:corrections", lang, entriesData),
@@ -36,14 +36,15 @@ export default function CorrectionsPage({ lang = "en" }: { lang?: Lang }) {
     );
   };
   return (
-    <div className="wrap ix">
-      <PageHead title={t.title} standfirst={t.intro} />
+    <section id="corrections" className="ix corrections" aria-labelledby="corrections-h">
+      <h2 id="corrections-h">{t.title}</h2>
+      <p>{t.intro}</p>
       <section
         id="media"
         className="media-inquiries"
         aria-labelledby="media-title"
       >
-        <h2 id="media-title">{t.media}</h2>
+        <h3 id="media-title">{t.media}</h3>
         <p>{t.mediaNote}</p>
         <p>
           <bdi lang="en">{channel.reviewer}</bdi>:{" "}
@@ -69,14 +70,14 @@ export default function CorrectionsPage({ lang = "en" }: { lang?: Lang }) {
           {t.changesNote}
           <Link href={local("/results") + "#count-log-h"}>{t.changesLink}</Link>.
         </p>
-        <h2>{t.substantive}</h2>
+        <h3>{t.substantive}</h3>
         {lang !== "en" && edition.state !== "ready" && (
           <p className="note">
             <b>
               {edition.state === "withdrawn" ? ref.withdrawn : ref.pending}.
             </b>{" "}
             {ref.pendingNote}{" "}
-            <Link href="/corrections?original=en">{ref.original}</Link>
+            <Link href="/widgets?original=en#corrections">{ref.original}</Link>
           </p>
         )}
         {!edition.data.entries.length ? (
@@ -84,10 +85,10 @@ export default function CorrectionsPage({ lang = "en" }: { lang?: Lang }) {
         ) : (
           edition.data.entries.map((entry) => (
             <article key={entry.id} id={entry.id}>
-              <h3>
+              <h4>
                 <Link href={local(entry.page)}>{pageTitle(entry.page)}</Link>,{" "}
                 <time dateTime={entry.date}>{longDate(entry.date, lang)}</time>
-              </h3>
+              </h4>
               <dl>
                 <dt>{t.previous}</dt>
                 <dd lang={edition.contentLang} dir="auto">
@@ -124,6 +125,6 @@ export default function CorrectionsPage({ lang = "en" }: { lang?: Lang }) {
       <Suspense fallback={<p>{t.loading}</p>}>
         <CorrectionReport lang={lang} />
       </Suspense>
-    </div>
+    </section>
   );
 }
