@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import chrome from "@/lib/i18n/chrome";
 import "./seatgrid.css";
 
@@ -90,13 +91,13 @@ export default function SeatGrid({
           fill={s.color}
           style={animate ? { ...s.style, animationDelay: `${i * 6}ms` } : s.style}
         >
-          <title>{s.href ? t.shown(s.label, Math.round(s.seats * 10) / 10, i + 1) : t.seat(s.label, i + 1)}</title>
+          <title>{s.href ? localFigure(t.shown(s.label, Math.round(s.seats * 10) / 10, i + 1), lang) : t.seat(s.label, i + 1)}</title>
         </rect>
       );
       if (n === 0 && s.mark) segmentCells.push(<text key={`m${i}`} className={`cm ${s.className ?? ""}`} style={s.style} x={cx(i) + C / 2} y={Math.floor(i / COLS) * U + 1 + C / 2} aria-hidden="true">{s.mark}</text>);
     }
     if (s.href && segmentCells.length) {
-      const name = t.explore(s.label, Math.round(s.seats * 10) / 10);
+      const name = localFigure(t.explore(s.label, Math.round(s.seats * 10) / 10), lang);
       cells.push(<a key={s.id} href={s.href} className="seat-party-link" tabIndex={0} aria-label={name}><title>{name}</title>{segmentCells}</a>);
     } else cells.push(...segmentCells);
   });
@@ -106,7 +107,7 @@ export default function SeatGrid({
   }
   const W = COLS * U, ruleY = 5 * U;
   const label =
-    title ?? `${segments.map((s) => `${s.label} ${Math.round(s.seats * 10) / 10}`).join(", ")}; ${t.majority(MAJORITY, TOTAL)}`;
+    title ?? localFigure(`${segments.map((s) => `${s.label} ${Math.round(s.seats * 10) / 10}`).join(", ")}; ${t.majority(MAJORITY, TOTAL)}`, lang);
   return (
     <svg
       viewBox={`0 0 ${W + extra} ${ROWS * U}`}

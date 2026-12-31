@@ -8,6 +8,7 @@ import { nextCountSummary } from "@/lib/results-summary";
 import type { CountSummary } from "@/app/api/count/route";
 import { blocRank } from "@/lib/polls";
 import type { BlocId } from "@/lib/types";
+import { localFigure } from "@/lib/i18n/figures";
 import { useLang } from "@/lib/i18n/lang";
 import chrome from "@/lib/i18n/chrome";
 import { updatedFromCount } from "@/lib/i18n/strip-fresh";
@@ -126,7 +127,7 @@ function HebrewStrip({ data, labels }: { data: CountSummary | null; labels: Reco
           ))}
         </ul>
         <span className="meta">
-          {t.localities(data.localities)}{data.turnout !== null && t.turnout((data.turnout * 100).toFixed(1))}. {t.captured} <bdi dir="ltr">{IL_HE.format(when)}</bdi> {t.israelTime}. {t.sourceTime}{" "}
+          {t.localities(data.localities)}{data.turnout !== null && t.turnout(localFigure((data.turnout * 100).toFixed(1), lang))}. {t.captured} <bdi dir="ltr">{IL_HE.format(when)}</bdi> {t.israelTime}. {t.sourceTime}{" "}
           {data.sourceUpdatedAt ? <bdi dir="ltr">{IL_HE.format(new Date(data.sourceUpdatedAt))}</bdi> : t.notProvided}.
         </span>
       </div>

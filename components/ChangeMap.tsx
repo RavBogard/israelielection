@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { campRow, changeLists, changeVotes, type ChangeCamp } from "@/lib/camps";
+import { localFigure } from "@/lib/i18n/figures";
+import { useLang } from "@/lib/i18n/lang";
 import type { GovernmentMapText } from "@/lib/i18n/vote-map-government";
 import { mapMessage } from "@/lib/i18n/vote-map";
 import { project, type Places, type VoteMapElection } from "@/lib/votemap";
@@ -18,7 +20,6 @@ const LONGEST = 0.2;
 /** Tel Aviv and the center, where most arrows would otherwise overlap: longitude and latitude corners. */
 const [cx0, cy0] = project([34.62, 32.36]), [cx1, cy1] = project([35.12, 31.72]);
 const inCenter = (m: Move) => m.x > cx0 && m.x < cx1 && m.y > cy0 && m.y < cy1;
-const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 /** One panel: an arrow per town, up for a gain and down for a loss, with the largest changes named where they fit. */
 function Panel({ title, box, moves, max, fmt, land, westBank, name, onPick }: {
@@ -77,6 +78,7 @@ function Panel({ title, box, moves, max, fmt, land, westBank, name, onPick }: {
 export default function ChangeMap({ then, now, places, g, town, view, westBank, land, onPick }: {
   then: VoteMapElection; now: VoteMapElection; places: Places; g: GovernmentMapText; town: string; view: Box; westBank: string; land: string; onPick: (code: number) => void;
 }) {
+  const lang = useLang(), num = (n: number) => localFigure(Math.round(n).toLocaleString("en-US"), lang);
   const [group, setGroup] = useState<Group>("government");
   const [points, setPoints] = useState(false);
   const moves = useMemo(() => {
@@ -96,8 +98,8 @@ export default function ChangeMap({ then, now, places, g, town, view, westBank, 
     }).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
   }, [then, now, places, group, points]);
   const max = Math.max(Math.abs(moves[0]?.d ?? 0), 1e-9);
-  const signed = (d: number) => `${d > 0 ? "+" : "−"}${points ? Math.abs(d).toFixed(1) : num(Math.abs(d))}`;
-  const val = (n: number) => (points ? `${n.toFixed(1)}%` : num(n));
+  const signed = (d: number) => `${d > 0 ? "+" : "−"}${points ? localFigure(Math.abs(d).toFixed(1), lang) : num(Math.abs(d))}`;
+  const val = (n: number) => (points ? localFigure(`${n.toFixed(1)}%`, lang) : num(n));
   const labels: Record<Group, string> = { government: g.withB, raam: g.raam, jl: g.jl, opposition: g.opposition, all: g.everyone };
   // Room above the northern towns for their arrows, and at the sides for names.
   const h = view.h * 1.12, w = Math.max(view.w, h * 0.5), country: Box = { x: view.x - (w - view.w) / 2, y: view.y - view.h * 0.12, w, h };

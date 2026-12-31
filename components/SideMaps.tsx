@@ -1,12 +1,13 @@
 "use client";
 import { useMemo, useState } from "react";
 import { CAMPS, campRow, type Camp } from "@/lib/camps";
+import { localFigure } from "@/lib/i18n/figures";
+import { useLang } from "@/lib/i18n/lang";
 import type { GovernmentMapText } from "@/lib/i18n/vote-map-government";
 import { project, type Places, type VoteMapElection } from "@/lib/votemap";
 
 type Show = "now" | "then";
 type Dot = { code: number; name: string; x: number; y: number; n: number };
-const num = (n: number) => n.toLocaleString("en-US");
 /** Largest circle's radius, as a share of a panel's width. */
 const MAX_R = 0.11;
 
@@ -15,6 +16,7 @@ export default function SideMaps({ then, now, places, g, view, westBank, land, o
   then: VoteMapElection; now: VoteMapElection; places: Places; g: GovernmentMapText;
   view: { x: number; y: number; w: number; h: number }; westBank: string; land: string; onPick: (code: number) => void;
 }) {
+  const lang = useLang(), num = (n: number) => localFigure(n.toLocaleString("en-US"), lang);
   const [show, setShow] = useState<Show>("now");
   const panels = useMemo(() => {
     const before = new Map(then.rows.map((r) => [r[0], r])), after = new Map(now.rows.map((r) => [r[0], r]));

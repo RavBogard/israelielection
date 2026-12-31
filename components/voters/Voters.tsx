@@ -114,7 +114,7 @@ function Districts({ lang }: { lang: Lang }) {
       {voters.districts.map((d) => (
         <div key={d.name} className="vt-bar-row wide">
           <span className="vt-name">{t(d.name)}</span>
-          <div className="vt-bar" role="img" aria-label={`${t(d.name)}: ${(["net", "opp", "arab"] as const).map((b) => `${t(PARTS[b])} ${d[b]}%`).join(comma(lang))}`}>
+          <div className="vt-bar" role="img" aria-label={`${t(d.name)}: ${(["net", "opp", "arab"] as const).map((b) => `${t(PARTS[b])} ${localFigure(`${d[b]}%`, lang)}`).join(comma(lang))}`}>
             {(["net", "opp", "arab"] as const).map((b) => <i key={b} className={`vt-${b}`} style={{ width: `${d[b]}%` }}>{d[b] >= 9 && pct(d[b], 0)}</i>)}
           </div>
           <span className="vt-turnout">{pct(d.turnout, 0)}</span>

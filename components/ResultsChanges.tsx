@@ -1,6 +1,7 @@
 import type { ResultsSnapshot } from "@/lib/results-snapshot";
 import { results, type ResultsConfig } from "@/lib/results";
 import type { Lang } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import resultsText from "@/lib/i18n/results";
 import { lettersName, T } from "@/components/results/names";
 import { freshnessTime } from "@/components/ResultsFreshness";
@@ -9,7 +10,7 @@ export default function ResultsChanges({ current, previous, config, names, lang 
   const t = resultsText[lang].changes;
   if (!previous || previous.hash === current.hash) return <p className="note">{t.none}</p>;
   const before = results(previous.count, config); const after = results(current.count, config);
-  const signed = (n: number) => `${n > 0 ? "+" : ""}${n.toLocaleString("en-US")}`;
+  const signed = (n: number) => localFigure(`${n > 0 ? "+" : ""}${n.toLocaleString("en-US")}`, lang);
   // Hebrew: signed figures run left to right inside the right-to-left line.
   const fig = (n: number) => (lang !== "en" ? <bdi dir="ltr">{signed(n)}</bdi> : signed(n));
   const letters = [...new Set([...Object.keys(previous.count.votes), ...Object.keys(current.count.votes)])];

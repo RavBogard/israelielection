@@ -157,7 +157,7 @@ export default async function EmbedPage({
                   />
                   {blocText(b, lang).text}
                 </dt>
-                <dd>{seatFigure(totals[b.id])}</dd>
+                <dd>{seatFigure(totals[b.id], lang)}</dd>
               </div>
             ))}
             {unknown > 0 && (
@@ -188,7 +188,7 @@ export default async function EmbedPage({
               <tr key={id}>
                 <th scope="row">{name(id)}</th>
                 <td>{bloc ? blocText(bloc, lang).text : t.other}</td>
-                <td className="num">{seatFigure(poll.results[id].seats)}</td>
+                <td className="num">{seatFigure(poll.results[id].seats, lang)}</td>
               </tr>
             );
           })}

@@ -665,7 +665,7 @@ export async function Positions({
           </a>
           {seats(party.id) > 0 && (
             <span className="ps">
-              {seatFigure(seats(party.id))} {unit}
+              {seatFigure(seats(party.id), lang)} {unit}
             </span>
           )}
           {((r as PositionRow).declined || r.status === "declined") && (

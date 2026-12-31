@@ -19,6 +19,7 @@ import type { Forecast } from "@/lib/forecast";
 import { shortDate } from "@/lib/format";
 import { partyColor, PARTY_FALLBACK } from "@/lib/party-colors";
 import { seatFigure } from "@/lib/polls";
+import { localFigure } from "@/lib/i18n/figures";
 import { useLang } from "@/lib/i18n/lang";
 import NowSeats, { NowBlocSeats, NowSeatsKey } from "./NowSeats";
 import { RACE_BELOW } from "@/lib/i18n/race-below";
@@ -147,7 +148,7 @@ export default function HomeRace({
     shown = variant ?? cur,
     { model, change, heading, forecast } = shown;
  // The count and the forecast give whole seats; only the polling averages keep a decimal.
- const seats=(n:number)=>model.isAverage||!Number.isInteger(n)?seatFigure(n):String(n);
+ const seats=(n:number)=>model.isAverage||!Number.isInteger(n)?seatFigure(n,lang):String(n);
  const range=change?sparkRange(change.points):0;
  const [selected,setSelected]=useState<HomeBlocId|null>(null),buttons=useRef<Partial<Record<HomeBlocId,HTMLButtonElement|null>>>({}),visual=useRef<HTMLDivElement>(null);
  const layout=useMemo(()=>homeMosaicLayout(model,lang),[model,lang]),view=homeMosaicView(layout,selected),active=model.rows.find(row=>row.id===selected);
@@ -159,7 +160,7 @@ export default function HomeRace({
  const rects=(indices:number[],bloc:HomeBlocId|null,color:string,label:string)=>indices.map(i=><rect key={i} data-cell={i} data-bloc={bloc??"unassigned"} className={bloc?"c":"e"} x={cx(i)} y={Math.floor(i/12)*12+1} width={10} height={10} fill={color} aria-hidden="true"><title>{t.cell(label,i+1)}</title></rect>);
  // Lists with no seats in the figures shown, in every bloc; "Between the blocs" leaves the list while it holds none (Daniel, 2026-10-27).
  const below=model.rows.filter(row=>row.id!=="other").flatMap(row=>row.members).filter(p=>p.state==="below"||(p.state==="reported"&&p.seats===0)),listSep=lang==="zh"?"、":lang==="ar"||lang==="fa"?"، ":", ";
- const delta=(d:number)=>he?d===0?t.noChange:<bdi dir="ltr">{signedSeats(d)}</bdi>:signedSeats(d);
+ const delta=(d:number)=>he?d===0?t.noChange:<bdi dir="ltr">{localFigure(signedSeats(d),lang)}</bdi>:signedSeats(d);
  return <div className="race-chart">
   <div className="race-selectors">{opts.length>1&&<div className="race-pick" role="group" aria-label={th.pick}>{opts.map(o=><button key={o.id} type="button" aria-pressed={cur.id===o.id} onClick={()=>chooseOption(o.id)}>{o.label}{o.detail&&<small>{o.detail}</small>}</button>)}</div>}{cur.variants&&<div className="race-sub" role="group" aria-label={cur.variantsLabel??th.pickPoll}>{cur.variants.map(v=><button key={v.id} type="button" aria-pressed={shown.id===v.id} onClick={()=>choosePoll(v.id)}>{v.label}{v.detail&&<small>{v.detail}</small>}</button>)}</div>}{heading&&<p className="race-list-head">{heading}</p>}<p id="race-instruction" className="sr-only">{t.instruction}</p><ul>{model.rows.filter(row=>!(row.id==="mid"&&row.seats===0)).map(row=><li key={row.id}><button ref={el=>{buttons.current[row.id]=el;}} type="button" className="race-bloc-button" aria-expanded={selected===row.id} aria-controls="race-party-panel" onClick={()=>choose(row.id)}>
    <span className="race-row-label"><span className="race-group-name"><span className="sw" style={{background:`var(--b-${row.id}, var(--ink-3))`}} aria-hidden="true"/>{nm(row.label,row.labelLang)}</span><span className="race-value">{seats(row.labelSeats??row.seats)}{row.id!=="other"&&<NowBlocSeats id={row.id} lang={lang}/>}<small>{row.incomplete?t.knownSeats:t.seats}</small></span></span>

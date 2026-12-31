@@ -362,7 +362,7 @@ function CompareView({ context, sitting, unavailable, parties, blocs, rows, pres
                   {/* The pinned head: the ballot letters in Hebrew; in English the list's short name, since the letters are no help to an English reader. */}
                   {ed.lang === "en" ? <span className="letters nm">{breakable(plain(p.short))}</span>
                     : p.letters ? <span className="letters" lang="he" dir="rtl" title={T.letters(p.letters)}>{p.letters}</span> : <span className="letters" aria-hidden="true" />}
-                  <span className="seats">{whole ? String(seatsOf(p)) : seatsOf(p) ? seatFigure(seatsOf(p)) : p.out ? T.below : p.seats === null ? "–" : T.below}</span>
+                  <span className="seats">{whole ? String(seatsOf(p)) : seatsOf(p) ? seatFigure(seatsOf(p), ed.lang) : p.out ? T.below : p.seats === null ? "–" : T.below}</span>
                 </td>
               ))}
             </tr>
@@ -389,7 +389,7 @@ function CompareView({ context, sitting, unavailable, parties, blocs, rows, pres
                             <li key={s.id} className={active === s.id ? "hi" : undefined}>
                               <span className={`key on-${onShade(s.position)}`} style={{ background: shade(s.position, s.n) }} aria-hidden="true">{s.n}</span>
                               <span className="sl"><Loc v={stanceLabel(ed, row, s.id)} /></span>
-                              <span className="ss" title={T.heldTitle(seatsPhrase)}>{whole ? String(holders.reduce((a,p)=>a+seatsOf(p),0)) : seatFigure(holders.reduce((a, p) => a + seatsOf(p), 0))}</span>
+                              <span className="ss" title={T.heldTitle(seatsPhrase)}>{whole ? String(holders.reduce((a,p)=>a+seatsOf(p),0)) : seatFigure(holders.reduce((a, p) => a + seatsOf(p), 0), ed.lang)}</span>
                             </li>
                           ))}
                         </ul>
