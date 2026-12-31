@@ -12,7 +12,7 @@ type Shown = Pick<HallData, "stops" | "issues">;
 
 /** Moments not named by their date: one dated only by its month, a second one on the same day, the dates ahead, and the issues. */
 const NAMES: Record<string, string> = {
-  g2006b: "2006-11", v46960: "2026-12-21-war-damage", "f-ahead": "turning-points", "f-any": "any-day", "f-raam": "raam-decision", "f-law": "draft-law", "f-budget": "budget-deadline", "f-empty": "no-budget",
+  g2006b: "2006-11", v46960: "2026-12-21-war-damage", "f-ahead": "turning-points", "f-any": "any-day", "f-raam": "raam-decision", "f-law": "draft-law", "f-budget": "budget-deadline", "f-empty": "no-budget", "call-draft-law": "draft-law-vote", "call-budget": "budget-vote",
   "i-draft": "yeshiva-draft", "i-inquiry": "october-7-inquiry", "i-marriage": "civil-marriage", "i-westbank": "west-bank",
 };
 /** The two answers of each turning point, in the order lib/hall/build.ts gives them. */

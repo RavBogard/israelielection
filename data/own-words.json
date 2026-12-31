@@ -1,0 +1,4 @@
+{
+  "note": "The case on each side of an open question, in the words of someone making it (lib/own-words.ts). One quotation a side, copied exactly from the source and no longer than 125 characters. English only. A pair shows nowhere until `approved` holds the day a person approved both quotations; a changed quotation needs approval again. `on` names the home page's stops and issues, and `call` the vote to call, where the pair appears.",
+  "pairs": []
+}

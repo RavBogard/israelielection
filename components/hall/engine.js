@@ -264,12 +264,13 @@ on(box, "keydown", (e) => { if (e.key != "ArrowLeft" && e.key != "ArrowRight") r
 { let y = null; on(sheet, "touchstart", (e) => { y = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true }); on(sheet, "touchend", (e) => { if (y != null && e.changedTouches[0].clientY - y > 90) shut(); }, { passive: true }); }
 const link = (u, n) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`, ps = (a) => a.filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join(""), h3 = (x) => `<h3>${esc(x)}</h3>`, note = (x) => `<p class="note">${esc(x)}</p>`;
 const list = (a) => (a?.length ? `${h3(T.sources)}<ul class="src">${[...new Map(a.map((x) => [x[1], x])).values()].map(([n, u]) => `<li>${link(u, n)}</li>`).join("")}</ul>` : "");
+const both = (b) => (b ? `<div class="ow-both">${h3("Each side in its own words")}<p>${esc(b.ask)}</p><div class="ow-two">${b.voices.map((v) => `<figure><h3>${esc(v.side)}</h3><blockquote>“${esc(v.quote)}”</blockquote><figcaption><b>${esc(v.who)}</b>, ${esc(v.role)}<br>${link(v.url, v.source)}</figcaption></figure>`).join("")}</div></div>` : "");
 const line = (attrs, t, s, end = "") => `<button type="button" class="row" ${attrs}><span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</span>${end}</button>`;
 const stance = (I, p) => { const s = I.pos[p]?.stance; return s ? I.stances.find((x) => x[0] == s)[1] : T.unsaid; };
 const turns = () => D.stops.filter((q) => q.turn).map((q) => line(`data-go="${q.id}"`, q.t, q.lab)).join("");
 function whySheet() {
   const s = V.stop, I = V.issue;
-  if (I) return open(`<h2>${esc(I.ask)}</h2>${ps([I.said, I.signed])}${h3(T.clauses)}${I.clauses.map((c) => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join("")}${I.soFar ? h3(T.soFar) + ps([I.soFar]) : ""}${h3(T.words)}${ORDER.filter((p) => I.pos[p]).map((p) => { const q = I.pos[p]; return `<div class="row top">${dot(p)}<span><b>${esc(D.party[p].n)}</b><small>${esc(stance(I, p))}${q.via ? " · " + esc(T.via) : ""}</small>${esc(q.text)}<small>${q.url ? link(q.url, q.source) : esc(q.source)}</small></span></div>`; }).join("")}${note(I.note)}${note(T.everySeat)}${list(I.src)}`);
+  if (I) return open(`<h2>${esc(I.ask)}</h2>${ps([I.said, I.signed])}${both(I.both)}${h3(T.clauses)}${I.clauses.map((c) => `<p><b>${esc(c[0])}</b><br>${esc(c[1])}</p>`).join("")}${I.soFar ? h3(T.soFar) + ps([I.soFar]) : ""}${h3(T.words)}${ORDER.filter((p) => I.pos[p]).map((p) => { const q = I.pos[p]; return `<div class="row top">${dot(p)}<span><b>${esc(D.party[p].n)}</b><small>${esc(stance(I, p))}${q.via ? " · " + esc(T.via) : ""}</small>${esc(q.text)}<small>${q.url ? link(q.url, q.source) : esc(q.source)}</small></span></div>`; }).join("")}${note(I.note)}${note(T.everySeat)}${list(I.src)}`);
   let x = "";
   if (s.kind == "vote") {
     const by = {}; s.seats.forEach(([, , p, c]) => { (by[p] ??= { f: 0, a: 0, b: 0, p: 0, n: 0 })[c]++; });
@@ -279,7 +280,7 @@ function whySheet() {
   if (s.kind == "gov" && !s.unknown) x = note(T.parties);
   if (s.kind == "road") x = h3(T.points) + turns();
   if (s.kind == "what") { const R = D.rules[V.test]; x = `${h3(T.answers)}${s.forks.map((k) => `<p><b>${esc(k.label)}</b><br>${esc(outcome(s, k.side))}</p>`).join("")}${h3(T.rule)}${ps([R.ask, win() ? R.pass : R.fail])}${h3(T.starts)}${ps([V.test == "budget" ? T.fromVote : T.fromBloc])}${note(T.noOdds)}`; }
-  open(`<h2>${esc(s.t)}</h2>${note(s.when)}${ps([s.s, ...s.txt])}${x}${list(s.src)}`);
+  open(`<h2>${esc(s.t)}</h2>${note(s.when)}${ps([s.s, ...s.txt])}${both(s.both)}${x}${list(s.src)}`);
 }
 function memberSheet(m) {
   const M = D.members[m.m]; if (!M) return;
@@ -396,7 +397,7 @@ function sync() {
   syncT = setTimeout(() => { const to = address(), here = location.pathname; if (gone || (here != home && !here.startsWith(SEATS)) || (to == here && !location.search.includes("votes=")) || to == here + location.search) return; History.prototype.replaceState.call(history, history.state, "", to); }, 300);
 }
 function arrive() {
-  const q = new URLSearchParams(location.search), m = guest ? findMoment(D, guest.start) : location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : null, old = m || guest ? null : D.stops[indexOf(q.get("moment") ?? q.get("hall"))];
+  const q = new URLSearchParams(location.search), m = guest ? findMoment(D, guest.start) : location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : root.dataset.opens && !q.has("moment") && !q.has("hall") ? findMoment(D, root.dataset.opens) : null, old = m || guest ? null : D.stops[indexOf(q.get("moment") ?? q.get("hall"))];
   if (old) setStop(old); if (!m) return !!old;
   setStop(m.stop); V.issue = m.issue; V.signed = m.signed; if (m.stop.kind == "what") { choose(m.stop, m.branch); const mix = readMix(m.stop.forks[m.stop.start].side, q.get("votes")); if (mix) { V.side = mix; V.branch = -1; } } return true;
 }
