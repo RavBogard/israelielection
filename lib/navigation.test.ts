@@ -7,7 +7,6 @@ import {NAV,NAV_BAR,NAV_GROUPS,NAV_TOOLS,NAV_UTILITIES} from "./site";
 import {HE_NAV_GROUPS,HE_NAV_UTILITIES} from "./i18n/chrome";
 import {editionPath,enPath} from "./i18n";
 import {ELECTIONS} from "./political-record/elections";
-import {ARCHIVE_PAGES,archivePath} from "./campaign-archive";
 import {resourceGroups} from "./i18n/resources";
 import {activeNavGroup,canonicalNavPaths,currentNavPage,visibleNavItems,withinNavPage} from "./navigation";
 describe("visitor navigation catalog",()=>{
@@ -39,17 +38,12 @@ describe("visitor navigation catalog",()=>{
   expect(more).toEqual(["/subscriptions","/start","/resources","/widgets","/corrections"]);
   // Desktop: menus, the bar and each panel's foot. Phone: menus, then every utility. Both reach every page, each once.
   for(const reach of [[...menus,...NAV_BAR,...more],[...menus,...NAV_UTILITIES.map(n=>n.href)]]){expect(new Set(reach).size).toBe(reach.length);expect(new Set(reach)).toEqual(new Set(NAV.map(n=>n.href)));}
-  expect(menus.filter(h=>h==="/polls")).toHaveLength(1);
  });
  it("gates the count until close while the government stays independently accessible",()=>{
   const items=NAV_GROUPS.find(g=>g.id==="elections")!.items,hrefs=(closed:boolean,path:string)=>visibleNavItems(items,closed,path).map(n=>n.href);
-  expect(hrefs(false,"/polls")).toEqual(["/polls","/forecast","/ballot"]);
-  expect(hrefs(true,"/polls")).toEqual(["/results","/polls-now","/polls","/forecast","/ballot"]);
+  expect(hrefs(false,"/")).toEqual([]);
+  expect(hrefs(true,"/")).toEqual(["/results","/polls-now"]);
   expect(hrefs(false,"/results")).toContain("/results");
-  // While a government is in office the campaign's pages give way to the archive that holds them.
-  expect(visibleNavItems(items,true,"/polls",true).map(n=>n.href)).toEqual(["/results","/polls-now",archivePath()]);
-  expect(items.filter(n=>n.menu==="campaign").map(n=>n.href)).toEqual([...ARCHIVE_PAGES]);
-  expect(HE_NAV_GROUPS.flatMap(g=>g.items).map(n=>[enPath(n.href),n.menu]).filter(([,m])=>m)).toEqual(items.map(n=>[n.href,n.menu]).filter(([,m])=>m));
   expect(NAV_GROUPS[0].items[0].href).toBe("/government");expect(NAV_GROUPS[0].items[0].afterClose).toBeUndefined();
  });
  it("keeps the Hebrew menus on the same groups, pages and order as the English ones, in Hebrew where the page is",()=>{

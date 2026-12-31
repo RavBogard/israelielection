@@ -37,6 +37,7 @@ import ExitPollTable from "@/components/results/ExitPollTable";
 import { EXIT_TABLE } from "@/lib/i18n/exit-table";
 import ElectionRecords from "@/components/results/ElectionRecords";
 import FinalResult, { finalStandfirst } from "@/components/results/FinalResult";
+import CampaignRecord from "@/components/results/CampaignRecord";
 import { isFinal } from "@/lib/final-result";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
 import CountLog from "./CountLog";
@@ -103,12 +104,12 @@ function Letters({ lang }: { lang: Lang }) {
   );
 }
 
-function Method({ lang }: { lang: Lang }) {
+function Method({ lang, bare }: { lang: Lang; bare?: boolean }) {
   const t = resultsText[lang].method;
   const pairs = cfg.agreements.map((a) => pairName(a.parties, lang)).join(t.pairSep);
   return (
     <>
-      <h2 className="sec-h">{t.h}</h2>
+      {!bare && <h2 className="sec-h">{t.h}</h2>}
       <ol className="note rs-steps">
         <li>{t.threshold(localFigure(String(cfg.threshold * 100), lang))}</li>
         <li>{t.share(KNESSET)}</li>
@@ -393,8 +394,7 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
       <div className="wrap">
         <PageHead title={t.title} standfirst={finalStandfirst(lang)} />
         <FinalResult lang={lang} />
-        <Letters lang={lang} />
-        <Method lang={lang} />
+        {await CampaignRecord({ lang })}
         {exitPolls.length > 0 && (
           <details className="rs-exit-record" id="exit-record" data-testid="exit-record">
             <summary>{EXIT_TABLE[lang].record}</summary>
@@ -404,6 +404,10 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
         <details>
           <summary>{PLATFORM_COPY[lang].countLog}</summary>
           {await CountLog({ lang })}
+        </details>
+        <details>
+          <summary>{resultsText[lang].method.h}</summary>
+          <Method lang={lang} bare />
         </details>
         <ElectionRecords lang={lang} />
         <ExportLinks lang={lang} />

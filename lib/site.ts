@@ -1,14 +1,11 @@
 import type { Lang } from "./i18n";
-import { currentElection } from "./political-record/elections";
 
 /**
  * `short` is the masthead label; `aliases` are former labels search should still find; `afterClose` items join the menus once polls close.
- * `menu` limits when the menus list an item: "campaign" pages leave for the election archive once a government is in office, and "governing" ones
- * (the archive) come in their place. Search, the sitemap and All resources list every page regardless.
  * Hebrew menus only: `hrefLang` marks a link to a page in the other edition (an English guide, marked "(באנגלית)");
  * `lang` marks a label still in English (a party name with no Hebrew overlay yet).
  */
-export type NavItem = { href: string; label: string; description: string; short?: string; aliases?: readonly string[]; afterClose?: true; menu?: "campaign" | "governing"; hrefLang?: Lang; lang?: Lang };
+export type NavItem = { href: string; label: string; description: string; short?: string; aliases?: readonly string[]; afterClose?: true; hrefLang?: Lang; lang?: Lang };
 export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
 
 /**
@@ -45,10 +42,6 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"elections",label:"Elections and polls",items:[
   {href:"/results",label:"Results",afterClose:true,description:"The official count on election night, with its source and time."},
   {href:"/polls-now",label:"If Israel voted today",afterClose:true,aliases:["Polls since the election"],description:"Seat polls taken since the election, beside the real result."},
-  {href:`/elections/${currentElection().id}`,label:"2026 election archive",menu:"governing",description:"The campaign's polls, our forecast and every ballot list."},
-  {href:"/polls",label:"Polls",menu:"campaign",description:"Every seat poll of the campaign and the current average."},
-  {href:"/forecast",label:"Forecast",menu:"campaign",description:"The site's seat forecast, how it is made and how it is scored."},
-  {href:"/ballot",label:"Every ballot list",menu:"campaign",aliases:["Submitted ballot lists"],description:"All submitted lists, minor ones included, with their status."},
  ]},
  {id:"how",label:"How it works",items:[
   {href:"/how-it-works",label:"Guides",aliases:["How elections work"],description:"The ballot, who can vote, seats and forming a government."},

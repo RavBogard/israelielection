@@ -6,9 +6,9 @@ import type { SharedSeatContext } from "./election-lifecycle/types";
 
 /**
  * The 2026 election archive (Daniel, 2026-12-30): once the result is final, the campaign's polls, forecast and ballot
- * lists are records of that election. They keep their addresses, sit under its edition page and leave the menus.
+ * lists are records of that election. Since 2026-12-31 they are parts of /results (lib/folds.ts), and its edition page
+ * links to them.
  */
-export const ARCHIVE_PAGES = ["/polls", "/forecast", "/ballot"] as const;
 
 const current = () => currentElection().electionDay === finalResult.election;
 export const campaignArchived = (now: number) => current() && isFinal(israelDate(now));

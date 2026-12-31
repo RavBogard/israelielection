@@ -2,6 +2,8 @@
  * Seven editions share the implemented tools and navigation. Source prose appears as a
  * reviewed translation or an explicitly identified original, according to its revision.
  */
+import { unfold } from "../folds";
+
 export type Lang = "en" | "he" | "ar" | "fa" | "de" | "fr" | "zh";
 export type ToolLang = Exclude<Lang, "en">;
 
@@ -14,7 +16,7 @@ export const isRtl = (lang: Lang) => RTL_LANGS.includes(lang as ToolLang);
 export const locale = (lang: Lang) => ({ en: "en-US", he: "he-IL", ar: "ar-u-nu-latn", fa: "fa-u-ca-gregory-nu-latn", de: "de-DE", fr: "fr-FR", zh: "zh-CN" })[lang];
 
 /** The English paths with a Hebrew edition. `[id]` matches one segment (a party id). */
-export const HE_PATHS = ["/", "/polls", "/polls-now", "/this-week", "/forecast", "/coalition-builder", "/coalition-builder/get-to-may-9", "/compare", "/parties/[id]", "/results", "/results/voters", "/government", "/government/agreements", "/government/how-it-could-end", "/opposition", "/bills", "/abroad", "/elections/[id]", "/parliament", "/parliament/[member]", "/issues", "/issues/[slug]", "/communities", "/communities/[slug]", "/how-it-works", "/how-it-works/[slug]", "/about", "/american-lens", "/seats/[moment]", "/embed/[widget]/[item]", "/search", "/news", "/news/[date]", "/subscriptions", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/[kind]", "/parties", "/ballot", "/start", "/match", "/glossary", "/corrections", "/resources", "/widgets", "/vote-map", "/timeline", "/party-history"] as const;
+export const HE_PATHS = ["/", "/polls-now", "/this-week", "/coalition-builder", "/coalition-builder/get-to-may-9", "/compare", "/parties/[id]", "/results", "/results/voters", "/government", "/government/agreements", "/government/how-it-could-end", "/opposition", "/bills", "/abroad", "/elections/[id]", "/parliament", "/parliament/[member]", "/issues", "/issues/[slug]", "/communities", "/communities/[slug]", "/how-it-works", "/how-it-works/[slug]", "/about", "/american-lens", "/seats/[moment]", "/embed/[widget]/[item]", "/search", "/news", "/news/[date]", "/subscriptions", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/[kind]", "/parties", "/start", "/match", "/glossary", "/corrections", "/resources", "/widgets", "/vote-map", "/timeline", "/party-history"] as const;
 
 /**
  * Whether the Hebrew edition is announced: hreflang links on English pages, sitemap entries, and indexing of
@@ -57,7 +59,7 @@ export function isHePath(href: string): boolean {
  */
 export function hePath(enHref: string): string | null {
   if (isHePath(enHref)) return enHref;
-  const [path, rest] = split(enHref);
+  const [path, rest] = split(unfold(enHref));
   if (!hasHebrew(path)) return null;
   const p = trim(path);
   return `${p === "/" ? HE_PREFIX : `${HE_PREFIX}${p}`}${rest}`;
@@ -70,9 +72,9 @@ export function enPath(heHref: string): string {
   return prefix ? `${trim(path.slice(prefix.length))}${rest}` : heHref;
 }
 
-/** The same tool in any edition; guides without a translated edition return null. */
+/** The same tool in any edition, at the page that holds it now (lib/folds.ts); guides without a translated edition return null. */
 export function editionPath(href: string, lang: Lang): string | null {
-  const english = enPath(href);
+  const english = unfold(enPath(href));
   if (lang === "en") return english;
   const [path, suffix] = split(english);
   if (!hasHebrew(path)) return null;

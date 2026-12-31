@@ -75,7 +75,7 @@ export default function EnglishShell({ children, seatContext = null, government 
           {children}
         </main>
         <ChromeGate>
-        <SiteFooter description={DESCRIPTION} groups={NAV_GROUPS} utilities={NAV_UTILITIES.filter((n) => n.href !== "/subscriptions" || emailOpen())} closed={closedBy(pollsClose)} governing={!!government} />
+        <SiteFooter description={DESCRIPTION} groups={NAV_GROUPS} utilities={NAV_UTILITIES.filter((n) => n.href !== "/subscriptions" || emailOpen())} closed={closedBy(pollsClose)} />
         </ChromeGate>
       </SeatContextProvider></body>
       {/* Google Analytics on the production site only, so preview deploys do not count. */}

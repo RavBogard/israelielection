@@ -75,3 +75,5 @@
 .acc-table th[scope="row"] { font-weight: 600; }
 .acc-table tr.apart th[scope="row"] { font-weight: 500; }
 .acc-note { margin: 10px 0 0; max-width: 90ch; }
+/* On a phone the errors come first: the date and the number of lists compared are left out. */
+@media (max-width: 640px) { .acc-table :is(th, td):is(:nth-child(2), :nth-child(3)) { display: none; } .acc-table th, .acc-table td { padding-inline: 4px; } .acc-table thead .num { white-space: normal; } }

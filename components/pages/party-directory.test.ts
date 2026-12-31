@@ -68,9 +68,9 @@ describe("seven-edition party and ballot routes", () => {
       expect(map).toContain(pageText(lang)("The parties"));
       expect(map).toContain(houseMap(lang).note.replaceAll("'", "&#x27;"));
       if (lang !== "en") {
-        expect(ballot).toContain("/ballot?original=en");
+        expect(ballot).toContain("/results?original=en#ballot");
         expect(map).toContain("/parties?original=en");
-        expect(map).toContain(`/${lang}/ballot`);
+        expect(map).toContain(`/${lang}/results#ballot`);
       }
     }
   });

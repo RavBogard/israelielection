@@ -16,7 +16,7 @@ describe("alternates", () => {
     expect(Object.keys((alternates("/about") as { languages?: object }).languages ?? {}).sort()).toEqual([...LANGS, "x-default"].sort());
   });
   it("announces both implemented party-directory tools in all seven locales", () => {
-    for (const path of ["/parties", "/ballot"]) {
+    for (const path of ["/parties"]) {
       const languages = {
         ...Object.fromEntries(
           LANGS.map((lang) => [
@@ -38,17 +38,17 @@ describe("alternates", () => {
     }
   });
   it("adds hreflang to pages with a Hebrew edition", () => {
-    expect(alternates("/polls")).toEqual({
-      canonical: "/polls",
+    expect(alternates("/coalition-builder")).toEqual({
+      canonical: "/coalition-builder",
       languages: {
-        en: "/polls",
-        he: "/he/polls",
-        ar: "/ar/polls",
-        fa: "/fa/polls",
-        de: "/de/polls",
-        fr: "/fr/polls",
-        zh: "/zh/polls",
-        "x-default": "/polls",
+        en: "/coalition-builder",
+        he: "/he/coalition-builder",
+        ar: "/ar/coalition-builder",
+        fa: "/fa/coalition-builder",
+        de: "/de/coalition-builder",
+        fr: "/fr/coalition-builder",
+        zh: "/zh/coalition-builder",
+        "x-default": "/coalition-builder",
       },
       types: RSS,
     });
@@ -78,17 +78,17 @@ describe("alternates", () => {
     });
   });
   it("gives Hebrew pages their own canonical and the same hreflang set", () => {
-    expect(heAlternates("/he/polls")).toEqual({
-      canonical: "/he/polls",
+    expect(heAlternates("/he/coalition-builder")).toEqual({
+      canonical: "/he/coalition-builder",
       languages: {
-        en: "/polls",
-        he: "/he/polls",
-        ar: "/ar/polls",
-        fa: "/fa/polls",
-        de: "/de/polls",
-        fr: "/fr/polls",
-        zh: "/zh/polls",
-        "x-default": "/polls",
+        en: "/coalition-builder",
+        he: "/he/coalition-builder",
+        ar: "/ar/coalition-builder",
+        fa: "/fa/coalition-builder",
+        de: "/de/coalition-builder",
+        fr: "/fr/coalition-builder",
+        zh: "/zh/coalition-builder",
+        "x-default": "/coalition-builder",
       },
     });
     expect(heAlternates("/he")).toEqual({

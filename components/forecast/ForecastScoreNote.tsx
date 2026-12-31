@@ -18,7 +18,7 @@ export function ForecastScoreNoteView({ context, lang }: { context: SharedSeatCo
       <h2 id="forecast-score-note-h">{t.aboutH}</h2>
       <p>
         {t.aboutText(longDate(s.certifiedOn, lang))}{" "}
-        <Link href={`${editionPath("/forecast", lang) ?? "/forecast"}#scorecard`}>{t.aboutLink}</Link>
+        <Link href={editionPath("/forecast", lang)!}>{t.aboutLink}</Link>
       </p>
     </section>
   );

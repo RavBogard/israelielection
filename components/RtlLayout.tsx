@@ -69,7 +69,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
           {government ? <GovernmentLine government={government} lang={lang} /> : <ExitBlocLine lang={lang} />}
         </header></ChromeGate>
         <main id="main" className="flex-1">{children}</main>
-        <ChromeGate><SiteFooter lang={lang} description={t.description} groups={groups} utilities={utilities} closed={closed} governing={!!government}
+        <ChromeGate><SiteFooter lang={lang} description={t.description} groups={groups} utilities={utilities} closed={closed}
           note={ui(lang, "Machine-translated edition. Source material that has changed or has no translation is shown in English.")} /></ChromeGate>
       </SeatContextProvider></Provider>
     </body>

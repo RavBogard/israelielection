@@ -26,7 +26,7 @@ export type ExitMeter = { pollster: string; seats: Record<BlocId, number> };
 /** Before close: the Netanyahu bloc in the average, dated by the newest poll in it. */
 export const averageMeter = (seats: Record<BlocId, number>, date: string, lang: Lang = "en"): Meter =>
   lang === "he"
-    ? { href: "/he/polls", value: seatFigure(seats.net), text: `גוש נתניהו, ממוצע ${shortDate(date, "he")}`, seats }
+    ? { href: editionPath("/polls", "he")!, value: seatFigure(seats.net), text: `גוש נתניהו, ממוצע ${shortDate(date, "he")}`, seats }
     : { href: editionPath("/polls", lang)!, value: seatFigure(seats.net), text: ui(lang, "Netanyahu bloc, average {0}", shortDate(date, lang)), seats };
 
 /** The first channel's exit poll on the night (Kan 11, then Channel 12, then Channel 13), as bloc seats. */
