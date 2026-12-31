@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { governmentInOffice as g } from "./government-in-office";
-import { brokeRanks, CASTS, contested, couldVote, memberById, members, partyLine, recordOf, sitting, votes, type Member, type PlenumVote } from "./knesset";
+import { brokeRanks, CASTS, contested, couldVote, memberById, members, OPENED, partyLine, recordOf, sitting, votes, type Member, type PlenumVote } from "./knesset";
 import { KNESSET_TEXT } from "./i18n/knesset";
 import { LANGS } from "./i18n";
 
@@ -49,9 +49,14 @@ describe("Knesset votes", () => {
     expect(all.map((x) => brokeRanks(split, x, all))).toEqual([false, false, false, true]);
   });
   it("does not hold a newcomer to votes from before they arrived", () => {
-    const fisher = members.find((m) => m.name === "Shai Fisher")!;
-    expect(votes.some((v) => couldVote(v, fisher))).toBe(false);
-    expect(recordOf(fisher).possible).toBe(0);
+    const newcomers = members.filter((m) => m.from > OPENED);
+    expect(newcomers.length).toBeGreaterThan(0);
+    for (const m of newcomers) {
+      const before = votes.filter((v) => v.at.slice(0, 10) < m.from);
+      expect(before.length, m.name).toBeGreaterThan(0);
+      expect(recordOf(m, before).possible, m.name).toBe(0);
+      expect(couldVote({ ...votes[0], id: 0, at: "2099-01-01T12:00", for: [], against: [], abstained: [], present: [] }, m), m.name).toBe(!m.to);
+    }
     expect(contested().length).toBeGreaterThan(0);
   });
 });
