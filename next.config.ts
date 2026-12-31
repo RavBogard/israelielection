@@ -82,6 +82,9 @@ const nextConfig: NextConfig = {
       },
       // Teaching resources were dropped (Daniel, 2026-10-06); old links land on the home page.
       { source: "/teach", destination: "/", permanent: false },
+      // The 120 seats live on the home page; only their moments have addresses of their own.
+      { source: "/seats", destination: "/", permanent: false },
+      { source: "/:lang(he|ar|fa|de|fr|zh)/seats", destination: "/:lang", permanent: false },
       { source: "/teach/:path*", destination: "/", permanent: false },
       // Party match retired (Daniel, 2026-10-28 ruling); components/match/* and data/quiz.json stay for the next campaign.
       { source: "/match", destination: "/parties", permanent: false },

@@ -164,7 +164,7 @@ function PollSlip({ slip, lang }: { slip: Slip; lang: Lang }) {
   );
 }
 
-export default async function HomePage({ lang, revalidate }: { lang: Lang; revalidate: number }) {
+export default async function HomePage({ lang, revalidate, moment }: { lang: Lang; revalidate: number; /** Opens the 120 seats on this moment (lib/hall/moments.ts). */ moment?: string }) {
   const edition=homeEditionBoundary(await getWorkspaceRegistry());
   if(edition.state!=="legacy")return <PendingEditionHome lang={lang} id={edition.id}/>;
   const he = lang !== "en", s = HOME[lang].start, tl = HOME[lang].tools, enLink = he ? "en" : undefined;
@@ -173,7 +173,7 @@ export default async function HomePage({ lang, revalidate }: { lang: Lang; reval
   // Once a government is sworn in, the home becomes the standing reference (Daniel, 2026-10-28), from the hand-checked
   // record or the Knesset lifecycle record (Daniel, 2026-12-30; lib/standing-home.ts).
   const government = standingGovernment(lifecycle, now);
-  if (government?.checked) return <div className="home"><GovernmentHome lang={lang} today={israelDate(now)} news={news} /></div>;
+  if (government?.checked) return <div className="home"><GovernmentHome lang={lang} today={israelDate(now)} news={news} moment={moment} /></div>;
   if (government) return <div className="home"><div className="wrap"><StandingHome government={government} lang={lang} news={news} /></div></div>;
   const n = night(live, resultsConfig, now), hero = homeHero(n.phase);
   const results = live.state === "open" ? resultsAsPoll(live.count, resultsConfig, live.fetchedAt, live) : null;

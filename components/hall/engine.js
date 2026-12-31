@@ -1,23 +1,24 @@
+import { COLOR, mix, ORDER, ORDER_21 } from "@/lib/hall/colors";
+import { findMoment, mixQuery, momentSlug, readMix } from "@/lib/hall/moments";
+import { countShare } from "@/lib/usage";
+
 /**
  * The hall of 120 on the home page. One number, `pos`, says where in time the reader is; the strip, the words and all
  * 120 figures read it, so everything moves with the finger. Plain canvas and DOM: React draws the frame around it
  * (LivingHall.tsx) and never touches the inside. Data and words come from lib/hall/build.ts.
- * @param {HTMLElement} root @param {import("@/lib/hall/build").HallData} D @returns {() => void} takes it all down again
+ * @param {HTMLElement} root @param {import("@/lib/hall/build").HallData} D @param {string} home this edition's home page @returns {() => void} takes it all down again
  */
-export function mountHall(root, D) {
+export function mountHall(root, D, home) {
 const $ = (i) => root.querySelector("#hall-" + i), box = root.firstElementChild, T = D.words, dir = D.rtl ? -1 : 1, ac = new AbortController(), { signal } = ac;
 const on = (el, ev, fn, opt) => el.addEventListener(ev, fn, { signal, ...opt });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";"), fill = (s, ...v) => s.replace(/\{(\d)\}/g, (m, i) => v[i] ?? m);
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let gone = false;
-const COLOR = { likud: "#245b94", otzma: "#514394", rz: "#7d67b3", zehut: "#a99ad0", noam: "#b29bda", shas: "#147c88", utj: "#65adb5", byachad: "#ce542d", "yesh-atid": "#ce542d", ya: "#ce542d", bennett: "#8c5a3c", yashar: "#ed9859", dem: "#a72f65", yb: "#9e3826", bw: "#db7898", jl: "#267b44", raam: "#80b667",
-  labor: "#c4304f", meretz: "#d873ae", nrp: "#7d67b3", yamina: "#8a78c9", nu: "#514394", moledet: "#8f86c4", tzomet: "#5f7fb0", yba: "#b98a5e", center: "#d9a62e", third: "#a9a04a", shinui: "#e08a2e", kadima: "#3f9bd1", gil: "#b48727", indep: "#e07a86", hatnua: "#6f8fe0", kulanu: "#3fb0a2", nh: "#6ea3d6", hadash: "#267b44", balad: "#4f9a5f", ameh: "#a8623c", unk: "#a79caa", unk2: "#6f6272", none: "#8c939b" };
 // A party that carries on under another name keeps its people when time moves.
 const KIN = { dem: "labor", "yesh-atid": "ya", byachad: "ya", nrp: "rz", yamina: "rz", nh: "likud", zehut: "rz", bennett: "ya", unk2: "unk" }, kin = (p) => KIN[p] || p;
 /** The ground says when: dusk is the past, the page's own paper is now, open sky is what has not happened. */
 const LIGHT = { past: { bg: "#2a1a2c", ink: "#fbf4ec", dark: 1 }, now: { bg: "#f6f5f1", ink: "#000000" }, maybe: { bg: "#d9e8f6", ink: "#0c1b2c" }, "now-d": { bg: "#121210", ink: "#ffffff", dark: 1 }, "maybe-d": { bg: "#13273b", ink: "#eaf3fc", dark: 1 } };
 const night = matchMedia("(prefers-color-scheme:dark)"), isDark = () => { const p = document.documentElement.dataset.theme; return p ? p == "dark" : night.matches; };
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, t) => { a = hex(a); b = hex(b); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
 const REB = new Set(D.rebels), inCoalition = (p) => D.party[p]?.r == "coalition";
 const now = D.stops.find((s) => s.id == "now"), nowI = D.stops.indexOf(now), N = D.stops.length;
 const buzz = (n) => { try { if (!opening) navigator.vibrate?.(n); } catch {} };
@@ -54,7 +55,6 @@ function sides({ f, a, out = [], gone = [], lf = T.for, la = T.against, lo = T.a
 }
 function seated(list) { mode = "hall"; marks = []; list.forEach((m, i) => Object.assign(m, hall[i], { style: m.style || "soft" })); return list; }
 
-const ORDER = ["yashar", "dem", "yb", "utj", "yesh-atid", "raam", "jl", "bennett", "shas", "zehut", "rz", "otzma", "likud"], ORDER_21 = ["ya", "bw", "yb", "labor", "nh", "meretz", "yamina", "raam", "jl", "likud", "shas", "utj", "rz"];
 const byParty = (a, b) => ORDER.indexOf(a.p) - ORDER.indexOf(b.p) || b.ring - a.ring;
 const foot = () => (box.clientHeight < 610 ? 60 : 80), top = () => Math.max(66, H * .17);
 function build() {
@@ -206,7 +206,7 @@ function paint() {
   const seen = new Map(); for (const m of roles) if (m.p != "none" && s.kind != "empty") seen.set(m.p, [label(m), (seen.get(m.p)?.[1] || 0) + 1]);
   const chips = (what ? press1('data-p="rebels"', V.focus == "rebels", dot("none") + esc(T.rebels)) : "") + [...seen].sort((a, b) => b[1][1] - a[1][1]).map(([p, [n, k]]) => press1(`data-p="${p}"`, V.focus == p, `${dot(p)}${esc(n)} <b>${k}</b>`)).join("");
   if (chips != paint.chips) $("chips").innerHTML = paint.chips = chips;
-  mark(si);
+  mark(si); sync();
 }
 const zones = () => { const z = top(), b = foot(); return [{ v: "abstain", x: 8, y: 0, w: W - 16, h: z - 4 }, { v: "against", x: 8, y: z, w: W / 2 - 12, h: H - b - z }, { v: "for", x: W / 2 + 4, y: z, w: W / 2 - 12, h: H - b - z }]; };
 const zoneAt = (x, y) => (y < top() ? "abstain" : x > W / 2 ? "for" : "against");
@@ -381,18 +381,46 @@ let wheelT = 0; for (const el of [$("track"), cv]) on(el, "wheel", (e) => { if (
 on(rail, "click", (e) => { const b = e.target.closest(".st"); if (b) visit(+b.dataset.i); });
 on($("eras"), "click", (e) => { const k = e.target.dataset.e; if (k) visit(k == "past" ? lastPast : k == "now" ? nowI : nowI + 1); });
 
+/* ---------- the address: always the moment on screen, so the link to it can be sent ---------- */
+const base = home == "/" ? "" : home, SEATS = base + "/seats/";
+function address() {
+  const s = V.stop, slug = momentSlug(V); if (!slug) return home;
+  const mix = s.kind == "what" && !V.issue && V.branch < 0 ? mixQuery(s.forks[s.start].side, V.side) : ""; return SEATS + slug + (mix ? "?votes=" + mix : "");
+}
+let syncT = 0;
+/** Written once time has settled, and past the router's own copy of replaceState: a swipe is not a new page to load or to count. */
+function sync() {
+  clearTimeout(syncT); if (!started) return;
+  syncT = setTimeout(() => { const to = address(), here = location.pathname; if (gone || (here != home && !here.startsWith(SEATS)) || (to == here && !location.search.includes("votes=")) || to == here + location.search) return; History.prototype.replaceState.call(history, history.state, "", to); }, 300);
+}
+function arrive() {
+  const q = new URLSearchParams(location.search), m = location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : null, old = m ? null : D.stops[indexOf(q.get("moment") ?? q.get("hall"))];
+  if (old) setStop(old); if (!m) return !!old;
+  setStop(m.stop); V.issue = m.issue; V.signed = m.signed; if (m.stop.kind == "what") { choose(m.stop, m.branch); const mix = readMix(m.stop.forks[m.stop.start].side, q.get("votes")); if (mix) { V.side = mix; V.branch = -1; } } return true;
+}
+let sentT = 0;
+on($("send"), "click", async () => {
+  const url = location.origin + address(), title = $("title").textContent, say = $("send").lastElementChild;
+  try {
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ title, text: title, url }); countShare("link"); return; }
+    await navigator.clipboard.writeText(url); countShare("link"); say.textContent = T.sent; clearTimeout(sentT); sentT = setTimeout(() => { say.textContent = T.send; }, 2500);
+  } catch (e) { if (e?.name != "AbortError") open(`<h2>${esc(title)}</h2><p><a href="${esc(url)}">${esc(url)}</a></p>`, 1); }
+});
+// The site's name leads home, and home is today: without this the address would change and the seats would not.
+on(document, "click", (e) => { const a = e.target.closest?.("a[href]"); if (a && !e.metaKey && !e.ctrlKey && a.origin == location.origin && a.pathname == home && !a.hash && V.stop != now) { setStop(now); jump(nowI); } });
+
 /* ---------- start ---------- */
 let started = false; const timers = [];
 const ro = new ResizeObserver(() => {
   const r = $("stage").getBoundingClientRect(); if (!r.width || (r.width == W && r.height == H)) return; W = r.width; H = r.height; dpr = Math.min(3, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; sprites.clear();
   if (started) { const h = $("hint").hidden; go(); $("hint").hidden = h; return; }
-  started = true; const i = indexOf(new URLSearchParams(location.search).get("moment")); if (i >= 0) setStop(D.stops[i]);
-  for (const a of A) { a.x = W / 2; a.y = H + 40; a.al = 0; } go(true); if (i >= 0) for (const a of A) a.wait = 0;
+  started = true; const sent = arrive();
+  for (const a of A) { a.x = W / 2; a.y = H + 40; a.al = 0; } go(true); if (sent) for (const a of A) a.wait = 0;
   timers.push(setTimeout(() => $("hint").classList.add("on"), still ? 300 : 5000), setTimeout(() => $("hint").classList.remove("on"), 14000));
 });
 ro.observe($("stage"));
 const relight = () => { if (!started) return; const h = $("hint").hidden; setEra(); for (const a of A) if (a.role) dress(a); $("hint").hidden = h; wake(); };
 on(night, "change", relight); const theme = new MutationObserver(relight); theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 document.fonts?.ready.then(wake); root.dataset.ready = "true"; root.hall = { V, A, jump(i) { setStop(D.stops[i]); jump(i); }, issue(id, signed) { setStop(now); V.issue = D.issues.find((i) => i.id == id); V.signed = !!signed; go(); }, at: () => pos, stops: D.stops, issues: D.issues };
-return () => { gone = true; ac.abort(); ro.disconnect(); theme.disconnect(); timers.forEach(clearTimeout); clearTimeout(wheelT); delete root.hall; };
+return () => { gone = true; ac.abort(); ro.disconnect(); theme.disconnect(); timers.forEach(clearTimeout); [wheelT, syncT, sentT].forEach(clearTimeout); delete root.hall; };
 }

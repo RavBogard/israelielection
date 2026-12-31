@@ -41,6 +41,7 @@
 #hall-switch.fork button{height:52px;padding:0 8px;border:1.5px solid var(--h-ink);border-radius:12px;background:var(--h-bg);line-height:1.25;font-size:15px}#hall-switch.fork button[aria-pressed=true]{background:var(--h-ink)}#hall-switch.fork small{display:block;font-size:13px;font-weight:500;pointer-events:none}
 #hall-strip{display:flex;align-items:center;box-sizing:content-box;height:56px;border-top:1px solid var(--h-line);padding-bottom:max(6px,env(safe-area-inset-bottom));gap:8px;padding-inline-start:16px}
 #hall-ask{flex:none;height:44px;padding:0 17px;border-radius:22px;background:var(--h-ink);color:var(--h-bg);font-weight:600;font-size:15px}
+#hall-send{flex:none;height:44px;padding:0 14px 0 12px;border:1.5px solid var(--h-ink);border-radius:22px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:15px;white-space:nowrap}#hall-send svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #hall-chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-inline-end:16px;height:52px;align-items:center}#hall-chips::-webkit-scrollbar{display:none}
 #hall-chips button{flex:none;height:44px;padding:0 9px;display:flex;align-items:center;gap:6px;font-size:14px;border-radius:22px;white-space:nowrap}#hall-chips [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--h-ink)}
 .lh .dot{flex:none;display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003}
@@ -67,6 +68,7 @@
 .lh .mv{display:flex;gap:8px;margin:14px 0}.lh .mv button{flex:1;min-height:48px;border:1.5px solid var(--h-ink);border-radius:8px;font-weight:600;font-size:15px}.lh .mv [aria-pressed=true]{background:var(--h-ink);color:var(--h-sheet)}
 .lh .note{font:400 14px/1.5 var(--body);color:var(--h-soft)}
 @container hall (min-width:760px){#hall-words{height:142px;text-align:center}#hall-line{justify-content:center}#hall-title{font-size:40px}#hall-sub{margin:auto;font-size:17px;max-width:80ch}#hall-num{font-size:120px}#hall-chips{justify-content:safe center;flex:1}#hall-numl{font-size:15px;max-width:200px}}
+@container hall (max-width:339px){#hall-send{padding:0 12px}#hall-send span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @container hall (max-width:379px){.lh .mk:not(.big){font-size:12px}#hall-when,#hall-why{font-size:13px}#hall-line{gap:8px}}
 @container hall (max-height:610px){#hall-words{height:150px}#hall-title{font-size:23px}#hall-sub{font-size:14px}#hall-track{height:60px}.lh .st{padding-bottom:6px}#hall-eras{height:40px}#hall-switch.fork p{display:none}#hall-num{font-size:70px}}
 #hall-words.tight #hall-title{font-size:21px;margin-bottom:3px}#hall-words.tight #hall-sub{font-size:14px;line-height:1.32}
