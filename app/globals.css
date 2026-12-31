@@ -208,18 +208,28 @@ a:hover { text-decoration-color: currentColor; }
 .sources a { color: var(--ink); overflow-wrap: anywhere; }
 .sources b { color: var(--ink); font-weight: 600; }
 
-/* Footer */
+/* Footer: brand, about and support beside two short lists of links; on phones the brand and the support button share a line. */
 .site-foot { border-top: 1px solid var(--ink); margin-top: 64px; }
-.site-foot .row { max-width: var(--wrap); margin: 0 auto; padding: 32px var(--gutter) 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: 28px 48px; font-size: 14.5px; color: var(--ink-2); }
-.site-foot .about { display: flex; flex-direction: column; gap: 12px; }
+.site-foot .row { max-width: var(--wrap); margin: 0 auto; padding: 32px var(--gutter) 40px; display: grid; grid-template: "brand links" auto "about links" auto "support links" 1fr "langs langs" auto / minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px 48px; font-size: 14.5px; color: var(--ink-2); }
+.site-foot .brand { --np: .85; grid-area: brand; justify-self: start; }
+.site-foot .foot-support { grid-area: support; }
+.site-foot .about { grid-area: about; display: flex; flex-direction: column; gap: 12px; }
 .site-foot .about p { margin: 0; max-width: 46ch; font-size: 14.5px; line-height: 1.5; }
-.site-foot .brand { --np: .85; }
-.site-foot .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; }
-@media (min-width: 1100px) { .site-foot .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.site-foot .cols ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.site-foot .cols a { color: var(--ink); font-weight: 500; }
+.site-foot .cols { grid-area: links; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+.site-foot .cols ul { list-style: none; margin: 0; padding: 0; }
+.site-foot .cols a { display: inline-block; padding-block: 5px; color: var(--ink); font-weight: 500; }
+.site-foot .language-links { grid-area: langs; gap: 0 18px; border-top: 1px solid var(--line); padding-top: 10px; }
+.site-foot .language-links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); font-weight: 600; }
 @media (max-width: 860px) {
-  .site-foot .row { grid-template-columns: minmax(0, 1fr); }
+  .site-foot { margin-top: 32px; }
+  /* Wrapping, not a grid: a long support label (German) drops under the brand instead of over it. */
+  .site-foot .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 16px; padding-block: 20px 24px; }
+  .site-foot .about, .site-foot .cols, .site-foot .language-links { flex: 0 0 100%; }
+  .site-foot .foot-desc { display: none; }
+  .site-foot .about { gap: 6px; }
+  .site-foot .cols { gap: 0 16px; }
+  .site-foot .cols a, .site-foot .language-links a { min-height: 40px; }
+  .site-foot .cols a { display: inline-flex; align-items: center; padding-block: 0; font-size: 15px; }
 }
 
 /* Print: paper, black ink, no chrome; every page, since the reference pages are teaching material. */
@@ -278,9 +288,7 @@ a:hover { text-decoration-color: currentColor; }
 /* Phones: buttons and segmented options are at least a fingertip tall. */
 @media (pointer: coarse), (max-width: 640px) {
   .btn, .seg button { min-height: 44px; }
-  /* Footer links stand on their own lines, so each is a full target; the list closes its gaps to match. */
-  .site-foot .cols ul { gap: 0; }
-  .site-foot .cols a, .site-foot .about .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-foot .cols a, .site-foot .language-links a { min-height: 44px; }
 }
 
 /* Stance ramp edge: on dark paper the dark end of the graphite ramp nearly matches the page, so those cells take a 1px edge. */

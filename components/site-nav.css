@@ -106,13 +106,6 @@ a.lt-cell:focus-visible { outline-offset: 2px; }
 @media (max-width:374px) { .masthead .row { grid-template-areas: "brand brand toggle" "meter meter meter" "countdown countdown lang" "menu menu menu"; } .lang-toggle { justify-self: end; margin-bottom: 8px; } }
 @media print { .site-nav,.nav-menu,.nav-main,.nav-utilities,.nav-mobile-toggle,.mast-meter,.lang-toggle { display: none !important; } }
 
-.site-foot .cols { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.site-foot .cols .lbl { margin-bottom: 9px; }
-.site-foot .cols a { display: inline-block; padding-block: 4px; }
-.site-foot .about .foot-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 16px; }
-.site-foot .about .foot-links a { display: inline-block; padding-block: 4px; color: var(--ink); }
-@media(max-width:1100px) { .site-foot .cols { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media(max-width:420px) { .site-foot .cols { gap: 24px 16px; }.site-foot .cols a { font-size: 14px; } }
 
 @media(max-width:360px) { .masthead .brand { --np: .74; } }
 
@@ -171,18 +164,4 @@ a.lt-cell:focus-visible { outline-offset: 2px; }
   .lang-toggle select { max-width: 84px; }
   .masthead .brand { --np: .7; }
   .nav-mobile-toggle { padding-inline: 10px; }
-}
-
-/* Phone footer (Daniel, 2026-10-28): tighter rhythm. Targets stay 40px+ tall, but rows no longer stack 44px plus gaps,
-   and the band above the footer rule shrinks. */
-@media (max-width: 640px) {
-  .site-foot { margin-top: 32px; }
-  .site-foot .row { padding-block: 24px 32px; gap: 22px; }
-  .site-foot .about { gap: 10px; }
-  .site-foot .about .foot-links { gap: 0 18px; }
-  .site-foot .cols { gap: 18px 16px; }
-  footer.site-foot .cols ul { margin-top: 2px; gap: 0; }
-  footer.site-foot .cols a, footer.site-foot .about .foot-links a { min-height: 40px; font-size: 15px; }
-  .site-foot .cols .lbl { margin: 0; font-size: 13px; }
-  .foot-support { margin-block: 4px; }
 }
