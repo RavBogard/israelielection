@@ -30,11 +30,11 @@
       "sources": [{ "name": "JTA", "date": "2026-12-17", "url": "https://www.jta.org/2026/12/17/israel/lawmakers-roll-back-netanyahu-era-judiciary-media-overhauls" }, { "name": "Times of Israel", "date": "2026-11-25", "url": "https://www.timesofisrael.com/knesset-advances-bills-to-form-oct-7-state-commission-of-inquiry-establish-pm-term-limits/" }]
     },
     {
-      "id": "war-damage", "group": "moving", "bill": 1058734, "government": true, "title": "More money for war damage",
-      "votes": { "first": { "date": "2026-12-21", "vote": 46960 } },
-      "what": "All of 2026's property and purchase tax would go to the fund that pays for war damage, instead of a quarter of it. That adds about NIS 9 billion.",
-      "next": "The Finance Committee approved it on December 29. The final votes come next.",
-      "sources": [{ "name": "Jerusalem Post", "date": "2026-12-30", "url": "https://www.jpost.com/business-and-innovation/all-news/article-919772" }]
+      "id": "war-damage", "group": "law", "bill": 1058734, "government": true, "title": "More money for war damage",
+      "votes": { "first": { "date": "2026-12-21", "vote": 46960 }, "final": { "date": "2026-12-30", "vote": 46980 } },
+      "what": "All of 2026's property and purchase tax goes to the fund that pays for war damage, instead of a quarter of it. That adds about NIS 9 billion. In 2027 the share goes back to a quarter.",
+      "next": "The Knesset passed it on December 30. There is nothing more to vote on.",
+      "sources": [{ "name": "Mivzak Live", "date": "2026-12-30", "url": "https://www.mivzaklive.co.il/archives/3000291" }, { "name": "Jerusalem Post", "date": "2026-12-30", "url": "https://www.jpost.com/business-and-innovation/all-news/article-919772" }]
     },
     {
       "id": "parking", "group": "moving", "bill": 1058737, "government": true, "title": "Parking fees",
