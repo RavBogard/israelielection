@@ -1918,5 +1918,10 @@
   "The 2027 budget fails": "Der Haushalt 2027 scheitert",
   "Will the law on yeshiva students and the army pass?": "Kommt das Gesetz über Jeschiwa-Studenten und die Armee durch?",
   "Will the 2027 budget pass?": "Kommt der Haushalt 2027 durch?",
-  "Passing takes more votes for than against. No votes are on the record yet.": "Zum Durchkommen braucht es mehr Ja- als Nein-Stimmen. Noch ist keine Stimme verzeichnet."
+  "Passing takes more votes for than against. No votes are on the record yet.": "Zum Durchkommen braucht es mehr Ja- als Nein-Stimmen. Noch ist keine Stimme verzeichnet.",
+  "Israel Coalition Builder: can this government survive?": "Koalitionsrechner für Israel: Kann sich diese Regierung halten?",
+  "Israel's government needs a 2027 budget by May 9, 2027, or the Knesset dissolves. Move the parties and see which side has more of the 120 votes.": "Israels Regierung braucht bis zum 9. Mai 2027 einen Haushalt für 2027, sonst löst sich die Knesset auf. Verschieben Sie die Parteien und sehen Sie, welche Seite mehr der 120 Stimmen hat.",
+  "Can this government survive?": "Kann sich diese Regierung halten?",
+  "It needs a 2027 budget by {0}, or the Knesset dissolves. A budget passes with more votes for than against. Move the parties and see which side has more.": "Sie braucht einen Haushalt für 2027, letzter Tag: {0}. Sonst löst sich die Knesset auf. Ein Haushalt braucht mehr Ja- als Neinstimmen. Verschieben Sie die Parteien und sehen Sie, welche Seite mehr hat.",
+  "Could these parties govern together?": "Könnten diese Parteien zusammen regieren?"
 }

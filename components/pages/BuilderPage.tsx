@@ -1,9 +1,11 @@
+import Link from "next/link";
 import SeatBasis from "@/components/seat-context/SeatBasis";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import "@/components/interactives.css";
 import "@/components/coalition.css";
 import CoalitionBuilder, { type Preset } from "@/components/CoalitionBuilder";
 import { PollSources, ProfileSources } from "@/components/Sources";
+import { budgetAhead } from "@/lib/builder-lead";
 import VoteDay from "@/components/VoteDay";
 import GoOn, { openCall } from "@/components/GoOn";
 import SourcesBox from "@/components/SourcesBox";
@@ -22,8 +24,9 @@ import { fetchCount, resultsConfig, resultsNow } from "@/lib/results-live";
 import { listSharesForRender } from "@/lib/list-shares-server";
 import { ListSharesProvider } from "@/components/list-status/ListSharesProvider";
 import { POST_COUNT } from "@/lib/i18n/post-count";
-import type { Lang } from "@/lib/i18n";
-import { pageDict } from "@/lib/i18n/page-text";
+import { editionPath, type Lang } from "@/lib/i18n";
+import { CALL_LANGS } from "@/lib/calls";
+import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { nowStrings } from "@/components/coalition/now-strings";
 import builder from "@/lib/i18n/builder";
 import { governmentText, positionText, questionText } from "@/lib/i18n/overlays";
@@ -112,12 +115,13 @@ export default async function BuilderPage({ lang, revalidate, revision }: { lang
   const results = live.state === "open" ? resultsAsPoll(live.count, resultsConfig, live.fetchedAt, live) : null;
   // Today's factions lead until the next election; the page stays on a shared link's own seats.
   const sitting = !revision && governmentInOffice.electionId === currentElection().id;
+  const call = CALL_LANGS.includes(lang) ? openCall() : undefined, t = pageText(lang);
   return (
     <div className="ix builder-page">
       <div className="wrap">
         {!revision && <VoteDay lang={lang} today={israelDate(resultsNow())} />}
         <ListSharesProvider shares={shares}>
-          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} next={<GoOn lang={lang} />} call={lang === "en" ? openCall()?.id : undefined} />
+          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} deadline={sitting ? budgetAhead(israelDate(resultsNow())) : undefined} dict={sitting ? pageDict(lang, nowStrings()) : undefined} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} next={<GoOn lang={lang} />} call={call && <><Link href={editionPath(`/call/${call.id}`, lang)!}><b>{t("Call the vote")}</b></Link>. {t("Place each party, then send your guess to a friend.")}</>} />
         </ListSharesProvider>
 
         <SourcesBox count={allPolls.length + 10} lang={lang}>

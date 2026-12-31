@@ -18,6 +18,9 @@ export const locale = (lang: Lang) => ({ en: "en-US", he: "he-IL", ar: "ar-u-nu-
 /** The English paths with a Hebrew edition. `[id]` matches one segment (a party id). */
 export const HE_PATHS = ["/", "/this-week", "/coalition-builder", "/coalition-builder/get-to-may-9", "/parties/[id]", "/results", "/government", "/government/how-it-could-end", "/elections/[id]", "/parliament/[member]", "/issues", "/issues/[slug]", "/communities/[slug]", "/how-it-works", "/how-it-works/[slug]", "/about", "/american-lens", "/seats/[moment]", "/embed/[widget]/[item]", "/search", "/news/[date]", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/[kind]", "/parties", "/match", "/glossary", "/widgets", "/vote-map"] as const;
 
+/** Pages in English and Hebrew alone. The other editions have no address for them. */
+export const HE_ONLY = ["/call/[vote]"] as const;
+
 /**
  * Whether the Hebrew edition is announced: hreflang links on English pages, sitemap entries, and indexing of
  * /he. On since 2026-10-06 (Daniel: "you can go live with the hebrew site").
@@ -39,12 +42,13 @@ function trim(path: string): string {
   return p === "" ? "/" : p;
 }
 
-const PATTERNS = HE_PATHS.map((p) => new RegExp(`^${p.replace(/\[[^\]/]+\]/g, "[^/]+")}$`));
+const matcher = (p: string) => new RegExp(`^${p.replace(/\[[^\]/]+\]/g, "[^/]+")}$`);
+const PATTERNS = HE_PATHS.map(matcher), ONLY = HE_ONLY.map(matcher);
 
 /** Whether an English path (query and fragment ignored) has a Hebrew edition. */
 export function hasHebrew(enHref: string): boolean {
   const path = trim(split(enHref)[0]);
-  return PATTERNS.some((re) => re.test(path));
+  return [...PATTERNS, ...ONLY].some((re) => re.test(path));
 }
 
 /** Whether a path is in the Hebrew edition: /he or under /he/. */
@@ -79,6 +83,7 @@ export function editionPath(href: string, lang: Lang): string | null {
   const [path, suffix] = split(english);
   if (!hasHebrew(path)) return null;
   const normalized = trim(path);
+  if (lang !== "he" && ONLY.some((re) => re.test(normalized))) return null;
   return `/${lang}${normalized === "/" ? "" : normalized}${suffix}`;
 }
 

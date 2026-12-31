@@ -250,7 +250,7 @@ const pollPhrase = (poll: Poll, T: BuilderText, lang: Lang, dict: PageDict) =>
 const AGAINST = "color-mix(in srgb, var(--ink-3) 65%, var(--cell))";
 const OUTSIDE_NEXT: Record<SupportRole, SupportRole> = { opposition: "support", support: "abstain", abstain: "opposition", cabinet: "cabinet" };
 
-export default function CoalitionBuilder({ results = null, embedded = false, preset, stances, unstated, initialContext = null, pinned = false, sitting = false, dict = {}, next, call }: { /** Links onward, under the tool. */ next?: ReactNode; /** A vote the reader can call, by its address under /call. English only. */ call?: string;  /** Offer today's factions and open on the government in office . */ sitting?: boolean; /** The words `sitting` needs, in the page's language (coalition/now-strings.ts). */ dict?: PageDict;  results?: Poll | null; embedded?: boolean; preset?: Preset; stances?: StanceMap; unstated?: UnstatedMap; initialContext?: SharedSeatContext | null; pinned?: boolean }) {
+export default function CoalitionBuilder({ results = null, embedded = false, preset, stances, unstated, initialContext = null, pinned = false, sitting = false, dict = {}, next, call, deadline }: { /** The last day to pass the budget, while it is ahead: the page then asks whether this government survives. */ deadline?: string; /** Links onward, under the tool. */ next?: ReactNode; /** A sentence with the way to a vote the reader can call. */ call?: ReactNode;  /** Offer today's factions and open on the government in office . */ sitting?: boolean; /** The words `sitting` needs, in the page's language (coalition/now-strings.ts). */ dict?: PageDict;  results?: Poll | null; embedded?: boolean; preset?: Preset; stances?: StanceMap; unstated?: UnstatedMap; initialContext?: SharedSeatContext | null; pinned?: boolean }) {
   // On the home page the builder sits under the page's own heading, so its title is an h2.
   const lang = useLang();
   const T = builder[lang];
@@ -266,7 +266,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
   const [sel, setSel] = useState<Set<string>>(() => new Set(sitting ? sittingCabinet : []));
   const [roles, setRoles] = useState<RoleOverrides>(sitting ? sittingRoles : {});
   const [profile, setProfile] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [sent, setSent] = useState("");
   // The last change, for the one status line screen readers hear.
   const [said, setSaid] = useState("");
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -390,17 +390,6 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
     opener.current?.focus();
     opener.current = null;
   }, []);
-  const copyLink = async () => {
-    try {
-      const url = new URL(window.location.href);
-      if (selectedContext) { url.searchParams.set("context", selectedContext.revision); url.searchParams.set("poll", "current"); }
-      await navigator.clipboard.writeText(url.href);
-      countShare("link");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {}
-  };
-
   const profileParty = profile ? parties.find((p) => p.id === profileIdOf(profile)) : undefined;
   // The preset loads only slips that can be selected in this poll; a list without a figure is named in its note instead.
   const presetIds = preset ? preset.ids.filter((id) => cardsFor(poll).some((p) => p.id === id && (p.coalitionCard === "active" || (poll.results[id]?.seats ?? 0) > 0))) : [];
@@ -408,6 +397,23 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
   // On today's seats the government that lost the election has already gone.
   const presetLabel = isNow ? textFrom(dict)("The previous government") : preset ? preset.label[0].toUpperCase() + preset.label.slice(1) : "";
   const isGovernment = arrangementKey("", sel, roles) === arrangementKey("", new Set(sittingCabinet), sittingRoles);
+  const asks = isNow && !!deadline && !embedded;
+  // The words come with today's Knesset; a page pinned to a saved count keeps its older ones.
+  const sendWords = sitting ? NOW_WORDS.send.map((x) => textFrom(dict)(x)) : null;
+  /** A phone's own list of apps and people, or a copied link. The government as it stands goes without a line-up, so the link always opens on today's. */
+  const send = async () => {
+    const url = new URL(window.location.href);
+    if (selectedContext) { url.searchParams.set("context", selectedContext.revision); url.searchParams.set("poll", "current"); }
+    if (isNow && isGovernment) url.search = "";
+    const asked = sendWords && (asks && isGovernment ? textFrom(dict)(NOW_WORDS.survive) : sendWords[2]), text = asked ? `${asked} ${voteLine}` : T.title;
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ title: asked ?? T.title, text, url: url.href }); countShare("link"); return; }
+      await navigator.clipboard.writeText(url.href);
+      countShare("link");
+      setSent(sendWords ? sendWords[1] : T.copied);
+      setTimeout(() => setSent(""), 4000);
+    } catch (e) { if ((e as Error).name !== "AbortError") setSent(url.href); }
+  };
   const atRest = !sel.size && !Object.keys(roles).length;
   // What the reader has changed from today's arrangement, faction by faction. Only on today's seats: other sources have no such starting point.
   const changedFrom = (id: string): SupportRole | undefined => { const today = roleOf(id, SITTING_SET, sittingRoles); return isNow && !atRest && roleOf(id, sel, roles) !== today ? today : undefined; };
@@ -419,7 +425,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
   if(!context&&pollId==="current")return <SeatBasis context={null} lang={lang} pinned={pinned}/>;
   return (
     <div className="cb" data-usage="builder">
-      <PageHead as={embedded ? "h2" : "h1"} title={T.title} standfirst={<>{rich(T.standfirst(MAJORITY, KNESSET))}</>}
+      <PageHead as={embedded ? "h2" : "h1"} title={asks ? textFrom(dict)(NOW_WORDS.survive) : T.title} standfirst={asks ? textFrom(dict)(NOW_WORDS.surviveText, mediumDate(deadline!, lang)) : <>{rich(T.standfirst(MAJORITY, KNESSET))}</>}
         aside={
         <label className="poll-pick">{T.pickLabel}
           <select value={pollId} onChange={(e) => choosePoll(e.target.value)}>
@@ -451,7 +457,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             {T.startOver}
           </button>
         </div>
-        {isNow && !embedded && <div className="scenario-reading"><p><Link href={editionPath(MAY_9, lang)!}><b>{textFrom(dict)(NOW_WORDS.play)}</b></Link>. {textFrom(dict)(NOW_WORDS.playText)}{call && <> Or <Link href={`/call/${call}`}><b>call the vote</b></Link>, party by party, and send your guess to a friend.</>}</p></div>}
+        {isNow && !embedded && <div className="scenario-reading"><p><Link href={editionPath(MAY_9, lang)!}><b>{textFrom(dict)(NOW_WORDS.play)}</b></Link>. {textFrom(dict)(NOW_WORDS.playText)}{call && <> {call}</>}</p></div>}
         {isNow && isGovernment && (
           <div className="scenario-reading">
             <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>
@@ -506,6 +512,12 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             <p className="verdict">
               {verdict ? <><b className={vk === "fails" || vk === "none" ? "" : "maj"}>{verdict}</b><span>{voteLine}</span></> : <span className="none">{T.noParties}</span>}
             </p>
+            {sel.size > 0 && (
+              <div className="share">
+                <button className="btn" type="button" onClick={send}>{sendWords ? sendWords[0] : T.copyLink}</button>
+                <span role="status">{sent}</span>
+              </div>
+            )}
             <div className="mrow">
               <span className="ml">{T.cabinetRow}</span>
               <span className="mv">{cabText}</span>
@@ -569,12 +581,6 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             <p className="fig-src">{T.lawLinks.map((l, i) => <Fragment key={l.href}>{i > 0 && "; "}<a href={l.href}>{l.text}</a></Fragment>)}.</p>
           </details>
           <details className="arrangement-history"><summary><Loc v={scenarioText(HISTORY, "title", lang)} page={lang} /></summary><p><Loc v={scenarioText(HISTORY, "text", lang)} page={lang} /></p><a href={HISTORY.url}><En page={lang}>{HISTORY.source}</En></a></details>
-          {sel.size > 0 && (
-            <div className="share">
-              <button className="btn" type="button" onClick={copyLink}>{T.copyLink}</button>
-              <span aria-live="polite">{copied ? T.copied : ""}</span>
-            </div>
-          )}
           <div className="callout">
             <p>{T.pledgeCallout}</p>
             <p>{T.courtCallout}</p>

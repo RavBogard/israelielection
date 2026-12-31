@@ -33,11 +33,14 @@ import WhatChanged from "@/components/WhatChanged";
 import { deadlineCalendar } from "@/lib/deadline-calendar";
 import Opposition from "@/components/opposition/Opposition";
 import PartiesNow from "@/components/parties/PartiesNow";
+import CallPage from "@/components/pages/CallPage";
+import { callStrings } from "@/components/call/words";
 import GoOn from "@/components/GoOn";
 import PartyNow from "@/components/profile/PartyNow";
 import { bigVotes } from "@/lib/vote-day";
 import WidgetsPage from "@/components/pages/WidgetsPage";
 import { EMBED_WORDS } from "@/components/embeds/words";
+import { LEAD_META } from "@/lib/builder-lead";
 import { PAGE_META } from "@/lib/page-meta";
 import Voters from "@/components/voters/Voters";
 import { ISSUES } from "@/lib/articles";
@@ -81,8 +84,13 @@ function render(lang: Lang) {
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
+  if (lang === "he") {
+    ["draft-law", "budget"].forEach((vote) => renderToStaticMarkup(createElement(CallPage, { vote, lang })));
+    pageDict(lang, [...callStrings(), "Call the vote before it happens", "See how close your call was", "Make your call, then send it to a friend. They see yours only after making their own."]);
+  }
   recentIn(lang);
   hallData(lang, "2026-12-30");
+  pageDict(lang, Object.values(LEAD_META));
   pageDict(lang, [...bigVotes.flatMap((c) => [c.title, c.passed, c.failed]), "The Knesset is due to vote today", "Passing takes more votes for than against. No votes are on the record yet.", "How the vote went", "See it in the 120 seats", ...nowStrings(), ...may9Strings(), ...EMBED_WORDS, ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;

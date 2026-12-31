@@ -1918,5 +1918,10 @@
   "The 2027 budget fails": "2027年预算未获通过",
   "Will the law on yeshiva students and the army pass?": "关于犹太经学院学生与军队的法律能通过吗？",
   "Will the 2027 budget pass?": "2027年预算能通过吗？",
-  "Passing takes more votes for than against. No votes are on the record yet.": "赞成票多于反对票即获通过。目前尚无投票记录。"
+  "Passing takes more votes for than against. No votes are on the record yet.": "赞成票多于反对票即获通过。目前尚无投票记录。",
+  "Israel Coalition Builder: can this government survive?": "以色列组阁模拟器：这届政府能存续吗？",
+  "Israel's government needs a 2027 budget by May 9, 2027, or the Knesset dissolves. Move the parties and see which side has more of the 120 votes.": "以色列政府须在2027年5月9日前通过2027年预算，否则议会将解散。移动各政党，看看120票中哪一方更多。",
+  "Can this government survive?": "这届政府能存续吗？",
+  "It needs a 2027 budget by {0}, or the Knesset dissolves. A budget passes with more votes for than against. Move the parties and see which side has more.": "政府须在{0}前通过2027年预算，否则议会将解散。赞成票多于反对票，预算即获通过。移动各政党，看看哪一方票数更多。",
+  "Could these parties govern together?": "这些政党能一起执政吗？"
 }

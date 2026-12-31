@@ -101,8 +101,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) => {
     const modified = lastModified(path);
     // The editions the page itself links to with hreflang, so one still waiting for its translation is left out.
-    // A weekly summary and a vote to call are in English only.
-    const editions = weeklyOn(path.replace("/news/", "")) || path.startsWith("/call/") ? null : languages(path);
+    // A weekly summary is in English only.
+    const editions = weeklyOn(path.replace("/news/", "")) ? null : languages(path);
     if (!editions) return [{ url: url(path), lastModified: modified }];
     const alternates = { languages: Object.fromEntries(Object.entries(editions).map(([lang, p]) => [lang, url(p)])) };
     return Object.entries(editions).filter(([lang]) => lang !== "x-default").map(([, p]) => ({ url: url(p), lastModified: modified, alternates }));

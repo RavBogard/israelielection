@@ -7,7 +7,7 @@ import { mediumDate } from "@/lib/format";
 import { governmentInOffice as g0, seatsOf } from "@/lib/government-in-office";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
 import { pageText } from "@/lib/i18n/page-text";
-import { PAGE_META } from "@/lib/page-meta";
+import { metaOn } from "@/lib/page-meta";
 import { hallData, type HallData } from "./build";
 import { COLOR, mix, ORDER, ORDER_21 } from "./colors";
 import { momentWords, type Moment } from "./moments";
@@ -189,7 +189,7 @@ export function homePicture(lang: Lang, today: string) {
 
 /** The Coalition Builder's picture: the government's own seats against the line at 61, and the question. A line-up someone sends shows its own seats. */
 export function builderPicture(lang: Lang, today: string, sent?: { cabinet: string[]; support: string[] }) {
-  const D = hallData(lang, today), now = D.stops.find((s) => s.kind === "now")!, roles = GOV_GRAPHICS[lang].roles, [name, question] = pageText(lang)(PAGE_META["/coalition-builder"].title).split(/\s*[:：]\s*/);
+  const D = hallData(lang, today), now = D.stops.find((s) => s.kind === "now")!, roles = GOV_GRAPHICS[lang].roles, [name, question] = pageText(lang)(metaOn("/coalition-builder", today).title).split(/\s*[:：]\s*/);
   const at = (id: string, r: string) => (sent ? (sent.cabinet.includes(id) ? "c" : sent.support.includes(id) ? "s" : "o") : r === "coalition" ? "c" : "o") as "c" | "s" | "o";
   const parts = Object.entries(D.party).map(([id, p]) => [id, p.n, p.k, at(id, p.r)] as [string, string, number, "c" | "s" | "o"]);
   const co = parts.filter((p) => p[3] === "c").reduce((n, p) => n + p[2], 0), more = parts.filter((p) => p[3] === "s").reduce((n, p) => n + p[2], 0);
