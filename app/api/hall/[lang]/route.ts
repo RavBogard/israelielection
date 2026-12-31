@@ -15,6 +15,7 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 export const generateStaticParams = () => hallLangs.map((lang) => ({ lang }));
 
+/** Open to any origin: WordPress shows a widget in a sandbox where this site is a stranger to itself. */
 export async function GET(_: Request, { params }: { params: Promise<{ lang: string }> }) {
-  return Response.json(hallData((await params).lang as Lang, israelDate(resultsNow())));
+  return Response.json(hallData((await params).lang as Lang, israelDate(resultsNow())), { headers: { "Access-Control-Allow-Origin": "*" } });
 }

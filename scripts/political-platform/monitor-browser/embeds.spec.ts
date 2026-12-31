@@ -9,7 +9,7 @@ test.skip(!!process.env.PLATFORM_MONITOR_BROWSER_ORIGIN && process.env.PLATFORM_
 const code = (path: string, script: boolean) => `<iframe src="${origin}${path}" width="100%" height="1020" style="border:0"></iframe>${script ? `<script async src="${origin}/embed.js"></script>` : ""}`;
 /** The first code we gave out for the two older widgets had no script and a fixed height; it is on other sites today. */
 const OLD = ["/embed/grid", "/embed/deadlines"];
-const NEW = ["/embed/vote/latest", "/embed/party/raam", "/embed/countdown/budget", "/embed/seats/now", "/embed/count/budget"];
+const NEW = ["/embed/moment/today", "/embed/moment/2021-06-13", "/embed/vote/latest", "/embed/party/raam", "/embed/countdown/budget", "/embed/seats/now", "/embed/count/budget"];
 
 for (const [name, paths, script] of [["older", OLD, false], ["newer", NEW, true]] as const) for (const locale of ["en", "he", "ar", "fa", "de", "fr", "zh"]) {
   test(`${name} widgets in ${locale}, framed by another site`, async ({ browser }) => {

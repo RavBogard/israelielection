@@ -9,6 +9,7 @@ import { editionPath, pathLang, enPath, type Lang } from "./i18n";
 export const ORIGIN = "https://www.israelvotes.org";
 /** `height` is the frame's height until public/embed.js fits it, and for good where a site strips scripts: enough at 340 pixels wide. */
 export const WIDGETS = [
+  { id: "moment", height: 800, title: "The Knesset’s 120 seats", text: "Readers swipe through past governments, recorded votes and what could happen next. It opens on the moment you choose." },
   { id: "vote", height: 890, title: "How the Knesset voted", text: "One recorded vote, seat by seat, with how every member voted." },
   { id: "party", height: 460, title: "One party", text: "Who leads it, how many seats it has and where it stands with the government." },
   { id: "countdown", height: 400, title: "Countdown to a deadline", text: "Days left to a date that could end the government, and what follows if it is missed." },
@@ -30,7 +31,7 @@ export const widgetPath = (id: string, item: string | null, lang: Lang, theme: T
 const quote = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 /** Works alone where scripts are stripped; with the script, the frame takes the widget's own height. */
 export const embedCode = (path: string, height: number, title: string, origin = ORIGIN) =>
-  `<iframe src="${quote(origin + path)}" title="${quote(title)}" width="100%" height="${height}" frameborder="0" style="border:0;display:block;max-width:640px;margin:16px auto" loading="lazy"></iframe>\n<script async src="${origin}/embed.js"></script>`;
+  `<iframe src="${quote(origin + path)}" title="${quote(title)}" width="100%" height="${height}" frameborder="0" style="border:0;display:block;max-width:640px;margin:16px auto" loading="lazy"${/\/embed\/moment\//.test(path) ? ' allow="clipboard-write; web-share"' : ""}></iframe>\n<script async src="${origin}/embed.js"></script>`;
 
 /** Which widget an address names, or null for any other address. Accepts both domains and every edition. */
 export function readEmbedUrl(url: string): { path: string; id: string; item: string | null; lang: Lang; height: number } | null {

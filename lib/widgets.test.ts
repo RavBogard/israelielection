@@ -24,6 +24,13 @@ describe("widgets for other sites", () => {
     expect(list.every((v, i) => KNESSET_TEXT.en.votes[v.id] && (!i || v.at <= list[i - 1].at))).toBe(true);
     for (const v of votes) expect(widgetVote(String(v.id))).toBe(v);
   });
+  it("opens the 120 seats on any moment the site can send, with today first", () => {
+    const items = widgetItems("moment", "en");
+    expect(items[0].id).toBe("today");
+    expect(items.find((i) => i.id === "2021-06-13")).toMatchObject({ title: "One vote ends twelve years", picture: { src: "/api/card/seats/en/2021-06-13", page: "/seats/2021-06-13" } });
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    expect(widgetItems("moment", "ar").some((i) => i.picture)).toBe(false);
+  });
   it("answers oEmbed with a quoted link and the frame, in the order WordPress reads", async () => {
     const { status, body } = await ask(`url=${encodeURIComponent("https://israelvotes.org/he/embed/party/raam?theme=dark")}&maxwidth=500`);
     expect(status).toBe(200);

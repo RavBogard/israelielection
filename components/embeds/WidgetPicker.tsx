@@ -7,7 +7,8 @@ import { PICKER_WORDS } from "./picker-words";
 import { countShare } from "@/lib/usage";
 import { embedCode, ORIGIN, widgetPath, type Theme } from "@/lib/widgets";
 
-export type Choice = { id: string; title: string; text: string; height: number; items: { id: string; label: string; title: string }[]; /** The same facts as a picture, for email. */ picture: { src: string; page: string } | null };
+type Picture = { src: string; page: string };
+export type Choice = { id: string; title: string; text: string; height: number; items: { id: string; label: string; title: string; picture?: Picture }[]; /** The same facts as a picture, for email; an item's own comes first. */ picture: Picture | null };
 
 function CopyBox({ label, note, code, words: w }: { label: string; note: string; code: string; words: { copy: string; copied: string; copyFailed: string } }) {
   const [state, setState] = useState<{ code: string; ok: boolean } | null>(null), now = state?.code === code ? state : null;
@@ -27,7 +28,7 @@ export default function WidgetPicker({ choices, dict, lang }: { choices: Choice[
   const tx = textFrom(dict), w = Object.fromEntries(Object.entries(PICKER_WORDS).map(([k, s]) => [k, tx(s)])) as Record<keyof typeof PICKER_WORDS, string>;
   const [picked, setPicked] = useState({ id: choices[0].id, item: choices[0].items[0]?.id ?? null }), [theme, setTheme] = useState<Theme>("light"), [fit, setFit] = useState<number | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
-  const c = choices.find((x) => x.id === picked.id)!, item = c.items.find((i) => i.id === picked.item) ?? c.items[0], path = widgetPath(c.id, item?.id ?? null, lang, theme), title = item?.title ?? c.title;
+  const c = choices.find((x) => x.id === picked.id)!, item = c.items.find((i) => i.id === picked.item) ?? c.items[0], path = widgetPath(c.id, item?.id ?? null, lang, theme), title = item?.title ?? c.title, picture = item?.picture ?? c.picture;
   useEffect(() => {
     const q = new URLSearchParams(location.search), asked = choices.find((x) => x.id === q.get("w"));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is known only in the browser; the page itself is kept ready for everyone
@@ -57,7 +58,7 @@ export default function WidgetPicker({ choices, dict, lang }: { choices: Choice[
         <iframe key={path} ref={frame} src={path} title={title} style={{ blockSize: fit ?? c.height }} />
         <CopyBox label={w.code} note={w.codeNote} code={embedCode(path, c.height, title)} words={EMBEDS[lang]} />
         <CopyBox label={w.wp} note={w.wpNote} code={ORIGIN + path} words={EMBEDS[lang]} />
-        {c.picture && <CopyBox label={w.mail} note={w.mailNote} code={`<a href="${ORIGIN}${c.picture.page}?utm_source=newsletter&amp;utm_medium=picture"><img src="${ORIGIN}${c.picture.src}" width="600" alt="${c.title.replace(/"/g, "&quot;")}" style="max-width:100%;height:auto;border:0"></a>`} words={EMBEDS[lang]} />}
+        {picture && <CopyBox label={w.mail} note={w.mailNote} code={`<a href="${ORIGIN}${picture.page}?utm_source=newsletter&amp;utm_medium=picture"><img src="${ORIGIN}${picture.src}" width="600" alt="${title.replace(/"/g, "&quot;")}" style="max-width:100%;height:auto;border:0"></a>`} words={EMBEDS[lang]} />}
       </div>
     </div>
   );

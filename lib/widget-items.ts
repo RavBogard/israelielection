@@ -5,8 +5,9 @@ import { watched } from "./government-endings";
 import { governmentInOffice as g } from "./government-in-office";
 import { hallData } from "./hall/build";
 import { hallLangs } from "./hall/langs";
+import { momentSlug, moments, momentWords } from "./hall/moments";
 import { israelDate } from "./home-since";
-import type { Lang } from "./i18n";
+import { editionPath, type Lang } from "./i18n";
 import { GOV_GRAPHICS } from "./i18n/gov-graphics";
 import { KNESSET_TEXT } from "./i18n/knesset";
 import { pageText } from "./i18n/page-text";
@@ -14,7 +15,10 @@ import { votes, type PlenumVote } from "./knesset";
 import { resultsNow } from "./results-live";
 import { WIDGETS, type WidgetId } from "./widgets";
 
-export type Item = { id: string; label: string; title: string };
+export type Item = { id: string; label: string; title: string; /** The same facts as a picture, for email, and the page it opens. */ picture?: { src: string; page: string } };
+/** The languages whose words the pictures of the 120 seats can draw (lib/hall/picture.tsx). */
+const DRAWN: readonly Lang[] = ["en", "he", "de", "fr"];
+const picture = (slug: string, lang: Lang) => (DRAWN.includes(lang) ? { src: `/api/card/seats/${lang}/${slug}`, page: editionPath(`/seats/${slug}`, lang)! } : undefined);
 
 /** The recorded votes of this Knesset that have a plain title and drew more than a handful of members, newest first. A vote's id is the Knesset's own. */
 export const widgetVotes = (): PlenumVote[] => votes.filter((v) => KNESSET_TEXT.en.votes[v.id] && v.for.length + v.against.length >= 30).sort((a, b) => b.at.localeCompare(a.at));
@@ -24,9 +28,20 @@ export const aboutVote = (id: number, lang: Lang) => (hallLangs.includes(lang) ?
 
 export function widgetItems(id: WidgetId, lang: Lang): Item[] {
   const t = pageText(lang), title = t(WIDGETS.find((w) => w.id === id)!.title);
+  if (id === "moment") {
+    if (!hallLangs.includes(lang)) return [];
+    // Today, what is ahead, the issues, then the past from the newest back.
+    const data = hallData(lang, israelDate(resultsNow())), rank = { now: 1, maybe: 0, past: 2 };
+    const all = moments(data).map((m, i) => ({ m, i, r: m.issue ? 1 : rank[m.stop.era] })).sort((a, b) => a.r - b.r || (a.r === 2 ? b.i - a.i : a.i - b.i));
+    return [{ id: "today", label: data.words.today, title }, ...all.map(({ m }) => {
+      const { when, title } = momentWords(data, m), fork = m.stop.forks?.[m.branch]?.label, slug = momentSlug(m)!;
+      return { id: slug, label: `${when}: ${title}${fork ? ` (${fork})` : ""}`, title, picture: picture(slug, lang) };
+    })];
+  }
   if (id === "vote") {
+    const seats = new Map(hallLangs.includes(lang) ? moments(hallData(lang, israelDate(resultsNow()))).filter((m) => m.stop.kind === "vote").map((m) => [m.stop.id, momentSlug(m)!]) : []);
     const name = (v: PlenumVote) => KNESSET_TEXT[lang].votes[v.id] ?? v.title;
-    return [{ id: "latest", label: t("Always the newest vote"), title }, ...widgetVotes().map((v) => ({ id: String(v.id), label: `${mediumDate(v.at.slice(0, 10), lang)}: ${name(v)}`, title: name(v) }))];
+    return [{ id: "latest", label: t("Always the newest vote"), title }, ...widgetVotes().map((v) => ({ id: String(v.id), label: `${mediumDate(v.at.slice(0, 10), lang)}: ${name(v)}`, title: name(v), picture: seats.has(`v${v.id}`) ? picture(seats.get(`v${v.id}`)!, lang) : undefined }))];
   }
   if (id === "party") return g.factions.map((f) => { const name = factionName(f.id, lang); return { id: f.id, label: name, title: name }; });
   if (id === "countdown") return [...watched].reverse().map(({ id, step }) => ({ id, label: `${GOV_GRAPHICS[lang].dates.titles[id] ?? step.title}, ${mediumDate(step.date, lang)}`, title: GOV_GRAPHICS[lang].dates.titles[id] ?? step.title }));

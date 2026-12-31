@@ -6,9 +6,11 @@ import { countShare } from "@/lib/usage";
  * The hall of 120 on the home page. One number, `pos`, says where in time the reader is; the strip, the words and all
  * 120 figures read it, so everything moves with the finger. Plain canvas and DOM: React draws the frame around it
  * (LivingHall.tsx) and never touches the inside. Data and words come from lib/hall/build.ts.
- * @param {HTMLElement} root @param {import("@/lib/hall/build").HallData} D @param {string} home this edition's home page @returns {() => void} takes it all down again
+ * @param {HTMLElement} root @param {import("@/lib/hall/build").HallData} D @param {string} home this edition's home page
+ * @param {{ start: string, site: string } | null} [guest] inside a widget on someone else's page: the moment to open on, and the address of this site. There it leaves the frame's address alone, and every link opens outside the frame.
+ * @returns {() => void} takes it all down again
  */
-export function mountHall(root, D, home) {
+export function mountHall(root, D, home, guest = null) {
 const $ = (i) => root.querySelector("#hall-" + i), box = root.firstElementChild, T = D.words, dir = D.rtl ? -1 : 1, ac = new AbortController(), { signal } = ac;
 const on = (el, ev, fn, opt) => el.addEventListener(ev, fn, { signal, ...opt });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt() + ";"), fill = (s, ...v) => s.replace(/\{(\d)\}/g, (m, i) => v[i] ?? m);
@@ -282,7 +284,7 @@ function whySheet() {
 function memberSheet(m) {
   const M = D.members[m.m]; if (!M) return;
   const cur = !m.m.startsWith("x"), cast1 = { f: T.for, a: T.against, b: T.abstained, p: T.present, n: T.none }, votes = cur ? D.stops.filter((s) => s.kind == "vote" && !s.old).map((s) => [s, s.seats.find((x) => x[1] == m.m)]).filter((x) => x[1]) : [];
-  open(`<h2>${esc(M.n)}</h2>${M.h ? `<p class="he" lang="he" dir="rtl">${esc(M.h)}</p>` : ""}<p>${esc(label(m))}</p>${cur ? "" : note(T.in2021)}${m.c ? `<p>${esc(V.stop.when)}: <b>${esc(CAST[m.c])}</b></p>` : ""}${votes.length ? h3(T.shown) + votes.map(([s, x]) => line(`data-go="${s.id}"`, s.t, s.when, `<b>${esc(cast1[x[3]])}</b>`)).join("") : ""}${line(`data-party="${esc(m.p)}"`, fill(T.all, label(m)), "")}${cur && M.href ? `<p class="end"><a href="${esc(M.href)}">${esc(T.member)}</a></p>` : ""}`, 1);
+  open(`<h2>${esc(M.n)}</h2>${M.h ? `<p class="he" lang="he" dir="rtl">${esc(M.h)}</p>` : ""}<p>${esc(label(m))}</p>${cur ? "" : note(T.in2021)}${m.c ? `<p>${esc(V.stop.when)}: <b>${esc(CAST[m.c])}</b></p>` : ""}${votes.length ? h3(T.shown) + votes.map(([s, x]) => line(`data-go="${s.id}"`, s.t, s.when, `<b>${esc(cast1[x[3]])}</b>`)).join("") : ""}${line(`data-party="${esc(m.p)}"`, fill(T.all, label(m)), "")}${cur && M.href ? `<p class="end"><a ${guest ? `href="${esc(guest.site + M.href)}" target="_blank" rel="noopener" data-out` : `href="${esc(M.href)}"`}>${esc(T.member)}</a></p>` : ""}`, 1);
 }
 function focusParty(p) {
   if (p == "rebels" || moving()) return unitSheet(p);
@@ -390,24 +392,28 @@ function address() {
 let syncT = 0;
 /** Written once time has settled, and past the router's own copy of replaceState: a swipe is not a new page to load or to count. */
 function sync() {
-  clearTimeout(syncT); if (!started) return;
+  clearTimeout(syncT); if (!started || guest) return;
   syncT = setTimeout(() => { const to = address(), here = location.pathname; if (gone || (here != home && !here.startsWith(SEATS)) || (to == here && !location.search.includes("votes=")) || to == here + location.search) return; History.prototype.replaceState.call(history, history.state, "", to); }, 300);
 }
 function arrive() {
-  const q = new URLSearchParams(location.search), m = location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : null, old = m ? null : D.stops[indexOf(q.get("moment") ?? q.get("hall"))];
+  const q = new URLSearchParams(location.search), m = guest ? findMoment(D, guest.start) : location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : null, old = m || guest ? null : D.stops[indexOf(q.get("moment") ?? q.get("hall"))];
   if (old) setStop(old); if (!m) return !!old;
   setStop(m.stop); V.issue = m.issue; V.signed = m.signed; if (m.stop.kind == "what") { choose(m.stop, m.branch); const mix = readMix(m.stop.forks[m.stop.start].side, q.get("votes")); if (mix) { V.side = mix; V.branch = -1; } } return true;
 }
 let sentT = 0;
 on($("send"), "click", async () => {
-  const url = location.origin + address(), title = $("title").textContent, say = $("send").lastElementChild;
+  const url = (guest?.site ?? location.origin) + address(), title = $("title").textContent, say = $("send").lastElementChild;
   try {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ title, text: title, url }); countShare("link"); return; }
     await navigator.clipboard.writeText(url); countShare("link"); say.textContent = T.sent; clearTimeout(sentT); sentT = setTimeout(() => { say.textContent = T.send; }, 2500);
-  } catch (e) { if (e?.name != "AbortError") open(`<h2>${esc(title)}</h2><p><a href="${esc(url)}">${esc(url)}</a></p>`, 1); }
+  } catch (e) { if (e?.name != "AbortError") open(`<h2>${esc(title)}</h2><p><a href="${esc(url)}" ${guest ? 'target="_blank" rel="noopener" data-out' : ""}>${esc(url)}</a></p>`, 1); }
 });
 // The site's name leads home, and home is today: without this the address would change and the seats would not.
-on(document, "click", (e) => { const a = e.target.closest?.("a[href]"); if (a && !e.metaKey && !e.ctrlKey && a.origin == location.origin && a.pathname == home && !a.hash && V.stop != now) { setStop(now); jump(nowI); } });
+on(document, "click", (e) => { const a = e.target.closest?.("a[href]"); if (a && !guest && !e.metaKey && !e.ctrlKey && a.origin == location.origin && a.pathname == home && !a.hash && V.stop != now) { setStop(now); jump(nowI); } });
+
+// WordPress lets a widget open pages of its own site only, so there a source opens this moment on the site, where the source is a tap away.
+const secret = guest && /secret=([A-Za-z0-9]+)/.exec(location.hash)?.[1];
+if (secret) on(root, "click", (e) => { const a = e.target.closest?.("a[target=_blank]"); if (!a || a.dataset.out != null) return; e.preventDefault(); parent.postMessage({ message: "link", value: guest.site + address(), secret }, "*"); });
 
 /* ---------- start ---------- */
 let started = false; const timers = [];

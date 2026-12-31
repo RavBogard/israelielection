@@ -9,8 +9,13 @@ import "@/components/government/government-endings.css";
 import { FactionKey, RoleBar } from "@/components/gov-graphics";
 import { SeatsHeading } from "@/components/gov-graphics/SeatsByRole";
 import EmbedFooter from "@/components/EmbedFooter";
+import LivingHall from "@/components/hall/LivingHall";
 import { endings, watched } from "@/lib/government-endings";
 import { governmentInOffice as g } from "@/lib/government-in-office";
+import { hallData } from "@/lib/hall/build";
+import { hallFrame } from "@/lib/hall/frame";
+import { hallLangs } from "@/lib/hall/langs";
+import { findMoment, isRetired } from "@/lib/hall/moments";
 import { israelDate } from "@/lib/home-since";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageDict, pageText } from "@/lib/i18n/page-text";
@@ -36,6 +41,11 @@ export async function widgetMetadata({ params }: Props, lang: Lang): Promise<Met
 export default async function WidgetPage({ params, lang }: Props & { lang: Lang }) {
   const { widget, item } = await params, t = pageText(lang);
   const foot = (path: string, asOf: string) => <EmbedFooter lang={lang} path={path} asOf={asOf} widget={widget} item={item} />;
+  if (widget === "moment" && hallLangs.includes(lang)) {
+    // A date ahead that has passed keeps its address and opens on today.
+    const today = israelDate(resultsNow()), known = item !== "today" && findMoment(hallData(lang, today), item);
+    if (known || item === "today" || isRetired(item)) return <EmbedFrame lang={lang} className="ew-hall"><LivingHall lang={lang} {...hallFrame(lang, today, item)} guest={{ start: item, site: ORIGIN }} />{foot(known ? `/seats/${item}` : "/", g.checked)}</EmbedFrame>;
+  }
   if (widget === "vote") {
     const vote = widgetVote(item);
     if (vote) return <EmbedFrame lang={lang}><VoteWidget vote={vote} about={aboutVote(vote.id, lang)} lang={lang} />{foot("/parliament", votesMeta.checked)}</EmbedFrame>;
