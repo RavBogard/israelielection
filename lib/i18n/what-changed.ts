@@ -56,4 +56,15 @@ export const EVENT_LINES: Record<string, { home: string; text: Partial<Record<La
       zh: "第12频道报道，曼苏尔·阿巴斯给艾森科特一个月时间，让拉阿姆党加入执政联盟。",
     },
   },
+  "https://www.mivzaklive.co.il/archives/3000291": {
+    home: "#gh-holds",
+    text: {
+      he: "הכנסת אישרה ב־56 מול 40 להעביר לקרן שמפצה על נזקי מלחמה את כל מס הרכוש ומס הרכישה של 2026, במקום רבע ממנו. זו תוספת של כ־9 מיליארד שקל.",
+      ar: "صوّت الكنيست بأغلبية 56 مقابل 40 على منح الصندوق الذي يعوض عن أضرار الحرب كل ضريبة الأملاك وضريبة الشراء لعام 2026، بدلًا من ربعها. وهذا يضيف نحو 9 مليارات شيكل.",
+      fa: "کنست با 56 رأی در برابر 40 تصویب کرد که همهٔ مالیات دارایی و خرید سال 2026 به صندوقی برود که خسارت جنگ را می‌پردازد، نه فقط یک‌چهارم آن. این کار حدود 9 میلیارد شِکِل می‌افزاید.",
+      de: "Die Knesset stimmte mit 56 zu 40 dafür, dem Fonds für Kriegsschäden die gesamte Grund- und Erwerbsteuer von 2026 zu geben statt nur ein Viertel. Das bringt rund 9 Milliarden Schekel mehr.",
+      fr: "La Knesset a décidé, par 56 voix contre 40, de verser au fonds qui paie les dégâts de guerre tout l'impôt foncier et la taxe d'achat de 2026, au lieu d'un quart. Cela ajoute environ 9 milliards de shekels.",
+      zh: "议会以56票对40票决定，将2026年的财产税和购置税全部拨入赔付战争损失的基金，而不是只拨四分之一。这会增加约90亿谢克尔。",
+    },
+  },
 };
