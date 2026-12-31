@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { LANGS } from "@/lib/i18n";
 import { hallData } from "./build";
 import { findMoment, isRetired, mixQuery, moments, momentSlug, momentWords, readMix } from "./moments";
-import { seating } from "./picture";
+import { seating, titleLines } from "./picture";
 
 const D = hallData("en", "2026-12-31"), slugs = moments(D).map((m) => momentSlug(m)!), at = (slug: string) => findMoment(D, slug)!;
 /** People have been sent these addresses. Add to the list; never change or remove a line. */
@@ -37,6 +37,9 @@ describe("the address of a moment", () => {
 
 describe("the preview picture", () => {
   const count = (slug: string) => { const s = seating(D, at(slug)); return s.kind === "sides" ? [s.for.length, s.against.length, s.out.length, s.gone.length] : s.kind === "house" ? [s.count, s.seats.filter((x) => x.style === "solid").length] : s.groups.map((g) => g.seats.length); };
+  it("sets every title in at most three lines that fit the middle square", () => {
+    for (const lang of ["en", "he", "de", "fr"] as const) { const E = hallData(lang, "2026-12-31"); for (const m of moments(E)) { const { title } = momentWords(E, m), { lines, size } = titleLines(title); expect(lines.join(" ")).toBe(title); expect(lines.length).toBeLessThan(4); for (const l of lines) expect(l.length * size * 0.53).toBeLessThanOrEqual(584); } }
+  });
   it("seats all 120 at every moment", () => {
     for (const m of moments(D)) { const s = seating(D, m), n = s.kind === "house" ? s.seats.length : s.kind === "sides" ? s.for.length + s.against.length + s.out.length + s.gone.length : s.groups.reduce((a, g) => a + g.seats.length, 0); expect([momentSlug(m), n]).toEqual([momentSlug(m), m.stop.kind === "empty" ? 0 : 120]); }
   });

@@ -1,4 +1,5 @@
-import { governmentCard } from "@/lib/og-government";
+import { homePicture } from "@/lib/hall/picture";
+import { israelDate } from "@/lib/home-since";
 import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 import { standingGovernment } from "@/lib/standing-home";
 import { resultsNow } from "@/lib/results-live";
@@ -21,7 +22,7 @@ import { blocTotals } from "@/lib/polls";
 // line is broken by hand and put in visual order by lib/og-rtl.ts and drawn without wrapping. Frank Ruhl Libre carries the
 // Hebrew; Public Sans (no Hebrew letters) sets only the address.
 export const revalidate = 300;
-export const alt = "ישראל בוחרת: 120 המושבים בכנסת. קו עבה מסמן 61, רוב.";
+export const alt = "האם ממשלת ישראל תחזיק מעמד? 120 המושבים בכנסת, לפי סיעות, וקו המסמן 61.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +33,7 @@ const Line = ({ text, style }: { text: string; style?: React.CSSProperties }) =>
 
 export default async function Image() {
   // Once a government is in office the card shows it; the count is drawn only while one is being formed.
-  if (standingGovernment(await lifecycleForRender(), resultsNow())?.checked) return governmentCard("he", size);
+  if (standingGovernment(await lifecycleForRender(), resultsNow())?.checked) return homePicture("he", israelDate(resultsNow()));
   const context=await seatContextForRender();
   if(!context)return new ImageResponse(<div style={{display:"flex",background:PAPER,color:INK,width:"100%",height:"100%",padding:64,fontSize:40,fontFamily:"Frank Ruhl Libre"}}>הספירה אינה זמינה</div>,{...size,fonts:await ogFonts()});
   const poll = contextToPoll(context);
