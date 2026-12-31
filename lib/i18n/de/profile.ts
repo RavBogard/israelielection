@@ -79,7 +79,7 @@ const en: ProfileText = {
             pct: number;
             label: string;
         }[]) => `W\u00E4hler von ${name} 2022: ${groups.map((g) => `${g.pct}% ${g.label}`).join(", ")}.`,
-        won: (pct: number, label: string) => `Gewann ${pct}% der ${label}`,
+        won: (pct: number, label: string) => `Gewann ${String(pct).replace(".", ",")}% der ${label}`,
     },
     map: {
         caption: (name: string) => `Anteil von ${name} an den g\u00FCltigen Stimmen 2022, nach Ort`,

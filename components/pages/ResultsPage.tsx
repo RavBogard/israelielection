@@ -1,4 +1,5 @@
 import { readiness } from "@/lib/i18n/election-readiness";
+import { localFigure } from "@/lib/i18n/figures";
 import NowSeats, { NowSeatsKey } from "@/components/NowSeats";
 import { NOW_SEATS } from "@/lib/i18n/now-seats";
 import CurrentUnavailable from "@/components/seat-context/CurrentUnavailable";
@@ -53,8 +54,8 @@ import { edHref, rich } from "@/components/results/rich";
  * marked lang="en", until data/he/results.json has it.
  */
 
-const pct = (x: number) => `${(x * 100).toFixed(2)}%`;
-const num = (x: number) => Math.round(x).toLocaleString("en-US");
+const pct = (x: number, lang: Lang) => localFigure(`${(x * 100).toFixed(2)}%`, lang);
+const num = (x: number, lang: Lang) => localFigure(Math.round(x).toLocaleString("en-US"), lang);
 const IL = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const ET = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 // Hebrew: Israel time is the reader's own, so it is not named; day first, 24-hour (STYLE.md).
@@ -109,7 +110,7 @@ function Method({ lang }: { lang: Lang }) {
     <>
       <h2 className="sec-h">{t.h}</h2>
       <ol className="note rs-steps">
-        <li>{t.threshold(String(cfg.threshold * 100))}</li>
+        <li>{t.threshold(localFigure(String(cfg.threshold * 100), lang))}</li>
         <li>{t.share(KNESSET)}</li>
         <li>{t.surplus(pairs)}</li>
         <li>{rich(t.majority(MAJORITY), lang)}</li>
@@ -143,7 +144,7 @@ function WhatToWatch({ closed, lang }: { closed: boolean; lang: Lang }) {
           <dd>{rich(t.closeDd, lang)}</dd>
         </div>
         <div>
-          <dt>{t.thresholdDt(String(cfg.threshold * 100), seats)}</dt>
+          <dt>{t.thresholdDt(localFigure(String(cfg.threshold * 100), lang), seats)}</dt>
           <dd>
             {t.thresholdDd(closed)}
             <ul className="rs-near">
@@ -151,7 +152,7 @@ function WhatToWatch({ closed, lang }: { closed: boolean; lang: Lang }) {
                 <li key={party.id}>
                   <span className="sw" style={{ background: partyColor(party.id) }} />
                   <Link href={edHref(`/parties/${party.id}`, lang)}><T v={listName(party, lang)} lang={lang} /></Link>
-                  <span className="v">{seats ? t.nearSeats(seats, seatFigure(seats)) : t.nearNone}</span>
+                  <span className="v">{seats ? t.nearSeats(seats, seatFigure(seats, lang)) : t.nearNone}</span>
                 </li>
               ))}
             </ul>
@@ -233,7 +234,7 @@ function ThresholdWatch({ count, lang }: { count: Count; lang: Lang }) {
       <h2 id="tw-h" className="sec-h">
         {t.h}
       </h2>
-      <p className="note">{t.note(String(cfg.threshold * 100), num(count.valid * cfg.threshold))}</p>
+      <p className="note">{t.note(localFigure(String(cfg.threshold * 100), lang), num(count.valid * cfg.threshold, lang))}</p>
       {rows.length ? (
         <ul className="rs-near">
           {rows.map((w) => {
@@ -242,7 +243,7 @@ function ThresholdWatch({ count, lang }: { count: Count; lang: Lang }) {
               <li key={w.partyId}>
                 <span className="sw" style={{ background: partyColor(p.id) }} />
                 <Link href={edHref(`/parties/${p.id}`, lang)}><T v={listName(p, lang)} lang={lang} /></Link>
-                <span className="v">{t.row(pct(w.pct), num(Math.abs(w.margin)), w.passing, w.seatsAtThreshold)}</span>
+                <span className="v">{t.row(pct(w.pct, lang), num(Math.abs(w.margin), lang), w.passing, w.seatsAtThreshold)}</span>
               </li>
             );
           })}
@@ -254,7 +255,7 @@ function ThresholdWatch({ count, lang }: { count: Count; lang: Lang }) {
   );
 }
 
-const signed = (n: number) => (n > 0 ? `+${n.toFixed(1)}` : n < 0 ? `−${(-n).toFixed(1)}` : "0");
+const signed = (n: number, lang: Lang) => localFigure(n > 0 ? `+${n.toFixed(1)}` : n < 0 ? `−${(-n).toFixed(1)}` : "0", lang);
 const DASH = "–";
 
 /** The election-night board, drawn the same before polls close (hatched, awaiting the count) and during it, so nothing moves on the night. */
@@ -283,7 +284,7 @@ function Board({ count, counted, early, avgLabel, lang }: { count: Count | null;
   const rows = r
     ? r.lists.filter((l) => l.partyId).map((l) => ({ l: l as PartyResult | null, v: vs.find((x) => x.partyId === l.partyId)! }))
     : [...vs].sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1)).map((v) => ({ l: null as PartyResult | null, v }));
-  const pc = share !== null ? `${(share * 100).toFixed(1)}%` : "";
+  const pc = share !== null ? localFigure(`${(share * 100).toFixed(1)}%`, lang) : "";
   const turnout = count ? countedTurnout(count) : null;
   const wait = (k: string, c = "") => <td key={k} className={`num rs-wait${c ? ` ${c}` : ""}`}><span className="sr-only">{t.awaiting}</span><span aria-hidden="true">{DASH}</span></td>;
   const seatCell = (l: PartyResult | null, c: string) => (l ? <td className={`num ${c}${l.seats ? "" : " below"}`}>{l.seats || t.below}</td> : wait(c, c));
@@ -317,8 +318,8 @@ function Board({ count, counted, early, avgLabel, lang }: { count: Count | null;
               {share !== null && <i style={{ width: `${share * 100}%` }} />}
             </div>
             <p className="fig-note">
-              {!count ? t.awaitCount : t.tally(num(count.valid), num(count.localities), turnout !== null ? `${(turnout * 100).toFixed(1)}%` : null)}
-              {counted?.basis === "prior" && t.prior(priorRollLabel(lang), num(PRIOR_ROLL.eligible))}
+              {!count ? t.awaitCount : t.tally(num(count.valid, lang), num(count.localities, lang), turnout !== null ? localFigure(`${(turnout * 100).toFixed(1)}%`, lang) : null)}
+              {counted?.basis === "prior" && t.prior(priorRollLabel(lang), num(PRIOR_ROLL.eligible, lang))}
             </p>
           </div>
           {r && <p className="note" style={{ marginTop: 14 }}><Link href={edHref("/coalition-builder", lang) + "?poll=results"}>{t.build}</Link></p>}
@@ -340,11 +341,11 @@ function Board({ count, counted, early, avgLabel, lang }: { count: Count | null;
                   <td className="lt-now"><NowSeats id={p.id} lang={lang} bare /></td>
                   {seatCell(l, "lt-seat-m")}
                   <td className="rs-heb lt-let" lang="he" dir="rtl">{toLetter[p.id]}</td>
-                  {l ? <td className="num">{num(l.votes)}</td> : wait("v")}
-                  {l ? <td className="num">{pct(l.pct)}</td> : wait("p")}
+                  {l ? <td className="num">{num(l.votes, lang)}</td> : wait("v")}
+                  {l ? <td className="num">{pct(l.pct, lang)}</td> : wait("p")}
                   {seatCell(l, "lt-seat")}
-                  <td className={`num${v.avg ? "" : " below"}`}>{v.avg === null ? DASH : v.avg ? seatFigure(v.avg) : t.below}</td>
-                  {v.diff === null ? wait("d") : <td className="num">{bdi(signed(v.diff), lang)}</td>}
+                  <td className={`num${v.avg ? "" : " below"}`}>{v.avg === null ? DASH : v.avg ? seatFigure(v.avg, lang) : t.below}</td>
+                  {v.diff === null ? wait("d") : <td className="num">{bdi(signed(v.diff, lang), lang)}</td>}
                 </tr>
               );
             })}
@@ -353,8 +354,8 @@ function Board({ count, counted, early, avgLabel, lang }: { count: Count | null;
               <td className="lt-now" />
               {r ? <td className="num lt-seat-m">{untrackedSeats || DASH}</td> : wait("lt-seat-m", "lt-seat-m")}
               <td className="lt-let" />
-              {r ? <td className="num">{num(others.reduce((s, l) => s + l.votes, 0))}</td> : wait("v")}
-              {r ? <td className="num">{pct(others.reduce((s, l) => s + l.pct, 0))}</td> : wait("p")}
+              {r ? <td className="num">{num(others.reduce((s, l) => s + l.votes, 0), lang)}</td> : wait("v")}
+              {r ? <td className="num">{pct(others.reduce((s, l) => s + l.pct, 0), lang)}</td> : wait("p")}
               {r ? <td className="num lt-seat">{untrackedSeats || DASH}</td> : wait("lt-seat", "lt-seat")}
               <td className="num">{DASH}</td>
               <td className="num">{DASH}</td>
@@ -364,7 +365,7 @@ function Board({ count, counted, early, avgLabel, lang }: { count: Count | null;
       </div>
       <NowSeatsKey lang={lang} />
       <p className="fig-src" style={{ marginTop: 10 }}>
-        {r ? t.srcThreshold(num(r.alloc.thresholdVotes), String(cfg.threshold * 100)) : t.srcHatched}
+        {r ? t.srcThreshold(num(r.alloc.thresholdVotes, lang), localFigure(String(cfg.threshold * 100), lang)) : t.srcHatched}
         {t.srcAverage(avgLabel, mainPolls.length, mediumDate(mainPolls[0].published, lang))}
         <a href={cfg.source.url}><T v={configText(cfg, "source.label", lang)} lang={lang} /></a>.
         {r && r.unknownLetters.length > 0 && untrackedSeats > 0 && t.srcUntracked}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localFigure } from "@/lib/i18n/figures";
 import PageHead from "@/components/PageHead";
 import SeatBar, { type SeatBarSegment } from "@/components/SeatBar";
 import { MAJORITY } from "@/lib/coalition";
@@ -49,7 +50,7 @@ function Row({ name, when, parts, t }: { name: string; when: string; parts: Part
   );
 }
 
-function Cell({ poll, id, won, t }: { poll: NextPoll; id: string; won: number | null; t: PageText }) {
+function Cell({ poll, id, won, t, lang }: { poll: NextPoll; id: string; won: number | null; t: PageText; lang: Lang }) {
   const r = poll.results[id];
   if (!r) return <td className="none"><span aria-hidden="true">–</span><span className="pn-sr">{t("no separate figure")}</span></td>;
   // B'Yachad's 12 seats included Yesh Atid's, so a later Bennett figure has nothing to be compared with.
@@ -57,7 +58,7 @@ function Cell({ poll, id, won, t }: { poll: NextPoll; id: string; won: number | 
   return (
     <td>
       <b>{r.seats}</b>
-      <small>{r.belowThreshold ? r.pct || t("below 3.25%") : change === null ? "" : change === 0 ? t("same") : <bdi dir="ltr">{change > 0 ? `+${change}` : `−${-change}`}</bdi>}</small>
+      <small>{r.belowThreshold ? (r.pct && localFigure(r.pct, lang)) || t("below 3.25%") : change === null ? "" : change === 0 ? t("same") : <bdi dir="ltr">{change > 0 ? `+${change}` : `−${-change}`}</bdi>}</small>
     </td>
   );
 }
@@ -107,7 +108,7 @@ export default function PollsNowPage({ lang = "en" }: { lang?: Lang }) {
                     <th scope="row">{t(l.name)}</th>
                     {l.won === null ? <td className="none"><span aria-hidden="true">–</span><span className="pn-sr">{t("ran inside B'Yachad")}</span></td> : <td>{l.won}</td>}
                     <td>{l.now}</td>
-                    {cols.map((p) => <Cell key={p.id} poll={p} id={l.id} won={l.won} t={t} />)}
+                    {cols.map((p) => <Cell key={p.id} poll={p} id={l.id} won={l.won} t={t} lang={lang} />)}
                   </tr>
                 ))}
                 {g.id === "coalition" && <tr className="pn-total"><th scope="row">{t("Coalition parties together")}</th><td className="none"><span aria-hidden="true">–</span><span className="pn-sr">{t("not comparable")}</span></td><td>{today.coalition}</td>{cols.map((p) => <td key={p.id}>{coalitionIn(p) ?? <><span aria-hidden="true">–</span><span className="pn-sr">{t("not comparable")}</span></>}</td>)}</tr>}
@@ -127,7 +128,7 @@ export default function PollsNowPage({ lang = "en" }: { lang?: Lang }) {
           {nextPolls.map((p) => (
             <li key={p.id} id={p.id}>
               <h3 className="sec-h3">{w.title(p)}</h3>
-              <p className="pn-meta">{t("Taken {0}. Published {1}.", w.fieldwork(p), mediumDate(p.published, lang))} {!p.n ? t("Sample size not reported.") : p.margin ? t("{0} people, {1} points.", p.n.toLocaleString(locale(lang)), p.margin) : t("{0} people.", p.n.toLocaleString(locale(lang)))}</p>
+              <p className="pn-meta">{t("Taken {0}. Published {1}.", w.fieldwork(p), mediumDate(p.published, lang))} {!p.n ? t("Sample size not reported.") : p.margin ? t("{0} people, {1} points.", p.n.toLocaleString(locale(lang)), localFigure(p.margin, lang)) : t("{0} people.", p.n.toLocaleString(locale(lang)))}</p>
               {p.note && <p>{w.note(p.note)}</p>}
               {p.sources?.length ? <Sources list={p.sources} lang={lang} t={t} /> : p.url && <Sources list={[{ name: p.via ?? p.pollster, date: p.published, url: p.url }]} lang={lang} t={t} />}
             </li>

@@ -1,6 +1,7 @@
 import { ui } from "./i18n/ui";
 import type { BlocId, Party, Poll, PollsConfig } from "./types";
 import type { Lang } from "./i18n";
+import { localFigure } from "./i18n/figures";
 import { pollsterText } from "./i18n/overlay-text";
 
 const DAY = 86_400_000;
@@ -202,10 +203,10 @@ export const blocRank = (b: BlocId) => BLOC_ORDER.indexOf(b);
 /** What every average seat figure is called. The figures are each list's average scaled to 120 (see `averageAsPoll`). */
 export const SEATS_LABEL = "Seats, polling average";
 /** An average seat figure as the home race prints it: one decimal, always. Single polls print whole seats. */
-export const seatFigure = (n: number) => (Math.round(n * 10) / 10).toFixed(1);
+export const seatFigure = (n: number, lang: Lang = "en") => localFigure((Math.round(n * 10) / 10).toFixed(1), lang);
 /** A list's figure in the average poll: "below" when it counts 0 for the threshold, null when no poll reported it separately. */
-export function seatText(poll: Poll, partyId: string, averaged = poll.id === AVERAGE_ID): string | null {
+export function seatText(poll: Poll, partyId: string, averaged = poll.id === AVERAGE_ID, lang: Lang = "en"): string | null {
   const r = poll.results[partyId];
   if (!r) return null;
-  return r.belowThreshold || r.seats === 0 ? "below" : averaged ? seatFigure(r.seats) : String(r.seats);
+  return r.belowThreshold || r.seats === 0 ? "below" : averaged ? seatFigure(r.seats, lang) : String(r.seats);
 }

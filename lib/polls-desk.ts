@@ -17,7 +17,7 @@ export const MAJ = 61;
 /** The two contenders by their short names, as the bloc race labels them. */
 export const BLOC_NAME = { net: "Netanyahu bloc", opp: "Anti-Netanyahu bloc" } as const;
 type Two = Record<"net" | "opp", number>;
-const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${seatFigure(Math.abs(n))}`;
+const signed = (n: number, lang: Lang) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${seatFigure(Math.abs(n), lang)}`;
 const times = (k: number) => (k === 1 ? "once" : k === 2 ? "twice" : `${k} times`);
 /** Hebrew editions of the findings below: the same computation, the sentence from lib/i18n/polls.ts (HE_FIND). Outlet names through the pollsters overlay. */
 const outletHe = (name: string) => pollsterText(name, "he").text;
@@ -73,17 +73,17 @@ export function leaderFinding(average: Poll, polls: Poll[], parties: Pick<Party,
 export function moverFinding(trends: Map<string, TrendPoint[]>, names: Record<string, string>, from: string, lang: Lang = "en"): string {
   let best: { id: string; d: number; since: string } | null = null;
   for (const [id, t] of trends) { if (t.length < 2) continue; const d = Math.round((t.at(-1)!.avg - t[0].avg) * 10) / 10; if (!best || Math.abs(d) > Math.abs(best.d)) best = { id, d, since: t[0].date }; }
-  if (lang === "he") return !best || Math.abs(best.d) < 1 ? H.moverNone(dayMonthHe(from)) : H.mover(names[best.id] ?? best.id, best.d > 0, seatFigure(Math.abs(best.d)), dayMonthHe(best.since));
+  if (lang === "he") return !best || Math.abs(best.d) < 1 ? H.moverNone(dayMonthHe(from)) : H.mover(names[best.id] ?? best.id, best.d > 0, seatFigure(Math.abs(best.d), lang), dayMonthHe(best.since));
   if (!best || Math.abs(best.d) < 1) return ui(lang, "No list has moved a full seat in the average since {0}", shortDate(from, lang));
-  return ui(lang, "The largest move: {0}, {1} seats since {2}", names[best.id] ?? best.id, signed(best.d), shortDate(best.since, lang));
+  return ui(lang, "The largest move: {0}, {1} seats since {2}", names[best.id] ?? best.id, signed(best.d, lang), shortDate(best.since, lang));
 }
 
 /** The pollsters heading: the pollster with at least `min` polls furthest from the average on the Netanyahu bloc. */
 export function leanFinding(rows: HouseEffect[], min = 3, lang: Lang = "en"): string {
   const r = rows.filter((x) => x.n >= min).sort((a, b) => Math.abs(b.gap.net) - Math.abs(a.gap.net))[0];
-  if (lang === "he") return !r || Math.abs(r.gap.net) < 0.5 ? H.leanNone : H.lean(outletHe(r.pollster), HE_BLOC.net, seatFigure(Math.abs(r.gap.net)), r.gap.net > 0);
+  if (lang === "he") return !r || Math.abs(r.gap.net) < 0.5 ? H.leanNone : H.lean(outletHe(r.pollster), HE_BLOC.net, seatFigure(Math.abs(r.gap.net), lang), r.gap.net > 0);
   if (!r || Math.abs(r.gap.net) < 0.5) return ui(lang, "How each pollster leans");
-  return ui(lang, "{0} shows the {1} {2} seats {3} the average", r.pollster, ui(lang, BLOC_NAME.net), seatFigure(Math.abs(r.gap.net)), r.gap.net > 0 ? ui(lang, "above") : ui(lang, "below"));
+  return ui(lang, "{0} shows the {1} {2} seats {3} the average", r.pollster, ui(lang, BLOC_NAME.net), seatFigure(Math.abs(r.gap.net), lang), r.gap.net > 0 ? ui(lang, "above") : ui(lang, "below"));
 }
 
 /** Where each bloc lands across the current polls. */
@@ -98,15 +98,15 @@ export function spreadFinding(polls: Poll[], parties: Party[], lang: Lang = "en"
 /** The alternative average's effect on the Netanyahu bloc. */
 export function variantFinding(main: Two, variant: Two, left: string[], lang: Lang = "en"): string {
   const d = Math.round((variant.net - main.net) * 10) / 10, who = left.join(ui(lang, " and "));
-  if (lang === "he") { const w = list(left.map(outletHe)); return Math.abs(d) < 0.1 ? H.variantNone(w, HE_BLOC.net) : H.variant(w, HE_BLOC.net, seatFigure(variant.net), seatFigure(Math.abs(d)), d < 0); }
+  if (lang === "he") { const w = list(left.map(outletHe)); return Math.abs(d) < 0.1 ? H.variantNone(w, HE_BLOC.net) : H.variant(w, HE_BLOC.net, seatFigure(variant.net, lang), seatFigure(Math.abs(d), lang), d < 0); }
   if (Math.abs(d) < 0.1) return ui(lang, "Leaving out {0} does not move the {1}", who, ui(lang, BLOC_NAME.net));
-  return ui(lang, "Without {0} the {1} has {2}, {3} {4}", who, ui(lang, BLOC_NAME.net), seatFigure(variant.net), seatFigure(Math.abs(d)), d < 0 ? ui(lang, "fewer") : ui(lang, "more"));
+  return ui(lang, "Without {0} the {1} has {2}, {3} {4}", who, ui(lang, BLOC_NAME.net), seatFigure(variant.net, lang), seatFigure(Math.abs(d), lang), d < 0 ? ui(lang, "fewer") : ui(lang, "more"));
 }
 
 /** The copyable citation for the average. */
 export const citeText = (avg: Two, n: number, date: string, url?: string, lang: Lang = "en") =>
-  lang === "he" ? H.cite(n, longDate(date, "he"), HE_BLOC.net, seatFigure(avg.net), HE_BLOC.opp, seatFigure(avg.opp), url ?? "https://www.israelvotes.org/he/polls") :
-  ui(lang, "Israel Votes, polling average of {0} current polls as of {1}: {2} {3}, {4} {5} of 120 seats. {6}", n, longDate(date, lang), ui(lang, BLOC_NAME.net), seatFigure(avg.net), ui(lang, BLOC_NAME.opp), seatFigure(avg.opp), url ?? "https://www.israelvotes.org/polls");
+  lang === "he" ? H.cite(n, longDate(date, "he"), HE_BLOC.net, seatFigure(avg.net, lang), HE_BLOC.opp, seatFigure(avg.opp, lang), url ?? "https://www.israelvotes.org/he/polls") :
+  ui(lang, "Israel Votes, polling average of {0} current polls as of {1}: {2} {3}, {4} {5} of 120 seats. {6}", n, longDate(date, lang), ui(lang, BLOC_NAME.net), seatFigure(avg.net, lang), ui(lang, BLOC_NAME.opp), seatFigure(avg.opp, lang), url ?? "https://www.israelvotes.org/polls");
 
 export const DESK_TABS = [
   { id: "parties", label: "Parties" },

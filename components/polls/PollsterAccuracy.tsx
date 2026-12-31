@@ -1,4 +1,5 @@
 import { mediumDate } from "@/lib/format";
+import { localFigure } from "@/lib/i18n/figures";
 import type { Lang } from "@/lib/i18n";
 import { fill } from "@/lib/i18n/post-count";
 import { POST_RECORDS } from "@/lib/i18n/post-records";
@@ -15,7 +16,7 @@ export default function PollsterAccuracy({ rows, labels, official, lang = "en" }
   const T = POST_RECORDS[lang];
   const title = official ? T.accTitleOfficial : T.accTitle;
   const basis = official ? T.officialResult : T.countSoFar;
-  const seats = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+  const seats = (n: number) => (Number.isInteger(n) ? String(n) : localFigure(n.toFixed(1), lang));
   return (
     <section className="acc" aria-labelledby="acc-h" data-testid="pollster-accuracy" data-provisional={official ? "false" : "true"}>
       <h2 id="acc-h" className="sec-h">{title}</h2>

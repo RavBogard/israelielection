@@ -1,4 +1,5 @@
 import type { SharedSeatContext } from "@/lib/election-lifecycle/types";
+import { localFigure } from "@/lib/i18n/figures";
 import SeatBasis from "./seat-context/SeatBasis";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
 import Link from "next/link";
@@ -74,7 +75,7 @@ function joined(nodes: { key: string; text: string; node: ReactNode }[], and: st
 /** The seat context with the seats the elections committee certified. */
 const certified = (c: SharedSeatContext): SharedSeatContext => ({ ...c, basis: "official_seats", seatStatus: "official", pointSeats: Object.fromEntries(finalResult.lists.map((l) => [l.id, l.seats])) });
 
-const thousands = (n: number) => n.toLocaleString("en-US");
+const thousands = (n: number, lang: Lang) => localFigure( n.toLocaleString("en-US"), lang);
 const MAJORITY = 61, TOTAL = 120;
 
 /**
@@ -88,7 +89,7 @@ const MAJORITY = 61, TOTAL = 120;
 export default function PartyProfile({ party: p, lang = "en", context: selected,unavailable=false,shares=null, governing = governmentInOffice.electionId === currentElection().id }: { party: Party; lang?: Lang; context?: SharedSeatContext | null;unavailable?:boolean;shares?:ListShares|null; /** A government from this election is in office. */ governing?: boolean }) {
   // The certified seats replace the saved forecast once there is a government: the names and the campaign record follow the result.
   const context = governing && selected ? certified(selected) : selected;
-  const one=context ? (n:number)=>String(n) : seatFigure;
+  const one=context ? (n:number)=>String(n) : (n:number)=>seatFigure(n, lang);
   const P = profileText[lang];
   const he = lang !== "en";
   const href = (en: string) => (he ? editionPath(en, lang) ?? en : en);
@@ -173,7 +174,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                 <div>
                   <dd>{r22 ? r22.seats : <span className="nf">{P.glance.newList}</span>}</dd>
                   <dt>{P.glance.seats2022}</dt>
-                  <small>{r22 ? (he ? <>{P.glance.share2022((r22.share * 100).toFixed(1))}{!r22.sameName && <>{P.glance.asList}<span lang="en" dir="ltr">{r22.listName}</span></>}</> : `${P.glance.share2022((r22.share * 100).toFixed(1))}${r22.sameName ? "" : `${P.glance.asList}${r22.listName}`}`) : P.glance.didNotRun}</small>
+                  <small>{r22 ? (he ? <>{P.glance.share2022(localFigure((r22.share * 100).toFixed(1), lang))}{!r22.sameName && <>{P.glance.asList}<span lang="en" dir="ltr">{r22.listName}</span></>}</> : `${P.glance.share2022(localFigure((r22.share * 100).toFixed(1), lang))}${r22.sameName ? "" : `${P.glance.asList}${r22.listName}`}`) : P.glance.didNotRun}</small>
                 </div>
                 <div className={unpolled ? "pp-none" : undefined}>
                   <dd>{unpolled ? <span className="nf">{P.head.noPolls}</span> : <>{g.k}<span className="of">{P.glance.of}{g.n}</span></>}</dd>
@@ -194,7 +195,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                     {g.variantAvg !== null ? (he ? <>{P.glance.variantPre}{joined(variant.map((v) => ({ key: plain(v), text: plain(v), node: <Loc v={v} /> })), P.glance.and)}{P.glance.variantPost(one(g.variantAvg))}</> : `${P.glance.variantPre}${g.variantPollsters.join(P.glance.and)}${P.glance.variantPost(one(g.variantAvg))}`) : ""}
                   </>
                 )}
-                {r22 ? P.glance.cec2022(thousands(r22.votes)) : ""}
+                {r22 ? P.glance.cec2022(thousands(r22.votes, lang)) : ""}
               </p>
             </figure>
   );
@@ -208,7 +209,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                     <small>{countSeats === 0 ? chip : interval ? <bdi dir="ltr">{fill(R.range80, { lo: interval.lo, hi: interval.hi })}</bdi> : LIFECYCLE[lang][context.seatStatus]}</small>
                   </div>
                   <div>
-                    <dd>{g.avg === null ? <span className="nf">{P.head.noPolls}</span> : g.below ? P.glance.below : seatFigure(g.avg)}</dd>
+                    <dd>{g.avg === null ? <span className="nf">{P.head.noPolls}</span> : g.below ? P.glance.below : seatFigure(g.avg, lang)}</dd>
                     <dt>{R.finalAverage}</dt>
                     <small>{R.finalAverageNote}</small>
                   </div>
@@ -223,7 +224,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                   <div>
                     <dd>{r22 ? r22.seats : <span className="nf">{P.glance.newList}</span>}</dd>
                     <dt>{R.in2022}</dt>
-                    <small>{r22 ? P.glance.share2022((r22.share * 100).toFixed(1)) : P.glance.didNotRun}</small>
+                    <small>{r22 ? P.glance.share2022(localFigure((r22.share * 100).toFixed(1), lang)) : P.glance.didNotRun}</small>
                   </div>
                   <div>
                     <dd>{lastKnesset === null ? <span className="nf">{"\u2013"}</span> : lastKnesset}</dd>
@@ -295,7 +296,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
               <figure className="pp-fig o7">
                 <figcaption className="lbl">{P.map.caption(mapName)}</figcaption>
                 <StrongholdsMap data={map} color={color} name={mapName} lang={lang} />
-                <p className="fig-src">{P.map.source((map.national * 100).toFixed(1))}</p>
+                <p className="fig-src">{P.map.source(localFigure((map.national * 100).toFixed(1), lang))}</p>
               </figure>
             )}
           </div>

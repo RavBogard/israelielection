@@ -22,7 +22,7 @@ const en: HomeText = {
         pickPollsters: (n: number) => `${n} instituts de sondage`,
         pickPoll: "Quel sondage",
         basisPoll: (label: string, date: string) => `Sondage ${label}, ${date}`,
-        pollSource: (label: string, firm: string | null, n: number | null, date: string): Bits => [label, firm ? ` (${firm})` : "", n ? `, ${n.toLocaleString("en")} r\u00E9pondants` : "", `, publi\u00E9 le ${date}. `],
+        pollSource: (label: string, firm: string | null, n: number | null, date: string): Bits => [label, firm ? ` (${firm})` : "", n ? `, ${n.toLocaleString("fr")} r\u00E9pondants` : "", `, publi\u00E9 le ${date}. `],
         latestNote: "Le sondage le plus r\u00E9cent de chaque \u00E9diteur au cours des 14 derniers jours, le plus r\u00E9cent en premier\u00A0; les si\u00E8ges d’un scrutin lui appartiennent. ",
         pollReport: "Rapport de sondage",
         everyPoll: "Tous les sondages",

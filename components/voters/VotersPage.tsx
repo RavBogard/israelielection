@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localFigure } from "@/lib/i18n/figures";
 import PageHead from "@/components/PageHead";
 import SourcesBox from "@/components/SourcesBox";
 import { ballotLists } from "@/lib/ballot";
@@ -13,10 +14,16 @@ import "./voters.css";
 
 export const VOTERS_DESCRIPTION = "The 2026 Knesset vote against 2022: turnout, which parties gained and lost votes, how districts and towns voted, and the votes that won no seat.";
 
-const int = (n: number) => Math.round(n).toLocaleString("en-US");
-const about = (n: number) => int(Math.round(n / 1000) * 1000);
-const signed = (n: number) => `${n < 0 ? "−" : "+"}${int(Math.abs(n))}`;
-const pct = (n: number, d = 1) => `${n.toFixed(d)}%`;
+/** The page's figures in the reader's language. Bar widths stay plain numbers. */
+const figures = (lang: Lang) => {
+  const int = (n: number) => localFigure(Math.round(n).toLocaleString("en-US"), lang);
+  return {
+    int,
+    about: (n: number) => int(Math.round(n / 1000) * 1000),
+    signed: (n: number) => `${n < 0 ? "−" : "+"}${int(Math.abs(n))}`,
+    pct: (n: number, d = 1) => localFigure(`${n.toFixed(d)}%`, lang),
+  };
+};
 const PARTS: Record<RollPart["id"], string> = {
   net: "Netanyahu bloc", opp: "Anti-Netanyahu bloc", arab: "Arab-led lists", below: "Lists below the threshold", invalid: "Invalid ballot", none: "Did not vote",
 };
@@ -29,6 +36,7 @@ const Src = ({ ids, lang }: { ids: SourceId[]; lang: Lang }) => (
 );
 
 function Roll({ lang }: { lang: Lang }) {
+  const { int, pct } = figures(lang);
   const t = pageText(lang);
   const years = [2022, 2026] as const, rolls = years.map(rollParts), max = Math.max(...rolls.map((r) => r.eligible));
   return (
@@ -56,6 +64,7 @@ function Roll({ lang }: { lang: Lang }) {
 }
 
 function Change({ lang }: { lang: Lang }) {
+  const { pct, signed } = figures(lang);
   const t = pageText(lang);
   const max = Math.max(...families.map((f) => Math.abs(f.change)));
   const rows = [...families].sort((a, b) => b.change - a.change);
@@ -78,6 +87,7 @@ function Change({ lang }: { lang: Lang }) {
 }
 
 function Turnout({ lang }: { lang: Lang }) {
+  const { pct } = figures(lang);
   const t = pageText(lang);
   const rows = [turnoutRows[0], ...turnoutRows.slice(1).sort((a, b) => b.change - a.change)];
   const x = (v: number) => ((v - 30) / 60) * 100;
@@ -100,6 +110,7 @@ function Turnout({ lang }: { lang: Lang }) {
 }
 
 function Districts({ lang }: { lang: Lang }) {
+  const { pct } = figures(lang);
   const t = pageText(lang);
   return (
     <figure className="vt-fig">
@@ -121,6 +132,7 @@ function Districts({ lang }: { lang: Lang }) {
 }
 
 export default function VotersPage({ lang = "en" }: { lang?: Lang }) {
+  const { int, about, pct } = figures(lang);
   const t = pageText(lang);
   const c = certified, below = (y: 2022 | 2026) => rollParts(y).parts.find((p) => p.id === "below")!.n;
   return (
