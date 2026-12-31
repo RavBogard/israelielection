@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { LANGS } from "@/lib/i18n";
 import { referenceDocuments, sourceForPath } from "@/lib/reference/catalog";
 import { RELATED_PAGES } from "@/lib/related-pages";
+import { FOLD_TITLES } from "@/lib/folds";
 import { NAV } from "@/lib/site";
 import RelatedLinks from "./RelatedLinks";
 
@@ -16,7 +17,7 @@ describe("related pages", () => {
     for (const [path, related] of Object.entries(RELATED_PAGES)) {
       expect(new Set(related).size, path).toBe(related.length);
       expect(related, path).not.toContain(path);
-      for (const to of related) expect(!!sourceForPath(to) || NAV.some((n) => n.href === to), `${path} -> ${to}`).toBe(true);
+      for (const to of related) expect(!!sourceForPath(to) || NAV.some((n) => n.href === to) || to in FOLD_TITLES, `${path} -> ${to}`).toBe(true);
     }
   });
 

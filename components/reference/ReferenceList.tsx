@@ -5,11 +5,14 @@ import { referenceText } from "@/lib/i18n/reference";
 import { referenceTitle } from "@/lib/reference/title";
 import { ui } from "@/lib/i18n/ui";
 import { referenceDocuments, translatedReference } from "@/lib/reference/catalog";
+import { FOLD_TITLES } from "@/lib/folds";
 import { NAV } from "@/lib/site";
 import "@/lib/i18n/overlays";
 
 /** A section's menu name in this edition ("/issues" is "Issues"). */
 export function sectionTitle(path: string, lang: Lang): string {
+  const part = FOLD_TITLES[path];
+  if (part) return lang === "he" ? part.he : ui(lang, part.en);
   if (lang === "he") return [...HE_NAV_GROUPS.flatMap((g) => g.items), ...HE_NAV_UTILITIES].find((n) => enPath(n.href) === path)?.label ?? path;
   return ui(lang, NAV.find((n) => n.href === path)?.label ?? path);
 }

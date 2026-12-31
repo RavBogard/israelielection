@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "@/components/article/article.css";
+import { unfold } from "@/lib/folds";
 import { longEnglishDate, voteMapFacts } from "@/lib/vote-map-facts";
 
 const CEC = "https://votes25.bechirot.gov.il/nationalresults";
@@ -15,7 +16,6 @@ export default function VoteMapGuide() {
       <div className="article-grid solo">
         <article className="article vm-text">
           <div className="body">
-            <h2>Reading the map</h2>
             <p className="vm-checked">
               {facts.snapshot ? `Result files fetched ${longEnglishDate(facts.snapshot)}.` : "Result files as fetched."} Results are the Central Elections
               Committee&apos;s final files for each election; the 2026 file came later, and its date is under the map.
@@ -41,7 +41,7 @@ export default function VoteMapGuide() {
               Lod and Akko are one number each: the committee publishes results
               by polling station, but no current public list of station
               addresses was found, so a city cannot be split into neighborhoods.
-              The pages on <Link href="/communities">communities</Link> use the
+              The pages on <Link href="#communities">communities</Link> use the
               same files with the same caution.
             </p>
             <p>
@@ -72,7 +72,7 @@ export default function VoteMapGuide() {
               Otzma Yehudit, Religious Zionism) take that party&apos;s color;
               other colors identify original historical list names, not current
               political blocs.{" "}
-              <Link href="/party-history">
+              <Link href={unfold("/party-history")}>
                 Trace changing lists and alliances
               </Link>
               .

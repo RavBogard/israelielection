@@ -51,6 +51,6 @@ export function pageMeta(path: MetaPath, lang: Lang = "en"): Metadata {
   };
 }
 export function voteMapMeta(lang: Lang): Metadata {
-  const { title, intro } = mapText(lang), own = editionPath("/vote-map", lang)!;
+  const { intro } = mapText(lang), title = lang === "en" ? "How Israel voted: vote map by town" : `${pageText(lang)("How Israel voted")}: ${mapText(lang).title}`, own = editionPath("/vote-map", lang)!;
   return { title, description: intro, alternates: lang === "en" ? alternates(own) : localizedAlternates(own), ...sharedAs(title, governmentMapText(lang).intro, own, `/api/card/vote-map?lang=${lang}`, lang) };
 }

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { localFigure } from "@/lib/i18n/figures";
-import PageHead from "@/components/PageHead";
 import SourcesBox from "@/components/SourcesBox";
 import { ballotLists } from "@/lib/ballot";
 import { mediumDate } from "@/lib/format";
@@ -11,8 +10,6 @@ import { comma } from "@/lib/i18n/page-text-client";
 import TownGroups from "./TownGroups";
 import { townGroupStrings } from "./town-group-strings";
 import "./voters.css";
-
-export const VOTERS_DESCRIPTION = "The 2026 Knesset vote against 2022: turnout, which parties gained and lost votes, how districts and towns voted, and the votes that won no seat.";
 
 /** The page's figures in the reader's language. Bar widths stay plain numbers. */
 const figures = (lang: Lang) => {
@@ -41,7 +38,6 @@ function Roll({ lang }: { lang: Lang }) {
   const years = [2022, 2026] as const, rolls = years.map(rollParts), max = Math.max(...rolls.map((r) => r.eligible));
   return (
     <figure className="vt-fig">
-      <figcaption className="vt-cap">{t("Every eligible voter, by what became of the vote")}</figcaption>
       {rolls.map((r, i) => (
         <div key={years[i]} className="vt-roll">
           <p><b>{years[i]}</b> {t("{0} eligible", int(r.eligible))}</p>
@@ -131,13 +127,15 @@ function Districts({ lang }: { lang: Lang }) {
   );
 }
 
-export default function VotersPage({ lang = "en" }: { lang?: Lang }) {
+/** The 2026 vote against 2022, set under the vote map: turnout, which parties gained and lost, how districts and towns voted, and the votes that won no seat. */
+export default function Voters({ lang = "en" }: { lang?: Lang }) {
   const { int, about, pct } = figures(lang);
   const t = pageText(lang);
   const c = certified, below = (y: 2022 | 2026) => rollParts(y).parts.find((p) => p.id === "below")!.n;
   return (
-    <div className="wrap vt">
-      <PageHead title={t("How Israel voted")} standfirst={t("Turnout reached {0}, up from 71% in 2022. The Netanyahu bloc's lists gained about {1} votes, and the Arab-led lists gained about {2}.", pct((c.voted / c.eligible) * 100, 0), about(blocChange("net")), about(blocChange("arab")))} />
+    <section id="voters" className="vt">
+      <h2 className="sec-h">{t("Every eligible voter, by what became of the vote")}</h2>
+      <p className="note">{t("Turnout reached {0}, up from 71% in 2022. The Netanyahu bloc's lists gained about {1} votes, and the Arab-led lists gained about {2}.", pct((c.voted / c.eligible) * 100, 0), about(blocChange("net")), about(blocChange("arab")))}</p>
       <Roll lang={lang} />
 
       <h2 className="sec-h">{t("Which parties gained and lost votes")}</h2>
@@ -165,7 +163,7 @@ export default function VotersPage({ lang = "en" }: { lang?: Lang }) {
       <h2 className="sec-h">{t("How different kinds of towns voted")}</h2>
       <p className="note">{t("These are results for places, not for groups of people: every town is mixed to some degree. Some towns appear in more than one set.")}</p>
       <TownGroups names={lang === "en" ? names : Object.fromEntries(Object.entries(SHORT).map(([id, n]) => [id, t(n)]))} dict={pageDict(lang, townGroupStrings())} lang={lang} />
-      <p className="fig-src">{t("Bars show lists that won seats in 2026 and the 2022 lists they grew from, as a share of valid votes.")} {t("Sources:")} <Src ids={["cec", "cec22"]} lang={lang} />. <Link href={editionPath("/vote-map", lang)!}>{t("Compare any locality from 2019 to 2022 on the vote map")}</Link></p>
+      <p className="fig-src">{t("Bars show lists that won seats in 2026 and the 2022 lists they grew from, as a share of valid votes.")} {t("Sources:")} <Src ids={["cec", "cec22"]} lang={lang} />.</p>
 
       <h2 className="sec-h">{t("Votes that won no seat")}</h2>
       <p className="note">{t("Lists below the 3.25% threshold took {0} votes, or {1} of the total. In 2022 it was {2}, or {3}.", int(below(2026)), pct((below(2026) / c.valid) * 100), int(below(2022)), pct((below(2022) / 4764742) * 100))}</p>
@@ -189,6 +187,6 @@ export default function VotersPage({ lang = "en" }: { lang?: Lang }) {
       <SourcesBox count={Object.keys(voters.sources).length} lang={lang}>
         {Object.entries(voters.sources).map(([id, s]) => <li key={id}><b>{outlet(id as SourceId, lang)}</b>: <a href={s.url}>{sourceName(s.title, lang) ?? <bdi lang="en">{s.title}</bdi>}</a>{comma(lang)}{s.date ? mediumDate(s.date, lang) : t("undated")}.</li>)}
       </SourcesBox>
-    </div>
+    </section>
   );
 }

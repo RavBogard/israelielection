@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { editionPath } from "@/lib/i18n";
 import "@/components/article/article.css";
 import { voteMapFacts } from "@/lib/vote-map-facts";
 import { longDate } from "@/lib/format";
@@ -19,7 +20,6 @@ export default function VoteMapGuideHe() {
     <div className="article-grid solo">
       <article className="article vm-text">
         <div className="body">
-          <h2>איך קוראים את המפה</h2>
           <p className="vm-checked">
             {facts.snapshot
               ? `קובצי התוצאות נאספו ב-${longDate(facts.snapshot, "he")}.`
@@ -46,7 +46,7 @@ export default function VoteMapGuideHe() {
             איך הצביעה קהילה כלשהי. ערים מעורבות כמו חיפה, לוד ועכו הן מספר אחד
             כל אחת: הוועדה מפרסמת תוצאות לפי קלפי, אבל לא נמצאה רשימה ציבורית
             עדכנית של כתובות הקלפיות, ולכן אי אפשר לפצל עיר לשכונות. העמודים על{" "}
-            <Link href="/he/communities">הקהילות</Link> משתמשים באותם קבצים
+            <Link href="#communities">הקהילות</Link> משתמשים באותם קבצים
             באותה זהירות.
           </p>
           <p>
@@ -73,7 +73,7 @@ export default function VoteMapGuideHe() {
             חד&quot;ש–תע&quot;ל, עוצמה יהודית, הציונות הדתית) מקבלות את צבע
             המפלגה; צבעים אחרים מזהים שמות רשימות היסטוריים מקוריים, לא גושים
             פוליטיים של היום.{" "}
-            <Link href="/he/party-history">
+            <Link href={editionPath("/party-history", "he")!}>
               מעקב אחרי השינויים ברשימות ובבריתות
             </Link>
             .

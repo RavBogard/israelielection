@@ -30,5 +30,5 @@ export default async function Page(props: PageProps<"/communities/[slug]">) {
   if (!known(slug)) notFound();
   const { default: Body, meta } = await loadCommunity(slug);
   const siblings = (await communityIndex()).map((s) => ({ href: s.href, title: s.meta.title }));
-  return <ArticleShell meta={meta} Body={Body} section={{ href: "/communities", title: "Communities" }} siblings={siblings} current={`/communities/${slug}`} lead={slug in COMMUNITY_TOWNS ? <><CommunityGovernment slug={slug} />{slug === "settlers" && <SettlementsVote />}</> : undefined} after={<CommunityCount slug={slug} lang="en" />} />;
+  return <ArticleShell meta={meta} Body={Body} section={{ href: "/vote-map#communities", title: "Communities" }} siblings={siblings} current={`/communities/${slug}`} lead={slug in COMMUNITY_TOWNS ? <><CommunityGovernment slug={slug} />{slug === "settlers" && <SettlementsVote />}</> : undefined} after={<CommunityCount slug={slug} lang="en" />} />;
 }

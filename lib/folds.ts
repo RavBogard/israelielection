@@ -9,6 +9,9 @@ export const FOLDS: Readonly<Record<string, string>> = {
   "/polls": "/results#polls",
   "/forecast": "/results#forecast",
   "/ballot": "/results#ballot",
+  // How Israel voted: the 2026 vote and the communities under the map. Each community keeps its own page.
+  "/results/voters": "/vote-map#voters",
+  "/communities": "/vote-map#communities",
 };
 
 /** Where an English address leads now, keeping its query. A folded page's own fragments are gone, so the target's is used. */
@@ -18,3 +21,9 @@ export function unfold(href: string): string {
   const query = cut < 0 ? "" : /^\?[^#]*/.exec(href.slice(cut))?.[0] ?? "", [page, fragment] = to.split("#");
   return `${page}${query}${fragment ? `#${fragment}` : ""}`;
 }
+
+/** What the parts are called in lists of links, in English (translated like any menu name) and Hebrew. Add one when a page leaves the menus. */
+export const FOLD_TITLES: Readonly<Record<string, { en: string; he: string }>> = {
+  "/communities": { en: "Communities", he: "קהילות" },
+  "/results/voters": { en: "How Israel voted", he: "איך הצביעה ישראל" },
+};

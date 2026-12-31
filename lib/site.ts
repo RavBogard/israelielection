@@ -33,9 +33,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
  {id:"voters",label:"Issues and voters",items:[
   {href:"/issues",label:"Issues",aliases:["Policies"],description:"Seven questions that divide Israel, and where parties stand."},
-  {href:"/results/voters",label:"How Israel voted",description:"Turnout, party gains and losses, and how towns voted in 2026."},
-  {href:"/communities",label:"Communities",aliases:["Voter communities"],description:"Voter communities, their histories and political concerns."},
-  {href:"/vote-map",label:"Vote map",aliases:["Historical vote map"],description:"Verified locality results and historical election comparisons."},
+  {href:"/vote-map",label:"How Israel voted",aliases:["Vote map","Historical vote map","Communities","Voter communities"],description:"Turnout, party gains and losses, and how towns voted in 2026."},
   {href:"/abroad",label:"If you live abroad",aliases:["Diaspora"],description:"What the new government means for Jews and Israelis abroad."},
   {href:"/american-lens",label:"American lens",aliases:["The American lens"],description:"Where American political categories help or misread Israel."},
  ]},

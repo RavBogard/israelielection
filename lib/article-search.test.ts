@@ -14,11 +14,11 @@ describe("article search titles", () => {
     for (const t of titles) expect(t.length, t).toBeLessThanOrEqual(66);
   });
   it("describe the article under its own heading and date, safely inside a script tag", () => {
-    const text = articleData("/communities/settlers", meta, { href: "/communities", title: "Communities" })!;
+    const text = articleData("/communities/settlers", meta, { href: "/vote-map#communities", title: "Communities" })!;
     expect(text).not.toContain("<");
     const [article, crumbs] = JSON.parse(text)["@graph"];
     expect(article).toMatchObject({ "@type": "Article", headline: "Settlers", description: "A <b> dek", dateModified: "2026-12-30", url: "https://www.israelvotes.org/communities/settlers" });
-    expect(crumbs.itemListElement.map((i: { item: string }) => i.item)).toEqual(["https://www.israelvotes.org/communities", "https://www.israelvotes.org/communities/settlers"]);
+    expect(crumbs.itemListElement.map((i: { item: string }) => i.item)).toEqual(["https://www.israelvotes.org/vote-map#communities", "https://www.israelvotes.org/communities/settlers"]);
   });
   it("leave other pages alone", () => {
     expect(articleData("/about", meta, { href: "/about", title: "About" })).toBeNull();

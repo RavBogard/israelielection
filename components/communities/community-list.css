@@ -1,0 +1,4 @@
+.cl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; }
+.cl li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cl h3 { font-family: var(--display); font-weight: 700; font-size: var(--fs-sec3); line-height: 1.15; margin: 0 0 4px; }
+.cl p { font-family: var(--body); font-size: 15px; line-height: 1.45; color: var(--ink-2); margin: 0; }
