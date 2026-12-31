@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { callView } from "@/lib/calls";
+import { CALL_LANGS, callView } from "@/lib/calls";
 import { HALL_WORDS } from "@/lib/hall/words";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
@@ -19,8 +19,8 @@ export default function VoteDay({ lang, today }: { lang: Lang; /** YYYY-MM-DD in
     </aside>
   );
 }
-/** To the reader's own call on the vote. The 120 seats on the home page already say the rest. English only. */
+/** To the reader's own call on the vote. The 120 seats on the home page already say the rest. English and Hebrew. */
 export function CallLink({ v, lang, today }: { v: Day | null; lang: Lang; today: string }) {
-  if (!v || lang !== "en" || (v.state === "today" && callView(v.id, today)!.closed)) return null;
-  return <Link className="vd-call" href={`/call/${v.id}`}>{v.state === "held" ? "See how close your call was" : "Call the vote before it happens"}</Link>;
+  if (!v || !CALL_LANGS.includes(lang) || (v.state === "today" && callView(v.id, today)!.closed)) return null;
+  return <Link className="vd-call" href={editionPath(`/call/${v.id}`, lang)!}>{pageText(lang)(v.state === "held" ? "See how close your call was" : "Call the vote before it happens")}</Link>;
 }

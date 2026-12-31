@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import governmentJson from "@/data/government-in-office.json";
 import { alternates, localizedAlternates } from "./canonical";
 import { editionPath, type Lang } from "./i18n";
+import { budgetAhead, LEAD_META } from "./builder-lead";
+import { israelDate } from "./home-since";
+import { resultsNow } from "./results-live";
 import chrome from "./i18n/chrome";
 import { pageText } from "./i18n/page-text";
 import { mapText } from "./i18n/vote-map";
@@ -30,8 +33,11 @@ const sharedAs = (title: string, description: string, url: string, image: string
 });
 export type MetaPath = keyof typeof PAGE_META;
 
-export function pageMeta(path: MetaPath, lang: Lang = "en"): Metadata {
-  const t = pageText(lang), { title, description } = PAGE_META[path], own = editionPath(path, lang)!;
+/** What a page asks today: the Coalition Builder's question changes while the budget is ahead. */
+export const metaOn = (path: MetaPath, today: string): { title: string; description: string } => (path === "/coalition-builder" && budgetAhead(today) ? LEAD_META : PAGE_META[path]);
+
+export function pageMeta(path: MetaPath, lang: Lang = "en", today = israelDate(resultsNow())): Metadata {
+  const t = pageText(lang), { title, description } = metaOn(path, today), own = editionPath(path, lang)!;
   return {
     title: path === "/" ? { absolute: `${t(title)} | ${chrome[lang].siteName}` } : t(title), description: t(description),
     alternates: lang === "en" ? alternates(path) : localizedAlternates(own),

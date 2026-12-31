@@ -14,6 +14,7 @@ export function languages(en: string, announce = HE_PUBLIC): Record<string, stri
   if (!announce) return undefined;
   if (!editionPath(en, "he")) return undefined;
   if (en.startsWith("/seats/")) return hallLangs.length > 1 ? { ...Object.fromEntries(hallLangs.map((lang) => [lang, editionPath(en, lang)!])), "x-default": en } : undefined;
+  if (en.startsWith("/call/")) return { en, he: editionPath(en, "he")!, "x-default": en };
   const source=sourceForPath(en);
   const toolSources=en==="/match"?["tools:quiz"]:en==="/glossary"?["tools:glossary"]:[];
   if(toolSources.length){const ready=LANGS.filter(lang=>lang==="en"||toolSources.every(id=>toolTextEdition(id,lang)?.state==="ready"));return ready.length>1?{...Object.fromEntries(ready.map(lang=>[lang,editionPath(en,lang)!])),"x-default":en}:undefined;}
