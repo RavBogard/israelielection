@@ -26,6 +26,9 @@ export const PAGE_META = {
   "/coalition-builder": { title: "Israel Coalition Builder: can you reach 61 seats?", description: "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break." },
   "/widgets": { title: "Widgets on Israel's government for your site", description: "Knesset votes, parties, seats and a deadline countdown that keep themselves up to date. Copy the code to put them on your own page." },
 } as const;
+/** What a chat app or a social network prints under the home page's picture. The picture asks the question, so these say what a tap opens. */
+export const SENT_HOME = { title: "Israel’s new government, seat by seat", description: "See who holds the Knesset’s 120 seats, how they voted, and what could bring the government down. Every number dated and sourced." };
+const OG_LOCALE: Record<Lang, string> = { en: "en_US", he: "he_IL", ar: "ar_AR", fa: "fa_IR", de: "de_DE", fr: "fr_FR", zh: "zh_CN" };
 export type MetaPath = keyof typeof PAGE_META;
 
 export function pageMeta(path: MetaPath, lang: Lang = "en"): Metadata {
@@ -33,5 +36,9 @@ export function pageMeta(path: MetaPath, lang: Lang = "en"): Metadata {
   return {
     title: path === "/" ? { absolute: `${t(title)} | ${chrome[lang].siteName}` } : t(title), description: t(description),
     alternates: lang === "en" ? alternates(path) : localizedAlternates(own),
+    ...(path === "/" && {
+      openGraph: { type: "website", siteName: chrome[lang].siteName, locale: OG_LOCALE[lang], url: own, title: t(SENT_HOME.title), description: t(SENT_HOME.description) },
+      twitter: { card: "summary_large_image", title: t(SENT_HOME.title), description: t(SENT_HOME.description) },
+    }),
   };
 }

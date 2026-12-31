@@ -1,4 +1,5 @@
-import { governmentCard } from "@/lib/og-government";
+import { homePicture } from "@/lib/hall/picture";
+import { israelDate } from "@/lib/home-since";
 import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 import { standingGovernment } from "@/lib/standing-home";
 import { resultsNow } from "@/lib/results-live";
@@ -19,7 +20,7 @@ import { BLOC, CELL, G, GRID_ORDER, INK, INK3, LINE, OgNameplate, PAPER, TEXT, o
 // by bloc from the shared seat context (the count, or the official result). It is drawn on request and
 // cached for five minutes, so a link shared while the count is open never shows an hour-old figure.
 export const revalidate = 300;
-export const alt = "Israel Votes: the 120 seats of the Knesset. A heavy line marks 61, a majority.";
+export const alt = "Will Israel’s government last? The 120 seats of the Knesset, party by party, with a line at 61.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +28,7 @@ const { S, P } = G;
 
 export default async function Image() {
   // Once a government is in office the card shows it; the count is drawn only while one is being formed.
-  if (standingGovernment(await lifecycleForRender(), resultsNow())?.checked) return governmentCard("en", size);
+  if (standingGovernment(await lifecycleForRender(), resultsNow())?.checked) return homePicture("en", israelDate(resultsNow()));
   const context=await seatContextForRender();
   if(!context)return new ImageResponse(<div style={{display:"flex",background:PAPER,color:INK,width:"100%",height:"100%",padding:64,fontSize:40,fontFamily:"Frank Ruhl Libre"}}>Count unavailable</div>,{...size,fonts:await ogFonts()});
   const poll = contextToPoll(context);
