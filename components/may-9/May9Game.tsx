@@ -160,7 +160,7 @@ function Result({ ed, run, shared, onShare, note, onAgain }: { ed: Edition; run:
           </ul>
         </details>
       )}
-      <p className="m9-next"><Link href={to("/government/how-it-could-end")}>{t(W.real)}</Link> <Link href={to("/government/agreements")}>{t(W.signed)}</Link></p>
+      <p className="m9-next"><Link href={to("/government/how-it-could-end")}>{t(W.real)}</Link> <Link href={to("/government#agreements")}>{t(W.signed)}</Link></p>
     </section>
   );
 }

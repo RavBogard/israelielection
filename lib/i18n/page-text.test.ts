@@ -8,8 +8,6 @@ import "./fa/register";
 import "./fr/register";
 import "./zh/register";
 import MemberPage from "@/components/pages/MemberPage";
-import AgreementsPage from "@/components/pages/AgreementsPage";
-import PollsNowPage, { POLLS_NOW_META } from "@/components/pages/PollsNowPage";
 import ThisWeekPage, { thisWeekStrings } from "@/components/pages/ThisWeekPage";
 import { members } from "@/lib/knesset";
 import { COMMITTEES, HOUSE_WORDS, MINISTRIES, OFFICE_WORDS, SEAT_WORDS } from "./knesset-posts";
@@ -76,16 +74,16 @@ const now = Date.parse("2026-12-30T12:00:00Z");
 const signedRows = matrixRows(Object.keys(SIGNED));
 function render(lang: Lang) {
   const html = [
-    createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
+    createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), 
     createElement(Opposition, { lang }), createElement(AbroadPage, { lang }), createElement(WhatIf, { lang }), createElement(BallotLead, { lang }), createElement(BillsPage, { lang }), createElement(WhatChanged, { lang, today: "2026-12-30" }), deadlineCalendar(lang), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(Voters, { lang }),
-    createElement(PollsNowPage, { lang }), createElement(ThisWeekPage, { lang, now }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(GoOn, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
+    createElement(ThisWeekPage, { lang, now }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(GoOn, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     createElement(Signed, { rows: signedRows, text: matrixText(signedRows, lang), lang }),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
   hallData(lang, "2026-12-30");
-  pageDict(lang, [...nowStrings(), ...may9Strings(), ...EMBED_WORDS, ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...nowStrings(), ...may9Strings(), ...EMBED_WORDS, ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }

@@ -12,6 +12,7 @@ import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { voteTestStrings } from "./vote-test-strings";
 import PageHead from "../PageHead";
 import DeadlineBoard from "./DeadlineBoard";
+import NextPolls from "./NextPolls";
 import EndPath from "./EndPath";
 import VoteTest from "./VoteTest";
 import { KeyDates, PartnerLeaves } from "@/components/gov-graphics";
@@ -97,6 +98,8 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
           </ol>
           <p className="gio-lead ge-lead">{t("In every case the outgoing government keeps running the country until a new one is formed.")}</p>
         </section>
+
+        <NextPolls lang={lang} />
 
         <section aria-labelledby="ge-spring">
           <h2 id="ge-spring">{t("Why the spring is the test")}</h2>

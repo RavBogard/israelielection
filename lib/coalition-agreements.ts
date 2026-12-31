@@ -1,5 +1,5 @@
 /**
- * The coalition agreements, from data/coalition-agreements.json: what each clause says, where the agreements disagree,
+ * The coalition agreements, from data/coalition-agreements.json: what each clause says
  * and whether each dated promise has been kept. A promise already dated in data/government-in-office.json is named here
  * by `step` (that record's title), so its date and source live in one place;
  * the grade, which that record does not carry, lives here.
@@ -27,17 +27,13 @@ type RawPromise = {
   ministry?: number;
 };
 export type Promised = { id: string; refs: Ref[]; title: string; text: string; /** The sentences `text` joins, each with its own translation. */ texts: string[]; date: string; grade: Grade; sources: GovSource[]; ministry?: number };
-type Side = { ref: Ref; text: string };
 export type Agreements = {
-  checked: string; electionId: string; title: string; standfirst: string;
+  checked: string; electionId: string;
   /** What the page rests on, shown under its opening figure. */
   basis: string;
   /** What each grade means, in words a reader can check a count against. */
   grades: Record<Grade, { name: string; rule: string }>;
   docs: AgreementDoc[]; topics: { id: string; name: string }[]; clauses: Clause[]; commitments: RawPromise[];
-  conflicts: { title: string; a: Side; b: Side }[]; conflictsSource: GovSource;
-  ladder: { trigger: string; refs: Ref[]; steps: { after: number; title: string; text: string }[]; extension: string };
-  limits: string[];
 };
 
 export const agreements = data as Agreements;
@@ -60,15 +56,6 @@ export const promises: Promised[] = agreements.commitments.map(resolve).sort((a,
 /** A promise's grade on a day. One that fell due after the last check is "passed": never assumed kept or broken. */
 export const promiseState = (p: Pick<Promised, "grade" | "date">, today: string, checked = agreements.checked): Grade | "passed" =>
   p.grade !== "done" && p.grade !== "missed" && p.date < today && p.date >= checked ? "passed" : p.grade;
-
-/** The dates UTJ's penalty steps would start if the promise that triggers them is not kept. */
-export const ladderSteps = () => {
-  const due = promises.find((p) => p.id === agreements.ladder.trigger)!.date;
-  return agreements.ladder.steps.map((s) => ({ ...s, date: addDays(due, s.after) }));
-};
-
-/** The legal last day to pass the budget, from the government record. */
-export const budgetDeadline = () => governmentInOffice.dates.find((d) => d.id === "budget")!.date;
 
 export const clausesFor = (issue: IssueSlug) => agreements.clauses.filter((c) => c.issues.includes(issue));
 

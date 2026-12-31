@@ -45,7 +45,7 @@ export default function PartnerVoters({ lang = "en" }: { lang?: Lang }) {
         </article>
       ))}
       <p className="fig-note">{t("The bars show how towns voted, which is not the same as how a community voted. Some settlements are also Haredi cities or Religious Zionist towns, so the groups overlap. Yesh Atid and B'Yachad ran as one list. Five of its twelve members now sit as Yesh Atid, six joined Yashar!, and Naftali Bennett is in opposition.")}</p>
-      <p className="fig-src">{t("Town votes: Central Elections Committee file by locality, set against the certified result. Positions and agreements checked {0}.", mediumDate(checked, lang))} <Link href={to("/government/agreements")}>{t("Read the agreements clause by clause")}</Link>.</p>
+      <p className="fig-src">{t("Town votes: Central Elections Committee file by locality, set against the certified result. Positions and agreements checked {0}.", mediumDate(checked, lang))} <Link href={to("/government#agreements")}>{t("What the coalition agreements promise")}</Link>.</p>
     </div>
   );
 }

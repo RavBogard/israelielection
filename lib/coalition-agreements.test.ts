@@ -2,10 +2,10 @@ import { posts } from "./knesset-posts";
 import { describe, expect, it } from "vitest";
 import election from "../data/election.json";
 import { ISSUES } from "./articles";
-import { agreements as a, budgetDeadline, clausesFor, docOf, GRADES, ladderSteps, promises, promiseState, SIGNED, signedClauses } from "./coalition-agreements";
+import { agreements as a, clausesFor, docOf, GRADES, promises, promiseState, SIGNED, signedClauses } from "./coalition-agreements";
 import { governmentInOffice as g } from "./government-in-office";
 
-const refs = [...a.clauses.flatMap((c) => c.refs), ...a.commitments.flatMap((c) => c.refs), ...a.conflicts.flatMap((c) => [c.a.ref, c.b.ref]), ...a.ladder.refs];
+const refs = [...a.clauses.flatMap((c) => c.refs), ...a.commitments.flatMap((c) => c.refs)];
 const unique = (xs: string[]) => expect(new Set(xs).size).toBe(xs.length);
 
 describe("coalition agreements", () => {
@@ -25,11 +25,7 @@ describe("coalition agreements", () => {
     expect(on("constitution")).toBe("2026-12-31");
     expect(on("budget")).toBe("2027-05-04");
     expect(on("draft-final")).toBe("2027-06-08");
-    expect(on("budget") < budgetDeadline()).toBe(true);
-  });
-  it("runs UTJ's penalty clock from the Basic Law deadline, ending before the budget deadline", () => {
-    expect(ladderSteps().map((s) => s.date)).toEqual(["2027-03-10", "2027-03-24", "2027-04-07", "2027-04-23"]);
-    expect(budgetDeadline()).toBe("2027-05-09"); // the page says the steps end 16 days before it
+    expect(on("budget") < g.dates.find((d) => d.id === "budget")!.date).toBe(true);
   });
   it("never assumes a passed date was met", () => {
     expect(promiseState({ grade: "none", date: "2027-01-09" }, "2027-01-09", "2026-12-30")).toBe("none");
@@ -54,7 +50,7 @@ describe("coalition agreements", () => {
   });
   it("a promise graded above not begun, or missed, carries a source; sources are https and dated", () => {
     for (const p of promises) if (p.grade !== "none") expect(p.sources.length, p.id).toBeGreaterThan(0);
-    for (const s of [...promises.flatMap((p) => p.sources), ...a.clauses.flatMap((c) => c.sources), a.conflictsSource]) {
+    for (const s of [...promises.flatMap((p) => p.sources), ...a.clauses.flatMap((c) => c.sources)]) {
       expect(s.url).toMatch(/^https:\/\//); expect(s.url).not.toMatch(/wikipedia/); expect(s.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });

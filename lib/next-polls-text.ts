@@ -1,4 +1,4 @@
-/** The words of /polls-now in each edition. English keeps the sentences of lib/next-polls.ts; the other six fill counted sentences that hold for any number. */
+/** The words of the polls under /government/how-it-could-end in each edition. English keeps the sentences of lib/next-polls.ts; the other six fill counted sentences that hold for any number. */
 import { mediumDate, shortDate } from "./format";
 import { governmentInOffice, seatsOf } from "./government-in-office";
 import { locale, type Lang } from "./i18n";

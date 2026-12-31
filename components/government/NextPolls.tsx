@@ -1,25 +1,19 @@
-import Link from "next/link";
 import { localFigure } from "@/lib/i18n/figures";
-import PageHead from "@/components/PageHead";
+import Fold from "@/components/Fold";
 import SeatBar, { type SeatBarSegment } from "@/components/SeatBar";
 import { MAJORITY } from "@/lib/coalition";
 import { SourceItems } from "@/components/SourceList";
 import { mediumDate, shortDate } from "@/lib/format";
 import { finalResult } from "@/lib/final-result";
 import { governmentInOffice, seatsOf } from "@/lib/government-in-office";
-import { editionPath, locale, type Lang } from "@/lib/i18n";
+import { locale, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import type { PageText } from "@/lib/i18n/page-text-client";
-import { beforeSplit, coalitionIn, LISTS, nextPolls, nextPollsData, rolesIn, widestGap, type Group, type NextPoll, type NextSource } from "@/lib/next-polls";
+import { beforeSplit, coalitionIn, LISTS, nextPolls, rolesIn, widestGap, type Group, type NextPoll, type NextSource } from "@/lib/next-polls";
 import { pollWords } from "@/lib/next-polls-text";
 import "./polls-now.css";
 
-export const POLLS_NOW_META = {
-  title: "If Israel voted today: polls since the 2026 election",
-  description: "Every seat poll published since Israel's October 27, 2026 election, beside the real result and the seats each party holds now.",
-};
-
-/** The table shows the newest polls; every poll is listed in full under it. */
+/** The table shows the newest polls; every poll is listed in full under it, both folded shut. */
 const COLUMNS = 4;
 const GROUPS: { id: Group; label: string }[] = [
   { id: "coalition", label: "In the coalition" }, { id: "support", label: "Outside support" }, { id: "abstained", label: "Abstained on the government" },
@@ -67,34 +61,30 @@ function Sources({ list, lang, t }: { list: NextSource[]; lang: Lang; t: PageTex
   return <p className="fig-src">{t("Sources:")} {list.map((s, i) => <span key={s.url}>{i > 0 && "; "}<SourceItems list={[{ name: s.name, url: s.url }]} lang={lang} />{s.lang === "en" || lang === "he" ? "" : ` ${t("(Hebrew)")}`}{s.date && <>, {mediumDate(s.date, lang)}</>}</span>)}</p>;
 }
 
-/** /polls-now: the seat polls taken since the election, one by one, beside the result and the Knesset as it stands. */
-export default function PollsNowPage({ lang = "en" }: { lang?: Lang }) {
-  const t = pageText(lang), w = pollWords(lang), to = (path: string) => editionPath(path, lang)!;
+/** If Israel voted today, on the page about whether the government lasts: the seat polls taken since the election, beside the Knesset as it stands. */
+export default function NextPolls({ lang = "en" }: { lang?: Lang }) {
+  const t = pageText(lang), w = pollWords(lang);
   const cols = nextPolls.slice(0, COLUMNS), gap = widestGap(), spread = gap ? Math.abs(gap.seats[0] - gap.seats[1]) : 0;
-  const present = PARTS.filter((p) => today[p.key] > 0 || nextPolls.some((x) => rolesIn(x)[p.key] > 0));
-  const unsplit = nextPolls.filter(beforeSplit), groups = GROUPS.map((g) => ({ ...g, lists: LISTS.filter((l) => l.group === g.id && (l.now > 0 || cols.some((p) => p.results[l.id]))) })).filter((g) => g.lists.length);
+  const present = PARTS.filter((p) => today[p.key] > 0 || cols.some((x) => rolesIn(x)[p.key] > 0));
+  const unsplit = cols.filter(beforeSplit), groups = GROUPS.map((g) => ({ ...g, lists: LISTS.filter((l) => l.group === g.id && (l.now > 0 || cols.some((p) => p.results[l.id]))) })).filter((g) => g.lists.length);
   return (
-    <div className="wrap pn" data-testid="polls-now">
-      <PageHead title={t("If Israel voted today")} standfirst={`${w.count()}${lang === "zh" ? "" : " "}${gap && spread >= 5
+    <section id="polls" className="pn" aria-labelledby="polls-h" data-testid="polls-now">
+      <h2 id="polls-h">{t("If Israel voted today")}</h2>
+      <p className="gio-lead">{`${w.count()}${lang === "zh" ? "" : " "}${gap && spread >= 5
         ? t("The two newest disagree by {0} seats on {1}, so each poll is shown by itself, with no average.", spread, t(gap.list.name))
-        : t("Each poll is shown by itself, with no average.")}`} />
-
-      <section aria-labelledby="pn-gov">
-        <h2 id="pn-gov" className="sec-h">{w.coalition()}</h2>
+        : t("Each poll is shown by itself, with no average.")}`}</p>
+      <h3>{w.coalition(cols)}</h3>
         <ul className="pn-bars">
           <Row name={t("The Knesset now")} when={t("seats as the factions sit today")} parts={today} t={t} />
-          {nextPolls.map((p) => <Row key={p.id} name={w.title(p)} when={t("taken {0}", w.fieldwork(p))} parts={rolesIn(p)} t={t} />)}
+          {cols.map((p) => <Row key={p.id} name={w.title(p)} when={t("taken {0}", w.fieldwork(p))} parts={rolesIn(p)} t={t} />)}
         </ul>
         <ul className="fig-key">{present.map((p) => <li key={p.key}><span className={`pn-sw pn-${p.key}`} aria-hidden="true" />{t(p.label)}</li>)}</ul>
         <p className="fig-note">
           {t("The line marks {0} seats, a majority. The coalition parties are {1}. Ra'am voted for the government without joining it.", MAJORITY, w.list(LISTS.filter((l) => l.group === "coalition").map((l) => t(l.name))))}
           {unsplit.length > 0 && <> {t("{0} polled B'Yachad before Yesh Atid left it for the coalition, so its coalition total cannot be compared.", w.list(unsplit.map(w.title)))}</>}
         </p>
-      </section>
-
-      <section aria-labelledby="pn-lists">
-        <h2 id="pn-lists" className="sec-h">{t("What each party would gain or lose")}</h2>
-        <div className="pn-scroll" tabIndex={0} role="region" aria-labelledby="pn-lists">
+      <Fold id="poll-table" title={t("What each party would gain or lose")} note={t("Every poll since the election")}>
+        <div className="pn-scroll" tabIndex={0} role="region" aria-label={t("What each party would gain or lose")}>
           <table>
             <thead><tr>
               <th scope="col">{t("List")}</th><th scope="col">{t("Won")}<small>{shortDate(finalResult.election, lang)}</small></th><th scope="col">{t("Holds")}<small>{t("now")}</small></th>
@@ -120,10 +110,6 @@ export default function PollsNowPage({ lang = "en" }: { lang?: Lang }) {
           {t("Small figures are the change from the seats won on October 27, or the share of the vote for a list below the 3.25% threshold. A dash means there is no separate figure.")}{" "}
           {t("B'Yachad won 12 seats with Yesh Atid inside it. In December, six of its members joined Yashar! and five sat as Yesh Atid, which left Bennett alone.")}
         </p>
-      </section>
-
-      <section aria-labelledby="pn-each">
-        <h2 id="pn-each" className="sec-h">{t("Every poll since the election")}</h2>
         <ul className="pn-polls">
           {nextPolls.map((p) => (
             <li key={p.id} id={p.id}>
@@ -134,33 +120,8 @@ export default function PollsNowPage({ lang = "en" }: { lang?: Lang }) {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="pn-opinion">
-        <h2 id="pn-opinion" className="sec-h">{t("What voters say about the government")}</h2>
-        <p className="note">{t("These polls asked for an opinion and, in the reports we found, gave no seats.")}</p>
-        <ul className="pn-polls">
-          {nextPollsData.opinion.map((o) => (
-            <li key={o.id}>
-              <h3 className="sec-h3">{t("{0}% satisfied, {1}% not", o.satisfied, o.dissatisfied)}</h3>
-              <p className="pn-meta">{t("{0}. Taken {1}.", w.title(o), w.fieldwork(o))}</p>
-              <p>{w.note(o.note)}</p>
-              <Sources list={[o.source]} lang={lang} t={t} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="pn-method">
-        <h2 id="pn-method" className="sec-h">{t("How this page is kept")}</h2>
-        <p className="note">
-          {t("Once a day the site reads the polling table on Wikipedia's page for the next Israeli election. A poll goes up by itself if its seats add up to 120, we know the pollster, and no list moves more than {0} seats from that pollster's previous poll. Otherwise a person checks it first. Wikipedia misses some polls, and we add those by hand from news reports, last on {1}.", nextPollsData.config.maxSeatMove, mediumDate(nextPollsData.checkedByHand, lang))}
-        </p>
-        <p className="note">
-          {t("A poll is a snapshot, and no election has been called. This page gives no odds that the government will fall.")}
-        </p>
-        <p className="note"><Link href={to("/polls")}>{t("Polls from before the election")}</Link> · <Link href={to("/results")}>{t("The results of the count")}</Link></p>
-      </section>
-    </div>
+      </Fold>
+      <p className="fig-src">{t("A poll is a snapshot, and no election has been called. This page gives no odds that the government will fall.")}</p>
+    </section>
   );
 }

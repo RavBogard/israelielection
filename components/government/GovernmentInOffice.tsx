@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { BudgetLink, KeyDates, SeatsByRole, TensionMap } from "@/components/gov-graphics";
+import { BudgetLink, SeatsByRole, TensionMap } from "@/components/gov-graphics";
 import { MAJORITY } from "@/lib/coalition";
+import Fold from "@/components/Fold";
 import SourceList, { SourceItems } from "@/components/SourceList";
 import { mediumDate } from "@/lib/format";
 import { israelDate } from "@/lib/home-since";
 import { governmentInOffice as g, ROLES, seatsOf, shortOfMajority, stepState, type Role } from "@/lib/government-in-office";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
-import { comma } from "@/lib/i18n/page-text-client";
+import AgreedPromises from "./Agreements";
 import Cabinet from "./Cabinet";
 import "./government-in-office.css";
 
@@ -40,15 +41,11 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
       <section aria-labelledby="gio-end">
         <h2 id="gio-end">{t("How it could end")}</h2>
         <p className="gio-lead">{t("These are the main routes. A partner leaving does not end the government by itself.")} <Link href={editionPath("/government/how-it-could-end", lang)!}>{t("Try the votes and see what follows each")}</Link></p>
-        <ul className="gio-exits">
-          {g.exits.map((e) => <li key={e.id}><h3>{t(e.title)}</h3><p className="gio-need">{t(e.need)}</p><p>{t(e.text)}</p><SourceList list={e.sources} lang={lang} /></li>)}
-        </ul>
       </section>
 
       <section aria-labelledby="gio-dates">
         <h2 id="gio-dates">{t("The dates to watch")}</h2>
         <BudgetLink lang={lang} today={today} />
-        <KeyDates lang={lang} today={today} past={false} />
         <ol className="gio-dates">
           {g.dates.map((d) => {
             const state = stepState(d, today);
@@ -70,9 +67,8 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
         </ul>
       </section>
 
-      <section aria-labelledby="gio-who">
-        <h2 id="gio-who">{t("Who is in and who is out")}</h2>
-        <div className="gio-scroll" tabIndex={0} role="region" aria-labelledby="gio-who">
+      <Fold id="gio-who" title={t("Who is in and who is out")}>
+        <div className="gio-scroll" tabIndex={0} role="region" aria-label={t("Who is in and who is out")}>
           <table>
             <thead><tr><th scope="col">{t("Faction")}</th><th scope="col">{t("Seats")}</th><th scope="col">{t("Led by")}</th><th scope="col">{t("Where it stands")}</th></tr></thead>
             {ROLES.map((r) => (
@@ -86,14 +82,15 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
           </table>
         </div>
         <SourceList list={g.factionsSources} lang={lang} />
-      </section>
+      </Fold>
 
-      <section aria-labelledby="gio-promises">
+      <section id="agreements" aria-labelledby="gio-promises">
         <h2 id="gio-promises">{t("What the coalition agreements promise")}</h2>
-        <p className="gio-lead">{t("Each partner signed its own agreement with Eisenkot's party. These are commitments between parties, not laws, and the spending in them still needs a budget.")} <Link href={editionPath("/government/agreements", lang)!}>{t("Read them clause by clause, and see which promises have been kept")}</Link></p>
+        <p className="gio-lead">{t("Each partner signed its own agreement with Eisenkot's party. These are commitments between parties, not laws, and the spending in them still needs a budget.")}</p>
         <dl className="gio-promises">
           {g.promises.map((p) => <div key={p.topic}><dt>{t(p.topic)}</dt><dd>{t(p.text)} <span className="fig-src"><SourceItems list={[p.source]} lang={lang} /></span></dd></div>)}
         </dl>
+        <AgreedPromises now={now} lang={lang} />
       </section>
       <p className="gio-checked">{t("Checked {0}. This page gives no odds on how long the government will last.", mediumDate(g.checked, lang))}</p>
     </div>

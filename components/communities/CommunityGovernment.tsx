@@ -28,7 +28,7 @@ export default function CommunityGovernment({ slug, lang = "en" }: { slug: strin
               </div>
             ))}
           </dl>
-          <p className="fig-note"><Link href={editionPath("/government/agreements", lang)!}>{t("All the clauses, and which promises have been kept")}</Link></p>
+          <p className="fig-note"><Link href={editionPath("/government#agreements", lang)!}>{t("What the coalition agreements promise")}</Link></p>
         </>
       )}
     </section>

@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
-import agreementsJson from "@/data/coalition-agreements.json";
 import agendaJson from "@/data/knesset-agenda.json";
 import briefingsJson from "@/data/briefings/_index.json";
 import comparisonJson from "@/data/comparison-questions.json";
@@ -53,11 +52,11 @@ const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
-  "/": governmentJson.checked, "/polls-now": nextPollsJson.updated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
+  "/": governmentJson.checked, "/parties": profiles, "/coalition-builder": governmentJson.checked,
   "/news": latest(weeklies[0]?.date, briefingDates.at(-1)), "/this-week": agendaJson.checked,
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
   "/vote-map": votersJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/abroad": abroadJson.checked, "/bills": billsJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
+  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": latest(endingsJson.checked, nextPollsJson.updated), "/coalition-builder/get-to-may-9": may9Json.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
   "/issues": latest(...Object.values(issues)), "/how-it-works": latest(...Object.values(guides)),
@@ -81,7 +80,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/results",
     "/timeline",
     "/glossary",
-    "/government/agreements",
     "/vote-map",
     "/american-lens",
     "/how-it-works",

@@ -1,4 +1,4 @@
-/* The coalition agreements: a square per dated promise by grade, the penalty clock, then the clauses. */
+/* The coalition agreements: a square per dated promise by grade, then the promises. */
 .agr { max-width: 960px; margin-bottom: 44px; }
 .agr > section { margin-top: 44px; }
 .agr h2 { font: 700 var(--fs-sec)/1.1 var(--display); letter-spacing: -.01em; margin: 0 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); }
@@ -35,34 +35,11 @@
 .agr .agr-note { margin-top: 20px; padding: 12px 14px; background: var(--info-bg); color: var(--info-ink); max-width: 74ch; }
 .agr-note a { color: inherit; }
 
-.agr-ladder { margin: 0; }
-.agr-ladder ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--agr-cols); }
-.agr-ladder li { padding-inline-end: 14px; min-width: 0; }
-.agr-ladder i { display: block; height: 28px; margin-inline-end: -14px; margin-bottom: 10px; }
-.agr-ladder .s0 i { background: var(--cell); }
-.agr-ladder .s1 i { background: var(--line-2); }
-.agr-ladder .s2 i { background: var(--ink-3); }
-.agr-ladder .s3 i { background: var(--ink); }
-.agr-ladder time { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.agr-ladder b { font: 700 18px/1.25 var(--display); color: var(--ink); }
-.agr-ladder li p { font-size: 14px; }
-.agr-ladder .agr-end { margin-top: 16px; padding-top: 10px; border-top: 3px solid var(--ink); max-width: none; font-weight: 600; color: var(--ink); }
-.agr-end time { display: inline; margin-inline-end: 8px; }
-
 .agr-list { list-style: none; margin: 0; padding: 0; }
 .agr-list > li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 20px; padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
 .agr-list > li:first-child { border-top: 0; }
 .agr-list > li:target { background: var(--sheet); }
 .agr-list time { font-weight: 600; font-size: 15px; color: var(--ink); padding-top: 2px; }
-
-.agr-topic { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 8px 28px; padding: 16px 0; border-top: 1px solid var(--line); }
-.agr-topic ul, .agr-issue ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-.agr .agr-he { font: 400 16px/1.5 var(--display); color: var(--ink-2); margin-top: 4px; text-align: end; }
-
-.agr-clash > div { display: grid; grid-template-columns: 13em minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; padding: 14px 0; border-top: 1px solid var(--line); }
-.agr-clash .agr-src { display: block; }
-.agr-docs { margin: 0 0 18px; padding-inline-start: 1.2em; font-size: 15px; line-height: 1.5; max-width: 74ch; }
-.agr-docs li { margin-bottom: 6px; }
 
 .agr-issue { margin: 0 0 28px; padding: 18px 20px; background: var(--sheet); }
 .agr-issue h2 { border-top: 0; padding-top: 0; }
@@ -70,15 +47,10 @@
 .agr-issue ul { gap: 14px; margin-bottom: 14px; }
 
 @media (max-width: 700px) {
-  .agr-list > li, .agr-topic, .agr-clash > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .agr-topic ul { margin-top: 6px; }
+  .agr-list > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .agr-grade { grid-template-columns: minmax(0, 1fr); }
   .agr-grade dt { line-height: 1.2; }
   .agr-grade dd p:only-child { padding-top: 0; }
-  .agr-ladder ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .agr-ladder li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 14px; padding: 0 0 14px; }
-  .agr-ladder i { grid-row: 1 / span 3; height: auto; margin: 0 0 -14px; }
-  .agr-ladder li > :not(i) { grid-column: 2; }
 }
 /* Which dated promises to show, and a link to each. */
 .agr-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }

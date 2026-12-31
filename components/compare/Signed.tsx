@@ -40,7 +40,7 @@ export default function Signed({ rows, text, lang }: { rows: MatrixRow[]; text?:
                 {clauses.length === 0 && <p>{t("We found no clause on this in the agreements it signed.")}</p>}
                 {clauses.map((c) => (
                   <div key={c.id} className="sg-clause">
-                    <h4><Link href={`${editionPath("/government/agreements", lang)}#c-${c.id}`}>{t(c.title)}</Link></h4>
+                    <h4>{t(c.title)}</h4>
                     <p>{t(c.text)}</p>
                     <p className="fig-src"><ClauseLinks refs={c.refs} lang={lang} /></p>
                   </div>
@@ -62,7 +62,7 @@ export default function Signed({ rows, text, lang }: { rows: MatrixRow[]; text?:
       <h2 id="signed-h">{t("What they promised, and what they signed")}</h2>
       <p className="sg-lead">{t("Choose a governing party to set its campaign words beside the coalition clauses it signed in December.")}</p>
       <SignedPicker label={t("Governing party")} parties={list} />
-      <p className="fig-src">{t("Checked {0}, from machine translations of the published Hebrew.", mediumDate(agreements.checked, lang))} <Link href={editionPath("/government/agreements", lang)!}>{t("All the coalition agreements, and which promises have been kept")}</Link></p>
+      <p className="fig-src">{t("Checked {0}, from machine translations of the published Hebrew.", mediumDate(agreements.checked, lang))} <Link href={editionPath("/government#agreements", lang)!}>{t("All the coalition agreements, and which promises have been kept")}</Link></p>
     </section>
   );
 }

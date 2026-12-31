@@ -18,7 +18,7 @@ describe("visitor navigation catalog",()=>{
   expect(new Set(NAV.map(n=>n.href))).toEqual(new Set([...pages,...nested]));expect(NAV).toHaveLength(pages.length+nested.length);
   expect(NAV_GROUPS.map(g=>g.label)).toEqual(["Government","Parties","Issues and voters","Elections and polls","How it works"]);
   expect(NAV_UTILITIES.map(n=>n.href)).toEqual(["/subscriptions","/start","/search","/resources","/widgets","/about","/corrections"]);
-  expect(NAV_TOOLS.map(n=>n.href)).toEqual(["/government","/parties","/coalition-builder","/results","/polls-now","/vote-map","/news"]);
+  expect(NAV_TOOLS.map(n=>n.href)).toEqual(["/government","/parties","/coalition-builder","/results","/government/how-it-could-end","/vote-map","/news"]);
   for(const n of NAV){expect(n.label.length).toBeGreaterThan(2);expect(n.description.length).toBeGreaterThan(20);expect(n.description.length).toBeLessThan(70);}
   for(const g of NAV_GROUPS)expect(g.label).not.toContain("&");
  });
@@ -42,7 +42,7 @@ describe("visitor navigation catalog",()=>{
  it("gates the count until close while the government stays independently accessible",()=>{
   const items=NAV_GROUPS.find(g=>g.id==="elections")!.items,hrefs=(closed:boolean,path:string)=>visibleNavItems(items,closed,path).map(n=>n.href);
   expect(hrefs(false,"/")).toEqual([]);
-  expect(hrefs(true,"/")).toEqual(["/results","/polls-now"]);
+  expect(hrefs(true,"/")).toEqual(["/results"]);
   expect(hrefs(false,"/results")).toContain("/results");
   expect(NAV_GROUPS[0].items[0].href).toBe("/government");expect(NAV_GROUPS[0].items[0].afterClose).toBeUndefined();
  });

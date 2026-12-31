@@ -1,4 +1,4 @@
-/* /polls-now: seat polls since the election. Bars by role in ink and greys (DESIGN.md, the Bloc Data Only Rule), then one table. */
+/* the polls under /government/how-it-could-end: seat polls since the election. Bars by role in ink and greys (DESIGN.md, the Bloc Data Only Rule), then one table. */
 .pn { margin-bottom: 56px; }
 .pn > section { max-width: 960px; }
 .pn-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

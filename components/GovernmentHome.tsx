@@ -111,7 +111,7 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
       </section>
 
       <ul className="gh-tiles gh-questions">
-        <Tile id="gh-holds" lang={lang} path="/government/agreements" picture={<LeavesGlyph />} title={t.holds.q}>{t.holds.deals(name("utj"))}</Tile>
+        <Tile id="gh-holds" lang={lang} path="/government#agreements" picture={<LeavesGlyph />} title={t.holds.q}>{t.holds.deals(name("utj"))}</Tile>
         <Tile id="gh-strains" lang={lang} path="/government#gio-tensions" picture={<StrainsGlyph />} title={t.strains.q}>{t.strains.answer(name("utj"))}</Tile>
         <Tile id="gh-next" lang={lang} path="/government#gio-dates" picture={<DatesGlyph today={today} />} title={t.next.q}>{budgetAhead ? t.next.answer(budgetAhead) : t.next.plain}</Tile>
         <Tile id="gh-ends" lang={lang} path="/government/how-it-could-end" picture={<EndsGlyph bloc={BLOC} />} title={t.ends.q}>{t.ends.answer(n(MAJORITY), n(bloc))}{budgetAhead && ` ${t.ends.noVote}`}</Tile>
