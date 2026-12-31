@@ -19,7 +19,6 @@ import "./polls-now.css";
 
 const cfg = pollsData.config;
 const MAJORITY = 61, TOTAL = 120;
-const one = seatFigure;
 const variantNames = cfg.withoutVariant.pollsters;
 /** Pixels per seat on the 40 to 70 axis at the narrowest width that shows pollster labels (760px). */
 const LABEL_PX_PER_SEAT = 23;
@@ -90,6 +89,7 @@ function BlocStrip({ bloc, label, lang }: { bloc: BlocId; label: string; lang: L
 
 /** Where each bloc lands: the bloc totals of the current average on the 120-seat bar with 61 marked, then each bloc in each current poll. */
 export function PollsBlocs({ title, lang = "en" }: { title: string; lang?: Lang }) {
+  const one = (n: number) => seatFigure(n, lang);
   const T = POLLS[lang], t = T.now, he = lang !== "en";
   const totals = blocTotals(averagePoll, parties);
   const label = blocLabels(lang);
@@ -133,6 +133,7 @@ export function PollsBlocs({ title, lang = "en" }: { title: string; lang?: Lang 
 
 /** The alternative average beside the site average: the same 120-seat bar for each, the Netanyahu bloc's figure stated. */
 export function PollsAlternative({ title, lang = "en" }: { title: string; lang?: Lang }) {
+  const one = (n: number) => seatFigure(n, lang);
   const N = POLLS[lang].now, he = lang !== "en";
   const label = blocLabels(lang);
   const rows = [
@@ -159,6 +160,7 @@ export function PollsAlternative({ title, lang = "en" }: { title: string; lang?:
 
 /** Every list as a dot per current poll over a bar at its average; the numbers the old table carried stay as columns. */
 export default function PollsLists({ title, lang = "en" }: { title: string; lang?: Lang }) {
+  const one = (n: number) => seatFigure(n, lang);
   const T = POLLS[lang], t = T.now, he = lang !== "en", pn = (name: string) => pollsterName(name, lang);
   const label = blocLabels(lang);
   const rows = parties

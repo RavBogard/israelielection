@@ -1,4 +1,5 @@
 import { seatContextForRender } from "@/lib/seat-context-server";
+import { localFigure } from "@/lib/i18n/figures";
 import { decidedSeats } from "@/lib/campaign-archive";
 import { resultsNow } from "@/lib/results-live";
 import { ArchiveNote } from "@/components/CampaignArchive";
@@ -31,7 +32,7 @@ const history = (historyJson as { runs: HistoryRun[] }).runs;
 const changelog = (changelogJson as { entries: { date: string; en: string; he: string }[] }).entries;
 
 /** A signed seat miss, kept left to right in Hebrew. */
-const signed = (x: number) => (x === 0 ? "0" : `${x > 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}`);
+const signed = (x: number, lang: Lang) => (x === 0 ? "0" : localFigure(`${x > 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}`, lang));
 
 /**
  * The forecast page, /forecast and /he/forecast: the prediction on the record, what goes in, the steps, the record
@@ -91,7 +92,7 @@ export default async function ForecastPage({ lang }: { lang: Lang }) {
           <table className="data-table fc-table">
             <thead><tr><th scope="col">{t.prediction.cols.bloc}</th><th scope="col" className="num">{t.prediction.cols.central}</th><th scope="col" className="num">{t.prediction.cols.median}</th><th scope="col" className="num">{t.prediction.cols.mean}</th><th scope="col" className="num">{t.prediction.cols.range}</th><th scope="col" className="num">{t.prediction.cols.chance}</th></tr></thead>
             <tbody>{BLOC_ORDER.map((b) => (
-              <tr key={b}><th scope="row"><span className="sw" style={{ background: `var(--b-${b})` }} aria-hidden="true" /> {label[b]}</th><td className="num"><b>{totals[b]}</b></td><td className="num">{f.blocs[b].median ?? f.blocs[b].point}</td><td className="num">{f.blocs[b].mean}</td><td className="num"><Ltr lang={lang}>{t.prediction.range(f.blocs[b].lo, f.blocs[b].hi)}</Ltr></td><td className="num">{b === "net" ? t.prediction.pct(f.majority.net) : b === "opp" ? t.prediction.pct(f.majority.oppZionist) : ""}</td></tr>
+              <tr key={b}><th scope="row"><span className="sw" style={{ background: `var(--b-${b})` }} aria-hidden="true" /> {label[b]}</th><td className="num"><b>{totals[b]}</b></td><td className="num">{f.blocs[b].median ?? f.blocs[b].point}</td><td className="num">{localFigure(String(f.blocs[b].mean), lang)}</td><td className="num"><Ltr lang={lang}>{t.prediction.range(f.blocs[b].lo, f.blocs[b].hi)}</Ltr></td><td className="num">{b === "net" ? localFigure(t.prediction.pct(f.majority.net), lang) : b === "opp" ? localFigure(t.prediction.pct(f.majority.oppZionist), lang) : ""}</td></tr>
             ))}</tbody>
           </table>
         </div>
@@ -100,7 +101,7 @@ export default async function ForecastPage({ lang }: { lang: Lang }) {
           <table className="data-table fc-table">
             <thead><tr><th scope="col">{t.prediction.cols.list}</th><th scope="col" className="num">{t.prediction.cols.share}</th><th scope="col" className="num">{t.prediction.cols.prior}</th><th scope="col" className="num">{t.prediction.cols.central}</th><th scope="col" className="num">{t.prediction.cols.mean}</th><th scope="col" className="num">{t.prediction.cols.range}</th><th scope="col" className="num">{t.prediction.cols.passes}</th></tr></thead>
             <tbody>{lists.map((l) => (
-              <tr key={l.id} className={l.passes < 50 ? "dim" : undefined}><th scope="row"><span className="sw" style={{ background: `var(--b-${l.bloc})` }} aria-hidden="true" /> <Tx text={nameOf(l.id)} lang={lang} /></th><td className="num">{l.share.toFixed(1)}%</td><td className="num">{l.prior ? <Ltr lang={lang}>{`${l.prior > 0 ? "+" : "−"}${Math.abs(l.prior).toFixed(1)}`}</Ltr> : ""}</td><td className="num"><b>{l.point}</b></td><td className="num">{l.mean}</td><td className="num"><Ltr lang={lang}>{t.prediction.range(l.lo, l.hi)}</Ltr></td><td className="num">{t.prediction.pct(l.passes)}</td></tr>
+              <tr key={l.id} className={l.passes < 50 ? "dim" : undefined}><th scope="row"><span className="sw" style={{ background: `var(--b-${l.bloc})` }} aria-hidden="true" /> <Tx text={nameOf(l.id)} lang={lang} /></th><td className="num">{localFigure(`${l.share.toFixed(1)}%`, lang)}</td><td className="num">{l.prior ? <Ltr lang={lang}>{signed(l.prior, lang)}</Ltr> : ""}</td><td className="num"><b>{l.point}</b></td><td className="num">{localFigure(String(l.mean), lang)}</td><td className="num"><Ltr lang={lang}>{t.prediction.range(l.lo, l.hi)}</Ltr></td><td className="num">{localFigure(t.prediction.pct(l.passes), lang)}</td></tr>
             ))}</tbody>
           </table>
         </div>
@@ -113,7 +114,7 @@ export default async function ForecastPage({ lang }: { lang: Lang }) {
         <div className="table-scroll">
           <table className="data-table fc-table fc-inputs">
             <thead><tr><th scope="col">{t.inputs.cols.publisher}</th><th scope="col">{t.inputs.cols.firm}</th><th scope="col">{t.inputs.cols.published}</th><th scope="col" className="num">{t.inputs.cols.sample}</th><th scope="col" className="num">{t.inputs.cols.weight}</th></tr></thead>
-            <tbody>{f.inputs.field.map((q) => <tr key={q.id}><th scope="row"><Tx text={pollsterName(q.pollster, lang)} lang={lang} /></th><td>{q.firm ? <Tx text={pollsterName(q.firm, lang)} lang={lang} /> : ""}</td><td>{mediumDate(q.published, lang)}</td><td className="num">{q.n ? num(q.n) : t.inputs.noSample}</td><td className="num">{q.weight ?? ""}</td></tr>)}</tbody>
+            <tbody>{f.inputs.field.map((q) => <tr key={q.id}><th scope="row"><Tx text={pollsterName(q.pollster, lang)} lang={lang} /></th><td>{q.firm ? <Tx text={pollsterName(q.firm, lang)} lang={lang} /> : ""}</td><td>{mediumDate(q.published, lang)}</td><td className="num">{q.n ? num(q.n) : t.inputs.noSample}</td><td className="num">{localFigure(String(q.weight ?? ""), lang)}</td></tr>)}</tbody>
           </table>
         </div>
         <p className="note">{t.inputs.checks(checks)}</p>
@@ -145,7 +146,7 @@ export default async function ForecastPage({ lang }: { lang: Lang }) {
         <div className="table-scroll">
           <table className="data-table fc-table">
             <thead><tr><th scope="col">{t.calibration.cols.election}</th><th scope="col" className="num">{t.calibration.cols.field}</th><th scope="col" className="num">{t.calibration.cols.dp}</th><th scope="col" className="num">{t.calibration.cols.result}</th><th scope="col" className="num">{t.calibration.cols.miss}</th></tr></thead>
-            <tbody>{cal.map((e) => <tr key={e.date}><th scope="row">{year(e.date)}</th><td className="num">{e.field.toFixed(1)}</td><td className="num">{e.directPolls ?? t.calibration.none}</td><td className="num">{e.result}</td><td className="num"><Ltr lang={lang}>{signed(e.miss)}</Ltr></td></tr>)}</tbody>
+            <tbody>{cal.map((e) => <tr key={e.date}><th scope="row">{year(e.date)}</th><td className="num">{localFigure(e.field.toFixed(1), lang)}</td><td className="num">{e.directPolls ?? t.calibration.none}</td><td className="num">{e.result}</td><td className="num"><Ltr lang={lang}>{signed(e.miss, lang)}</Ltr></td></tr>)}</tbody>
           </table>
         </div>
         <p className="fig-src">{t.calibration.threshold(thresholdCases.filter((c) => c.passed).length, thresholdCases.length)}</p>
@@ -157,7 +158,7 @@ export default async function ForecastPage({ lang }: { lang: Lang }) {
         <div className="table-scroll">
           <table className="data-table fc-table">
             <thead><tr><th scope="col">{t.record.cols.date}</th><th scope="col" className="num">{t.record.cols.version}</th><th scope="col" className="num">{t.record.cols.net}</th><th scope="col" className="num">{t.record.cols.opp}</th><th scope="col" className="num">{t.record.cols.arab}</th><th scope="col" className="num">{t.record.cols.mid}</th><th scope="col" className="num">{t.record.cols.chance}</th><th scope="col">{t.record.cols.status}</th></tr></thead>
-            <tbody>{history.map((r, i) => <tr key={i}><th scope="row">{shortDate(r.generated, lang)}</th><td className="num">{r.parameters?.version ?? 1}</td><td className="num">{(r.blocListSums ?? r.blocs).net}</td><td className="num">{(r.blocListSums ?? r.blocs).opp}</td><td className="num">{(r.blocListSums ?? r.blocs).arab}</td><td className="num">{(r.blocListSums ?? r.blocs).mid}</td><td className="num">{t.prediction.pct(r.majority.net)}</td><td>{r.final ? <b>{t.record.final}</b> : t.record.draft}</td></tr>)}</tbody>
+            <tbody>{history.map((r, i) => <tr key={i}><th scope="row">{shortDate(r.generated, lang)}</th><td className="num">{r.parameters?.version ?? 1}</td><td className="num">{(r.blocListSums ?? r.blocs).net}</td><td className="num">{(r.blocListSums ?? r.blocs).opp}</td><td className="num">{(r.blocListSums ?? r.blocs).arab}</td><td className="num">{(r.blocListSums ?? r.blocs).mid}</td><td className="num">{localFigure(t.prediction.pct(r.majority.net), lang)}</td><td>{r.final ? <b>{t.record.final}</b> : t.record.draft}</td></tr>)}</tbody>
           </table>
         </div>
         <h3 className="sec-h3 fc-sub">{t.record.changesH}</h3>
