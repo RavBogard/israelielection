@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "meetings": [
     {"id":2248654,"committee":4290,"at":"2026-12-27T10:00","items":[{"he":"שינויים בתקציב לשנת 2026","en":"2026 Budget Changes"}]},
     {"id":2248660,"committee":4290,"at":"2026-12-28T08:30","items":[{"he":"הצעת אישור לפי סעיף 10 לחוק החברות הממשלתיות, התשל\"ה 1975- להשקעת בעלים של המדינה בחקר ימים ואגמים לישראל בע\"מ (חל\"צ)","en":"Proposed approval under Section 10 of the Government Companies Law, 1975, for state owner investment in Israel Oceanographic and Limnological Research Ltd."}]},
@@ -28,7 +28,7 @@
     {"id":2248609,"committee":4296,"at":"2026-12-30T09:30","items":[{"he":"עוצרים את הקטל בדרכים - הצעדים הדרושים למימוש תכנית לאומית מצילת חיים","en":"Road deaths: what a national life-saving plan needs"}]},
     {"id":2248917,"committee":4308,"at":"2026-12-30T09:30","items":[{"he":"הצעת חוק מס רכוש וקרן פיצויים (שיעור ההפרשה לקרן פיצויים בשנת 2026) (הוראת שעה), התשפ\"ז-2026","en":"Property tax and compensation fund bill: how much is set aside for the fund in 2026"},{"he":"הוספת ממלאי מקום קבועים בוועדות הכנסת","en":"Adding permanent substitutes on Knesset committees"}]},
     {"id":2248632,"committee":4306,"at":"2026-12-30T10:00","items":[{"he":"פתיחת תערוכת ציורים - \"לוחמות\"","en":"Opening of a painting exhibition, “Women Fighters”"}]},
-    {"id":2248993,"committee":4325,"at":"2026-12-30T22:00","items":[{"he":"תקציב הכנסת – העברה בין תכניות","en":"The Knesset's own budget: a transfer between programs"}]},
+    {"id":2248993,"committee":4325,"at":"2026-12-30T19:40","items":[{"he":"תקציב הכנסת – העברה בין תכניות","en":"The Knesset's own budget: a transfer between programs"}]},
     {"id":2248991,"committee":4317,"at":"2027-01-03T13:00","items":[{"he":"סיור הוועדה בתל אביב - אירועי המחאה","en":"Committee tour of Tel Aviv: the protests"}]},
     {"id":2248934,"committee":4319,"at":"2027-01-04T09:00","items":[{"he":"הצגת חזון ותכניות עבודה של מבקר המדינה, השופט בדימוס יוסף אלרון","en":"The state comptroller, retired Justice Yosef Elron, presents his plans"}]},
     {"id":2248600,"committee":4316,"at":"2027-01-04T10:00","items":[{"he":"השלטון המקומי בישראל - סוגיות ליבה ואתגרים מרכזיים","en":"Local government in Israel: core issues and main challenges"}]},
