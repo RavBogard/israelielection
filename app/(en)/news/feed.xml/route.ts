@@ -50,7 +50,7 @@ function item(b: FeedBriefing): string {
 
 function issue(w: Weekly): string {
   const link = `${NEWS}/${w.date}`;
-  const html = `<p>${esc(w.lede)}</p>${w.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.items.map((i) => `<p>${esc(i.text)}${(i.sources ?? []).map((x) => ` <a href="${esc(x.url)}">(${esc(x.name)})</a>`).join("")}</p>`).join("")}`).join("")}`;
+  const html = `<p>${esc(w.lede)}</p>${(w.seats ?? []).map((x) => `<p>${esc(`${x.title}. ${x.text}`)}</p>`).join("")}${w.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.items.map((i) => `<p>${esc(i.text)}${(i.sources ?? []).map((x) => ` <a href="${esc(x.url)}">(${esc(x.name)})</a>`).join("")}</p>`).join("")}`).join("")}${w.next ? `<h2>${esc(`${DAY.format(new Date(`${w.next.date}T00:00:00Z`))}: ${w.next.title}`)}</h2><p>${esc(w.next.text)}</p>` : ""}${w.question ? `<p>${esc(w.question)}</p>` : ""}`;
   return `<item><title>${esc(w.title)}</title><link>${esc(link)}</link><guid isPermaLink="true">${esc(link)}</guid><pubDate>${new Date(`${w.date}T12:00:00Z`).toUTCString()}</pubDate><description>${cdata(html)}</description></item>`;
 }
 

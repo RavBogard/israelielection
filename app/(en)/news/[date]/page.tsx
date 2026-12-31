@@ -28,7 +28,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }): Promise<Metadata> {
   const { date } = await params;
   const issue = weeklyOn(date);
-  if (issue) return { title: issue.title, description: issue.lede, alternates: alternates(`/news/${date}`) };
+  if (issue) {
+    const url = `/news/${date}`, images = [{ url: `/api/card/week/${date}`, width: 1200, height: 630, alt: `${issue.title}. ${issue.lede}` }];
+    return { title: issue.title, description: issue.lede, alternates: alternates(url), ...(issue.seats && { openGraph: { title: issue.title, description: issue.lede, url, images }, twitter: { card: "summary_large_image", title: issue.title, description: issue.lede, images } }) };
+  }
   const b = briefings.find((x) => x.date === date);
   if (!b) return { title: "Briefing", ...(suppressed.some((x) => x.date === date) ? { robots: { index: false } } : {}) };
   return {

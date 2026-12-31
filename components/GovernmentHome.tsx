@@ -5,6 +5,7 @@ import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
 import EmailSignup from "@/components/weekly/EmailSignup";
+import { weeklies } from "@/lib/weekly";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
@@ -106,6 +107,9 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
         </section>
       )}
       <div className="wrap">
+
+      {/* One line, and only when there is an edition to open. Editions are in English. */}
+      {lang === "en" && weeklies[0]?.seats && <p className="gh-week"><Link href={`/news/${weeklies[0].date}`}><span>This week in 120 seats</span> {weeklies[0].title}</Link></p>}
 
       <section className="gh-dates" aria-labelledby="gh-dates" data-testid="gh-lasts">
         <h2 id="gh-dates">{pageText(lang)("The dates that could end it")}</h2>
