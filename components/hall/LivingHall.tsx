@@ -4,6 +4,7 @@ import { preload } from "react-dom";
 import type { HallData } from "@/lib/hall/build";
 import type { HallWords } from "@/lib/hall/words";
 import { editionPath, type Lang } from "@/lib/i18n";
+import "@/components/own-words.css";
 import "./living-hall.css";
 
 type Shown = "floor" | "time" | "past" | "today" | "maybe" | "hint" | "pick" | "why" | "whyLong" | "close" | "details" | "about" | "failed" | "again" | "send";
@@ -14,7 +15,7 @@ type Shown = "floor" | "time" | "past" | "today" | "maybe" | "hint" | "pick" | "
  * (app/api/hall) load after it, so a slow phone reads first and watches second. The engine owns everything inside this
  * frame once it starts, so nothing here may change with state except the two notices.
  */
-export default function LivingHall({ lang, first, words: t, guest, children }: { lang: Lang; /** In a widget on another site: the moment to open on (engine.js). */ guest?: { start: string; site: string }; first: { when: string; title: string; text: string; era: "past" | "now" | "maybe" }; words: Pick<HallWords, Shown>; children?: ReactNode }) {
+export default function LivingHall({ lang, first, words: t, guest, opens, children }: { /** Open on this moment, not on today, though the address is the home page's. */ opens?: string; lang: Lang; /** In a widget on another site: the moment to open on (engine.js). */ guest?: { start: string; site: string }; first: { when: string; title: string; text: string; era: "past" | "now" | "maybe" }; words: Pick<HallWords, Shown>; children?: ReactNode }) {
   const root = useRef<HTMLDivElement>(null), [tries, setTries] = useState(0), [failed, setFailed] = useState(false), url = `/api/hall/${lang}`, start = guest?.start, site = guest?.site, home = editionPath("/", lang)!;
   preload(url, { as: "fetch", crossOrigin: "anonymous" });
   useEffect(() => {
@@ -25,7 +26,7 @@ export default function LivingHall({ lang, first, words: t, guest, children }: {
     return () => { left = true; stop?.(); };
   }, [url, home, tries, start, site]);
   return (
-    <div className="lh" ref={root} data-era={first.era} data-testid="living-hall">
+    <div className="lh" ref={root} data-era={first.era} data-opens={opens} data-testid="living-hall">
       <div className="lh-box">
         <div id="hall-words" aria-live="polite">
           <div id="hall-line"><p id="hall-when">{first.when}</p><button type="button" id="hall-why">{t.why}</button></div>

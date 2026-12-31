@@ -4,6 +4,7 @@ import "@/components/interactives.css";
 import "@/components/coalition.css";
 import CoalitionBuilder, { type Preset } from "@/components/CoalitionBuilder";
 import { PollSources, ProfileSources } from "@/components/Sources";
+import VoteDay from "@/components/VoteDay";
 import GoOn, { openCall } from "@/components/GoOn";
 import SourcesBox from "@/components/SourcesBox";
 import { localizeStanceMap, stanceMap, type StanceMap } from "@/lib/cohesion";
@@ -16,7 +17,8 @@ import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
 import { profileIdOf, sittingParties } from "@/lib/sitting-house";
 import { resultsAsPoll } from "@/lib/results";
-import { fetchCount, resultsConfig } from "@/lib/results-live";
+import { israelDate } from "@/lib/home-since";
+import { fetchCount, resultsConfig, resultsNow } from "@/lib/results-live";
 import { listSharesForRender } from "@/lib/list-shares-server";
 import { ListSharesProvider } from "@/components/list-status/ListSharesProvider";
 import { POST_COUNT } from "@/lib/i18n/post-count";
@@ -113,6 +115,7 @@ export default async function BuilderPage({ lang, revalidate, revision }: { lang
   return (
     <div className="ix builder-page">
       <div className="wrap">
+        {!revision && <VoteDay lang={lang} today={israelDate(resultsNow())} />}
         <ListSharesProvider shares={shares}>
           <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} next={<GoOn lang={lang} />} call={lang === "en" ? openCall()?.id : undefined} />
         </ListSharesProvider>

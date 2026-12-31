@@ -6,7 +6,9 @@ import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
 import EmailSignup from "@/components/weekly/EmailSignup";
 import { calls, callView } from "@/lib/calls";
+import { voteDay } from "@/lib/vote-day";
 import { weeklies } from "@/lib/weekly";
+import { CallLink } from "@/components/VoteDay";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
@@ -69,11 +71,13 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
     return { id: f.id, name: name(f.id), seats: f.seats, role, style: paint(f), title: `${name(f.id)}, ${gg.roles[role]}: ${n(f.seats)}`,
       without: row && { left: n(row.left), short: short!, line: `${gg.leaves.without(name(f.id))}: ${n(row.left)} (${short})`, href: editionPath(withoutPartner(f.id), lang)! } };
   }));
-  const living = hallLangs.includes(lang) ? hallFrame(lang, today, moment) : null;
+  // On the day of a big vote, and the day after, the 120 seats open on it.
+  const opens = moment ? undefined : voteDay(today)?.slug ?? undefined, living = hallLangs.includes(lang) ? hallFrame(lang, today, moment ?? opens) : null;
   // If the next edition was held back, the last one stays, under its own dates.
   const edition = weeklies[0], isLatest = edition && Date.parse(today) - Date.parse(edition.date) <= 8 * 86_400_000;
   const side = (
     <>
+      <CallLink v={voteDay(today)} lang={lang} today={today} />
       {/* First under the 120 seats, and only when there is an edition to open. Editions are in English. */}
       {lang === "en" && edition && <p className="gh-week"><Link href={`/news/${edition.date}`}><span>{isLatest ? "This week in 120 seats" : `The week to ${mediumDate(edition.to)}`}</span> {edition.title}</Link></p>}
       <ul className="gh-roles">{ROLES.filter((r) => seatsOf(r) > 0).map((r) => <li key={r} className={`gh-r-${r}`}><i aria-hidden="true" /><b>{n(seatsOf(r))}</b> <span>{gg.roles[r]}</span></li>)}</ul>
@@ -85,7 +89,7 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
     <div className={living ? "gov-home gh-living" : "gov-home"} data-testid="government-home">
       {living ? (
         <section id="gh-who" aria-labelledby="hall-title" data-testid="gh-who">
-          <LivingHall lang={lang} first={living.first} words={living.words}>{side}</LivingHall>
+          <LivingHall lang={lang} first={living.first} words={living.words} opens={opens}>{side}</LivingHall>
         </section>
       ) : (
         <section className="gh-hero wrap" id="gh-who" aria-labelledby="gh-lasts" data-testid="gh-who">

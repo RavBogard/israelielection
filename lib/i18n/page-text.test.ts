@@ -35,6 +35,7 @@ import Opposition from "@/components/opposition/Opposition";
 import PartiesNow from "@/components/parties/PartiesNow";
 import GoOn from "@/components/GoOn";
 import PartyNow from "@/components/profile/PartyNow";
+import { bigVotes } from "@/lib/vote-day";
 import WidgetsPage from "@/components/pages/WidgetsPage";
 import { EMBED_WORDS } from "@/components/embeds/words";
 import { PAGE_META } from "@/lib/page-meta";
@@ -82,7 +83,7 @@ function render(lang: Lang) {
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
   hallData(lang, "2026-12-30");
-  pageDict(lang, [...nowStrings(), ...may9Strings(), ...EMBED_WORDS, ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...bigVotes.flatMap((c) => [c.title, c.passed, c.failed]), "The Knesset is due to vote today", "Passing takes more votes for than against. No votes are on the record yet.", "How the vote went", "See it in the 120 seats", ...nowStrings(), ...may9Strings(), ...EMBED_WORDS, ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }

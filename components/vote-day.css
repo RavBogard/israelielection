@@ -1,0 +1,8 @@
+/* The note that leads the Coalition Builder, and the home page's button to call the vote, while a big vote is on (components/VoteDay.tsx). */
+.gh-living .vd-call { flex: 1 0 100%; margin: 0 0 14px; padding: 13px 18px; border-radius: var(--r); background: var(--ink); color: var(--bg); font-weight: 600; text-align: center; text-decoration: none; }
+.vote-day { margin: 18px 0; padding: 14px 18px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--sheet); color: var(--ink); }
+.vote-day p { margin: 0; }
+.vote-day .vd-when { font: 600 14.5px/1.4 var(--body); }
+.vote-day .vd-title { font: 700 22px/1.2 var(--display); text-wrap: balance; }
+.vote-day .vd-go { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.vote-day .vd-go a { padding-block: 8px; font-weight: 600; }

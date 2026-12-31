@@ -22,8 +22,10 @@ import { pageText, sourceName } from "@/lib/i18n/page-text";
 import { personName } from "@/lib/i18n/standing-home";
 import { castOf, couldVote, members, partyLine, voteUrl, votes, type Member } from "@/lib/knesset";
 import { memberPath, nameIn } from "@/lib/knesset-people";
+import { ownWordsOn, type OwnWords } from "@/lib/own-words";
 import { partyRoles } from "@/lib/party-now";
 import { ISSUES } from "@/lib/positions";
+import { bigVotes, dueToday, resultOf } from "@/lib/vote-day";
 import { HALL_ABOUT, HALL_WORDS, type HallWords } from "./words";
 
 export type Src = [name: string, url: string];
@@ -40,10 +42,10 @@ export type Stop = {
   co?: number | null;
   parts?: [party: string, name: string, seats: number, role: "c" | "s" | "o"][]; unknown?: boolean;
   seats?: Seat[]; names?: Record<string, string>; old?: boolean; need61?: boolean; counts?: [number, number];
-  turn?: number; test?: "budget" | "dissolve"; hinge?: string[]; circled?: string; start?: number; forks?: Fork[];
+  turn?: number; test?: "budget" | "dissolve"; hinge?: string[]; circled?: string; start?: number; forks?: Fork[]; /** The case on each side, quoted (lib/own-words.ts). */ both?: OwnWords | null;
 };
 export type HallIssue = {
-  id: string; ask: string; said: string; signed: string; stances: [string, string][]; note: string; clauses: [string, string][]; soFar: string | null; src: Src[];
+  id: string; ask: string; said: string; signed: string; stances: [string, string][]; note: string; clauses: [string, string][]; soFar: string | null; src: Src[]; both?: OwnWords | null;
   pos: Record<string, { stance: string | null; text: string; source: string; url: string; via: boolean }>;
 };
 export type HallData = {
@@ -142,14 +144,19 @@ function record(lang: Lang, today: string): HallData {
     ...vote(46965, "Who runs the committees", "61 to 44 for the Knesset’s permanent committees, the first recorded vote since the swearing-in where this side reached 61.", ["Members of the Joint List and Ra’am were given committees to chair."], partyRoles.parties.raam.sources.slice(1, 2)),
     ...vote(46978, "A second try, and a crossing", "38 votes, one of them from Eisenkot’s own party. The record does not say why.", [motions.text], motions.sources, true),
   );
+  // A big vote joins the strip by itself once data/calls.json names it, unless a stop above already tells it.
+  for (const c of bigVotes) { const r = resultOf(c); if (r && !stops.some((x) => x.id === `v${r.vote.id}`)) stops.push(...vote(r.vote.id, r.title, r.title, [], []).map((x) => ({ ...x, id: `call-${c.id}`, s: t(r.passed ? HALL_WORDS.passes : HALL_WORDS.fails, String(r.vote.for.length), String(r.vote.against.length)) }))); }
   stops.sort((a, b) => a.date.localeCompare(b.date));
+  // On the day of a big vote, today's seats ask how it will go.
+  const due = bigVotes.find((c) => dueToday(c, today)), voting: Partial<Stop> = due ? { when: t("The Knesset is due to vote today"), t: t(due.title), s: t("Passing takes more votes for than against. No votes are on the record yet.") } : {};
   stops.push(at("now", checked, { kind: "now", lab: t(HALL_WORDS.today), when: t(HALL_WORDS.asOf, mediumDate(checked, lang)), co: g.factions.filter((f) => f.role === "coalition").reduce((n, f) => n + f.seats, 0),
     t: GOVERNMENT_HOME[lang].lasts.q, s: t("Gadi Eisenkot’s five parties are seven short of 61. Ra’am’s eight, from outside, make it 62."), txt: [t(g.standfirst), t(endings.standfirst)], src: srcs([g.vote.source, ...g.factionsSources.slice(0, 1)]),
-    seats: line.map((l, k) => [k, String(l.at(-1)!.id), l.at(-1)!.faction, "n", 0]) }));
+    seats: line.map((l, k) => [k, String(l.at(-1)!.id), l.at(-1)!.faction, "n", 0]), ...voting }));
 
   /* The dates ahead. A date that has passed, or a step that is done, leaves the strip by itself. */
   const side = (id: string, change: Record<string, Vote> = {}): Record<string, Vote> => { const { [DISSENTERS]: rebels, ...rest } = endings.scenarios.find((s) => s.id === id)!.votes; return { ...rest, rebels, ...change }; };
-  const ahead = (s: DatedStep) => stepState(s, today) === "ahead";
+    /** Still open: its last day has not passed, and it has not been voted through. */
+  const ahead = (s: DatedStep, stop?: string) => !bigVotes.some((c) => c.stop === stop && resultOf(c)?.passed) && stepState(s, today) === "ahead";
   type Ahead = Omit<Stop, "lab" | "when" | "era" | "s" | "kind" | "turn"> & { open: boolean; lab?: string; about?: string; setup: string };
   const tension = (id: string) => t(g.tensions.find((x) => x.id === id)!.text), raam = dated("raam"), law = dated("service-law"), budget = dated("budget");
   const turns = ([
@@ -159,17 +166,17 @@ function record(lang: Lang, today: string): HallData {
     { id: "f-raam", open: ahead(raam), date: raam.date, about: t("About {0}", brief(raam.date)), test: "budget", hinge: ["raam"], circled: t("Ra’am’s eight"), start: 1, t: t("Does Ra’am keep backing the government?"), setup: t("Its leader reportedly gave Eisenkot a month to let it in."),
       forks: [{ label: t("It votes yes"), side: side("december"), text: t("With its votes, a budget passes by seven votes.") }, { label: t("It sits out"), side: side("no-raam"), text: t("If it only sits out, a budget fails by one vote.") }],
       txt: [t(raam.text), t(watched.find((w) => w.id === "raam")!.ifMissed), tension("raam")], src: srcs([raam.source]) },
-    { id: "f-law", open: ahead(law), date: law.date, test: "budget", hinge: ["utj"], circled: t("UTJ’s five"), start: 1, t: t("Does UTJ turn over the draft?"), setup: t("A service law is due. Until it passes, no final budget vote."),
+    { id: "f-law", open: ahead(law, "f-law"), date: law.date, test: "budget", hinge: ["utj"], circled: t("UTJ’s five"), start: 1, t: t("Does UTJ turn over the draft?"), setup: t("A service law is due. Until it passes, no final budget vote."),
       forks: [{ label: t("UTJ stays"), side: side("december"), text: t("If UTJ stays, a budget passes by seven votes.") }, { label: t("UTJ votes no"), side: side("no-utj"), text: t("If UTJ votes no, a budget fails by three votes.") }],
       txt: [t(law.text), t("If the law is late, UTJ may vote against the government from {0} and against the budget from {1}, by our reading of its agreement.", longDate(utjFree, lang), longDate(utjReleased, lang)), tension("draft")], src: srcs([law.source, endings.lanesSources[0]]) },
-    { id: "f-budget", open: ahead(budget), date: budget.date, test: "budget", hinge: ["utj", "raam"], circled: t("UTJ’s five and Ra’am’s eight"), start: 0, t: t("Is there a budget by the last day?"), setup: t("This deadline is law."),
+    { id: "f-budget", open: ahead(budget, "f-budget"), date: budget.date, test: "budget", hinge: ["utj", "raam"], circled: t("UTJ’s five and Ra’am’s eight"), start: 0, t: t("Is there a budget by the last day?"), setup: t("This deadline is law."),
       forks: [{ label: t("Both stay"), side: side("december"), text: t("If Ra’am and UTJ both stay, it passes and the government carries on.") }, { label: t("Both turn"), side: side("no-utj", { raam: "abstain" }), text: t("If both turn, it fails. The next day the Knesset dissolves.") }],
       txt: [t(budget.text), t(endings.deadline.text)], src: srcs([budget.source, ...endings.deadline.sources]) },
   ] as Ahead[]).filter((x) => x.open).map(({ open, ...x }) => (void open, x));
   stops.push(at("f-ahead", checked, { kind: "road", era: "maybe", lab: t("To come"), when: t("From here on, nothing has happened yet"), t: t("The possible turning points"), s: t("Each date ahead asks one question. The seats show both answers. Most turn on these 17 votes."), src: [],
     txt: [t("The 17 are Ra’am’s eight, United Torah Judaism’s other five, and the four coalition members who voted against the government on its first day. Which 17 to watch is our reading. The Joint List and others could matter too."), t("At each stop, choose an answer and watch who crosses. Or hold any party and drag it to try your own.")] }));
-  turns.forEach(({ setup, about, lab, ...x }, i) => stops.push({ ...x, kind: "what", era: "maybe", s: setup, turn: i + 1, lab: lab ?? brief(x.date), when: t(HALL_WORDS.turn, String(i + 1), String(turns.length), about ?? brief(x.date)) }));
-  if (ahead(budget)) {
+  turns.forEach(({ setup, about, lab, ...x }, i) => stops.push({ ...x, both: ownWordsOn(x.id, lang), kind: "what", era: "maybe", s: setup, turn: i + 1, lab: lab ?? brief(x.date), when: t(HALL_WORDS.turn, String(i + 1), String(turns.length), about ?? brief(x.date)) }));
+  if (ahead(budget, "f-budget")) {
     const route = fullRoute(endings.routes.find((r) => r.id === "budget")!);
     stops.push(at("f-empty", dissolvedOn, { kind: "empty", era: "maybe", when: t(HALL_WORDS.noBudget, mediumDate(dissolvedOn, lang)), t: t("No budget? The Knesset empties"), s: t("If none has passed by {0}, the Knesset dissolves by law. Nobody has to vote for it.", longDate(budget.date, lang)),
       txt: [t(route.text), t(route.after).replace("{dissolved}", longDate(dissolvedOn, lang)).replace("{election}", longDate(budgetElection, lang))], src: srcs(route.sources) }));
@@ -180,7 +187,7 @@ function record(lang: Lang, today: string): HallData {
     const data = ISSUES[axis], list = clauses.map((c) => agreements.clauses.find((x) => x.id === c)!), p = promise ? promises.find((x) => x.id === promise) : null, state = p && promiseState(p, today);
     const docs = [...new Set(list.flatMap((c) => c.refs.map((r) => r.doc)))].map(docOf);
     return {
-      id, ask: t(ask), said: t(said), signed: t(signed), stances: data.stances!.map((s, i) => [s.id, positionText(file, data, `stances.${i}.label`, lang).text]), note: positionText(file, data, "note", lang).text,
+      id, both: ownWordsOn(id, lang), ask: t(ask), said: t(said), signed: t(signed), stances: data.stances!.map((s, i) => [s.id, positionText(file, data, `stances.${i}.label`, lang).text]), note: positionText(file, data, "note", lang).text,
       clauses: list.map((c) => [t(c.title), t(c.text)]), soFar: p && state ? `${t(state === "passed" ? "Date passed, not yet checked" : agreements.grades[state].name)}. ${p.texts.map((x) => t(x)).join(" ")}` : null,
       src: [...docs.map((d): Src => [t("{0} (Hebrew)", t(d.name)), d.url]), ...list.flatMap((c) => srcs(c.sources))],
       pos: Object.fromEntries(g.factions.map((f) => {
