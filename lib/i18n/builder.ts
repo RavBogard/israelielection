@@ -48,6 +48,8 @@ const en = {
   pledgeMark: "Pledge conflict",
   roleFor: (name: string) => `Role for ${name}`,
   roles: { cabinet: "Cabinet coalition", support: "Outside support", opposition: "Opposition", abstain: "Hypothetical abstention" } as Record<RoleKey, string>,
+  /** On a party's card, where a phone leaves room for two short words. */
+  cardRoles: { cabinet: "In the cabinet", support: "From outside", opposition: "Opposition", abstain: "Abstains" } as Record<RoleKey, string>,
   outsideWord: { opposition: "Against", support: "Outside support", abstain: "Abstains", cabinet: "Cabinet" } as Record<RoleKey, string>,
   close: "Close",
 
@@ -57,7 +59,7 @@ const en = {
 
   // Named arrangements
   scenariosLabel: "Load a named arrangement",
-  scenariosLead: "Or load a named arrangement",
+  scenariosLead: "Or start from one of these",
   startOver: "Start over",
   /** The outgoing government's then-and-now line: label (names) held seats in year; its parties have n in poll. */
   thenNow: (label: string, names: string, seats: number, year: number, now: string, poll: string) => `${label} (${names}) held **${seats}** seats in ${year}; its parties have **${now}** in ${poll}.`,
@@ -107,7 +109,7 @@ const en = {
   needed: (names: string[]) => `If any one of ${names.join(", ")} votes against rather than for, this first vote no longer passes.`,
   outsideHead: "Partners outside the cabinet",
   outsideNote: "Tap a list to switch it between against, outside support and abstaining.",
-  listEmpty: "Tap a slip, or load a named arrangement above, to add a party.",
+  listEmpty: "Tap a slip, or choose a starting point above, to add a party.",
   confidenceSummary: "What the first vote does and does not show",
   approximate: "Poll averages can be fractional. These totals illustrate relative support; real MKs cast whole votes. This is not a forecast of their vote.",
   confidenceNote: "Outside support here concerns the initial vote; it promises no ministers or future budget support. Cabinet refusals do not prove a party will refuse outside support or abstention. Replacing an existing government through constructive no-confidence requires 61 MKs to support an alternative government.",

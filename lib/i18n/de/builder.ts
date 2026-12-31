@@ -29,6 +29,7 @@ const en: BuilderText = {
     tipConflict: (tip: string) => `${tip}. Eine Zusage steht dieser Koalition entgegen`,
     pledgeMark: "Widerspruch zu einer Zusage",
     roleFor: (name: string) => `Rolle f\u00FCr ${name}`,
+    cardRoles: { cabinet: "Im Kabinett", support: "Von außen", opposition: "Opposition", abstain: "Enthält sich" },
     roles: { cabinet: "Koalition im Kabinett", support: "Unterst\u00FCtzung von au\u00DFen", opposition: "Opposition", abstain: "Angenommene Enthaltung" } as Record<RoleKey, string>,
     outsideWord: { opposition: "Dagegen", support: "Unterst\u00FCtzung von au\u00DFen", abstain: "Enth\u00E4lt sich", cabinet: "Kabinett" } as Record<RoleKey, string>,
     close: "Schlie\u00DFen",

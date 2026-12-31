@@ -29,6 +29,7 @@ const en: BuilderText = {
     tipConflict: (tip: string) => `${tip}。此联盟违背一项承诺`,
     pledgeMark: "与承诺冲突",
     roleFor: (name: string) => `${name}的角色`,
+    cardRoles: { cabinet: "入阁", support: "阁外支持", opposition: "反对派", abstain: "弃权" },
     roles: { cabinet: "政府联盟", support: "外部支持", opposition: "反对派", abstain: "假定弃权" } as Record<RoleKey, string>,
     outsideWord: { opposition: "反对", support: "外部支持", abstain: "弃权", cabinet: "政府" } as Record<RoleKey, string>,
     close: "关闭",

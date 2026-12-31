@@ -4,6 +4,7 @@
  * rest is read from the site's own records, so a correction there reaches the hall by itself. Server only: the page
  * fetches the result from app/api/hall. No odds, and no order of likelihood.
  */
+import { americanLine, type AmericanLine } from "@/lib/american-lines";
 import { factionName } from "@/components/gov-graphics/names";
 import billsJson from "@/data/bills.json";
 import historyJson from "@/data/hall-history.json";
@@ -42,10 +43,10 @@ export type Stop = {
   co?: number | null;
   parts?: [party: string, name: string, seats: number, role: "c" | "s" | "o"][]; unknown?: boolean;
   seats?: Seat[]; names?: Record<string, string>; old?: boolean; need61?: boolean; counts?: [number, number];
-  turn?: number; test?: "budget" | "dissolve"; hinge?: string[]; circled?: string; start?: number; forks?: Fork[]; /** The case on each side, quoted (lib/own-words.ts). */ both?: OwnWords | null;
+  turn?: number; test?: "budget" | "dissolve"; hinge?: string[]; circled?: string; start?: number; forks?: Fork[]; /** The case on each side, quoted (lib/own-words.ts). */ both?: OwnWords | null; /** What it touches in the United States (lib/american-lines.ts). */ us?: AmericanLine | null;
 };
 export type HallIssue = {
-  id: string; ask: string; said: string; signed: string; stances: [string, string][]; note: string; clauses: [string, string][]; soFar: string | null; src: Src[]; both?: OwnWords | null;
+  id: string; ask: string; said: string; signed: string; stances: [string, string][]; note: string; clauses: [string, string][]; soFar: string | null; src: Src[]; both?: OwnWords | null; us?: AmericanLine | null;
   pos: Record<string, { stance: string | null; text: string; source: string; url: string; via: boolean }>;
 };
 export type HallData = {
@@ -187,7 +188,7 @@ function record(lang: Lang, today: string): HallData {
     const data = ISSUES[axis], list = clauses.map((c) => agreements.clauses.find((x) => x.id === c)!), p = promise ? promises.find((x) => x.id === promise) : null, state = p && promiseState(p, today);
     const docs = [...new Set(list.flatMap((c) => c.refs.map((r) => r.doc)))].map(docOf);
     return {
-      id, both: ownWordsOn(id, lang), ask: t(ask), said: t(said), signed: t(signed), stances: data.stances!.map((s, i) => [s.id, positionText(file, data, `stances.${i}.label`, lang).text]), note: positionText(file, data, "note", lang).text,
+      id, both: ownWordsOn(id, lang), us: americanLine(id, lang), ask: t(ask), said: t(said), signed: t(signed), stances: data.stances!.map((s, i) => [s.id, positionText(file, data, `stances.${i}.label`, lang).text]), note: positionText(file, data, "note", lang).text,
       clauses: list.map((c) => [t(c.title), t(c.text)]), soFar: p && state ? `${t(state === "passed" ? "Date passed, not yet checked" : agreements.grades[state].name)}. ${p.texts.map((x) => t(x)).join(" ")}` : null,
       src: [...docs.map((d): Src => [t("{0} (Hebrew)", t(d.name)), d.url]), ...list.flatMap((c) => srcs(c.sources))],
       pos: Object.fromEntries(g.factions.map((f) => {
@@ -197,6 +198,7 @@ function record(lang: Lang, today: string): HallData {
     };
   };
   const rule = (id: "budget" | "dissolve") => { const x = endings.tests.find((y) => y.id === id)!; return { ask: t(x.ask), pass: t(x.pass), fail: t(x.fail) }; };
+  for (const s of stops) s.us = americanLine(s.id, lang);
   return {
     rtl: isRtl(lang), step: ["en", "he"].includes(lang) ? 68 : 80, stops, party, members: people,
     words: Object.fromEntries(Object.entries(HALL_WORDS).map(([k, x]) => [k, t(x)])) as HallWords, about: HALL_ABOUT.map(([h, p]) => [t(h), t(p)]),

@@ -30,6 +30,7 @@ import { PATH as MAY_9 } from "@/lib/may-9";
 import { withoutPartner } from "@/lib/sitting-house";
 import GovernmentChamber, { type HallParty } from "./GovernmentChamber";
 import LivingHall from "./hall/LivingHall";
+import { HALL_WORDS } from "@/lib/hall/words";
 import { DatesGlyph, EndsGlyph, LeavesGlyph, MayGlyph, PartiesGlyph, SlipsGlyph, StrainsGlyph } from "./GovernmentHomeGlyphs";
 import { VoteMapGlyph } from "./HomeGlyphs";
 import "./government-home.css";
@@ -80,6 +81,7 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
       <CallLink v={voteDay(today)} lang={lang} today={today} />
       {/* First under the 120 seats, and only when there is an edition to open. Editions are in English. */}
       {lang === "en" && edition && <p className="gh-week"><Link href={`/news/${edition.date}`}><span>{isLatest ? "This week in 120 seats" : `The week to ${mediumDate(edition.to)}`}</span> {edition.title}</Link></p>}
+      <h2 className="gh-asof">{pageText(lang)(HALL_WORDS.asOf, mediumDate(g.checked, lang))}</h2>
       <ul className="gh-roles">{ROLES.filter((r) => seatsOf(r) > 0).map((r) => <li key={r} className={`gh-r-${r}`}><i aria-hidden="true" /><b>{n(seatsOf(r))}</b> <span>{gg.roles[r]}</span></li>)}</ul>
       <ul className="gh-links"><To lang={lang} path="/government#gio-who">{t.links.who}</To><To lang={lang} path="/opposition">{t.links.opposition}</To></ul>
       <Src lang={lang} list={[g.vote.source]} />

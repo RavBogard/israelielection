@@ -154,13 +154,13 @@ function Slip({ p, poll, on, onToggle, onProfile, role, onRole, conflict, lang, 
       </button>
       <div className="foot">
         {profile}
-        {conflict && <span className="pmark">{T.pledgeMark}</span>}
+        {conflict && <a className="pmark" href="#pledge-notes">{T.pledgeMark}</a>}
       </div>
       {changedFrom && <p className="changed-from">{textFrom(dict)("Changed. Today: {0}", textFrom(dict)(NOW_WORDS.roles[changedFrom]))}</p>}
       {role !== "opposition" && (
         <label className="role-picker">{T.roleFor(name)}
           <select value={role} onChange={(e) => onRole(e.target.value as SupportRole)}>
-            {(Object.keys(ROLE_LABELS) as SupportRole[]).map((value) => <option key={value} value={value}>{T.roles[value]}</option>)}
+            {(Object.keys(ROLE_LABELS) as SupportRole[]).map((value) => <option key={value} value={value}>{T.cardRoles[value]}</option>)}
           </select>
         </label>
       )}
@@ -215,7 +215,7 @@ function Warns({ warns, lang, dict, outcomes = false }: { warns: Warning[]; lang
   if (!warns.length) return null;
   const T = builder[lang];
   return (
-    <div className="warns">
+    <div className="warns" id="pledge-notes">
       {warns.map((w) => (
         <div key={w.id} className={`warn${w.kind === "condition" ? " info" : ""}`}>
           <b>{w.kind === "condition" ? T.warnCondition : T.warnPledge}</b>

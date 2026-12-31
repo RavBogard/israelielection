@@ -48,7 +48,7 @@ export default function LivingHall({ lang, first, words: t, guest, opens, childr
         </div>
         <div id="hall-strip"><button type="button" id="hall-ask">{t.pick}</button><button type="button" id="hall-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8" /></svg><span aria-live="polite">{t.send}</span></button><div id="hall-chips" /></div>
       </div>
-      <div className="lh-foot">{children}<button type="button" id="hall-about">{t.about}</button></div>
+      <div className="lh-foot"><div id="hall-us" hidden />{children}<button type="button" id="hall-about">{t.about}</button></div>
       <div id="hall-veil" hidden />
       <div id="hall-sheet" role="dialog" aria-modal="true" aria-label={t.details} tabIndex={-1} inert><button type="button" id="hall-close" aria-label={t.close} /><div id="hall-body" /></div>
     </div>
