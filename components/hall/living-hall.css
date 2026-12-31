@@ -17,8 +17,8 @@
 #hall-us{flex:1 0 100%;padding:0 0 18px;margin-bottom:12px;border-bottom:1px solid var(--line)}#hall-us[hidden]{display:none}
 #hall-us h2{margin:0 0 4px;font:700 19px/1.25 var(--display)}#hall-us p{margin:0 0 6px;font-size:17px;line-height:1.45;max-width:60ch}#hall-us small{display:block;font-size:13.5px;color:var(--ink-3)}#hall-us small a{color:inherit}#hall-us .more{display:inline-block;padding:10px 0 4px;font-weight:600;color:var(--ink)}
 /* Under a moment that is not today, the figures below the seats say whose they are. */
-.lh .gh-asof{display:none}.lh:not([data-era=now]) .gh-asof{display:block;flex:1 0 100%;margin:6px 0 0;font:700 19px/1.25 var(--display)}
-.lh #hall-about{min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lh .gh-asof{display:none}.lh.lh:not([data-era=now]) .lh-foot h2.gh-asof{display:block;flex:1 0 100%;margin:6px 0 0;font:700 19px/1.25 var(--display)}
+.lh :is(#hall-about,#hall-full){min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .lh-failed{position:absolute;inset:auto 16px 40%;margin:0;text-align:center}.lh-failed button{min-height:44px;font-weight:600;text-decoration:underline}
 #hall-words{padding:2px 16px 0;height:164px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}#hall-sub b{font-weight:700}
 #hall-when{margin:0;font-size:14px;font-weight:600;color:var(--h-soft)}
@@ -79,4 +79,10 @@
 #hall-words.tight #hall-title{font-size:21px;margin-bottom:3px}#hall-words.tight #hall-sub{font-size:14px;line-height:1.32}
 @container hall (max-height:610px){#hall-words.tight #hall-title{font-size:19px;margin-bottom:1px}#hall-words.tight #hall-sub{line-height:1.26}}
 @container hall (max-height:630px){.lh-box.issue #hall-track{display:none}}
+.lh #hall-full[hidden]{display:none}
+/* Full screen: the same picture at a size a room can read. */
+.lh:fullscreen{background:var(--h-bg);overflow:hidden}.lh:fullscreen .lh-foot{display:none}.lh:fullscreen .lh-box{height:100vh;border:0;padding-inline:max(24px,(100% - 1500px)/2)}
+.lh:fullscreen #hall-words{height:clamp(170px,23vh,250px)}.lh:fullscreen #hall-title{font-size:clamp(40px,6.4vh,68px)}.lh:fullscreen #hall-sub{font-size:clamp(20px,3vh,32px);max-width:62ch}.lh:fullscreen :is(#hall-when,#hall-why){font-size:clamp(16px,2vh,22px)}
+.lh:fullscreen #hall-hint{display:none}.lh:fullscreen #hall-numl{font-size:clamp(16px,2.2vh,24px)}.lh:fullscreen .mk.big{font-size:clamp(16px,2.2vh,24px)}.lh:fullscreen .mk.big b{font-size:clamp(44px,7vh,76px)}.lh:fullscreen #hall-chips button{font-size:clamp(15px,1.9vh,20px)}
+.lh:fullscreen #hall-sheet{width:min(100%,900px);max-height:74vh;font-size:20px}.lh:fullscreen #hall-sheet small{font-size:16px}
 @media(prefers-reduced-motion:reduce){.lh *{animation:none!important;transition:none!important}}

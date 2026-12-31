@@ -7,7 +7,7 @@ import { editionPath, type Lang } from "@/lib/i18n";
 import "@/components/own-words.css";
 import "./living-hall.css";
 
-type Shown = "floor" | "time" | "past" | "today" | "maybe" | "hint" | "pick" | "why" | "whyLong" | "close" | "details" | "about" | "failed" | "again" | "send";
+type Shown = "floor" | "time" | "past" | "today" | "maybe" | "hint" | "pick" | "why" | "whyLong" | "close" | "details" | "about" | "full" | "failed" | "again" | "send";
 
 /**
  * The hall of 120 seats at the top of the home page: swipe it to move through time, hold a party to carry it, tap a seat
@@ -48,7 +48,7 @@ export default function LivingHall({ lang, first, words: t, guest, opens, childr
         </div>
         <div id="hall-strip"><button type="button" id="hall-ask">{t.pick}</button><button type="button" id="hall-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8" /></svg><span aria-live="polite">{t.send}</span></button><div id="hall-chips" /></div>
       </div>
-      <div className="lh-foot"><div id="hall-us" hidden />{children}<button type="button" id="hall-about">{t.about}</button></div>
+      <div className="lh-foot"><div id="hall-us" hidden />{children}<button type="button" id="hall-full" hidden>{t.full}</button><button type="button" id="hall-about">{t.about}</button></div>
       <div id="hall-veil" hidden />
       <div id="hall-sheet" role="dialog" aria-modal="true" aria-label={t.details} tabIndex={-1} inert><button type="button" id="hall-close" aria-label={t.close} /><div id="hall-body" /></div>
     </div>
