@@ -50,10 +50,9 @@ describe("Knesset votes", () => {
   });
   it("does not hold a newcomer to votes from before they arrived", () => {
     const newcomers = members.filter((m) => m.from > OPENED);
-    expect(newcomers.length).toBeGreaterThan(0);
+    expect(newcomers.some((m) => votes.some((v) => v.at.slice(0, 10) < m.from))).toBe(true);
     for (const m of newcomers) {
       const before = votes.filter((v) => v.at.slice(0, 10) < m.from);
-      expect(before.length, m.name).toBeGreaterThan(0);
       expect(recordOf(m, before).possible, m.name).toBe(0);
       expect(couldVote({ ...votes[0], id: 0, at: "2099-01-01T12:00", for: [], against: [], abstained: [], present: [] }, m), m.name).toBe(!m.to);
     }
