@@ -65,7 +65,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
   const closed = closedBy(pollsClose);
   const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestSummary: weeklies[0]?.date }, lang);
   const english = (n: NavItem) => n.hrefLang === "en" ? ` ${t.inEnglish}` : "";
-  return <html lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"} className={`${frank.variable} ${sans.variable} ${isRtl(lang) ? arabic.variable : ""}`}>
+  return <html lang={lang} suppressHydrationWarning dir={isRtl(lang) ? "rtl" : "ltr"} className={`${frank.variable} ${sans.variable} ${isRtl(lang) ? arabic.variable : ""}`}>
     <body className="min-h-screen flex flex-col">
       <Provider><SeatContextProvider initial={seatContext}>
         <ChromeGate><a href="#main" className="skip">{t.skip}</a>

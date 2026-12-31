@@ -1,0 +1,50 @@
+/* The small widgets (components/embeds): each fits an article column from 280 pixels up. */
+.ew-h { margin: 0; font: 700 22px/1.15 var(--display); color: var(--ink); text-wrap: balance; }
+.ew-when { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.embed-page .ew-text { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--text); max-width: 62ch; }
+.ew-text small { font-size: 13px; color: var(--ink-2); }
+.embed-page .ew-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.ew-bar { margin-top: 18px; }
+
+/* A vote: for and against side by side, whoever did neither under them. */
+.ew-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 16px; }
+.ew-side { min-width: 0; border-top: 1px solid var(--line-2); padding-top: 8px; }
+.ew-for, .ew-against { border-top: 3px solid var(--ink); }
+.ew-side:nth-child(n+3) { grid-column: 1 / -1; }
+.ew-side h2 { margin: 0; font: 600 15px/1.3 var(--body); }
+.ew-side h2 b { font: 700 34px/1 var(--display); margin-inline-end: 4px; font-variant-numeric: tabular-nums; }
+.ew-side:nth-child(n+3) h2 b { font-size: 20px; }
+.ew-squares { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; }
+.ew-squares i, .ew-side li i { flex: none; inline-size: 14px; block-size: 14px; background: var(--pc); box-shadow: inset 0 0 0 1px var(--psx); }
+.ew-squares i.broke { outline: 2px solid var(--ink); outline-offset: 1px; margin: 3px; }
+.ew-side:nth-child(n+3) .ew-squares i { inline-size: 10px; block-size: 10px; background: color-mix(in srgb, var(--pc) 35%, var(--bg)); }
+.ew-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1px 12px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.ew-side h2 small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+.ew-side li i { display: inline-block; inline-size: 9px; block-size: 9px; margin-inline-end: 5px; }
+.ew-side li b { font-variant-numeric: tabular-nums; }
+.embed-page details { margin-top: 12px; }
+.embed-page summary { cursor: pointer; font-weight: 600; min-height: 28px; font-size: 14.5px; }
+.ew-names h3 { margin: 12px 0 0; font: 700 16px/1.3 var(--display); }
+.ew-names p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; }
+
+/* A party. */
+.ew-party { border-top: 8px solid var(--pc); padding-top: 12px; }
+.ew-party .ew-h { font-size: 26px; }
+.ew-facts { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; font-size: 14.5px; line-height: 1.35; }
+.ew-facts b { font: 700 48px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ew-party .gg { margin: 0 0 14px; }
+
+/* The countdown with one date, and the vote a reader sets. */
+.embed-page .db-one .db-cards { grid-template-columns: minmax(0, 1fr); }
+.embed-page .db-one .db-left { font-size: 52px; }
+.embed-page.ge { max-width: none; margin: 0; }
+.embed-page.ge .vt { margin: 0; }
+.embed-page.ge .vt-verdict { margin-top: 12px; }
+.embed-page.ge .embed-foot { font-size: 12.5px; color: var(--ink-3); max-width: none; margin-top: 16px; }
+
+/* The bar's key: a role, then its parties. */
+.gg.gg-fkey { margin: 14px 0 0; }
+.gg-fkey p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.gg-fkey b { margin-inline-end: 6px; }
+.gg-fkey span { white-space: nowrap; margin-inline-end: 10px; }
+.gg-fkey .gg-sw { inline-size: 10px; block-size: 10px; margin-inline-end: 4px; }

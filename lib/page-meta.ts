@@ -24,7 +24,7 @@ export const PAGE_META = {
   "/abroad": { title: "Israel's new government: what changes if you live abroad", description: abroadJson.standfirst },
   "/parties": { title: "Israel's political parties in the Knesset today", description: "Every party in the Knesset, by the side it is on now. Open one for its offices and what became of its campaign pledges." },
   "/coalition-builder": { title: "Israel Coalition Builder: can you reach 61 seats?", description: "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break." },
-  "/widgets": { title: "Free widgets on Israel's government for your site", description: "Charts and a deadline countdown that keep themselves up to date. Copy one line of code to put them on your own page." },
+  "/widgets": { title: "Widgets on Israel's government for your site", description: "Knesset votes, parties, seats and a deadline countdown that keep themselves up to date. Copy the code to put them on your own page." },
 } as const;
 export type MetaPath = keyof typeof PAGE_META;
 

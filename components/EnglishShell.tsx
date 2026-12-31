@@ -59,7 +59,7 @@ export default function EnglishShell({ children, seatContext = null, government 
   // RESULTS_FIXTURE (next dev only) rehearses the night: the strip and the menus treat the polls as closed.
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   return (
-    <html lang="en" className={`${frank.variable} ${sans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${frank.variable} ${sans.variable}`}>
       <body className="min-h-screen flex flex-col"><SeatContextProvider initial={seatContext}>
         <ChromeGate>
         <a href="#main" className="skip">

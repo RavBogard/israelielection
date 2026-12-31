@@ -24,7 +24,7 @@ function seat(key: number, x: number, y: number, role: Role, list: string) {
 }
 
 /** The share card while the hand-checked government is in office: its 120 seats by party and role. Hebrew is mirrored and put in visual order by hand, because Satori cannot lay it out. */
-export async function governmentCard(lang: "en" | "he", size: { width: number; height: number }) {
+export async function governmentCard(lang: "en" | "he", size: { width: number; height: number }, headers?: Record<string, string>) {
   const he = lang === "he", t = WORDS[lang], roles = GOV_GRAPHICS[lang].roles, say = (s: string) => (he ? visualOrder(s) : s), align = he ? "flex-end" : "flex-start";
   const seats = ROLES.flatMap((role) => factionsByRole(role).flatMap((f) => Array.from({ length: f.seats }, () => ({ role, list: listOf(f) }))));
   const W = COLS * P - 6, H = ROWS * P - 6, ruleY = 5 * P - 3, sans = he ? "Frank Ruhl Libre" : "Public Sans";
@@ -63,6 +63,6 @@ export async function governmentCard(lang: "en" | "he", size: { width: number; h
   );
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", background: PAPER, color: INK, padding: "56px 64px", fontFamily: "Frank Ruhl Libre" }}>{he ? [grid, text] : [text, grid]}</div>,
-    { ...size, fonts: await ogFonts() },
+    { ...size, fonts: await ogFonts(), headers },
   );
 }

@@ -12,7 +12,7 @@ const WORDS = {
 };
 
 /** The share card of the deadline page. It prints dates, never days left: chat apps keep a card for weeks. */
-export async function deadlineCard(lang: "en" | "he", size: { width: number; height: number }) {
+export async function deadlineCard(lang: "en" | "he", size: { width: number; height: number }, headers?: Record<string, string>) {
   const he = lang === "he", t = WORDS[lang], say = (s: string) => (he ? visualOrder(s) : s), align = he ? "flex-end" : "flex-start", row = he ? "row-reverse" : "row", sans = he ? "Frank Ruhl Libre" : "Public Sans", about = GOV_GRAPHICS[lang].dates.about;
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: PAPER, color: INK, padding: "52px 64px", fontFamily: "Frank Ruhl Libre" }}>
@@ -36,6 +36,6 @@ export async function deadlineCard(lang: "en" | "he", size: { width: number; hei
         </div>
       </div>
     </div>,
-    { ...size, fonts: await ogFonts() },
+    { ...size, fonts: await ogFonts(), headers },
   );
 }

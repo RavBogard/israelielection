@@ -88,7 +88,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
   const government = standingGovernment(lifecycle, resultsNow());
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   return (
-    <html lang="he" dir="rtl" className={`${frank.variable} ${sans.variable} ${heSans.variable}`}>
+    <html lang="he" suppressHydrationWarning dir="rtl" className={`${frank.variable} ${sans.variable} ${heSans.variable}`}>
       <body className="min-h-screen flex flex-col">
         <HebrewProvider><SeatContextProvider initial={seatContext}>
           <ChromeGate>

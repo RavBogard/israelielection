@@ -1,7 +1,6 @@
 import "@/lib/i18n/overlays";
 import "@/components/interactives.css";
 import "@/components/coalition.css";
-import "@/components/embed.css";
 import Link from "next/link";
 import { averagePoll, blocs, mainPolls, parties } from "@/lib/data";
 import { EMBEDS } from "@/lib/i18n/embeds";
@@ -20,7 +19,7 @@ import { nowStrings } from "@/components/coalition/now-strings";
 import { pageDict } from "@/lib/i18n/page-text";
 import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
-import { STANDING } from "@/lib/i18n/standing-home";
+import EmbedFrame from "@/components/embeds/EmbedFrame";
 import EmbedFooter from "@/components/EmbedFooter";
 import DeadlineBoard from "@/components/government/DeadlineBoard";
 import { endings } from "@/lib/government-endings";
@@ -39,10 +38,11 @@ export default async function EmbedPage({
 }: {
   kind: EmbedKind;
   lang: Lang;
-  searchParams: EmbedQuery;
+  /** Left out where the address is always the same, so the page can be kept ready. */
+  searchParams?: EmbedQuery;
 }) {
   const t = EMBEDS[lang],
-    values = await searchParams;
+    values = (await searchParams) ?? {};
   const q = new URLSearchParams(
     Object.entries(values).filter(
       (entry): entry is [string, string] => typeof entry[1] === "string",
@@ -52,18 +52,18 @@ export default async function EmbedPage({
   const inOffice = governmentInOffice.electionId === currentElection().id;
   if (kind === "deadlines")
     return (
-      <div className="embed-page" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
+      <EmbedFrame lang={lang}>
         <DeadlineBoard lang={lang} today={israelDate(resultsNow())} heading={pageText(lang)("Will Israel's government last?")} sources={false} />
-        <EmbedFooter lang={lang} path="/government/how-it-could-end" asOf={endings.checked} dateLine={STANDING[lang].heading} />
-      </div>
+        <EmbedFooter lang={lang} path="/government/how-it-could-end" widget="deadlines" asOf={endings.checked} />
+      </EmbedFrame>
     );
   // A frame with no saved selection shows today's Knesset, at the address it always had. A pinned one keeps its own seats.
   if (kind === "grid" && inOffice && !SAVED.some((k) => q.has(k)))
     return (
-      <div className="embed-page" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
+      <EmbedFrame lang={lang}>
         <SeatsByRole lang={lang} />
-        <EmbedFooter lang={lang} path="/government" asOf={governmentInOffice.checked} dateLine={STANDING[lang].heading} />
-      </div>
+        <EmbedFooter lang={lang} path="/government" widget="grid" asOf={governmentInOffice.checked} />
+      </EmbedFrame>
     );
   if (kind === "builder") {
     const sitting = !revision && inOffice;
@@ -71,15 +71,15 @@ export default async function EmbedPage({
     if (!context)
       return <SeatBasis context={null} lang={lang} pinned={!!revision} />;
     return (
-      <div className="embed-page ix">
+      <EmbedFrame lang={lang} className="ix">
         <CoalitionBuilder initialContext={context} pinned={!!revision} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} />
         <EmbedFooter
           lang={lang}
           path="/coalition-builder"
           asOf={sitting ? governmentInOffice.checked : (context.countSourceUpdatedAt ?? context.updatedAt)}
-          dateLine={sitting ? STANDING[lang].heading : `${LIFECYCLE[lang][context.basis]}. ${LIFECYCLE[lang][context.seatStatus]}`}
+          dateLine={sitting ? undefined : `${LIFECYCLE[lang][context.basis]}. ${LIFECYCLE[lang][context.seatStatus]}`}
         />
-      </div>
+      </EmbedFrame>
     );
   }
   const selection =
@@ -124,7 +124,7 @@ export default async function EmbedPage({
     day: "numeric",
   }).format(new Date(poll.published));
   return (
-    <div className="embed-page" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
+    <EmbedFrame lang={lang}>
       <h1 className="embed-head">
         {t[kind]}
         {kind === "average" && (
@@ -209,6 +209,6 @@ export default async function EmbedPage({
               : poll.pollster
         }
       />
-    </div>
+    </EmbedFrame>
   );
 }

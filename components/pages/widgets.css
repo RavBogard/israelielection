@@ -1,4 +1,19 @@
-.widgets section { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 16px; }
-.widgets h2 { font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--display); margin: 0; }
-.widgets section > p { margin: 8px 0 16px; max-width: 62ch; }
-.widgets iframe { display: block; inline-size: 100%; max-inline-size: 640px; border: 1px solid var(--line-2); background: var(--bg); }
+.widgets > section { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 16px; }
+.widgets > section h2 { font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--display); margin: 0; }
+.widgets > section > p { margin: 10px 0 0; max-width: 62ch; font-size: 16px; line-height: 1.5; }
+/* The picker: choices beside the live preview, which stays at an article column's width. */
+.wp { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 640px); gap: 28px 48px; margin-top: 28px; align-items: start; }
+.wp fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.wp legend, .wp-item > span { padding: 0; font: 700 20px/1.2 var(--display); color: var(--ink); margin-bottom: 8px; display: block; }
+.wp-kind { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; color: var(--ink-2); cursor: pointer; }
+.wp-kind b { display: block; font-size: 16px; color: var(--ink); }
+.wp-kind input { inline-size: 18px; block-size: 18px; margin: 2px 0 0; accent-color: var(--ink); }
+.wp-item, .wp-theme { display: block; margin-top: 22px !important; }
+.wp-item select { inline-size: 100%; min-block-size: 44px; padding: 6px 10px; font: inherit; font-size: 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 4px; }
+.wp-theme button { min-block-size: 44px; margin: 0 6px 6px 0; padding: 6px 14px; font: 600 14px/1.25 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 4px; cursor: pointer; }
+.wp-theme button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.wp-out iframe { display: block; inline-size: 100%; border: 1px solid var(--line-2); background: var(--bg); }
+.wp-out .embed-code { margin-top: 20px; }
+.wp-out .embed-code button { min-block-size: 40px; padding-inline: 18px; }
+.wp-note { margin: 0; padding: 10px 12px 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 860px) { .wp { grid-template-columns: minmax(0, 1fr); } }
