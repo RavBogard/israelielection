@@ -208,6 +208,8 @@ function paint() {
   const seen = new Map(); for (const m of roles) if (m.p != "none" && s.kind != "empty") seen.set(m.p, [label(m), (seen.get(m.p)?.[1] || 0) + 1]);
   const chips = (what ? press1('data-p="rebels"', V.focus == "rebels", dot("none") + esc(T.rebels)) : "") + [...seen].sort((a, b) => b[1][1] - a[1][1]).map(([p, [n, k]]) => press1(`data-p="${p}"`, V.focus == p, `${dot(p)}${esc(n)} <b>${k}</b>`)).join("");
   if (chips != paint.chips) $("chips").innerHTML = paint.chips = chips;
+  const us = !guest && (I ? I.us : s.us), box2 = $("us"); box2.hidden = !us;
+  if (us) box2.innerHTML = `<h2>If you’re American</h2><p>${esc(us.text)}</p><small>${us.src.map(([n, u]) => link(u, n)).join("; ")}</small><a class="more" href="${esc(us.more)}">More for Americans</a>`;
   mark(si); sync();
 }
 const zones = () => { const z = top(), b = foot(); return [{ v: "abstain", x: 8, y: 0, w: W - 16, h: z - 4 }, { v: "against", x: 8, y: z, w: W / 2 - 12, h: H - b - z }, { v: "for", x: W / 2 + 4, y: z, w: W / 2 - 12, h: H - b - z }]; };

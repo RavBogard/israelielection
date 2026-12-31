@@ -29,6 +29,7 @@ const en: BuilderText = {
     tipConflict: (tip: string) => `${tip}. این ائتلاف خلاف یک تعهد است`,
     pledgeMark: "تعارض با تعهد",
     roleFor: (name: string) => `نقش ${name}`,
+    cardRoles: { cabinet: "در کابینه", support: "حمایت از بیرون", opposition: "اپوزیسیون", abstain: "ممتنع" },
     roles: { cabinet: "ائتلاف دولت", support: "حمایت از بیرون", opposition: "اپوزیسیون", abstain: "ممتنع فرضی" } as Record<RoleKey, string>,
     outsideWord: { opposition: "مخالف", support: "حمایت از بیرون", abstain: "ممتنع", cabinet: "دولت" } as Record<RoleKey, string>,
     close: "بستن",

@@ -34,6 +34,7 @@ const he: BuilderText = {
   tipConflict: (tip) => `${tip}. נוגדת פסילה שהוצהרה בקואליציה הזו`,
   pledgeMark: "פסילה",
   roleFor: (name) => `התפקיד של ${name}`,
+  cardRoles: { cabinet: "בממשלה", support: "תומכת מבחוץ", opposition: "אופוזיציה", abstain: "נמנעת" },
   roles: { cabinet: "בקואליציה", support: "תמיכה מבחוץ", opposition: "באופוזיציה", abstain: "נמנעת (השערה)" },
   outsideWord: { opposition: "נגד", support: "תמיכה מבחוץ", abstain: "נמנעת", cabinet: "בקואליציה" },
   close: "סגירה",

@@ -13,6 +13,11 @@
 @media(min-width:760px){.lh-box{height:clamp(600px,100svh - 156px,760px)}}
 .lh #hall-title,.lh #hall-sheet :is(h2,h3,p){color:inherit}.lh #hall-sheet .note{color:var(--h-soft)}
 .lh-foot{max-width:var(--wrap);margin:0 auto;padding:18px var(--gutter) 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+/* What the moment on show touches in the United States; absent on today's own view. */
+#hall-us{flex:1 0 100%;padding:0 0 18px;margin-bottom:12px;border-bottom:1px solid var(--line)}#hall-us[hidden]{display:none}
+#hall-us h2{margin:0 0 4px;font:700 19px/1.25 var(--display)}#hall-us p{margin:0 0 6px;font-size:17px;line-height:1.45;max-width:60ch}#hall-us small{display:block;font-size:13.5px;color:var(--ink-3)}#hall-us small a{color:inherit}#hall-us .more{display:inline-block;padding:10px 0 4px;font-weight:600;color:var(--ink)}
+/* Under a moment that is not today, the figures below the seats say whose they are. */
+.lh .gh-asof{display:none}.lh:not([data-era=now]) .gh-asof{display:block;flex:1 0 100%;margin:6px 0 0;font:700 19px/1.25 var(--display)}
 .lh #hall-about{min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .lh-failed{position:absolute;inset:auto 16px 40%;margin:0;text-align:center}.lh-failed button{min-height:44px;font-weight:600;text-decoration:underline}
 #hall-words{padding:2px 16px 0;height:164px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}#hall-sub b{font-weight:700}
