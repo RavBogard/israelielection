@@ -6,7 +6,7 @@ import { ownPairs, ownWordsForCall, ownWordsOn, type OwnPair } from "./own-words
 const D = hallData("en", "2026-12-31"), places = [...D.stops.map((s) => s.id), ...D.issues.map((i) => i.id)];
 const said = (who: string) => ({ quote: "Words", who, role: "a role", source: { name: "A paper", date: "2026-12-20", url: "https://example.com/" } });
 const yes: OwnPair[] = [{ id: "sample", on: ["f-law"], call: "draft-law", approved: "2026-12-31", ask: "Should it?", for: said("One"), against: said("Two") }];
-describe("each side in its own words", () => {
+describe("for and against", () => {
   it("gives every question one short, sourced quotation a side", () => {
     for (const p of ownPairs) for (const s of [p.for, p.against]) {
       expect(s.quote.length, s.quote).toBeLessThanOrEqual(125); expect(s.source.url).toMatch(/^https:\/\//); expect(s.source.date).toMatch(/^\d{4}-\d\d-\d\d$/); expect(s.who && s.role).toBeTruthy();
