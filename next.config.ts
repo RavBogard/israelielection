@@ -70,11 +70,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", has: OLD_HOST, destination: "https://www.israelvotes.org/", permanent: true },
       { source: "/:path((?!api(?:/|$)).*)", has: OLD_HOST, destination: "https://www.israelvotes.org/:path", permanent: true },
-      {
-        source: "/coalition",
-        destination: "/coalition-builder",
-        permanent: true,
-      },
+      // Addresses people type and pass around, with their ?with= query kept. /coalitionbuilder had 59 views in six weeks.
+      ...[["/coalition", "/coalition-builder"], ["/coalitionbuilder", "/coalition-builder"], ["/coalition_builder", "/coalition-builder"], ["/votemap", "/vote-map"], ["/vote_map", "/vote-map"]].flatMap(([source, destination]) => [
+        { source, destination, permanent: true },
+        { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: true },
+      ]),
       {
         source: "/issues/not-on-ballot",
         destination: "/issues/palestinian-state",
