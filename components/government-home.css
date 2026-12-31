@@ -60,6 +60,6 @@
   .gov-home .gh-dates, .gov-home .gh-tools, .gov-home .gh-questions, .gov-home .what-changed { margin-top: 44px; }
 }
 @media print { .gov-home * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-.gh-week { margin: 26px 0 0; font: 700 21px/1.3 var(--display); }
+.gh-week { flex: 1 0 100%; margin: 0 0 10px; font: 700 21px/1.3 var(--display); }
 .gh-week a { display: block; color: var(--ink); text-decoration-thickness: 1px; }
 .gh-week span { display: block; font: 600 14.5px/1.4 var(--body); color: var(--ink-2); }

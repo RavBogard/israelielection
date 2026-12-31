@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import { hallData } from "./hall/build";
 import { findMoment } from "./hall/moments";
 import { votes } from "./knesset";
+import { BOX } from "./seat-sides";
 import { weeklyHtml, weeklyText, type Weekly } from "./weekly";
-import { BOX, weekSteps, weekStop } from "./weekly-seats";
+import { weekSteps, weekStop } from "./weekly-seats";
 
 const w: Weekly = { date: "2027-01-03", from: "2026-12-27", to: "2027-01-02", approved: null, title: "A week", lede: "L.", sections: [], seats: votes.map((v) => ({ vote: v.id, title: "V", text: "T." })), next: { date: "2027-01-28", about: true, title: "A date.", text: "Why.", moment: "raam-decision", sources: [{ name: "X", url: "https://example.org" }] }, question: "Q?" };
 

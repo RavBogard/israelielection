@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-31",
+  "from": "2026-12-27",
+  "to": "2026-12-31",
+  "approved": "2026-12-31",
+  "title": "Two budgets at once, and a month from Ra’am",
+  "lede": "The government chose to pass two years of budgets together. The party that keeps it in power from outside reportedly gave it a month to let it in.",
+  "seats": [
+    {
+      "vote": 46978,
+      "title": "A second try to topple the government",
+      "text": "Likud’s no-confidence motion gets 38 votes. It needed 61. One of the 38 is from Eisenkot’s own party, and the record does not say why. A second motion that evening got 36."
+    },
+    {
+      "vote": 46968,
+      "title": "The government’s side, that night",
+      "text": "60 to 41 to move powers to the economy minister. Of the 60, 16 are from Ra’am and the Joint List, which are not in the government."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Three things that happened",
+      "items": [
+        {
+          "text": "The budgets for 2027 and 2028 will go to the Knesset together. Only the first has a deadline: if it has not passed by May 9, the Knesset dissolves and Israel votes again. The coalition agreement says a law on military service for yeshiva students has to pass before the final votes on the 2027 budget.",
+          "sources": [
+            {
+              "name": "JNS",
+              "date": "2026-12-29",
+              "url": "https://www.jns.org/news/israel-news/eisenkot-government-to-prepare-two-year-state-budget-with-major-reforms"
+            },
+            {
+              "name": "Main coalition agreement (Hebrew)",
+              "date": "2026-12-09",
+              "url": "https://img.mako.co.il/2026/12/09/4_5821331645738787407.pdf"
+            }
+          ]
+        },
+        {
+          "text": "Ra’am wants in. Its leader, Mansour Abbas, reportedly gave Eisenkot one month to bring the party into the government. Passing two budgets at once could weaken his hand, because there would be no separate budget vote in 2028.",
+          "sources": [
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-29",
+              "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+            },
+            {
+              "name": "The Media Line",
+              "date": "2026-12-28",
+              "url": "https://themedialine.org/by-region/israel/eisenkots-2-year-budget-plan-could-cost-mansour-abbas-his-biggest-bargaining-chip/"
+            }
+          ]
+        },
+        {
+          "text": "The protests against the government reached the Knesset. After the December 26 protest in Tel Aviv, police said 31 officers were hurt and about 100 people were arrested. Several dozen protesters were also injured, including a 19-year-old hit in the face by a police stun grenade. Two days later Itamar Ben Gvir was removed from a committee hearing on the police after repeated interruptions. His party said he wanted to question the police about stun grenades.",
+          "sources": [
+            {
+              "name": "JNS",
+              "date": "2026-12-27",
+              "url": "https://www.jns.org/news/israel-news/thirty-one-police-officers-injured-100-people-detained-in-tel-aviv-protest"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-27",
+              "url": "https://www.timesofisrael.com/eisenkot-vows-tough-stance-and-comprehensive-response-against-violent-rioters/amp/"
+            },
+            {
+              "name": "Times of Israel",
+              "date": "2026-12-28",
+              "url": "https://www.timesofisrael.com/liveblog_entry/ben-gvir-ejected-from-knesset-hearing-on-police-response-to-protests/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next": {
+    "date": "2027-01-28",
+    "about": true,
+    "title": "Ra’am’s month runs out.",
+    "text": "Channel 12 reported the deadline on December 28. Ra’am has not announced a date itself. Its eight members voted for the government without joining it, and the government’s own parties have 54 of the 120 seats.",
+    "moment": "raam-decision",
+    "sources": [
+      {
+        "name": "Times of Israel",
+        "date": "2026-12-29",
+        "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+      }
+    ]
+  },
+  "question": "Ra’am’s votes help keep this government in office, but it has no minister in it. Should a party in that position be given a place in the government, or is staying outside the better arrangement for both?"
+}

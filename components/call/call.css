@@ -1,0 +1,29 @@
+/* Call the vote: a reader places the parties, makes a call, sends it. */
+.cv { max-width: 640px; margin-top: 20px; }
+.cv-top:focus { outline: none; }
+.cv-sent { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--sheet); font-weight: 600; color: var(--ink); }
+.cv-mine { margin-bottom: 26px; }
+.cv-mine h2 { margin: 18px 0 2px; font: 600 15px/1.3 var(--body); color: var(--ink-2); }
+.cv-mine p { margin: 8px 0 0; }
+.cv-mine .cv-big { margin: 0; font: 700 clamp(26px, 7vw, 36px)/1.12 var(--display); color: var(--ink); text-wrap: balance; }
+.cv-mine [role="status"] { font-weight: 600; overflow-wrap: anywhere; }
+.cv-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.cv .btn { min-height: 46px; padding: 10px 18px; }
+.cv .cv-go { background: var(--ink); color: var(--bg); }
+.cv-none { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 10px 0; font-weight: 600; color: var(--ink); cursor: pointer; }
+.cv-none input { inline-size: 22px; block-size: 22px; accent-color: var(--ink); flex: none; }
+.cv-parties { list-style: none; margin: 0; padding: 0; }
+.cv-parties li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 8px 0; border-top: 1px solid var(--line-2); }
+.cv-name { font-weight: 600; line-height: 1.3; color: var(--ink); }
+.cv-name i { display: inline-block; inline-size: 12px; block-size: 12px; margin-inline-end: 8px; }
+.cv-name b { font: 700 18px/1 var(--display); }
+.cv-pick { display: flex; }
+.cv-pick button { font: 600 14px/1.2 var(--body); min-height: 44px; min-width: 68px; padding: 6px 9px; border: 1px solid var(--line-2); margin-inline-start: -1px; background: none; color: var(--text); cursor: pointer; }
+.cv-pick button[aria-pressed="true"] { position: relative; background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.cv-bar { position: sticky; inset-block-end: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; padding: 12px 0; background: var(--bg); border-top: 1px solid var(--ink); }
+.cv-bar p { margin: 0; font-size: 16px; line-height: 1.3; color: var(--ink); }
+.cv-bar .btn { flex: none; }
+.cv-more { margin-top: 44px; max-width: 640px; }
+@media (max-width: 520px) { .cv-parties li { grid-template-columns: minmax(0, 1fr); } .cv-pick button { flex: 1; } }
+.cv-more ul { list-style: none; margin: 18px 0 0; padding: 0; }
+.cv-more li a { display: inline-block; padding-block: 7px; font-weight: 600; }

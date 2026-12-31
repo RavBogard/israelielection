@@ -5,7 +5,7 @@
       "id": "about",
       "path": "/about",
       "file": "content/about.mdx",
-      "revision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "revision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "title": "About this site",
       "checked": "2026-10-05",
       "blocks": [
@@ -166,12 +166,12 @@
         },
         {
           "kind": "text",
-          "text": "I approve each weekly summary before it is published, and I correct it if something turns out to be wrong. The daily briefings were published automatically, without routine human review.",
-          "id": "block-15-45d3c5cbacf7",
+          "text": "Each weekly summary is published automatically, and no person reads it first. Claude checks every fact against the linked sources, and holds the summary back if a fact cannot be confirmed. I correct it if something turns out to be wrong. The daily briefings were also published automatically, without routine human review.",
+          "id": "block-15-6e9dc48a197a",
           "numbers": [],
           "links": [],
           "names": [],
-          "negated": false
+          "negated": true
         },
         {
           "kind": "text",

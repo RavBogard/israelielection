@@ -1,0 +1,23 @@
+{
+  "note": "Votes a reader can call before they happen (lib/calls.ts). `units` is the frozen order a sent guess is written in: never reorder, remove or reuse an entry. When the vote is held, put its id from data/knesset-votes.json in `vote`; if the date passes with no vote, put the day that was confirmed in `lapsed`.",
+  "calls": [
+    {
+      "id": "draft-law", "date": "service-law", "vote": null, "lapsed": null,
+      "units": ["yashar", "dem", "yb", "utj", "yesh-atid", "raam", "jl", "bennett", "likud", "otzma", "rz", "shas", "zehut", "rebels"],
+      "title": "Will the law on yeshiva students and the army pass?",
+      "short": "The service law",
+      "what": "A Basic Law on service would open a path to exempt men who study Torah full time. The partners promised to pass it within 90 days, by March 10.",
+      "pass": "It passes", "fail": "It fails", "none": "There is no vote by March 10",
+      "after": "Until it passes, the partners’ main agreement bars the final votes on the budget."
+    },
+    {
+      "id": "budget", "date": "budget", "vote": null, "lapsed": null,
+      "units": ["yashar", "dem", "yb", "utj", "yesh-atid", "raam", "jl", "bennett", "likud", "otzma", "rz", "shas", "zehut", "rebels"],
+      "title": "Will the 2027 budget pass?",
+      "short": "The 2027 budget",
+      "what": "The Knesset has to pass the 2027 budget by May 9.",
+      "pass": "It passes", "fail": "It fails", "none": "There is no final vote by May 9",
+      "after": "If no budget has passed by May 9, the Knesset dissolves and Israel votes again."
+    }
+  ]
+}
