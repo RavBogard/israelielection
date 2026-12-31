@@ -1,8 +1,7 @@
 import SeatsPage, { seatsMetadata, type SeatsProps } from "@/components/pages/SeatsPage";
 
-/** Each moment is built the first time someone opens it, and again each hour. */
+/** No generateStaticParams: on the live site this page reads the seat count on each request, and Next answers a prebuilt page that does so with a 500. */
 export const revalidate = 3600;
-export const generateStaticParams = () => [];
 
 export const generateMetadata = (props: SeatsProps) => seatsMetadata(props, "en");
 export default function Page(props: SeatsProps) {
