@@ -1,0 +1,25 @@
+name: Tell Bing which pages changed
+on:
+  schedule:
+    # Once a day, after the data jobs.
+    - cron: "40 14 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every page and the redirected old addresses (after a redesign)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/indexnow/submit.mjs ${{ inputs.all && '--all' || '' }}
