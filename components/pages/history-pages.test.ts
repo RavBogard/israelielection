@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import TimelinePage from "./TimelinePage";
-import PartyHistoryPage from "./PartyHistoryPage";
+import FamilyTree from "@/components/history/FamilyTree";
 import { LANGS, editionPath } from "@/lib/i18n";
 import {
   historyText,
@@ -20,31 +20,23 @@ it("all seven historical editions localize controls and dates, preserve records/
   for (const lang of LANGS) {
     const t = historyText(lang),
       time = renderToStaticMarkup(createElement(TimelinePage, { lang })),
-      family = renderToStaticMarkup(createElement(PartyHistoryPage, { lang }));
+      family = renderToStaticMarkup(createElement(FamilyTree, { lang }));
     for (const value of Object.values(t)) expect(value).toBeTruthy();
     expect(time).toContain(t.previous);
     expect(time).toContain(t.next);
     expect(time).toContain('type="range"');
     expect(time).toContain(t.archive);
     expect(time).not.toContain("In office");
-    expect(family).toContain(t.find);
-    expect(family).toContain(t.branch);
-    expect(family).toContain('id="likud"');
+    expect(family).toContain('id="family-tree"');
+    expect(family).toContain(t.historyTitle);
     expect(family).toContain(editionPath("/parties/likud", lang)!);
-    expect(family).toContain(editionPath("/ballot#likud", lang)!);
     if (lang !== "en") {
-      // The timeline is translated in every edition; party histories still show their English originals.
+      // The timeline is translated in every edition.
       expect(time).not.toContain(t.original);
       expect(time).toContain(`lang="${lang}"`);
       expect(historicalMetadata("timeline", lang).robots).toBeUndefined();
-      expect(family).toContain(t.original);
-      expect(historicalMetadata("party-history", lang).robots).toEqual({
-        index: false,
-        follow: true,
-      });
     }
     expect(time).toContain("1977");
-    expect(family).toContain("https://en.idi.org.il/");
   }
   expect(JSON.stringify({ timeline, partyHistory })).toBe(before);
 });

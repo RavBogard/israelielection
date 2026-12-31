@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { monitorLanguages } from "../monitor-languages";
 /**
  * The widgets as other sites show them (/embed/...): framed by a page of another origin, with the code people copied. Their
  * addresses stand in articles we cannot edit, so each must answer, say something, fit its frame and set no cookies.
@@ -11,7 +12,7 @@ const code = (path: string, script: boolean) => `<iframe src="${origin}${path}" 
 const OLD = ["/embed/grid", "/embed/deadlines"];
 const NEW = ["/embed/moment/today", "/embed/moment/2021-06-13", "/embed/vote/latest", "/embed/party/raam", "/embed/countdown/budget", "/embed/seats/now", "/embed/count/budget"];
 
-for (const [name, paths, script] of [["older", OLD, false], ["newer", NEW, true]] as const) for (const locale of ["en", "he", "ar", "fa", "de", "fr", "zh"]) {
+for (const [name, paths, script] of [["older", OLD, false], ["newer", NEW, true]] as const) for (const locale of monitorLanguages()) {
   test(`${name} widgets in ${locale}, framed by another site`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: locale === "en" ? 700 : 360, height: 900 } });
     try {

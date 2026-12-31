@@ -1,5 +1,12 @@
 import Link from "next/link";
+import Fold from "@/components/Fold";
+import FamilyTree from "@/components/history/FamilyTree";
+import Members from "@/components/knesset/Members";
+import Opposition from "@/components/opposition/Opposition";
 import PartyMap from "@/components/PartyMap";
+import { longDate } from "@/lib/format";
+import { KNESSET_TEXT } from "@/lib/i18n/knesset";
+import { votesMeta } from "@/lib/knesset";
 import { ListSharesProvider } from "@/components/list-status/ListSharesProvider";
 import { listSharesForRender } from "@/lib/list-shares-server";
 import { PollSources, ProfileSources } from "@/components/Sources";
@@ -28,11 +35,10 @@ export default async function PartiesIndexPage({ lang }: { lang: Lang }) {
           <PartyMap heading={now ? null : undefined} house={now ? houseMap(lang) : undefined} />
         </ListSharesProvider>
         {now && <PartiesNow lang={lang} />}
+        {now && <Opposition lang={lang} />}
+        <FamilyTree lang={lang} />
+        {now && <Fold id="members" title={KNESSET_TEXT[lang].title} note={KNESSET_TEXT[lang].standfirst(longDate(votesMeta.since, lang))}><Members lang={lang} /></Fold>}
         <p>
-          <Link href={editionPath("/party-history", lang) ?? "/party-history"}>
-            {t.familyTree}
-          </Link>
-          .{" "}
           <Link href={editionPath("/ballot", lang) ?? "/ballot"}>
             {t.roster}: 2026
           </Link>

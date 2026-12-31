@@ -15,7 +15,7 @@ export function languages(en: string, announce = HE_PUBLIC): Record<string, stri
   if (!editionPath(en, "he")) return undefined;
   if (en.startsWith("/seats/")) return hallLangs.length > 1 ? { ...Object.fromEntries(hallLangs.map((lang) => [lang, editionPath(en, lang)!])), "x-default": en } : undefined;
   const source=sourceForPath(en);
-  const toolSources=en==="/start"?["tools:journeys","tools:voting-rights"]:en==="/match"?["tools:quiz"]:en==="/glossary"?["tools:glossary"]:en==="/corrections"?["tools:corrections"]:en==="/timeline"?["tools:timeline"]:en==="/party-history"?["tools:party-history"]:[];
+  const toolSources=en==="/start"?["tools:journeys","tools:voting-rights"]:en==="/match"?["tools:quiz"]:en==="/glossary"?["tools:glossary"]:en==="/corrections"?["tools:corrections"]:en==="/timeline"?["tools:timeline"]:[];
   if(toolSources.length){const ready=LANGS.filter(lang=>lang==="en"||toolSources.every(id=>toolTextEdition(id,lang)?.state==="ready"));return ready.length>1?{...Object.fromEntries(ready.map(lang=>[lang,editionPath(en,lang)!])),"x-default":en}:undefined;}
   if(en==="/news"||en.startsWith("/news/")){const b=en==="/news"?(briefingsJson as Briefing[])[0]:(briefingsJson as Briefing[]).find(b=>b.date===en.slice(6));const ready=LANGS.filter(lang=>lang==="en"||b?.sentences.every(s=>briefingSentence(s,lang).text));return ready.length>1?{...Object.fromEntries(ready.map(lang=>[lang,editionPath(en,lang)!])),"x-default":en}:undefined;}
   const ready=source?LANGS.filter(lang=>lang==="en"||translatedReference(en,lang)?.state==="ready"):LANGS;

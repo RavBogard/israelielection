@@ -43,16 +43,8 @@ export function partyNow(partyId: string): PartyNow | null {
   return { ...role, checked: partyRoles.checked, factions, seats: factions.reduce((n, f) => n + f.seats, 0), elected: finalResult.lists.find((l) => l.id === partyId)?.seats ?? 0 };
 }
 
-/** "with": the vote helped Netanyahu's side; "against": it helped Eisenkot's; "neither": abstained or took no part. */
-export type Side = "with" | "against" | "neither";
 export type Camp = { id: string; name: string; factions: string[]; wants: string; text: string; sources: GovSource[] };
-export type OppositionVote = { id: string; date: string; title: string; result: string; cells: Record<string, [Side, string]>; note?: string; source: GovSource };
-export type Opposition = {
-  checked: string; electionId: string; standfirst: string; camps: Camp[]; votes: OppositionVote[];
-  math: { text: string; parts: { label: string; seats: number }[]; sources: GovSource[] };
-  rifts: { id: string; title: string; between: string; text: string; sources: GovSource[] }[];
-  posts: { text: string; sources: GovSource[] };
-};
-export const opposition = oppositionJson as unknown as Opposition;
+export type Opposition = { checked: string; electionId: string; standfirst: string; camps: Camp[] };
+export const opposition = oppositionJson as Opposition;
 export const campFactions = (c: Camp): Faction[] => governmentInOffice.factions.filter((f) => c.factions.includes(f.id));
 export const campSeats = (c: Camp): number => campFactions(c).reduce((n, f) => n + f.seats, 0);

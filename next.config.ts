@@ -6,7 +6,7 @@ import { FOLDS } from "./lib/folds";
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/{,he/,ar/,fa/,de/,fr/,zh/}timeline": ["./data/timeline.json"],
-    "/{,he/,ar/,fa/,de/,fr/,zh/}party-history": ["./data/party-history.json"],
+    "/{,he/,ar/,fa/,de/,fr/,zh/}parties": ["./data/party-history.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}corrections": ["./data/corrections.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}glossary": ["./data/glossary.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}{start,match}": [
@@ -62,6 +62,10 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  async rewrites() {
+    // iPhones ask for these two names when someone saves the site to the home screen, whatever the page's own icon link says.
+    return ["/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"].map((source) => ({ source, destination: "/apple-icon.png" }));
   },
   async redirects() {
     // The Coalition Builder has its own page again; old shared links keep their ?poll=&with= query.

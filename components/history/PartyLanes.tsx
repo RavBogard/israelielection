@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/i18n";
+import { editionPath, type Lang } from "@/lib/i18n";
 import { historyText, historyKind, historyFamily } from "@/lib/i18n/history";
 import { partyColor } from "@/lib/party-colors";
 import {
@@ -86,7 +86,7 @@ const markX = (e: HistoryEvent) => {
  * The family tree as lanes: one line per 2026 list in its own colour, from its first recorded
  * event to the election, with a mark for each event: established, joining others on a ballot or
  * merging, a split or a leader's move, and a renaming or the 2026 filing. Lists are grouped by
- * political branch; each name links to its full history below.
+ * political branch; each name links to the party's page.
  */
 export default function PartyLanes({
   lang = "en",
@@ -163,7 +163,7 @@ export default function PartyLanes({
                     key={h.id}
                     className={`ph-lane${rows.some((r) => r > 0) ? " ph-stacked" : ""}`}
                   >
-                    <a href={`#${h.id}`} className="ph-name">
+                    <a href={editionPath(`/parties/${h.id}`, lang)!} className="ph-name">
                       <span
                         className="sw"
                         style={{ background: c }}
@@ -172,9 +172,9 @@ export default function PartyLanes({
                       {name(h.id, h.name)}
                     </a>
                     <a
-                      href={`#${h.id}`}
+                      href={editionPath(`/parties/${h.id}`, lang)!}
                       className="ph-track"
-                      aria-label={`${name(h.id, h.name)}: ${h.events.map(label).join(" ")} ${t.fullHistory}.`}
+                      aria-label={`${name(h.id, h.name)}: ${h.events.map(label).join(" ")} ${t.profile}.`}
                     >
                       {TICKS.map((t) => (
                         <i

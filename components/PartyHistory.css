@@ -1,4 +1,4 @@
-/* The party family tree: lanes on a time axis first, then each list's full history. Paper and ink;
+/* The party family tree: lanes on a time axis. Paper and ink;
    party colours only on each list's own line and swatch. */
 
 .ph-lanes { margin: 8px 0 26px; }
@@ -42,47 +42,12 @@
   .ph-name { min-height: 44px; }
 }
 
-/* The key and the full histories below the lanes. */
-.party-history-page .history-key { max-width: 75ch; margin: 0 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
-.party-history-page .history-key p { margin: 0 0 8px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
-.party-history-page .history-key strong { color: var(--ink); }
-.party-history { line-height: 1.6; margin: 1.5rem 0 3rem; }
-.party-history a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
-.party-history a:hover { text-decoration-color: currentColor; }
-.history-controls { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
-.history-controls label { display: flex; flex-direction: column; gap: 6px; min-width: 220px; flex: 1; font-size: 14px; font-weight: 600; color: var(--ink); }
-.history-controls input, .history-controls select { min-height: 44px; padding: 0 12px; font: inherit; font-weight: 400; border: 1px solid var(--line-2); background: var(--sheet); color: var(--ink); border-radius: 0; }
-.party-history > p[aria-live] { font-size: 13.5px; color: var(--ink-2); margin: 0; }
-.history-jumps { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 24px; font-size: 14.5px; }
-.history-branch { scroll-margin-top: 85px; border-top: 1px solid var(--ink); padding: 14px 0 24px; }
-.history-branch h2 { font-family: var(--display); font-weight: 700; font-size: var(--fs-sec3); line-height: 1.1; margin: 0; }
-.history-branch header p { margin: 4px 0 16px; font-size: 14px; color: var(--ink-2); }
-.history-flow { list-style: none; padding: 0; margin: 0; max-width: 900px; }
-.history-flow > li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-top: 1px solid var(--line); }
-.history-date { font-family: var(--display); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--ink); }
-.history-date span { display: block; font-family: var(--body); font-size: 12.5px; font-weight: 500; color: var(--ink-2); line-height: 1.35; margin-top: 4px; }
-.history-relation { min-width: 0; }
-.history-parents { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.history-parents span { border: 1px solid var(--line-2); background: var(--sheet); padding: 1px 8px; font-size: 13.5px; color: var(--ink); }
-.history-output { display: block; font-family: var(--display); font-size: 18px; color: var(--ink); }
-.history-relation .history-source { margin: 4px 0 0; }
-.history-relation p:not(.fig-src) { margin: 4px 0 0; font-family: var(--display); font-size: 16px; color: var(--text); }
-.history-related { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
-@media (max-width: 600px) {
-  .history-flow > li { grid-template-columns: 1fr; gap: 6px; }
-  .history-date { display: flex; align-items: baseline; gap: 10px; }
-  .history-date span { margin: 0; }
-  .history-controls label { min-width: 0; flex-basis: 100%; }
-}
 /* Phones label 1968 (where the lines start), 1990, 2005, 2015 and 2026. */
 /* The 2026 filing has its own mark, a ballot slip; 2005 is printed beside the scale break. */
 .ph-m.slip { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; }
 .ph-axis .ph-break-l { position: absolute; transform: translateX(6px); white-space: nowrap; font-style: normal; font-size: 12px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .ph-ev.slip .ph-m { left: 100%; } /* physical: chart geometry */
 @media (max-width: 640px) { .ph-axis i:nth-child(4) { display: none; } }
-/* Ballot letters as their own mark beside the 2026 list's name. */
-.history-letters { display: inline-block; margin-inline-start: 10px; padding: 0 7px; font-family: var(--display); font-weight: 900; font-size: 16px; line-height: 1.5; background: var(--sheet); border: 1px solid var(--line-2); vertical-align: 1px; }
-.history-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Phones: marks too close to read side by side go above (row 1) and below (row 2) the line. */
 @media (max-width: 640px) {
   .ph-stacked .ph-track { height: 44px; }
