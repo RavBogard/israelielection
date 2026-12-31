@@ -14,16 +14,16 @@ type Shown = "floor" | "time" | "past" | "today" | "maybe" | "hint" | "pick" | "
  * (app/api/hall) load after it, so a slow phone reads first and watches second. The engine owns everything inside this
  * frame once it starts, so nothing here may change with state except the two notices.
  */
-export default function LivingHall({ lang, first, words: t, children }: { lang: Lang; first: { when: string; title: string; text: string; era: "past" | "now" | "maybe" }; words: Pick<HallWords, Shown>; children?: ReactNode }) {
-  const root = useRef<HTMLDivElement>(null), [tries, setTries] = useState(0), [failed, setFailed] = useState(false), url = `/api/hall/${lang}`, home = editionPath("/", lang)!;
+export default function LivingHall({ lang, first, words: t, guest, children }: { lang: Lang; /** In a widget on another site: the moment to open on (engine.js). */ guest?: { start: string; site: string }; first: { when: string; title: string; text: string; era: "past" | "now" | "maybe" }; words: Pick<HallWords, Shown>; children?: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null), [tries, setTries] = useState(0), [failed, setFailed] = useState(false), url = `/api/hall/${lang}`, start = guest?.start, site = guest?.site, home = editionPath("/", lang)!;
   preload(url, { as: "fetch", crossOrigin: "anonymous" });
   useEffect(() => {
     let stop: (() => void) | undefined, left = false;
     Promise.all([import("./engine"), fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<HallData>; })])
-      .then(([{ mountHall }, data]) => { if (!left && root.current) stop = mountHall(root.current, data, home); })
+      .then(([{ mountHall }, data]) => { if (!left && root.current) stop = mountHall(root.current, data, home, start != null && site ? { start, site } : null); })
       .catch(() => { if (!left) setFailed(true); });
     return () => { left = true; stop?.(); };
-  }, [url, home, tries]);
+  }, [url, home, tries, start, site]);
   return (
     <div className="lh" ref={root} data-era={first.era} data-testid="living-hall">
       <div className="lh-box">

@@ -9,10 +9,8 @@ import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
 import { MAJORITY } from "@/lib/coalition";
 import { longDate } from "@/lib/format";
-import { hallData } from "@/lib/hall/build";
+import { hallFrame } from "@/lib/hall/frame";
 import { hallLangs } from "@/lib/hall/langs";
-import { findMoment, momentWords } from "@/lib/hall/moments";
-import type { HallWords } from "@/lib/hall/words";
 import { houseState, partnerLoss, rebels } from "@/lib/gov-graphics";
 import { governmentInOffice as g, ROLES, seatsOf, stepState } from "@/lib/government-in-office";
 import { governmentLink } from "@/lib/government-links";
@@ -35,9 +33,6 @@ import "./government-home.css";
 const TOTAL = g.factions.reduce((a, f) => a + f.seats, 0);
 /** Netanyahu's bloc: the one camp outside the government that is trying to bring it down (data/opposition.json). */
 const BLOC = opposition.camps.find((c) => c.id === "netanyahu")!.factions.map((id) => g.factions.find((f) => f.id === id)!).filter(Boolean);
-
-/** The hall's words that arrive in the page itself; the rest come with its record. */
-const FRAME = ["floor", "time", "past", "today", "maybe", "hint", "pick", "why", "whyLong", "close", "details", "about", "failed", "again", "send"] as const;
 
 /** A link to a page behind an answer, marked where that page is in English only. */
 function To({ path, lang, children }: { path: string; lang: Lang; children: ReactNode }) {
@@ -72,11 +67,7 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
     return { id: f.id, name: name(f.id), seats: f.seats, role, style: paint(f), title: `${name(f.id)}, ${gg.roles[role]}: ${n(f.seats)}`,
       without: row && { left: n(row.left), short: short!, line: `${gg.leaves.without(name(f.id))}: ${n(row.left)} (${short})`, href: editionPath(withoutPartner(f.id), lang)! } };
   }));
-  let living: { first: { when: string; title: string; text: string; era: "past" | "now" | "maybe" }; words: Pick<HallWords, (typeof FRAME)[number]> } | null = null;
-  if (hallLangs.includes(lang)) {
-    const data = hallData(lang, today), { stops, words } = data, at = (moment && findMoment(data, moment)) || { stop: stops.find((x) => x.id === "now")!, issue: null, signed: false, branch: 0 };
-    living = { first: { ...momentWords(data, at), era: at.stop.era }, words: Object.fromEntries(FRAME.map((k) => [k, words[k]])) as Pick<HallWords, (typeof FRAME)[number]> };
-  }
+  const living = hallLangs.includes(lang) ? hallFrame(lang, today, moment) : null;
   const side = (
     <>
       <ul className="gh-roles">{ROLES.filter((r) => seatsOf(r) > 0).map((r) => <li key={r} className={`gh-r-${r}`}><i aria-hidden="true" /><b>{n(seatsOf(r))}</b> <span>{gg.roles[r]}</span></li>)}</ul>

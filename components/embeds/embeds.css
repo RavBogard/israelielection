@@ -48,3 +48,9 @@
 .gg-fkey b { margin-inline-end: 6px; }
 .gg-fkey span { white-space: nowrap; margin-inline-end: 10px; }
 .gg-fkey .gg-sw { inline-size: 10px; block-size: 10px; margin-inline-end: 4px; }
+
+/* The 120 seats: a fixed height, because the frame takes its height from the widget and not the other way round. */
+.embed-page.ew-hall { padding: 0 0 16px; }
+.ew-hall .lh-box { height: 680px; }
+.ew-hall .lh-foot { padding: 6px 16px 0; }
+.ew-hall .embed-foot { margin: 6px 16px 0; }
