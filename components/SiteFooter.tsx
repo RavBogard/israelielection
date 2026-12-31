@@ -3,42 +3,18 @@ import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
 import { visibleNavItems } from "@/lib/navigation";
-import { navLabel, type NavGroup, type NavItem } from "@/lib/site";
+import type { NavItem } from "@/lib/site";
 import EditionDescription from "./EditionDescription";
 import { LangLink } from "./LangSwitch";
 import Logo from "./Logo";
 import { FootSupport } from "./Support";
 
-/**
- * What the footer links to. It is short on purpose (Daniel, 2026-12-31): Start here and the first page of each menu group,
- * then the utilities. The menus and All resources list every page. Labels arrive already in the reader's language.
- */
-export function footerLinks(groups: readonly NavGroup[], utilities: readonly NavItem[], closed: boolean) {
-  const is = (n: NavItem, path: string) => n.href.endsWith(path);
-  const hubs = groups.filter((g) => g.id !== "lists").flatMap((g) => visibleNavItems(g.items, closed, "").slice(0, 1));
-  return {
-    sections: [...utilities.filter((n) => is(n, "/start")), ...hubs],
-    // The nameplate above already links home.
-    site: utilities.filter((n) => !is(n, "/start") && !/^\/([a-z]{2})?$/.test(n.href)),
-  };
-}
+/** What the footer links to: only the pages the masthead does not (Daniel, 2026-12-31). Labels arrive already in the reader's language. */
+export const footerLinks = (utilities: readonly NavItem[], closed: boolean) => visibleNavItems(utilities, closed, "").filter((n) => !n.href.endsWith("/search"));
 
 /** Every edition's footer. `note` is an extra line an edition must carry, such as the machine-translation notice. */
-export default function SiteFooter({ lang = "en", description, groups, utilities, closed, note }: { lang?: Lang; description: string; groups: readonly NavGroup[]; utilities: readonly NavItem[]; closed: boolean; note?: ReactNode }) {
+export default function SiteFooter({ lang = "en", description, utilities, closed, note }: { lang?: Lang; description: string; utilities: readonly NavItem[]; closed: boolean; note?: ReactNode }) {
   const t = chrome[lang];
-  const { sections, site } = footerLinks(groups, utilities, closed);
-  const list = (items: readonly NavItem[]) => (
-    <ul>
-      {items.map((n) => (
-        <li key={n.href}>
-          <Link href={n.href} hrefLang={n.hrefLang}>
-            {navLabel(n)}
-            {lang !== "en" && n.hrefLang === "en" && ` ${t.inEnglish}`}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
   return (
     <footer className={lang === "en" ? "site-foot" : "site-foot he-foot"}>
       <div className="row">
@@ -54,8 +30,16 @@ export default function SiteFooter({ lang = "en", description, groups, utilities
           {note && <p>{note}</p>}
         </div>
         <nav className="cols" aria-label={t.siteMapLabel}>
-          {list(sections)}
-          {list(site)}
+          <ul>
+            {footerLinks(utilities, closed).map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} hrefLang={n.hrefLang}>
+                  {n.label}
+                  {lang !== "en" && n.hrefLang === "en" && ` ${t.inEnglish}`}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
         {lang !== "en" && <LangLink />}
       </div>

@@ -15,9 +15,9 @@ import { searchText } from "@/lib/i18n/search";
 import { referenceText } from "@/lib/i18n/reference";
 import { LIFECYCLE } from "@/lib/i18n/election-lifecycle";
 import { FORMATION } from "@/lib/i18n/formation-live";
-import { HE_NAV_GROUPS, HE_NAV_UTILITIES } from "@/lib/i18n/chrome";
+import { HE_NAV } from "@/lib/i18n/chrome";
 import { enPath } from "@/lib/i18n";
-import { NAV, NAV_TOOLS } from "@/lib/site";
+import { NAV, NAV_MENU } from "@/lib/site";
 import { BLOC_ORDER } from "@/lib/polls";
 import { anchorOf, type Glossary } from "@/lib/glossary";
 import glossaryJson from "@/data/glossary.json";
@@ -181,7 +181,7 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
   }
   const localNav = (path: string) =>
     lang === "he"
-      ? [...HE_NAV_GROUPS.flatMap((g) => g.items), ...HE_NAV_UTILITIES].find(
+      ? HE_NAV.find(
           (n) => enPath(n.href) === path,
         )
       : undefined;
@@ -211,7 +211,7 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
         <SiteSearch
           entries={entries}
           lang={lang}
-          tools={NAV_TOOLS.map((n) => ({
+          tools={NAV_MENU.map((n) => ({
             href: href(n.href),
             label: localNav(n.href)?.label ?? ui(lang, n.label),
           }))}

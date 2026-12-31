@@ -1,5 +1,3 @@
 /* The Hebrew edition's masthead and footer (app/(he)/he/layout.tsx) are the English ones (site-nav.css and the
    .masthead / .site-foot rules in globals.css), which are written in logical properties and so mirror under
    dir="rtl". Only what Hebrew type needs differs here. */
-/* Hebrew display type takes no negative tracking. */
-.he-masthead .nav-panel-label { letter-spacing: 0; }

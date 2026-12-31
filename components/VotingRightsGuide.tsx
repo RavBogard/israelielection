@@ -23,7 +23,7 @@ export default function VotingRightsGuide({ lang = "en" }: { lang?: Lang }) {
       </figcaption>
       {lang !== "en" && edition.state !== "ready" && (
         <p className="fig-note">
-          {ref.pending}. <Link href="/start?original=en">{ref.original}</Link>
+          {ref.pending}. <Link href="/how-it-works/who-votes?original=en">{ref.original}</Link>
         </p>
       )}
       <p className="fig-key vr-key" aria-hidden="true">

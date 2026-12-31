@@ -9,7 +9,7 @@ import { editionPath, type Lang } from "@/lib/i18n";
 import { correctionText } from "@/lib/i18n/corrections";
 import { referenceText } from "@/lib/i18n/reference";
 import { translatedTool } from "@/lib/reference/catalog";
-import { HE_NAV_GROUPS } from "@/lib/i18n/chrome";
+import { HE_NAV } from "@/lib/i18n/chrome";
 import { ui } from "@/lib/i18n/ui";
 import "@/lib/i18n/overlays";
 import "@/components/interactives.css";
@@ -25,7 +25,7 @@ export default function Corrections({ lang = "en" }: { lang?: Lang }) {
         NAV.find((item) => item.href === href.split("#")[0])?.label ?? href,
       text =
         lang === "he"
-          ? (HE_NAV_GROUPS.flatMap((g) => g.items).find(
+          ? (HE_NAV.find(
               (item) => item.href === href || item.href === "/he" + href,
             )?.label ?? english)
           : ui(lang, english);

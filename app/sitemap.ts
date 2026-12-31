@@ -7,7 +7,6 @@ import comparisonJson from "@/data/comparison-questions.json";
 import correctionsJson from "@/data/corrections.json";
 import formationJson from "@/data/formation.json";
 import glossaryJson from "@/data/glossary.json";
-import journeysJson from "@/data/journeys.json";
 import partiesJson from "@/data/parties.json";
 import partyRolesJson from "@/data/party-roles.json";
 import abroadJson from "@/data/abroad.json";
@@ -55,7 +54,7 @@ const DATED: Record<string, string | undefined> = {
   "/": governmentJson.checked, "/parties": profiles, "/coalition-builder": governmentJson.checked,
   "/this-week": latest(agendaJson.checked, weeklies[0]?.date, billsJson.checked),
   "/vote-map": votersJson.checked, "/glossary": glossaryJson.checked,
-  "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": latest(endingsJson.checked, nextPollsJson.updated), "/coalition-builder/get-to-may-9": may9Json.checked,
+  "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": latest(endingsJson.checked, nextPollsJson.updated), "/coalition-builder/get-to-may-9": may9Json.checked,
   "/widgets": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/about": checked("about.mdx"), "/american-lens": latest(checked("american-lens.mdx"), abroadJson.checked),
   "/issues": latest(...Object.values(issues), comparisonJson.updated, partiesJson.updated), "/how-it-works": latest(...Object.values(guides), timelineJson.checked, recentJson.checked),

@@ -27,6 +27,8 @@ export const FOLDS: Readonly<Record<string, string>> = {
   "/compare": "/issues#compare",
   "/abroad": "/american-lens#abroad",
   "/timeline": "/how-it-works#timeline",
+  // Start here: the home page does that job.
+  "/start": "/",
   // Every page as a plain list under the search box; media contact and corrections with the widgets, for reporters.
   "/resources": "/search#pages",
   "/corrections": "/widgets#corrections",

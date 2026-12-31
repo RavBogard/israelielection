@@ -16,17 +16,11 @@ import SiteNav from "@/components/SiteNav";
 import { GA_ID } from "@/lib/analytics";
 import { frank, sans } from "@/lib/fonts";
 import { heSans } from "@/lib/fonts-he";
-import chrome, { HE_NAV_BAR, HE_NAV_GROUPS, HE_NAV_UTILITIES } from "@/lib/i18n/chrome";
+import chrome, { HE_NAV_MENU, HE_NAV_UTILITIES } from "@/lib/i18n/chrome";
 import { HebrewProvider } from "@/lib/i18n/HebrewProvider";
 import { HE_PUBLIC } from "@/lib/i18n";
-import { partyText } from "@/lib/i18n/overlays";
-import { weeklies } from "@/lib/weekly";
 import { emailOpen } from "@/lib/weekly-email";
-import { allPolls, parties } from "@/lib/data";
-import { navFacts } from "@/lib/nav-facts";
-import { isExit } from "@/lib/polls";
 import { resultsConfig, resultsNow } from "@/lib/results-live";
-import type { NavGroup } from "@/lib/site";
 import "../../globals.css";
 import "@/components/site-nav.css";
 import "@/components/he-chrome.css";
@@ -53,27 +47,6 @@ export const metadata: Metadata = {
 
 export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f5f1" }, { media: "(prefers-color-scheme: dark)", color: "#121210" }] };
 
-const FACTS = navFacts(
-  {
-    newestPoll: allPolls.find((p) => !isExit(p))?.published,
-    newestSummary: weeklies[0]?.date,
-  },
-  "he",
-);
-
-/** The menus, with the parties group filled from the party data: each name in Hebrew where the overlay has it. */
-const GROUPS: NavGroup[] = HE_NAV_GROUPS.map((g) =>
-  g.id !== "lists"
-    ? g
-    : {
-        ...g,
-        items: parties.map((p) => {
-          const name = partyText(p, "name", "he"), leader = partyText(p, "leader", "he");
-          return { href: `/he/parties/${p.id}`, label: name.text, lang: name.lang === "en" ? ("en" as const) : undefined, description: leader.lang === "he" ? leader.text : "" };
-        }),
-      },
-);
-
 const closedBy = (iso: string) => Date.now() >= Date.parse(iso);
 
 export default async function HebrewLayout({ children }: { children: ReactNode }) {
@@ -93,7 +66,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             <div className="row">
               <Logo lang="he" />
               {!government && <Countdown lang="he" />}
-              <SiteNav email={emailOpen()} facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} groups={GROUPS} utilities={HE_NAV_UTILITIES} bar={HE_NAV_BAR} home="/he" />
+              <SiteNav email={emailOpen()} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} menu={HE_NAV_MENU} utilities={HE_NAV_UTILITIES} home="/he" />
             </div>
             {government ? <GovernmentLine government={government} lang="he" /> : <ExitBlocLine lang="he" />}
           </header>
@@ -102,7 +75,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             {children}
           </main>
           <ChromeGate>
-          <SiteFooter lang="he" description={t.description} groups={GROUPS} utilities={HE_NAV_UTILITIES} closed={closedBy(pollsClose)} />
+          <SiteFooter lang="he" description={t.description} utilities={HE_NAV_UTILITIES} closed={closedBy(pollsClose)} />
           </ChromeGate>
         </SeatContextProvider></HebrewProvider>
       </body>

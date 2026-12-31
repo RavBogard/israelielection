@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { editionPath, enPath, type Lang } from "@/lib/i18n";
-import { HE_NAV_GROUPS, HE_NAV_UTILITIES } from "@/lib/i18n/chrome";
+import { HE_NAV } from "@/lib/i18n/chrome";
 import { referenceText } from "@/lib/i18n/reference";
 import { referenceTitle } from "@/lib/reference/title";
 import { ui } from "@/lib/i18n/ui";
@@ -13,7 +13,7 @@ import "@/lib/i18n/overlays";
 export function sectionTitle(path: string, lang: Lang): string {
   const part = FOLD_TITLES[path];
   if (part) return lang === "he" ? part.he : ui(lang, part.en);
-  if (lang === "he") return [...HE_NAV_GROUPS.flatMap((g) => g.items), ...HE_NAV_UTILITIES].find((n) => enPath(n.href) === path)?.label ?? path;
+  if (lang === "he") return HE_NAV.find((n) => enPath(n.href) === path)?.label ?? path;
   return ui(lang, NAV.find((n) => n.href === path)?.label ?? path);
 }
 

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     "/{,he/,ar/,fa/,de/,fr/,zh/}parties": ["./data/party-history.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}widgets": ["./data/corrections.json"],
     "/{,he/,ar/,fa/,de/,fr/,zh/}glossary": ["./data/glossary.json"],
-    "/{,he/,ar/,fa/,de/,fr/,zh/}{start,match}": [
+    "/{,he/,ar/,fa/,de/,fr/,zh/}match": [
       "./data/quiz.json",
       "./data/journeys.json",
       "./data/voting-rights.json",

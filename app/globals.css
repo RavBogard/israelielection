@@ -37,7 +37,7 @@
    Hebrew (--font-he, loaded only there) sets the Hebrew. Frank Ruhl Libre already has Hebrew, so --display is unchanged. */
 :root:lang(he) { --body: var(--font-sans-ext), var(--font-sans-latin), var(--font-he), sans-serif; }
 :root:lang(ar), :root:lang(fa) { --body: var(--font-sans-ext), var(--font-sans-latin), var(--font-arabic-script), var(--font-arabic-math), var(--font-arabic-symbols), var(--font-arabic-ext), var(--font-arabic-latin), sans-serif; --display: var(--font-arabic-script), var(--font-arabic-math), var(--font-arabic-symbols), var(--font-arabic-ext), var(--font-arabic-latin), sans-serif; }
-:is(:lang(ar), :lang(fa)) :is(h1, h2, h3, .nav-panel-label) { letter-spacing: 0; }
+:is(:lang(ar), :lang(fa)) :is(h1, h2, h3) { letter-spacing: 0; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121210; --sheet: #1b1a17; --cell: #2b2a26;
@@ -215,8 +215,8 @@ a:hover { text-decoration-color: currentColor; }
 .site-foot .foot-support { grid-area: support; }
 .site-foot .about { grid-area: about; display: flex; flex-direction: column; gap: 12px; }
 .site-foot .about p { margin: 0; max-width: 46ch; font-size: 14.5px; line-height: 1.5; }
-.site-foot .cols { grid-area: links; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
-.site-foot .cols ul { list-style: none; margin: 0; padding: 0; }
+.site-foot .cols { grid-area: links; }
+.site-foot .cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
 .site-foot .cols a { display: inline-block; padding-block: 5px; color: var(--ink); font-weight: 500; }
 .site-foot .language-links { grid-area: langs; gap: 0 18px; border-top: 1px solid var(--line); padding-top: 10px; }
 .site-foot .language-links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); font-weight: 600; }
@@ -227,7 +227,6 @@ a:hover { text-decoration-color: currentColor; }
   .site-foot .about, .site-foot .cols, .site-foot .language-links { flex: 0 0 100%; }
   .site-foot .foot-desc { display: none; }
   .site-foot .about { gap: 6px; }
-  .site-foot .cols { gap: 0 16px; }
   .site-foot .cols a, .site-foot .language-links a { min-height: 40px; }
   .site-foot .cols a { display: inline-flex; align-items: center; padding-block: 0; font-size: 15px; }
 }
@@ -299,4 +298,4 @@ a:hover { text-decoration-color: currentColor; }
 
 /* System CJK fonts cover Simplified Chinese without downloading a large font bundle. */
 :root:lang(zh) { --body: var(--font-sans-ext), var(--font-sans-latin), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; --display: var(--body); }
-:lang(zh) :is(h1, h2, h3, .nav-panel-label) { letter-spacing: 0; }
+:lang(zh) :is(h1, h2, h3) { letter-spacing: 0; }

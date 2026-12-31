@@ -58,12 +58,8 @@ function scan(directory: string) {
 scan("lib"); scan("components"); scan("app");
 const runtimeMessages = new Set(messages);
 // Nav copy is selected dynamically from the canonical English catalog.
-const { NAV_GROUPS, NAV_UTILITIES } = await import("../../lib/site");
-for (const group of NAV_GROUPS) {
-  messages.add(group.label); runtimeMessages.add(group.label);
-  for (const item of group.items) for (const s of [item.label, item.short, item.description]) if (s) { messages.add(s); runtimeMessages.add(s); }
-}
-for (const item of NAV_UTILITIES) for (const s of [item.label, item.short, item.description]) if (s) { messages.add(s); runtimeMessages.add(s); }
+const { NAV } = await import("../../lib/site");
+for (const item of NAV) for (const s of [item.label, item.description]) { messages.add(s); runtimeMessages.add(s); }
 const short = initializer("compare-short");
 collect(short.value);
 function shortMessages(n: ts.Node) { if (ts.isStringLiteral(n) && visible(n)) runtimeMessages.add(n.text); ts.forEachChild(n, shortMessages); }

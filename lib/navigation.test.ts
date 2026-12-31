@@ -1,59 +1,54 @@
-import {describe,it,expect} from "vitest";
-import {existsSync,readdirSync,readFileSync} from "node:fs";
-import {join} from "node:path";
+import { describe, expect, it } from "vitest";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { editionPath, enPath } from "./i18n";
+import { HE_NAV_MENU, HE_NAV_UNDER, HE_NAV_UTILITIES } from "./i18n/chrome";
+import { activeNavPage, canonicalNavPaths, menuFor, visibleNavItems, withinNavPage } from "./navigation";
+import { NAV, NAV_MENU, NAV_UNDER, NAV_UTILITIES } from "./site";
+
 // English routes live in the app/(en) route group (two root layouts; Hebrew is app/(he)/he).
-const EN="app/(en)";
-import {NAV,NAV_BAR,NAV_GROUPS,NAV_TOOLS,NAV_UTILITIES} from "./site";
-import {HE_NAV_GROUPS,HE_NAV_UTILITIES} from "./i18n/chrome";
-import {editionPath,enPath} from "./i18n";
-import {ELECTIONS} from "./political-record/elections";
-import {resourceGroups} from "./i18n/resources";
-import {activeNavGroup,canonicalNavPaths,currentNavPage,visibleNavItems,withinNavPage} from "./navigation";
-describe("visitor navigation catalog",()=>{
- it("covers each actual first-level public page once with meaningful labels/descriptions",()=>{
-  const pages=readdirSync(EN,{withFileTypes:true}).filter(d=>d.isDirectory()&&existsSync(join(EN,d.name,"page.tsx"))&&d.name!=="match"/* retired, redirects to /parties (Daniel, 2026-10-28) */).map(d=>`/${d.name}`);
-  // Every first-level page is listed; a page below one (/government/…) may be listed too, if it exists.
-  const nested=NAV.map(n=>n.href).filter(h=>h.split("/").length>2);
-  for(const h of nested)expect(existsSync(join(EN,h,"page.tsx"))||ELECTIONS.some(e=>h===`/elections/${e.id}`)).toBe(true);
-  expect(new Set(NAV.map(n=>n.href))).toEqual(new Set([...pages,...nested]));expect(NAV).toHaveLength(pages.length+nested.length);
-  expect(NAV_GROUPS.map(g=>g.label)).toEqual(["Government","Parties","Issues and voters","Elections and polls","How it works"]);
-  expect(NAV_UTILITIES.map(n=>n.href)).toEqual(["/start","/search","/widgets","/about"]);
-  expect(NAV_TOOLS.map(n=>n.href)).toEqual(["/government","/parties","/coalition-builder","/results","/government/how-it-could-end","/vote-map","/this-week"]);
-  for(const n of NAV){expect(n.label.length).toBeGreaterThan(2);expect(n.description.length).toBeGreaterThan(20);expect(n.description.length).toBeLessThan(70);}
-  for(const g of NAV_GROUPS)expect(g.label).not.toContain("&");
- });
- it("section anchor destinations reference actual HTML IDs while XML paths remain canonical",()=>{
-  const all=NAV_GROUPS.flatMap(g=>g.items);expect(new Set(all.map(n=>n.href)).size).toBe(all.length);
-  for(const n of all.filter(n=>n.href.includes("#"))){const [path,fragment]=n.href.split("#");expect(readFileSync(join(EN,path,"page.tsx"),"utf8")).toContain(`id="${fragment}"`);}
-  expect(canonicalNavPaths(["/","/teach#packets","/teach","/teach?role=learner","/news/2026-10-05"])).toEqual(["/","/teach","/news/2026-10-05"]);
- });
- it("marks only exact page links current and locates nested pages in the right section without prefix collisions",()=>{
-  expect(currentNavPage("/teach","/teach")).toBe(true);expect(currentNavPage("/teach#packets","/teach")).toBe(false);expect(currentNavPage("/parties","/parties/likud")).toBe(false);
-  expect(withinNavPage("/parties","/parties/likud")).toBe(true);expect(withinNavPage("/news","/newsletter")).toBe(false);
-  expect(activeNavGroup(NAV_GROUPS,"/parties/likud")).toBe("parties");expect(activeNavGroup(NAV_GROUPS,"/how-it-works/forming-a-government")).toBe("how");expect(activeNavGroup(NAV_GROUPS,"/government")).toBe("government");expect(activeNavGroup(NAV_GROUPS,"/search")).toBeNull();
- });
- it("keeps the masthead lean: Search and About in the bar, every other page one menu away, nothing listed twice",()=>{
-  expect(NAV_BAR).toEqual(["/search","/about"]);
-  const menus=NAV_GROUPS.flatMap(g=>g.items.map(n=>n.href)),more=NAV_UTILITIES.filter(n=>!NAV_BAR.includes(n.href)).map(n=>n.href);
-  expect(more).toEqual(["/start","/widgets"]);
-  // Desktop: menus, the bar and each panel's foot. Phone: menus, then every utility. Both reach every page, each once.
-  for(const reach of [[...menus,...NAV_BAR,...more],[...menus,...NAV_UTILITIES.map(n=>n.href)]]){expect(new Set(reach).size).toBe(reach.length);expect(new Set(reach)).toEqual(new Set(NAV.map(n=>n.href)));}
- });
- it("gates the count until close while the government stays independently accessible",()=>{
-  const items=NAV_GROUPS.find(g=>g.id==="elections")!.items,hrefs=(closed:boolean,path:string)=>visibleNavItems(items,closed,path).map(n=>n.href);
-  expect(hrefs(false,"/")).toEqual([]);
-  expect(hrefs(true,"/")).toEqual(["/results"]);
-  expect(hrefs(false,"/results")).toContain("/results");
-  expect(NAV_GROUPS[0].items[0].href).toBe("/government");expect(NAV_GROUPS[0].items[0].afterClose).toBeUndefined();
- });
- it("keeps the Hebrew menus on the same groups, pages and order as the English ones, in Hebrew where the page is",()=>{
-  const shape=(gs:readonly{id:string;items:readonly{href:string}[]}[])=>gs.map(g=>[g.id,g.items.map(n=>enPath(n.href))]);
-  expect(shape(HE_NAV_GROUPS.filter(g=>g.id!=="lists"))).toEqual(shape(NAV_GROUPS));
-  // A page written only in English keeps its English address and says so.
-  for(const n of [...HE_NAV_GROUPS.flatMap(g=>g.items),...HE_NAV_UTILITIES])if(n.hrefLang==="en")expect(editionPath(n.href,"he")).toBeNull();else expect(n.href).toMatch(/^\/he(\/|$)/);
- });
- it("has a directory heading for every group in every language",()=>{
-  for(const labels of Object.values(resourceGroups))expect(labels).toHaveLength(NAV_GROUPS.length);
-  expect(resourceGroups.en).toEqual(NAV_GROUPS.map(g=>g.label));
- });
+const EN = "app/(en)";
+const hrefs = (l: readonly { href: string }[]) => l.map((n) => n.href);
+
+describe("the site's pages (Daniel, 2026-12-31: 36 into 14)", () => {
+  it("is home, nine menu pages, Search and three in the footer, with two pages beneath", () => {
+    expect(hrefs(NAV_MENU)).toEqual(["/this-week", "/government/how-it-could-end", "/government", "/coalition-builder", "/parties", "/issues", "/vote-map", "/american-lens", "/how-it-works"]);
+    expect(hrefs(NAV_UTILITIES)).toEqual(["/search", "/results", "/widgets", "/about"]);
+    expect(hrefs(NAV_UNDER)).toEqual(["/coalition-builder/get-to-may-9", "/glossary"]);
+    expect(1 + NAV_MENU.length + NAV_UTILITIES.length).toBe(14);
+  });
+  it("lists every first-level page that exists once, with a label and a description", () => {
+    const pages = readdirSync(EN, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(EN, d.name, "page.tsx")) && d.name !== "match" /* retired, redirects to /parties (Daniel, 2026-10-28) */).map((d) => `/${d.name}`);
+    const nested = hrefs(NAV).filter((h) => h.split("/").length > 2);
+    for (const h of nested) expect(existsSync(join(EN, h, "page.tsx")), h).toBe(true);
+    expect([...hrefs(NAV)].sort()).toEqual([...pages, ...nested].sort());
+    for (const n of NAV) {
+      expect(n.label.length).toBeGreaterThan(2);
+      expect(n.description.length).toBeGreaterThan(20);
+      expect(n.description.length).toBeLessThan(70);
+    }
+  });
+  it("marks the nearest menu page for a page beneath it, without prefix collisions", () => {
+    expect(withinNavPage("/parties", "/parties/likud")).toBe(true);
+    expect(withinNavPage("/issues", "/issues-old")).toBe(false);
+    expect(activeNavPage(NAV_MENU, "/parties/likud")).toBe("/parties");
+    expect(activeNavPage(NAV_MENU, "/government")).toBe("/government");
+    expect(activeNavPage(NAV_MENU, "/government/how-it-could-end")).toBe("/government/how-it-could-end");
+    expect(activeNavPage(NAV_MENU, "/how-it-works/seats")).toBe("/how-it-works");
+    expect(activeNavPage(NAV_MENU, "/search")).toBeNull();
+    expect(canonicalNavPaths(["/", "/teach#packets", "/teach", "/teach?role=learner", "/news/2026-10-05"])).toEqual(["/", "/teach", "/news/2026-10-05"]);
+  });
+  it("keeps the election page out of a campaign's links, and leads the menu with it through a count", () => {
+    expect(hrefs(visibleNavItems(NAV_UTILITIES, false, "/"))).not.toContain("/results");
+    expect(hrefs(visibleNavItems(NAV_UTILITIES, false, "/results"))).toContain("/results");
+    expect(hrefs(visibleNavItems(NAV_UTILITIES, true, "/"))).toContain("/results");
+    expect(hrefs(menuFor(NAV_MENU, NAV_UTILITIES, false))).toEqual(hrefs(NAV_MENU));
+    expect(hrefs(menuFor(NAV_MENU, NAV_UTILITIES, true))).toEqual(["/results", ...hrefs(NAV_MENU)]);
+  });
+  it("keeps the Hebrew menus on the same pages in the same order", () => {
+    for (const [he, en] of [[HE_NAV_MENU, NAV_MENU], [HE_NAV_UNDER, NAV_UNDER], [HE_NAV_UTILITIES, NAV_UTILITIES]] as const) {
+      expect(hrefs(he).map(enPath)).toEqual(hrefs(en));
+      for (const n of he) expect(editionPath(enPath(n.href), "he")).toBe(n.href);
+    }
+  });
 });

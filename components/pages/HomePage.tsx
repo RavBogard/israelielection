@@ -202,11 +202,11 @@ export default async function HomePage({ lang, revalidate, moment }: { lang: Lan
 
         {he ? (
           <p className="start">
-            {s.lead}<Link href="/start" hrefLang="en">{s.route}</Link>{s.middle}<Link href="/how-it-works" hrefLang="en">{s.how}</Link>{s.middle}<Link href="/parties" hrefLang="en">{s.parties}</Link>{s.and}<Link href="/how-it-works/who-votes" hrefLang="en">{s.who}</Link> {chrome[lang].inEnglish}.
+            {s.lead}<Link href="/how-it-works" hrefLang="en">{s.how}</Link>{s.middle}<Link href="/parties" hrefLang="en">{s.parties}</Link>{s.and}<Link href="/how-it-works/who-votes" hrefLang="en">{s.who}</Link> {chrome[lang].inEnglish}.
           </p>
         ) : (
           <p className="start">
-            New here? <Link href="/start">Take a short guided route</Link>, or go straight to <Link href="/how-it-works">how it works</Link>,{" "}
+            New here? Go to <Link href="/how-it-works">how it works</Link>,{" "}
             <Link href="/parties">the parties</Link> and <Link href="/how-it-works/who-votes">who votes</Link>.
           </p>
         )}

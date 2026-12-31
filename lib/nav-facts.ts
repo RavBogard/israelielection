@@ -7,18 +7,6 @@ import { blocTotals, seatFigure } from "./polls";
 import { exitRows } from "./results-phase";
 import type { BlocId, Party, Poll } from "./types";
 
-export type NavFactInput = { newestPoll?: string; newestSummary?: string };
-
-/** A live line under a menu group, only where it changes: Government carries the newest weekly summary's date, Elections and polls the newest poll's. */
-export function navFacts(i: NavFactInput, lang: Lang = "en"): Record<string, string> {
-  const [poll, summary] = lang === "he" ? ["סקר", "סיכום"] : [ui(lang, "poll"), ui(lang, "summary")];
-  const dated = (word: string, date: string) => { const t = `${word} ${shortDate(date, lang)}`; return t[0].toUpperCase() + t.slice(1); };
-  return {
-    ...(i.newestSummary && { government: dated(summary, i.newestSummary) }),
-    ...(i.newestPoll && { elections: dated(poll, i.newestPoll) }),
-  };
-}
-
 /** The masthead's seat meter: a figure, the words after it, the bloc seats for the bar, and where it links. */
 export type Meter = { href: string; value: string | null; text: string; seats: Record<BlocId, number> | null; hatch?: boolean };
 export type ExitMeter = { pollster: string; seats: Record<BlocId, number> };
