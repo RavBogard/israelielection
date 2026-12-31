@@ -29,7 +29,6 @@ import { matrixRows, matrixText } from "@/components/compare/model";
 import BallotLead from "@/components/article/BallotLead";
 import WhatIf from "@/components/article/WhatIf";
 import AbroadPage from "@/components/abroad/AbroadPage";
-import BillsPage from "@/components/bills/BillsPage";
 import WhatChanged from "@/components/WhatChanged";
 import { deadlineCalendar } from "@/lib/deadline-calendar";
 import Opposition from "@/components/opposition/Opposition";
@@ -75,7 +74,7 @@ const signedRows = matrixRows(Object.keys(SIGNED));
 function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), 
-    createElement(Opposition, { lang }), createElement(AbroadPage, { lang }), createElement(WhatIf, { lang }), createElement(BallotLead, { lang }), createElement(BillsPage, { lang }), createElement(WhatChanged, { lang, today: "2026-12-30" }), deadlineCalendar(lang), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(Voters, { lang }),
+    createElement(Opposition, { lang }), createElement(AbroadPage, { lang }), createElement(WhatIf, { lang }), createElement(BallotLead, { lang }), createElement(WhatChanged, { lang, today: "2026-12-30" }), deadlineCalendar(lang), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(Voters, { lang }),
     createElement(ThisWeekPage, { lang, now }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(GoOn, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     createElement(Signed, { rows: signedRows, text: matrixText(signedRows, lang), lang }),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),

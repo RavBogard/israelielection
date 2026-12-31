@@ -16,10 +16,8 @@ export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
 export const NAV_GROUPS: readonly NavGroup[] = [
  {id:"government",label:"Government",items:[
   {href:"/government",label:"The government",aliases:["The coalition agreements","Forming a government","Government and formation","Changes and evidence"],description:"The government, how it was formed, and the sources for both."},
-  {href:"/bills",label:"The bills that matter",short:"Bills",aliases:["Legislation","Laws"],description:"What the new Knesset has passed, what is moving, what was stopped."},
-  {href:"/this-week",label:"This week in the Knesset",short:"This week",description:"The committee meetings coming up, and which ones matter."},
+  {href:"/this-week",label:"This week in the Knesset",short:"This week",aliases:["News and weekly summary","News and briefings","The bills that matter","Legislation","Weekly email"],description:"Meetings to watch, the news, the latest votes and the bills."},
   {href:"/government/how-it-could-end",label:"Will it last?",aliases:["How it could fall","If Israel voted today","Polls since the election"],description:"The dates that could end it, and every legal way out of office."},
-  {href:"/news",label:"News and weekly summary",short:"News",aliases:["News and briefings"],description:"What changed each week, and the latest headlines."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
   {href:"/coalition-builder/get-to-may-9",label:"Get to May 9",description:"A game: pass the service law and the budget before time runs out."},
  ]},
@@ -43,7 +41,6 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
 ];
 export const NAV_UTILITIES: readonly NavItem[] = [
- {href:"/subscriptions",label:"Weekly email",aliases:["Email updates"],description:"What changed in Israel's government each week, by email."},
  {href:"/start",label:"Start here",description:"The government in office, in about five minutes and five figures."},
  {href:"/search",label:"Search",description:"Find parties, leaders, issues and terms by name or alias."},
  {href:"/resources",label:"All resources",aliases:["Reference library"],description:"Every section and tool on one page, with a picture of each."},
@@ -54,7 +51,7 @@ export const NAV_UTILITIES: readonly NavItem[] = [
 /** Canonical page entries only: section anchors must not leak into XML or search. */
 export const NAV: readonly NavItem[] = [...NAV_GROUPS.flatMap(g=>g.items.filter(n=>!n.href.includes("#"))),...NAV_UTILITIES];
 /** The main tools, listed on the search page while browsing. The masthead reaches them through its group menus. */
-export const NAV_TOOLS: readonly NavItem[] = ["/government","/parties","/coalition-builder","/results","/government/how-it-could-end","/vote-map","/news"].map(h=>NAV.find(n=>n.href===h)!);
+export const NAV_TOOLS: readonly NavItem[] = ["/government","/parties","/coalition-builder","/results","/government/how-it-could-end","/vote-map","/this-week"].map(h=>NAV.find(n=>n.href===h)!);
 /** The utilities set in the masthead bar itself; the rest sit at the foot of every open menu panel, in the phone menu and the footer. */
 export const NAV_BAR: readonly string[] = ["/search","/about"];
 export const navLabel=(n:NavItem)=>n.short??n.label;

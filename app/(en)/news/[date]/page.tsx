@@ -13,7 +13,7 @@ import PageHead from "@/components/PageHead";
 import EmailSignup from "@/components/weekly/EmailSignup";
 import WeeklyIssue from "@/components/weekly/WeeklyIssue";
 import { weeklies, weeklyOn, weeklySpan } from "@/lib/weekly";
-import Sentences from "../Sentences";
+import Sentences from "@/components/news/Sentences";
 
 const briefings = briefingsJson as Briefing[];
 const suppressed = suppressedJson as { date: string }[];
@@ -67,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ date: string 
       <div className="ix nw">
         <div className="wrap">
           <PageHead title={<>Briefing, {label(date)}</>} standfirst={<>{briefingSuppressed("en", label(date))}</>}>
-            <p className="ph-meta"><Link href="/news">The latest briefing and headlines</Link></p>
+            <p className="ph-meta"><Link href="/this-week#news">The latest news</Link></p>
           </PageHead>
         </div>
       </div>
@@ -82,7 +82,7 @@ export default async function Page({ params }: { params: Promise<{ date: string 
       <div className="wrap">
         <PageHead title={<>Briefing, {label(b.date)}</>} standfirst={<>What changed in Israel&apos;s 2026 election that day, in a few sentences. Each sentence links the report it rests on.</>}>
           <p className="ph-meta">
-            {b.evidenceVersion===2?`Article-grounded briefing with independent claim review (${b.model}).`:`Legacy headline-based briefing (${b.model}), not reverified against full articles.`} {IL.format(new Date(b.generatedAt))} Israel time. <Link href="/news">The latest news</Link>
+            {b.evidenceVersion===2?`Article-grounded briefing with independent claim review (${b.model}).`:`Legacy headline-based briefing (${b.model}), not reverified against full articles.`} {IL.format(new Date(b.generatedAt))} Israel time. <Link href="/this-week#news">The latest news</Link>
           </p>
         </PageHead>
         <section className="nw-brief nw-brief-page" aria-label="The briefing">

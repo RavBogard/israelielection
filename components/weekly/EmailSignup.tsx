@@ -9,7 +9,7 @@ export default function EmailSignup({ lang }: { lang: Lang }) {
   if (!emailOpen()) return null;
   const { title, intro, privacy, email, submit, busy, sent, failed, invalid, limited } = subscriptionText(lang);
   return (
-    <section className="wk-signup" aria-labelledby="wk-signup" data-testid="email-signup">
+    <section id="email" className="wk-signup" aria-labelledby="wk-signup" data-testid="email-signup">
       <div><h2 id="wk-signup">{title}</h2><p>{intro}</p></div>
       <div><SignupForm lang={lang} t={{ email, submit, busy, sent, failed, invalid, limited }} /><p className="fig-note">{privacy}</p></div>
     </section>

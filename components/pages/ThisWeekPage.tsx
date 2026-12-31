@@ -1,8 +1,10 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { KeyDates } from "@/components/gov-graphics";
 import CalendarLinks from "@/components/government/CalendarLinks";
 import PageHead from "@/components/PageHead";
+import Bills from "@/components/bills/Bills";
+import WeekNews from "@/components/news/WeekNews";
 import EmailSignup from "@/components/weekly/EmailSignup";
 import { SourceItems } from "@/components/SourceList";
 import { mediumDate, shortDate } from "@/lib/format";
@@ -58,8 +60,8 @@ function Card({ m, lang, t, day }: { m: Watched; lang: Lang; t: PageText; day: s
   );
 }
 
-/** /this-week: the week's committee meetings as a calendar, the ones worth following, and the latest votes and deadlines around them. */
-export default function ThisWeekPage({ lang = "en", now }: { lang?: Lang; now?: number }) {
+/** /this-week: the week's committee meetings as a calendar, the ones worth following, the news, the latest votes, the bills and the deadlines ahead. */
+export default function ThisWeekPage({ lang = "en", now, headlines }: { lang?: Lang; now?: number; /** The English page passes the live headlines. */ headlines?: ReactNode }) {
   const t = pageText(lang), kt = KNESSET_TEXT[lang], n = (x: number) => x.toLocaleString(locale(lang)), to = (path: string) => editionPath(path, lang)!;
   const today = todayInIsrael(now), week = weekView(today), first = week.days[0].date, last = week.days[4].date;
   const noon = (iso: string) => new Date(`${iso}T12:00:00Z`);
@@ -96,6 +98,8 @@ export default function ThisWeekPage({ lang = "en", now }: { lang?: Lang; now?: 
           <ul className="tw-cards">{week.watch.map((m) => <Card key={m.id} m={m} lang={lang} t={t} day={dayName(m.at.slice(0, 10))} />)}</ul>
         </section>
       )}
+      <WeekNews lang={lang}>{headlines}</WeekNews>
+
       {week.later.length > 0 && (
         <section aria-labelledby="tw-later">
           <h2 id="tw-later" className="sec-h">{t("Further ahead")}</h2>
@@ -134,6 +138,8 @@ export default function ThisWeekPage({ lang = "en", now }: { lang?: Lang; now?: 
         </ol>
         <p className="fig-note"><Link href={to("/parliament")}>{t("Every vote, and how each member voted")}</Link></p>
       </section>
+
+      <Bills lang={lang} />
 
       {ahead.length > 0 && (
         <section aria-labelledby="tw-dates">

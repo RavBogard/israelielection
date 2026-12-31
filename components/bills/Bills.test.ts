@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import data from "@/data/bills.json";
 import { promises } from "@/lib/coalition-agreements";
 import { votes } from "@/lib/knesset";
-import BillsPage from "./BillsPage";
+import Bills from "./Bills";
 
-const html = renderToStaticMarkup(createElement(BillsPage, {}));
+const html = renderToStaticMarkup(createElement(Bills, {}));
 type Vote = { date: string; for?: number; against?: number; vote?: number };
 const cast = (b: (typeof data.bills)[number]) => ["early", "first", "final"].flatMap((s) => { const v = (b.votes as Record<string, Vote>)[s]; return v ? [{ stage: s, ...v }] : []; });
 

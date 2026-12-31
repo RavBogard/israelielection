@@ -30,6 +30,15 @@
 .tw-closed { font-weight: 600; }
 .tw-closed::before { content: "· "; }
 
+.tw-page > section, .tw-page > .bl { scroll-margin-top: 80px; }
+.tw-issue { margin: 14px 0 26px; padding-inline-start: 16px; border-inline-start: 4px solid var(--ink); }
+.tw-issue h3 { margin: 0 0 4px; }
+.tw-issue p { margin: 0; font: 400 18px/1.5 var(--display); max-width: 62ch; }
+.tw-archive { margin-top: 18px; }
+.tw-archive summary { cursor: pointer; font-weight: 600; padding: 11px 0; }
+.tw-archive ul { margin: 0; padding: 0; list-style: none; columns: 220px; }
+.tw-archive a { display: inline-block; padding: 6px 0; color: var(--ink); }
+
 .tw-rest details { border-top: 1px solid var(--line); }
 .tw-rest details:first-child { border-top: 0; }
 .tw-rest summary { padding: 11px 0; cursor: pointer; font-weight: 600; color: var(--ink); }

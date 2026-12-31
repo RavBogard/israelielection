@@ -8,7 +8,7 @@ import { editionPath, locale, type Lang } from "@/lib/i18n";
 import { briefingCopy, briefingSuppressed } from "@/lib/i18n/briefing";
 import WeeklyIssue from "@/components/weekly/WeeklyIssue";
 import EmailSignup from "@/components/weekly/EmailSignup";
-import { weeklies, weeklyOn } from "@/lib/weekly";
+import { weeklyOn } from "@/lib/weekly";
 import BriefingEvidence from "./BriefingEvidence";
 import "./reference.css";
 const briefings = briefingsJson as Briefing[];
@@ -18,13 +18,13 @@ export default function BriefingPage({
   date,
 }: {
   lang: Lang;
-  date?: string;
+  date: string;
 }) {
-  const issue = date ? weeklyOn(date) : weeklies[0];
+  const issue = weeklyOn(date);
   const t = briefingCopy(lang),
-    selected = date ? briefings.find((b) => b.date === date) : briefings[0];
-  const missed = date ? (!selected ? suppressed.find((d) => d.date === date) : undefined) : suppressed.find((d) => !briefings[0] || d.date > briefings[0].date);
-  if (date && !selected && !missed && !issue) notFound();
+    selected = briefings.find((b) => b.date === date);
+  const missed = selected ? undefined : suppressed.find((d) => d.date === date);
+  if (!selected && !missed && !issue) notFound();
   return (
     <div className="wrap article-page reference-page">
       <header className="page-head">
@@ -34,7 +34,7 @@ export default function BriefingPage({
       {issue && (
         <section>
           <div lang="en" dir="ltr">
-            <h2>{date ? issue.title : <Link href={`${editionPath("/news", lang)}/${issue.date}`}>{issue.title}</Link>}</h2>
+            <h2>{issue.title}</h2>
             <p className="note">{issue.lede}</p>
           </div>
           <WeeklyIssue w={issue} level={3} />
@@ -42,7 +42,7 @@ export default function BriefingPage({
       )}
       <EmailSignup lang={lang} />
       {!issue && missed && <p role="status">{briefingSuppressed(lang, missed.date)}</p>}
-      {issue && date ? null : selected ? (
+      {issue ? null : selected ? (
         <>
           <h2>
             <time dateTime={selected.date}>
@@ -64,7 +64,7 @@ export default function BriefingPage({
           .filter((b) => b.date !== selected?.date)
           .map((b) => (
             <li key={b.date}>
-              <Link href={`${editionPath("/news", lang)}/${b.date}`}>
+              <Link href={editionPath(`/news/${b.date}`, lang)!}>
                 {longDate(b.date, lang)}
               </Link>
             </li>

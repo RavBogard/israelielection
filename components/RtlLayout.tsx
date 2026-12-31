@@ -56,7 +56,7 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
     const name = partyText(p, "name", lang), leader = partyText(p, "leader", lang);
     return { href: `/${lang}/parties/${p.id}`, label: name.text, lang: name.lang, description: leader.text };
   }) });
-  const utilities: NavItem[] = [{ href: `/${lang}`, label: ui(lang, "Home"), description: "" }, ...NAV_UTILITIES.filter(n => n.href !== "/subscriptions" || emailOpen()).map(translateItem)];
+  const utilities: NavItem[] = [{ href: `/${lang}`, label: ui(lang, "Home"), description: "" }, ...NAV_UTILITIES.map(translateItem)];
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   const closed = closedBy(pollsClose);
   const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestSummary: weeklies[0]?.date }, lang);
