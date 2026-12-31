@@ -24,7 +24,7 @@ export const RELATED_PAGES: Readonly<Record<string, readonly string[]>> = {
   "/how-it-works/minority-government": ["/government/how-it-could-end", "/how-it-works/forming-a-government", "/coalition-builder"],
   "/how-it-works/seats": ["/results", "/parliament", "/coalition-builder"],
   "/how-it-works/voting": ["/results", "/vote-map", "/glossary"],
-  "/how-it-works/who-votes": ["/communities", "/communities/palestinian-citizens", "/vote-map"],
+  "/how-it-works/who-votes": ["/how-it-works/voting", "/communities/palestinian-citizens", "/vote-map"],
   "/american-lens": ["/abroad", "/start", "/parties"],
   "/about": ["/start", "/corrections", "/how-it-works"],
 };

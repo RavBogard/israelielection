@@ -25,9 +25,7 @@ function Source({ s, lang }: { s: { name: string; url: string; date: string }; l
 export default function PartnerVoters({ lang = "en" }: { lang?: Lang }) {
   const t = pageText(lang), to = (path: string) => editionPath(path, lang)!, dict = pageDict(lang, partnerTownStrings());
   return (
-    <section className="gv" aria-labelledby="gv-h">
-      <h2 id="gv-h">{t("Who each partner answers to")}</h2>
-      <p className="gv-dek">{t("The five coalition parties and Ra'am: the kinds of towns where each is strongest, what it told voters, and what the agreements gave it.")}</p>
+    <div className="gv">
       {partners.map((p) => (
         <article key={p.id} className="gv-partner" id={`partner-${p.id}`}>
           <h3>{t(p.name)} <small>{t(p.inCoalition ? "{0} coalition seats" : "{0} seats, outside the coalition", p.seats)}</small></h3>
@@ -47,7 +45,7 @@ export default function PartnerVoters({ lang = "en" }: { lang?: Lang }) {
         </article>
       ))}
       <p className="fig-note">{t("The bars show how towns voted, which is not the same as how a community voted. Some settlements are also Haredi cities or Religious Zionist towns, so the groups overlap. Yesh Atid and B'Yachad ran as one list. Five of its twelve members now sit as Yesh Atid, six joined Yashar!, and Naftali Bennett is in opposition.")}</p>
-      <p className="fig-src">{t("Town votes: Central Elections Committee file by locality, set against the certified result. Positions and agreements checked {0}.", mediumDate(checked, lang))} <Link href={to("/government/agreements")}>{t("Read the agreements clause by clause")}</Link>. <Link href={to("/results/voters")}>{t("How Israel voted in 2026")}</Link>.</p>
-    </section>
+      <p className="fig-src">{t("Town votes: Central Elections Committee file by locality, set against the certified result. Positions and agreements checked {0}.", mediumDate(checked, lang))} <Link href={to("/government/agreements")}>{t("Read the agreements clause by clause")}</Link>.</p>
+    </div>
   );
 }

@@ -21,7 +21,6 @@ import { resultsNow } from "@/lib/results-live";
 import { currentElection } from "@/lib/political-record/registry";
 import ArchiveEditionView from "./ArchiveEditionView";
 import ExportLinks from "../ExportLinks";
-import PartnerVoters from "../communities/PartnerVoters";
 import { archiveEdition, canonicalEditionId } from "@/lib/archive-editions";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
 import "../article/article.css";
@@ -155,7 +154,6 @@ export default async function ReferenceHub({
         <>
           {id === "/issues/" && (await PolicyRecords({ lang }))}
           <ReferenceList lang={lang} prefix={id} />
-          {id === "/communities/" && <PartnerVoters lang={lang} />}
         </>
       )}
     </div>

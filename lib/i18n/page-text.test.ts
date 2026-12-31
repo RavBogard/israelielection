@@ -41,7 +41,7 @@ import PartyNow from "@/components/profile/PartyNow";
 import WidgetsPage from "@/components/pages/WidgetsPage";
 import { EMBED_WORDS } from "@/components/embeds/words";
 import { PAGE_META } from "@/lib/page-meta";
-import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
+import Voters from "@/components/voters/Voters";
 import { ISSUES } from "@/lib/articles";
 import { SIGNED } from "@/lib/coalition-agreements";
 import agreementsJson from "@/data/coalition-agreements.json";
@@ -61,7 +61,7 @@ import { PAGES, pageDict, pageText, sourceName, untranslated } from "./page-text
 /** Words that a page picks by date or outcome, so one rendering does not show them all; and those of pages too heavy to render here. */
 const BY_STATE = [
   "Done", "Missed", "Deadline missed", "Ahead", "Date passed, not yet checked", "Kept", "Partly kept", "Dropped", "Did not happen", "Not settled",
-  "seats now, in separate factions", "seat now", "seats now", "About {0}", "After {0}", "From {0}", "undated", VOTERS_DESCRIPTION,
+  "seats now, in separate factions", "seat now", "seats now", "About {0}", "After {0}", "From {0}", "undated",
   "Automatic record of the count and the talks", "{0}: votes, offices and committees", "{0} of {1}: government and Knesset offices, committee seats, and every recorded vote since the government took office.",
   ...[MINISTRIES, COMMITTEES, OFFICE_WORDS, HOUSE_WORDS, SEAT_WORDS].flatMap((x) => Object.values(x)),
   "The parties", "Israel Democracy Institute party guide", "B'Yachad website", "Amit Segal", "Kan News",
@@ -77,7 +77,7 @@ const signedRows = matrixRows(Object.keys(SIGNED));
 function render(lang: Lang) {
   const html = [
     createElement(GovernmentInOffice, { now, lang }), createElement(GovernmentEndings, { now, lang }), createElement(AgreementsPage, { now, lang }),
-    createElement(OppositionPage, { lang }), createElement(AbroadPage, { lang }), createElement(WhatIf, { lang }), createElement(BallotLead, { lang }), createElement(BillsPage, { lang }), createElement(WhatChanged, { lang, today: "2026-12-30" }), deadlineCalendar(lang), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(VotersPage, { lang }),
+    createElement(OppositionPage, { lang }), createElement(AbroadPage, { lang }), createElement(WhatIf, { lang }), createElement(BallotLead, { lang }), createElement(BillsPage, { lang }), createElement(WhatChanged, { lang, today: "2026-12-30" }), deadlineCalendar(lang), createElement(AfterTheVote, { lang }), createElement(PartiesNow, { lang }), createElement(Voters, { lang }),
     createElement(PollsNowPage, { lang }), createElement(ThisWeekPage, { lang, now }), ...members.map((member) => createElement(MemberPage, { member, lang })), createElement(WidgetsPage, { lang }), createElement(GoOn, { lang }), createElement(PartnerVoters, { lang }), ...Object.keys(COMMUNITY_TOWNS).map((slug) => createElement(CommunityGovernment, { slug, lang })),
     createElement(Signed, { rows: signedRows, text: matrixText(signedRows, lang), lang }),
     ...ISSUES.map((issue) => createElement(IssueAgreements, { issue, lang })),
