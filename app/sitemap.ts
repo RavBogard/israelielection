@@ -8,13 +8,11 @@ import comparisonJson from "@/data/comparison-questions.json";
 import correctionsJson from "@/data/corrections.json";
 import formationJson from "@/data/formation.json";
 import glossaryJson from "@/data/glossary.json";
-import historyJson from "@/data/party-history.json";
 import journeysJson from "@/data/journeys.json";
 import partiesJson from "@/data/parties.json";
 import partyRolesJson from "@/data/party-roles.json";
 import abroadJson from "@/data/abroad.json";
 import billsJson from "@/data/bills.json";
-import oppositionJson from "@/data/opposition.json";
 import recentJson from "@/data/timeline-26.json";
 import pollsJson from "@/data/polls.json";
 import nextPollsJson from "@/data/next-election-polls.json";
@@ -58,12 +56,12 @@ const DATED: Record<string, string | undefined> = {
   "/": governmentJson.checked, "/polls-now": nextPollsJson.updated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
   "/news": latest(weeklies[0]?.date, briefingDates.at(-1)), "/this-week": agendaJson.checked,
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
-  "/party-history": historyJson.checked, "/vote-map": votersJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/abroad": abroadJson.checked, "/bills": billsJson.checked, "/glossary": glossaryJson.checked,
+  "/vote-map": votersJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/abroad": abroadJson.checked, "/bills": billsJson.checked, "/glossary": glossaryJson.checked,
   "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/about": checked("about.mdx"), "/american-lens": checked("american-lens.mdx"),
   "/issues": latest(...Object.values(issues)), "/how-it-works": latest(...Object.values(guides)),
-  "/parliament": posts.checked, ...Object.fromEntries(members.map((m) => [memberPath(m), posts.checked])),
+  ...Object.fromEntries(members.map((m) => [memberPath(m), posts.checked])),
   ...issues, ...communities, ...guides,
   ...Object.fromEntries([...briefingDates, ...weeklies.map((w) => w.date)].map((d) => [`/news/${d}`, d])),
   ...Object.fromEntries(partiesJson.parties.map((p) => [`/parties/${p.id}`, profiles])),

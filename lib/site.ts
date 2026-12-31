@@ -23,13 +23,10 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {href:"/news",label:"News and weekly summary",short:"News",aliases:["News and briefings"],description:"What changed each week, and the latest headlines."},
   {href:"/coalition-builder",label:"Coalition Builder",description:"Try cabinet, support and abstention roles on current or saved seats."},
   {href:"/coalition-builder/get-to-may-9",label:"Get to May 9",description:"A game: pass the service law and the budget before time runs out."},
-  {href:"/parliament",label:"Members and votes",aliases:["Parliament"],description:"All 120 members, the side each sits on, and how they vote."},
  ]},
  {id:"parties",label:"Parties",items:[
   {href:"/parties",label:"The parties",aliases:["Party Map"],description:"Which side each party in the Knesset is on, with sources."},
-  {href:"/opposition",label:"The opposition",description:"The four camps outside the government and what divides them."},
   {href:"/compare",label:"Compare positions",aliases:["Compare party positions"],description:"Recorded positions on major issues, side by side, with sources."},
-  {href:"/party-history",label:"Party family tree",description:"Origins, splits, mergers and alliances over time."},
  ]},
  {id:"voters",label:"Issues and voters",items:[
   {href:"/issues",label:"Issues",aliases:["Policies"],description:"Seven questions that divide Israel, and where parties stand."},

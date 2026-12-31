@@ -108,7 +108,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
       { href: "/he/news", label: "חדשות וסיכום שבועי", description: "מה השתנה בכל שבוע, וארכיון התדריכים היומיים." },
       { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
       { href: "/he/coalition-builder/get-to-may-9", label: "להגיע ל־9 במאי", description: "משחק: להעביר את חוק השירות ואת התקציב לפני שהזמן נגמר." },
-      { href: "/he/parliament", label: "חברי הכנסת והצבעותיהם", description: "כל 120 חברי הכנסת, הצד שבו כל אחד יושב ומה הצביעו." },
     ],
   },
   {
@@ -116,9 +115,7 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     label: "מפלגות ועמדות",
     items: [
       { href: "/he/parties", label: "מפת המפלגות", description: "כל הרשימות לפי מספר המנדטים, ולכל אחת פרופיל עם מקורות." },
-      { href: "/he/opposition", label: "האופוזיציה", description: "ארבעת המחנות שמחוץ לממשלה, ומה מפריד ביניהם." },
       { href: "/he/compare", label: "השוואת עמדות", description: "עמדות המפלגות בסוגיות המרכזיות, זו לצד זו, עם מקורות." },
-      { href: "/he/party-history", label: "אילן היוחסין של המפלגות", description: "מאיפה באה כל מפלגה: פילוגים, איחודים ובריתות." },
     ],
   },
   // One link per party to its Hebrew profile, filled in by app/(he)/he/layout.tsx.

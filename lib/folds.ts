@@ -12,13 +12,21 @@ export const FOLDS: Readonly<Record<string, string>> = {
   // How Israel voted: the 2026 vote and the communities under the map. Each community keeps its own page.
   "/results/voters": "/vote-map#voters",
   "/communities": "/vote-map#communities",
+  // People: the opposition's camps, the family tree's drawing, and the 120 members and their votes. Each member keeps a page.
+  "/opposition": "/parties#opposition",
+  "/party-history": "/parties#family-tree",
+  "/parliament": "/parties#members",
 };
 
-/** Where an English address leads now, keeping its query. A folded page's own fragments are gone, so the target's is used. */
+/** Pages whose own fragments moved with them, so a link to one still lands on it. */
+const KEEPS_FRAGMENTS: readonly string[] = ["/parliament"];
+
+/** Where an English address leads now, keeping its query. Most folded pages' own fragments are gone, so the target's is used. */
 export function unfold(href: string): string {
   const cut = href.search(/[?#]/), path = (cut < 0 ? href : href.slice(0, cut)).replace(/(.)\/+$/, "$1"), to = FOLDS[path];
   if (!to) return href;
-  const query = cut < 0 ? "" : /^\?[^#]*/.exec(href.slice(cut))?.[0] ?? "", [page, fragment] = to.split("#");
+  const query = cut < 0 ? "" : /^\?[^#]*/.exec(href.slice(cut))?.[0] ?? "", [page, part] = to.split("#");
+  const own = KEEPS_FRAGMENTS.includes(path) ? href.split("#")[1] : undefined, fragment = own || part;
   return `${page}${query}${fragment ? `#${fragment}` : ""}`;
 }
 
@@ -26,4 +34,7 @@ export function unfold(href: string): string {
 export const FOLD_TITLES: Readonly<Record<string, { en: string; he: string }>> = {
   "/communities": { en: "Communities", he: "קהילות" },
   "/results/voters": { en: "How Israel voted", he: "איך הצביעה ישראל" },
+  "/opposition": { en: "The opposition", he: "האופוזיציה" },
+  "/party-history": { en: "Party family tree", he: "אילן היוחסין של המפלגות" },
+  "/parliament": { en: "Members and votes", he: "חברי הכנסת והצבעותיהם" },
 };

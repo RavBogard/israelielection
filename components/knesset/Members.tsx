@@ -1,9 +1,8 @@
-import PageHead from "../PageHead";
-import { factionName } from "../gov-graphics/names";
-import { paint } from "../gov-graphics/paint";
-import PersonLink from "../knesset/PersonLink";
-import MemberTable, { type Cell, type MemberGroup } from "../knesset/MemberTable";
-import VoteBars from "../knesset/VoteBars";
+import { factionName } from "@/components/gov-graphics/names";
+import { paint } from "@/components/gov-graphics/paint";
+import PersonLink from "@/components/knesset/PersonLink";
+import MemberTable, { type Cell, type MemberGroup } from "@/components/knesset/MemberTable";
+import VoteBars from "@/components/knesset/VoteBars";
 import { longDate, mediumDate, shortDate } from "@/lib/format";
 import { governmentInOffice as g, ROLES } from "@/lib/government-in-office";
 import { editionPath, locale, type Lang } from "@/lib/i18n";
@@ -16,7 +15,7 @@ import "../gov-graphics/gov-graphics.css";
 import "../knesset/knesset.css";
 
 /** The 120 members, who carried each vote, who voted against their own party, and every member's recorded votes. */
-export default function ParliamentPage({ lang }: { lang: Lang }) {
+export default function Members({ lang }: { lang: Lang }) {
   const t = KNESSET_TEXT[lang], n = (x: number) => x.toLocaleString(locale(lang));
   const nameOf = (m: Member) => nameIn(m, lang).text;
   const titleOf = (id: number, official: string) => t.votes[id] ?? official;
@@ -37,8 +36,7 @@ export default function ParliamentPage({ lang }: { lang: Lang }) {
   }));
 
   return (
-    <div className="wrap article-page kn" data-testid="parliament-page">
-      <PageHead title={t.title} standfirst={t.standfirst(since)} />
+    <div className="article-page kn" data-testid="parliament-page">
       <VoteBars lang={lang} />
 
       <section aria-labelledby="kn-counted">

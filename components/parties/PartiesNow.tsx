@@ -37,7 +37,7 @@ export default function PartiesNow({ lang = "en" }: { lang?: Lang }) {
         ))}
       </div>
       <p className="fig-src">{t("Seats are the factions as they sit now, checked {0}.", mediumDate(g.checked, lang))}</p>
-      <p><Link href={editionPath("/opposition", lang)!}>{t("What divides the opposition")}</Link> · <Link href={editionPath("/government", lang)!}>{t("How the government works")}</Link></p>
+      <p><Link href={editionPath("/government", lang)!}>{t("How the government works")}</Link></p>
     </section>
   );
 }

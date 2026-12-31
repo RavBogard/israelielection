@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { monitorLanguages } from "../monitor-languages";
 const origin =
   process.env.PLATFORM_MONITOR_BROWSER_ORIGIN ??
   "https://www.israelvotes.org";
@@ -12,7 +13,7 @@ if (
   (origin !== "https://www.israelvotes.org" && !preview)
 )
   throw new Error("monitor_origin_not_allowed");
-for (const locale of ["en", "he", "ar", "fa", "de", "fr", "zh"]) {
+for (const locale of monitorLanguages()) {
   test(`render ${locale} homepage and stored-state tools`, async ({
     browser,
   }) => {
@@ -29,6 +30,8 @@ for (const locale of ["en", "he", "ar", "fa", "de", "fr", "zh"]) {
       const request = route.request(),
         url = new URL(request.url());
       if (url.origin !== origin) return route.abort();
+      // Only the page itself is judged: pictures and the pages Next fetches ahead for its links would multiply the traffic.
+      if (["image", "media"].includes(request.resourceType()) || request.headers()["next-router-prefetch"]) return route.abort();
       const headers = { ...request.headers() };
       delete headers["x-vercel-protection-bypass"];
       if (preview && process.env.PLATFORM_MONITOR_PREVIEW_BYPASS)

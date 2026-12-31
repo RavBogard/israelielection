@@ -67,7 +67,7 @@ export default async function SearchPage({ lang }: { lang: Lang }) {
       !parties.some((known) => known.id === p.id),
   ) ?? [])
     entries.push({
-      href: href("/parliament") + "#list-" + encodeURIComponent(p.id),
+      href: href("/parliament#list-" + encodeURIComponent(p.id)),
       title: p.label ?? p.id,
       description: t.unprofiled,
       kind: "party",

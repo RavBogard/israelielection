@@ -377,7 +377,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                 </>
               )}
               <p className="pp-links">
-                <Link href={href(`/parties#${p.id}`)}>{P.links.map}</Link>
+                <Link href={href("/parties")}>{P.links.map}</Link>
                 <Link href={href(`/party-history#${p.id}`)}>{P.links.tree}</Link>
                 <Link href={href("/ballot")}>{P.links.ballot}</Link>
                 <Link href={href("/coalition-builder")}>{P.links.builder}</Link>

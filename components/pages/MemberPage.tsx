@@ -70,7 +70,7 @@ export default function MemberPage({ member: m, lang }: { member: Member; lang: 
                 const cast = castOf(v, m.id) ?? "none", line = partyLine(v, m.faction), broke = record.broke.includes(v);
                 return (
                   <tr key={v.id} className={broke ? "kn-hl" : undefined}>
-                    <th scope="row"><Link href={`${href("/parliament")}#vote-${n(votes.indexOf(v) + 1)}`} prefetch={false}>{k.votes[v.id] ?? <bdi lang="he">{v.title}</bdi>}</Link><small>{shortDate(v.at.slice(0, 10), lang)}</small></th>
+                    <th scope="row"><Link href={href(`/parliament#vote-${n(votes.indexOf(v) + 1)}`)} prefetch={false}>{k.votes[v.id] ?? <bdi lang="he">{v.title}</bdi>}</Link><small>{shortDate(v.at.slice(0, 10), lang)}</small></th>
                     <td><Mark cell={cast} /> {k.table.cast[cast]}{broke && <small>{k.table.brokeKey}</small>}</td>
                     <td>{line ? <><Mark cell={line} /> {k.table.cast[line]}</> : t("No party line")}</td>
                   </tr>
@@ -79,7 +79,7 @@ export default function MemberPage({ member: m, lang }: { member: Member; lang: 
             </tbody>
           </table>
           {faction.role === "coalition" && possible.some((v) => v.kind === "noConfidence") && coalitionSitsOutNoConfidence() && <p className="fig-note">{t("The coalition's members cast no votes on no-confidence motions, which fail unless 61 members back them.")}</p>}
-          <p className="fig-note">{k.broke.note} <Link href={`${href("/parliament")}#kn-counted`}>{k.counted.title}</Link></p>
+          <p className="fig-note">{k.broke.note} <Link href={href("/parliament#kn-counted")}>{k.counted.title}</Link></p>
         </section>
       )}
 

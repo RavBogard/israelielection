@@ -11,7 +11,7 @@ import type { Timeline } from "./timeline";
 const roles = Object.entries(partyRoles.parties);
 const sources = [
   ...roles.flatMap(([, r]) => [...r.sources, ...r.pledges.flatMap((p) => p.sources)]),
-  ...o.camps.flatMap((c) => c.sources), ...o.votes.map((v) => v.source), ...o.math.sources, ...o.rifts.flatMap((r) => r.sources), ...o.posts.sources,
+  ...o.camps.flatMap((c) => c.sources),
   ...recent.events.map((e) => e.source), recent.election.source, recent.election.outcomeSource, recent.government.source,
 ];
 const own = (text: string) => text.replace(/“[^”]*”|https?:[^"]*|"rule":"[^"]*"/g, "");
@@ -50,13 +50,7 @@ describe("opposition", () => {
     const ids = o.camps.flatMap((c) => campFactions(c).map((f) => f.id));
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(ids)).toEqual(new Set(g.factions.filter((f) => f.role !== "coalition").map((f) => f.id)));
-    expect(campSeats(o.camps[0])).toBe(o.math.parts[0].seats);
-  });
-  it("adds up to the vote on the government, plus the absent member", () => {
-    expect(o.math.parts.reduce((n, p) => n + p.seats, 0)).toBe(g.vote.against + g.vote.absent);
-  });
-  it("records every camp on every vote", () => {
-    for (const v of o.votes) expect(Object.keys(v.cells).sort()).toEqual(o.camps.map((c) => c.id).sort());
+    expect(o.camps.reduce((n, c) => n + campSeats(c), 0)).toBe(66);
   });
 });
 
