@@ -70,6 +70,7 @@ const en: KnessetText = {
     46858: "Confidence in the government", 46914: "Repeal the law weakening the attorney general (final vote)", 46913: "Public committee on members' pay", 46956: "Repeal the broadcasting law (final vote)",
     46959: "No confidence, by Likud", 46978: "No confidence, by Likud", 46958: "No confidence, by Otzma Yehudit and Religious Zionism", 46960: "Property tax compensation fund (first vote)", 46965: "The Knesset's permanent committees",
     46964: "Committees on children's rights and public petitions", 46967: "No confidence, by Religious Zionism and Otzma Yehudit", 46968: "Move powers to the economy minister (1)", 46969: "Move powers to the economy minister (2)", 46970: "Party seats on the Foreign Affairs and Defense Committee", 46979: "Electing the deputy speakers",
+    46976: "The 2027 budget and the middle class (urgent motion)", 46977: "The December 19 security alert and readiness (urgent motion)", 46981: "Property tax compensation fund (second vote)", 46980: "Property tax compensation fund (final vote)",
   },
 };
 
@@ -122,6 +123,7 @@ const he: KnessetText = {
     46858: "אמון בממשלה", 46914: "ביטול חוק היועץ המשפטי לממשלה (קריאה שלישית)", 46913: "ועדה ציבורית לשכר חברי הכנסת", 46956: "ביטול חוק השידורים (קריאה שלישית)",
     46959: "אי־אמון מטעם הליכוד", 46978: "אי־אמון מטעם הליכוד", 46958: "אי־אמון מטעם עוצמה יהודית והציונות הדתית", 46960: "קרן הפיצויים של מס רכוש (קריאה ראשונה)", 46965: "ועדות הכנסת הקבועות",
     46964: "הוועדות לזכויות הילד ולפניות הציבור", 46967: "אי־אמון מטעם הציונות הדתית ועוצמה יהודית", 46968: "העברת סמכויות לשר הכלכלה (1)", 46969: "העברת סמכויות לשר הכלכלה (2)", 46970: "ההרכב הסיעתי של ועדת החוץ והביטחון", 46979: "בחירת סגני יושב ראש הכנסת",
+    46976: "תקציב 2027 ומעמד הביניים (הצעה דחופה)", 46977: "ההתרעה הביטחונית מ־19 בדצמבר והמוכנות (הצעה דחופה)", 46981: "קרן הפיצויים של מס רכוש (קריאה שנייה)", 46980: "קרן הפיצויים של מס רכוש (קריאה שלישית)",
   },
 };
 
@@ -174,6 +176,7 @@ const ar: KnessetText = {
     46858: "الثقة بالحكومة", 46914: "إلغاء قانون إضعاف المستشار القضائي للحكومة (التصويت النهائي)", 46913: "لجنة عامة لرواتب أعضاء الكنيست", 46956: "إلغاء قانون البث (التصويت النهائي)",
     46959: "حجب الثقة، بمبادرة الليكود", 46978: "حجب الثقة، بمبادرة الليكود", 46958: "حجب الثقة، بمبادرة عوتسما يهوديت والصهيونية الدينية", 46960: "صندوق تعويضات ضريبة الأملاك (القراءة الأولى)", 46965: "لجان الكنيست الدائمة",
     46964: "لجنتا حقوق الطفل وتوجهات الجمهور", 46967: "حجب الثقة، بمبادرة الصهيونية الدينية وعوتسما يهوديت", 46968: "نقل صلاحيات إلى وزير الاقتصاد (1)", 46969: "نقل صلاحيات إلى وزير الاقتصاد (2)", 46970: "تمثيل الكتل في لجنة الخارجية والأمن", 46979: "انتخاب نواب رئيس الكنيست",
+    46976: "ميزانية 2027 والطبقة الوسطى (اقتراح عاجل)", 46977: "الإنذار الأمني في 19 ديسمبر والجاهزية (اقتراح عاجل)", 46981: "صندوق تعويضات ضريبة الأملاك (القراءة الثانية)", 46980: "صندوق تعويضات ضريبة الأملاك (التصويت النهائي)",
   },
 };
 
@@ -226,6 +229,7 @@ const fa: KnessetText = {
     46858: "اعتماد به دولت", 46914: "لغو قانون تضعیف دادستان کل (رأی نهایی)", 46913: "کمیتهٔ عمومی حقوق اعضای کنست", 46956: "لغو قانون پخش (رأی نهایی)",
     46959: "عدم اعتماد، به پیشنهاد لیکود", 46978: "عدم اعتماد، به پیشنهاد لیکود", 46958: "عدم اعتماد، به پیشنهاد عوتسما یهودیت و صهیونیسم مذهبی", 46960: "صندوق جبران خسارت مالیات دارایی (رأی نخست)", 46965: "کمیته‌های دائمی کنست",
     46964: "کمیته‌های حقوق کودک و درخواست‌های مردمی", 46967: "عدم اعتماد، به پیشنهاد صهیونیسم مذهبی و عوتسما یهودیت", 46968: "انتقال اختیارات به وزیر اقتصاد (1)", 46969: "انتقال اختیارات به وزیر اقتصاد (2)", 46970: "سهم احزاب در کمیتهٔ امور خارجه و دفاع", 46979: "انتخاب نواب رئیس کنست",
+    46976: "بودجهٔ 2027 و طبقهٔ متوسط (پیشنهاد فوری)", 46977: "هشدار امنیتی 19 دسامبر و آمادگی (پیشنهاد فوری)", 46981: "صندوق جبران خسارت مالیات دارایی (رأی دوم)", 46980: "صندوق جبران خسارت مالیات دارایی (رأی نهایی)",
   },
 };
 
@@ -278,6 +282,7 @@ const de: KnessetText = {
     46858: "Vertrauen in die Regierung", 46914: "Gesetz zur Schwächung der Generalstaatsanwaltschaft aufheben (Schlussabstimmung)", 46913: "Öffentlicher Ausschuss zu den Diäten", 46956: "Rundfunkgesetz aufheben (Schlussabstimmung)",
     46959: "Misstrauensantrag des Likud", 46978: "Misstrauensantrag des Likud", 46958: "Misstrauensantrag von Otzma Yehudit und Religiösem Zionismus", 46960: "Entschädigungsfonds der Vermögensteuer (erste Lesung)", 46965: "Ständige Ausschüsse der Knesset",
     46964: "Ausschüsse für Kinderrechte und Bürgeranliegen", 46967: "Misstrauensantrag von Religiösem Zionismus und Otzma Yehudit", 46968: "Befugnisse an den Wirtschaftsminister (1)", 46969: "Befugnisse an den Wirtschaftsminister (2)", 46970: "Parteisitze im Ausschuss für Außen- und Sicherheitspolitik", 46979: "Wahl der stellvertretenden Knessetpräsidenten",
+    46976: "Der Haushalt 2027 und die Mittelschicht (Dringlichkeitsantrag)", 46977: "Sicherheitswarnung vom 19. Dezember und Bereitschaft (Dringlichkeitsantrag)", 46981: "Entschädigungsfonds der Vermögensteuer (zweite Lesung)", 46980: "Entschädigungsfonds der Vermögensteuer (Schlussabstimmung)",
   },
 };
 
@@ -330,6 +335,7 @@ const fr: KnessetText = {
     46858: "Confiance au gouvernement", 46914: "Abroger la loi affaiblissant le conseiller juridique du gouvernement (vote final)", 46913: "Commission publique sur la rémunération des députés", 46956: "Abroger la loi sur l'audiovisuel (vote final)",
     46959: "Motion de censure du Likoud", 46978: "Motion de censure du Likoud", 46958: "Motion de censure d'Otzma Yehudit et du Sionisme religieux", 46960: "Fonds d'indemnisation de l'impôt foncier (première lecture)", 46965: "Commissions permanentes de la Knesset",
     46964: "Commissions des droits de l'enfant et des requêtes du public", 46967: "Motion de censure du Sionisme religieux et d'Otzma Yehudit", 46968: "Transfert de pouvoirs au ministre de l'Économie (1)", 46969: "Transfert de pouvoirs au ministre de l'Économie (2)", 46970: "Sièges des partis à la commission des Affaires étrangères et de la Défense", 46979: "Élection des vice-présidents de la Knesset",
+    46976: "Le budget 2027 et la classe moyenne (motion urgente)", 46977: "L'alerte de sécurité du 19 décembre et l'état de préparation (motion urgente)", 46981: "Fonds d'indemnisation de l'impôt foncier (deuxième lecture)", 46980: "Fonds d'indemnisation de l'impôt foncier (vote final)",
   },
 };
 
@@ -382,6 +388,7 @@ const zh: KnessetText = {
     46858: "对政府的信任表决", 46914: "废除削弱总检察长的法律（最终表决）", 46913: "议员薪酬公共委员会", 46956: "废除广播法（最终表决）",
     46959: "利库德集团提出的不信任动议", 46978: "利库德集团提出的不信任动议", 46958: "犹太力量党和宗教犹太复国主义提出的不信任动议", 46960: "财产税赔偿基金（一读）", 46965: "议会常设委员会",
     46964: "儿童权利委员会和公众请愿委员会", 46967: "宗教犹太复国主义和犹太力量党提出的不信任动议", 46968: "向经济部长移交权力（1）", 46969: "向经济部长移交权力（2）", 46970: "外交与国防委员会的政党席位", 46979: "选举议会副议长",
+    46976: "2027年预算与中产阶级（紧急动议）", 46977: "12月19日的安全警报与战备（紧急动议）", 46981: "财产税赔偿基金（二读）", 46980: "财产税赔偿基金（最终表决）",
   },
 };
 
