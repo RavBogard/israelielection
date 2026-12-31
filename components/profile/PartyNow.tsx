@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { mediumDate } from "@/lib/format";
 import { OUTCOME_LABEL, OUTCOMES, type PartyNow as Now } from "@/lib/party-now";
@@ -10,7 +11,7 @@ import "./party-now.css";
 const ROLE = { coalition: "In the coalition", support: "Supports from outside", abstained: "Neither side", opposition: "Opposition" } as const;
 
 /** The top of a profile once a government is in office: standing, seats, offices, then the pledges and what became of them. */
-export default function PartyNow({ now, name, lang = "en" }: { now: Now; name: string; lang?: Lang }) {
+export default function PartyNow({ now, name, lang = "en", origin }: { now: Now; name: string; lang?: Lang; /** When and how the party began. */ origin?: ReactNode }) {
   const t = pageText(lang);
   const counts = OUTCOMES.map((o) => ({ o, n: now.pledges.filter((p) => p.outcome === o).length })).filter((x) => x.n > 0);
   const inKnesset = now.seats > 0;
@@ -21,6 +22,7 @@ export default function PartyNow({ now, name, lang = "en" }: { now: Now; name: s
           <h2 id="pn-role">{t(now.status)}</h2>
           <p className="pn-lead">{t(now.now)}</p>
           <SourceList lang={lang} list={now.sources} />
+          {origin}
         </div>
         {inKnesset && (
           <dl className="pn-seats">

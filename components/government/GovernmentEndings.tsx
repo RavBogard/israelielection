@@ -11,6 +11,7 @@ import { referenceTitle } from "@/lib/reference/title";
 import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { voteTestStrings } from "./vote-test-strings";
 import PageHead from "../PageHead";
+import Answers from "@/components/answers/Answers";
 import DeadlineBoard from "./DeadlineBoard";
 import NextPolls from "./NextPolls";
 import EndPath from "./EndPath";
@@ -75,6 +76,7 @@ export default function GovernmentEndings({ now, lang = "en" }: { now: number; l
       <PageHead title={t(endings.title)} standfirst={t(endings.standfirst)} />
       <div className="gio ge" data-testid="government-endings">
         <DeadlineBoard lang={lang} today={israelDate(now)} />
+        <Answers page="/government/how-it-could-end" today={israelDate(now)} lang={lang} />
         <section aria-labelledby="ge-record">
           <h2 id="ge-record">{t("Every deadline, kept and missed")}</h2>
           <KeyDates lang={lang} today={israelDate(now)} heading={false} />

@@ -1,7 +1,7 @@
 import path from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { FOLDS } from "./lib/folds";
+import { FOLDS, RETURNS } from "./lib/folds";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
@@ -87,10 +87,11 @@ const nextConfig: NextConfig = {
         { source, destination, permanent: true },
         { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: true },
       ]),
-      // Pages folded into fuller ones, in every language (Daniel, 2026-12-31): lib/folds.ts.
+      // Pages folded into fuller ones, in every language (Daniel, 2026-12-31): lib/folds.ts. Permanent, so search
+      // engines pass the old page's standing to the new one; the campaign's own pages are temporary because they return.
       ...Object.entries(FOLDS).flatMap(([source, destination]) => [
-        { source, destination, permanent: false },
-        { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination === "/" ? "" : destination}`, permanent: false },
+        { source, destination, permanent: !RETURNS.has(source) },
+        { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination === "/" ? "" : destination}`, permanent: !RETURNS.has(source) },
       ]),
       {
         source: "/issues/not-on-ballot",
@@ -108,8 +109,8 @@ const nextConfig: NextConfig = {
       { source: "/:lang(he|ar|fa|de|fr|zh)/match", destination: "/:lang/parties", permanent: false },
       // Three thin pages were folded into fuller ones (Daniel, 2026-12-30). A link's #event- or #revision- anchor carries over.
       ...[["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/search#pages"], ["/elections", "/results"]].flatMap(([source, destination]) => [
-        { source, destination, permanent: false },
-        { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: false },
+        { source, destination, permanent: true },
+        { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: true },
       ]),
     ];
   },

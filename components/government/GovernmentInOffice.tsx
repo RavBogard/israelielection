@@ -8,6 +8,7 @@ import { israelDate } from "@/lib/home-since";
 import { governmentInOffice as g, ROLES, seatsOf, shortOfMajority, stepState, type Role } from "@/lib/government-in-office";
 import { editionPath, type Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
+import Answers from "@/components/answers/Answers";
 import AgreedPromises from "./Agreements";
 import Cabinet from "./Cabinet";
 import "./government-in-office.css";
@@ -36,6 +37,7 @@ export default function GovernmentInOffice({ now, lang = "en" }: { now: number; 
   return (
     <div className="gio" data-testid="government-in-office">
       <House lang={lang} />
+      <Answers page="/government" today={today} lang={lang} />
       <Cabinet lang={lang} today={today} />
 
       <section aria-labelledby="gio-end">

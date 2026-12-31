@@ -30,6 +30,7 @@ import PartyNow from "./profile/PartyNow";
 import { finalResult } from "@/lib/final-result";
 import { pageText } from "@/lib/i18n/page-text";
 import { partyNow } from "@/lib/party-now";
+import { ORIGIN_FIRST } from "@/lib/party-search";
 import { factionsOfList, PartyInHouse } from "./gov-graphics";
 import { governmentInOffice } from "@/lib/government-in-office";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
@@ -134,6 +135,8 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
   const who: Item[] = p.surplusPartner
     ? [...whoItems, he ? { prefix: P.text.surplus, text: partyText(p, "surplusPartner.text", lang), source: p.surplusPartner.source } : { text: `${P.text.surplus}${p.surplusPartner.text}`, source: p.surplusPartner.source }]
     : whoItems;
+  // Someone arriving from a search needs to know what the party is before what it did this month.
+  const origin = governing && ORIGIN_FIRST.has(p.id) ? who[0] : undefined;
   const pledges: Item[] | null = p.pledges ? p.pledges.map((x, i) => ({ text: pt(`pledges.${i}.text`, x.text), source: x.source })) : null;
   const vbHe: VoterBase | null = vb && he ? localVoterBase(p.id, vb, lang) : vb;
   const vbName = vb ? (vb.listName === p.name ? plain(name) : vbHe!.listName) : "";
@@ -259,7 +262,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
 
       <div className="wrap">
         {governing && <PartyInHouse party={p.id} lang={lang} />}
-        {now && <PartyNow now={now} name={lang === "en" ? p.name : partyText(p, "name", lang).text} lang={lang} />}
+        {now && <PartyNow origin={origin && <p className="pn-origin"><Loc v={origin.text} /><Src s={origin.source} he={he} /></p>} now={now} name={lang === "en" ? p.name : partyText(p, "name", lang).text} lang={lang} />}
         {!governing && (context||unavailable) && <SeatBasis context={context??null} lang={lang} />}
         <div className="pp-grid">
           <div className="pp-col pp-col-f">
@@ -310,7 +313,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
             {/* Shares order 4 with the stances, so on phones it follows them, as it does here. */}
             <section className="pp-text o4">
               <h2>{P.text.who}</h2>
-              <Items items={who} he={he} />
+              <Items items={origin ? who.slice(1) : who} he={he} />
               {surplusLine && <p className="fig-src" data-testid="surplus-status">{surplusLine}</p>}
               {thin && <p className="fig-src"><Loc v={thin} /></p>}
             </section>

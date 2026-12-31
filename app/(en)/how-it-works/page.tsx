@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
-import { alternates } from "@/lib/canonical";
+import { sectionMeta } from "@/lib/page-meta";
 import TurningPoints from "@/components/history/TurningPoints";
 import SectionIndex from "@/components/article/SectionIndex";
 import OnePage from "@/components/article/OnePage";
 import { guideIndex } from "@/lib/content";
 
-const INTRO =
-  "The machinery of an Israeli election: how votes become Knesset seats, how a government is formed after the count, how Israelis cast their ballots, and who under Israeli rule has no vote at all.";
-
-export const metadata: Metadata = { title: "How it works", description: INTRO, alternates: alternates("/how-it-works") };
+export const metadata = sectionMeta("/how-it-works");
 
 const LEAD = "The machinery of an Israeli election, from the ballot slip to a sworn-in government.";
 

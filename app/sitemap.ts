@@ -34,9 +34,6 @@ import { ARCHIVE_EDITION_IDS } from "@/lib/archive-editions";
 
 const BASE = "https://www.israelvotes.org";
 
-/** Pages with no dated data source take the build time. */
-const BUILT = new Date();
-
 const latest = (...dates: (string | undefined)[]) => dates.filter((d): d is string => !!d).sort().at(-1);
 /** The "checked" date in an MDX page's meta block. */
 const checked = (file: string) => {
@@ -64,9 +61,10 @@ const DATED: Record<string, string | undefined> = {
   ...Object.fromEntries(partiesJson.parties.map((p) => [`/parties/${p.id}`, profiles])),
 };
 
-function lastModified(path: string): Date {
+/** Nothing for a page with no dated source: a date that moves with every build teaches search engines to ignore them all. */
+function lastModified(path: string): Date | undefined {
   const d = DATED[path];
-  return d ? new Date(`${d}T12:00:00Z`) : BUILT;
+  return d ? new Date(`${d}T12:00:00Z`) : undefined;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
