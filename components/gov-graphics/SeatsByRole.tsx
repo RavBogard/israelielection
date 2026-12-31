@@ -13,15 +13,20 @@ import { factionsByRole as factions, listOf, paint } from "./paint";
 import Src from "./Src";
 import "./gov-graphics.css";
 
+/** What the seats add up to, in one sentence. */
+export function SeatsHeading({ lang }: { lang: Lang }) {
+  const t = GOV_GRAPHICS[lang], n = (x: number) => x.toLocaleString(locale(lang)), house = houseState(), names = new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(factions("support").map((f) => factionName(f.id, lang)));
+  return <>{house.state === "withSupport" ? t.house.withSupport(n(house.coalition), n(house.support), names, n(MAJORITY)) : t.house[house.state](n(house.coalition), n(MAJORITY))}</>;
+}
+
 /** The 120 seats by what each faction does for the government, with the factions listed under their role. */
 export default function SeatsByRole({ lang = "en", heading = true }: { lang?: Lang; /** Off where the page's own heading says it. */ heading?: boolean }) {
   const t = GOV_GRAPHICS[lang], n = (x: number) => x.toLocaleString(locale(lang));
   // The role whose seats hold the 61st square: the key explains the line right after it.
   const crosses = ROLES.find((_, i) => ROLES.slice(0, i + 1).reduce((a, r) => a + seatsOf(r), 0) >= MAJORITY);
-  const house = houseState(), names = new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(factions("support").map((f) => factionName(f.id, lang)));
   return (
     <figure className="gg gg-seats" data-testid="gg-seats">
-      {heading && <figcaption className="gg-h">{house.state === "withSupport" ? t.house.withSupport(n(house.coalition), n(house.support), names, n(MAJORITY)) : t.house[house.state](n(house.coalition), n(MAJORITY))}</figcaption>}
+      {heading && <figcaption className="gg-h"><SeatsHeading lang={lang} /></figcaption>}
       <p className="fig-note gg-under">{t.houseNote}</p>
       <div className="gg-seats-body">
         <SeatGrid lang={lang} rtl={isRtl(lang)} labelRule className="gg-grid"
@@ -53,6 +58,16 @@ export function RoleBar({ lang = "en", size = "m", legend = true }: { lang?: Lan
       <SeatBar size={size} label={ROLES.map((r) => `${t.roles[r]}: ${n(seatsOf(r))}`).join("; ")}
         segments={ROLES.flatMap((r) => factions(r).map((f, i) => ({ key: f.id, seats: f.seats, color: "transparent", className: `pstroke gg-${r}${i ? "" : " gg-first"}`, style: paint(f), title: `${factionName(f.id, lang)}, ${t.roles[r]}` })))} />
       {legend && <ul className="fig-key">{ROLES.map((r) => <li key={r}><span className={`gg-sw gg-${r}`} aria-hidden="true" />{t.roles[r]} <b>{n(seatsOf(r))}</b></li>)}</ul>}
+    </div>
+  );
+}
+
+/** Each role's seats and the factions in it, for a bar that stands alone. */
+export function FactionKey({ lang }: { lang: Lang }) {
+  const t = GOV_GRAPHICS[lang], n = (x: number) => x.toLocaleString(locale(lang));
+  return (
+    <div className="gg gg-fkey">
+      {ROLES.filter((r) => seatsOf(r) > 0).map((r) => <p key={r}><b>{t.roles[r]} {n(seatsOf(r))}</b> {factions(r).map((f) => <span key={f.id}><i className={`gg-sw pstroke gg-${r}`} style={paint(f)} aria-hidden="true" />{factionName(f.id, lang)} {n(f.seats)}</span>)}</p>)}
     </div>
   );
 }

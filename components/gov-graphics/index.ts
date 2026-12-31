@@ -1,5 +1,5 @@
 /** The government infographics. All take `lang`; the dated ones take `today` (YYYY-MM-DD in Israel, `israelDate(resultsNow())`). */
-export { default as SeatsByRole, RoleBar } from "./SeatsByRole";
+export { default as SeatsByRole, FactionKey, RoleBar } from "./SeatsByRole";
 export { default as TensionMap } from "./TensionMap";
 export { default as BudgetLink } from "./BudgetLink";
 export { default as KeyDates } from "./KeyDates";

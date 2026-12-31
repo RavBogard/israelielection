@@ -38,6 +38,7 @@ import OppositionPage from "@/components/opposition/OppositionPage";
 import PartiesNow from "@/components/parties/PartiesNow";
 import PartyNow from "@/components/profile/PartyNow";
 import WidgetsPage from "@/components/pages/WidgetsPage";
+import { EMBED_WORDS } from "@/components/embeds/words";
 import { PAGE_META } from "@/lib/page-meta";
 import VotersPage, { VOTERS_DESCRIPTION } from "@/components/voters/VotersPage";
 import { ISSUES } from "@/lib/articles";
@@ -83,7 +84,7 @@ function render(lang: Lang) {
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
   hallData(lang, "2026-12-30");
-  pageDict(lang, [...nowStrings(), ...may9Strings(), ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
+  pageDict(lang, [...nowStrings(), ...may9Strings(), ...EMBED_WORDS, ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;
 }

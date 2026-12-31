@@ -1,33 +1,33 @@
+import "@/lib/i18n/overlays";
 import "@/components/embed.css";
-import EmbedCode from "@/components/EmbedCode";
+import WidgetPicker, { type Choice } from "@/components/embeds/WidgetPicker";
+import { PICKER_WORDS } from "@/components/embeds/picker-words";
 import PageHead from "@/components/PageHead";
 import { editionPath, type Lang } from "@/lib/i18n";
-import { pageText } from "@/lib/i18n/page-text";
+import { pageDict, pageText } from "@/lib/i18n/page-text";
+import { widgetItems } from "@/lib/widget-items";
+import { FULL, WIDGETS } from "@/lib/widgets";
 import "./widgets.css";
 
-/** `height` fits the widget at 360 pixels, where it is tallest; widgets.css shows the previews at the width of an article column. The Coalition Builder is left out: it is a page, 5,000 pixels tall. */
-export const WIDGETS = [
-  { path: "deadlines", height: 980, title: "Will Israel's government last?", text: "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day." },
-  { path: "grid", height: 1020, title: "Who sits where in the Knesset", text: "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides." },
-] as const;
+/** The widgets that also come as a picture for email, and the page each picture opens. The pictures are drawn in English and Hebrew. */
+const PICTURES: Record<string, [card: string, page: string]> = { seats: ["government", "/government"], grid: ["government", "/government"], countdown: ["deadlines", "/government/how-it-could-end"], deadlines: ["deadlines", "/government/how-it-could-end"] };
 
-/** /widgets: the embeds other sites can use, each shown live above its code. */
+/** /widgets: pick an embed, see it live, copy its code. */
 export default function WidgetsPage({ lang = "en" }: { lang?: Lang }) {
   const t = pageText(lang);
+  const picture = (id: string): Choice["picture"] => (PICTURES[id] && (lang === "en" || lang === "he") ? { src: `/api/card/${PICTURES[id][0]}?lang=${lang}`, page: editionPath(PICTURES[id][1], lang)! } : null);
+  // A widget with nothing to show in this language yet is left out.
+  const choices: Choice[] = [...WIDGETS.map((w) => ({ ...w, items: widgetItems(w.id, lang) })).filter((w) => w.items.length), ...FULL.map((w) => ({ ...w, items: [] }))]
+    .map((w) => ({ id: w.id, height: w.height, title: t(w.title), text: t(w.text), items: w.items, picture: picture(w.id) }));
   return (
     <div className="wrap article-page widgets" data-testid="widgets">
-      <PageHead title={t("Put these on your site")} standfirst={t("Free for papers, congregations, schools and blogs. Each widget updates itself when the facts change. Copy the code and paste it where you want the widget to appear.")} />
-      {WIDGETS.map((w) => (
-        <section key={w.path} aria-labelledby={`w-${w.path}`}>
-          <h2 id={`w-${w.path}`}>{t(w.title)}</h2>
-          <p>{t(w.text)}</p>
-          <iframe src={editionPath(`/embed/${w.path}`, lang)!} title={t(w.title)} height={w.height} loading="lazy" />
-          <EmbedCode path={w.path} height={w.height} label={t(w.title)} lang={lang} />
-        </section>
-      ))}
+      <PageHead title={t("Put these on your site")} standfirst={t("For news sites, congregations, schools and blogs. Each widget updates itself when the facts change.")} />
+      <WidgetPicker choices={choices} dict={pageDict(lang, Object.values(PICKER_WORDS))} lang={lang} />
       <section aria-labelledby="w-terms">
         <h2 id="w-terms">{t("Using them")}</h2>
-        <p>{t("Anyone may embed these for noncommercial use (CC BY-NC 4.0), and newspapers may embed them too, commercial ones included. Keep the credit line under each one. The height in the code fits a phone. In a column wider than 750 pixels, 520 is enough for the countdown.")}</p>
+        <p>{t("Anyone may embed these for noncommercial use (CC BY-NC 4.0), and news organizations may embed them too, commercial ones included. Keep the credit line under each one.")}</p>
+        <p>{t("The widgets set no cookies, show no ads and do not track your readers. When a reader taps through to this site, we can see which site sent them.")}</p>
+        <p>{t("In your editor, look for a block called “Embed”, “Custom HTML” or “iframe”. If your system removes scripts, the widget still works, at the height in the code.")}</p>
       </section>
     </div>
   );

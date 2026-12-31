@@ -1,10 +1,8 @@
+import { embedMetadata } from "@/lib/widgets";
 import EmbedPage from "@/components/pages/EmbedPage";
 import { pageText } from "@/lib/i18n/page-text";
-import type { EmbedQuery } from "@/components/pages/EmbedPage";
-export const metadata = {
-  title: pageText("he")("Will Israel's government last?"),
-  robots: { index: false, follow: true },
-};
-export default function Page({ searchParams }: { searchParams: EmbedQuery }) {
-  return <EmbedPage kind="deadlines" lang="he" searchParams={searchParams} />;
+export const metadata = embedMetadata(pageText("he")("Will Israel's government last?"), "/embed/deadlines", "he");
+export const revalidate = 600;
+export default function Page() {
+  return <EmbedPage kind="deadlines" lang="he" />;
 }

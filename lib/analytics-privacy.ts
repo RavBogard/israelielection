@@ -2,6 +2,8 @@ export const privateAnalyticsPath = (path: string) =>
   /\/(?:subscriptions)\/(?:confirm|preferences|unsubscribe)(?:\/|$)/.test(
     path,
   ) ||
+  // A widget on someone else's site: its readers are that site's, so no tag, no cookie, and no visits counted as ours.
+  /^\/(?:(?:he|ar|fa|de|fr|zh)\/)?embed(?:\/|$)/.test(path) ||
   /^\/(?:(?:he|ar|fa|de|fr|zh)\/)?(?:match|corrections)(?:\/|$)/.test(path);
 
 /** Disable before native history updates, including when gtag wraps our wrapper.
