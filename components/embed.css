@@ -31,15 +31,6 @@ body:has(.embed-page) .skip { display: none; }
 .embed-table .bloc { color: var(--ink-2); }
 @media (max-width: 420px) { .embed-table .bloc { display: none; } }
 
-/* A copyable snippet, on /widgets. */
-.embed-code { background: var(--sheet); border: 1px solid var(--line-2); margin: 10px 0 0; }
-.embed-code .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.embed-code .bar .lbl { color: var(--ink-2); }
-.embed-code button { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 4px 12px; cursor: pointer; }
-.embed-code button:hover { background: var(--ink); color: var(--bg); }
-.embed-code pre { margin: 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.embed-code code { font-family: var(--body); font-size: 13px; line-height: 1.5; color: var(--text); }
-
 /* The poll average: the blocs on one 120-seat bar with the 61 tick, its key, then the lists. */
 .embed-page .embed-blocs { margin: 14px 0 0; max-width: 640px; }
 .embed-page .embed-blocs .fig-key { margin-top: 10px; }

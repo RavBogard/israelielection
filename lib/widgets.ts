@@ -7,14 +7,14 @@ import type { Metadata } from "next";
 import { editionPath, pathLang, enPath, type Lang } from "./i18n";
 
 export const ORIGIN = "https://www.israelvotes.org";
-/** `height` is the frame's height until public/embed.js fits it, and for good where a site strips scripts: enough at 340 pixels wide. */
+/** `height` is the frame's height until public/embed.js fits it, and for good where a site strips scripts: enough at 340 pixels wide. "seats" is no longer offered on /widgets, because the full grid does its work; its address stays. */
 export const WIDGETS = [
-  { id: "moment", height: 800, title: "The Knesset’s 120 seats", text: "Readers swipe through past governments, recorded votes and what could happen next. It opens on the moment you choose." },
-  { id: "vote", height: 890, title: "How the Knesset voted", text: "One recorded vote, seat by seat, with how every member voted." },
-  { id: "party", height: 460, title: "One party", text: "Who leads it, how many seats it has and where it stands with the government." },
-  { id: "countdown", height: 400, title: "Countdown to a deadline", text: "Days left to a date that could end the government, and what follows if it is missed." },
-  { id: "seats", height: 460, title: "Who sits where, on one line", text: "The coalition, its outside support and the opposition on one bar." },
-  { id: "count", height: 880, title: "Would it pass?", text: "Readers set how each party votes and see whether a budget passes." },
+  { id: "moment", height: 800, title: "The Knesset’s 120 seats", text: "For a story on where things stand. Readers swipe through past governments, recorded votes and what could happen next, and tap any seat to see who sits there. It opens on the moment you choose." },
+  { id: "vote", height: 890, title: "How the Knesset voted", text: "For a story on a vote. Whether it passed, which parties were for and against, and how every member voted. Choose one vote, or have the widget follow the newest." },
+  { id: "party", height: 680, title: "One party", text: "For a story about one party. How big it is, who leads it and how it has voted." },
+  { id: "countdown", height: 460, title: "Countdown to a deadline", text: "For a sidebar, or the foot of a story. Days left to one date, and what follows if it is missed." },
+  { id: "seats", height: 560, title: "Who sits where in the Knesset", text: "The coalition, its outside support and the opposition." },
+  { id: "count", height: 980, title: "Would a budget pass?", text: "For a story on the budget. Readers tap a party, its members change sides, and the count says whether the budget passes." },
 ] as const;
 export type WidgetId = (typeof WIDGETS)[number]["id"];
 export type Theme = "light" | "dark" | "auto";
@@ -22,8 +22,8 @@ export const isWidget = (id: string): id is WidgetId => WIDGETS.some((w) => w.id
 
 /** The two full-size widgets that came first keep their own addresses. */
 export const FULL = [
-  { id: "deadlines", height: 980, title: "Will Israel's government last?", text: "The dates that could end the government, with the days left and what follows if each is missed. The count changes by itself every day." },
-  { id: "grid", height: 1040, title: "Who sits where in the Knesset", text: "All 120 seats: the coalition, its outside support and the opposition. It follows any party that changes sides." },
+  { id: "deadlines", height: 980, title: "Will Israel's government last?", text: "For a story on how long the government can last. The dates that could end it, on a calendar that fills in day by day, with what follows if each is missed." },
+  { id: "grid", height: 1040, title: "Who sits where in the Knesset", text: "For an explainer, or any story that has to say who governs. All 120 members and every party, by whether it is in the government, backs it from outside or opposes it. It follows any party that changes sides." },
 ] as const;
 
 export const widgetPath = (id: string, item: string | null, lang: Lang, theme: Theme = "light") => `${editionPath(`/embed/${id}${item ? `/${item}` : ""}`, lang)}${theme === "light" ? "" : `?theme=${theme}`}`;

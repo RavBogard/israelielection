@@ -1,5 +1,7 @@
 /** What each widget can show, by the last part of its address, in one edition's words. Server only. */
+import { deadlineTitle } from "@/components/embeds/deadline-title";
 import { factionName } from "@/components/gov-graphics/names";
+import billsJson from "@/data/bills.json";
 import { mediumDate } from "./format";
 import { watched } from "./government-endings";
 import { governmentInOffice as g } from "./government-in-office";
@@ -8,7 +10,6 @@ import { hallLangs } from "./hall/langs";
 import { momentSlug, moments, momentWords } from "./hall/moments";
 import { israelDate } from "./home-since";
 import { editionPath, type Lang } from "./i18n";
-import { GOV_GRAPHICS } from "./i18n/gov-graphics";
 import { KNESSET_TEXT } from "./i18n/knesset";
 import { pageText } from "./i18n/page-text";
 import { votes, type PlenumVote } from "./knesset";
@@ -23,8 +24,14 @@ const picture = (slug: string, lang: Lang) => (DRAWN.includes(lang) ? { src: `/a
 /** The recorded votes of this Knesset that have a plain title and drew more than a handful of members, newest first. A vote's id is the Knesset's own. */
 export const widgetVotes = (): PlenumVote[] => votes.filter((v) => KNESSET_TEXT.en.votes[v.id] && v.for.length + v.against.length >= 30).sort((a, b) => b.at.localeCompare(a.at));
 export const widgetVote = (item: string) => (item === "latest" ? widgetVotes()[0] : votes.find((v) => String(v.id) === item));
-/** What the vote did, in the words of the home page's 120 seats, in the languages those are ready in. */
-export const aboutVote = (id: number, lang: Lang) => (hallLangs.includes(lang) ? hallData(lang, israelDate(resultsNow())).stops.find((s) => s.id === `v${id}`)?.s : undefined);
+/** What the vote was about: the bill in plain words (data/bills.json), or for the vote that put the government in office what the home page's 120 seats call it, in the languages those are ready in. */
+export const aboutVote = (id: number, lang: Lang) => {
+  const bill = (billsJson.bills as unknown as { what: string; votes?: Record<string, { vote?: number }> }[]).find((b) => Object.values(b.votes ?? {}).some((v) => v.vote === id));
+  if (bill) return pageText(lang)(bill.what);
+  if (!hallLangs.includes(lang) || votes.find((v) => v.id === id)?.kind !== "confidence") return undefined;
+  const title = hallData(lang, israelDate(resultsNow())).stops.find((s) => s.id === `v${id}`)?.t;
+  return title && title + (lang === "zh" ? "。" : ".");
+};
 
 export function widgetItems(id: WidgetId, lang: Lang): Item[] {
   const t = pageText(lang), title = t(WIDGETS.find((w) => w.id === id)!.title);
@@ -44,6 +51,6 @@ export function widgetItems(id: WidgetId, lang: Lang): Item[] {
     return [{ id: "latest", label: t("Always the newest vote"), title }, ...widgetVotes().map((v) => ({ id: String(v.id), label: `${mediumDate(v.at.slice(0, 10), lang)}: ${name(v)}`, title: name(v), picture: seats.has(`v${v.id}`) ? picture(seats.get(`v${v.id}`)!, lang) : undefined }))];
   }
   if (id === "party") return g.factions.map((f) => { const name = factionName(f.id, lang); return { id: f.id, label: name, title: name }; });
-  if (id === "countdown") return [...watched].reverse().map(({ id, step }) => ({ id, label: `${GOV_GRAPHICS[lang].dates.titles[id] ?? step.title}, ${mediumDate(step.date, lang)}`, title: GOV_GRAPHICS[lang].dates.titles[id] ?? step.title }));
+  if (id === "countdown") return [...watched].reverse().map(({ id, step }) => ({ id, label: `${deadlineTitle(id, step.title, lang)}, ${mediumDate(step.date, lang)}`, title: deadlineTitle(id, step.title, lang) }));
   return [{ id: id === "seats" ? "now" : "budget", label: title, title }];
 }

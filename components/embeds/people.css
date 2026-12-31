@@ -1,0 +1,21 @@
+/* The figures of the widgets: the same people as in the 120 seats (components/hall/engine.js), drawn without a script. `--c` is the party's colour. */
+.pp { --lift: 0%; --k: color-mix(in srgb, var(--c), #fff var(--lift)); --edge: color-mix(in srgb, var(--k), #000 22%); --b: var(--k); --h: color-mix(in srgb, var(--k), #fff 30%); --e: var(--edge); display: block; flex: none; inline-size: var(--pp, 20px); block-size: var(--pp, 20px); overflow: visible; }
+.pp path, .pp > circle, .pp g > circle { fill: var(--b); stroke: var(--e); stroke-width: .045; stroke-linejoin: round; }
+.pp circle.h { fill: var(--h); }
+.pp circle.ring { fill: none; stroke: var(--ink); stroke-width: .085; }
+.pp.soft { --b: color-mix(in srgb, var(--k), var(--bg) 62%); --h: color-mix(in srgb, var(--k), var(--bg) 50%); --e: color-mix(in srgb, var(--edge), var(--bg) 40%); }
+.pp.half { --b: color-mix(in srgb, var(--k), var(--bg) 72%); --h: var(--k); }
+.pp.half path { stroke-width: .07; }
+.pp.ghost { --b: color-mix(in srgb, var(--k), var(--bg) 88%); --h: var(--b); --e: color-mix(in srgb, var(--k), var(--bg) 55%); }
+:root[data-theme="dark"] .pp { --lift: 20%; --edge: color-mix(in srgb, var(--c), #fff 42%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pp { --lift: 20%; --edge: color-mix(in srgb, var(--c), #fff 42%); } }
+
+/* The chamber: 120 people in five rows, with what they add up to in the middle. */
+.ch { position: relative; inline-size: 100%; max-inline-size: 430px; margin-inline: auto; container: ch / inline-size; }
+.ch > svg { display: block; inline-size: 100%; block-size: auto; }
+.ch .pp { inline-size: auto; block-size: auto; }
+.ch .ch-line { stroke: var(--ink); stroke-width: 2; }
+.ch .ch-61 { fill: var(--ink); font: 700 13px var(--body); text-anchor: middle; }
+.ch-mid { position: absolute; inset-block-end: 4%; inset-inline: 31%; text-align: center; font-size: clamp(11.5px, 3.75cqi, 14px); line-height: 1.25; font-weight: 600; color: var(--ink); }
+.ch-mid b { display: block; font: 800 clamp(38px, 15cqi, 64px)/.9 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-block-end: 4px; }
+.ch-mid span { display: block; }

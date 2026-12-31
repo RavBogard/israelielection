@@ -61,13 +61,3 @@ export function RoleBar({ lang = "en", size = "m", legend = true }: { lang?: Lan
     </div>
   );
 }
-
-/** Each role's seats and the factions in it, for a bar that stands alone. */
-export function FactionKey({ lang }: { lang: Lang }) {
-  const t = GOV_GRAPHICS[lang], n = (x: number) => x.toLocaleString(locale(lang));
-  return (
-    <div className="gg gg-fkey">
-      {ROLES.filter((r) => seatsOf(r) > 0).map((r) => <p key={r}><b>{t.roles[r]} {n(seatsOf(r))}</b> {factions(r).map((f) => <span key={f.id}><i className={`gg-sw pstroke gg-${r}`} style={paint(f)} aria-hidden="true" />{factionName(f.id, lang)} {n(f.seats)}</span>)}</p>)}
-    </div>
-  );
-}

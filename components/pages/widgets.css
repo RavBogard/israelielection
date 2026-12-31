@@ -1,22 +1,33 @@
 .widgets > section { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 16px; }
 .widgets > section h2 { font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--display); margin: 0; }
 .widgets > section > p { margin: 10px 0 0; max-width: 62ch; font-size: 16px; line-height: 1.5; }
-/* The picker: choices beside the live preview, which stays at an article column's width. */
-.wp { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 640px); gap: 28px 48px; margin-top: 28px; align-items: start; }
-.wp fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.wp legend, .wp-item > span { padding: 0; font: 700 20px/1.2 var(--display); color: var(--ink); margin-bottom: 8px; display: block; }
-.wp-kind { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; color: var(--ink-2); cursor: pointer; }
-.wp-kind b { display: block; font-size: 16px; color: var(--ink); }
-.wp-kind input { inline-size: 18px; block-size: 18px; margin: 2px 0 0; accent-color: var(--ink); }
-.wp-item, .wp-theme { display: block; margin-top: 22px !important; }
-.wp-item select { inline-size: 100%; min-block-size: 44px; padding: 6px 10px; font: inherit; font-size: 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 4px; }
-.wp-theme button { min-block-size: 44px; margin: 0 6px 6px 0; padding: 6px 14px; font: 600 14px/1.25 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 4px; cursor: pointer; }
-.wp-theme button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.wp-out iframe { display: block; inline-size: 100%; border: 1px solid var(--line-2); background: var(--bg); }
-.wp-out .embed-code { margin-top: 20px; }
-.wp-out .embed-code button { min-block-size: 40px; padding-inline: 18px; }
-.wp-note { margin: 0; padding: 10px 12px 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-@media (max-width: 860px) { .wp { grid-template-columns: minmax(0, 1fr); } }
+/* Every widget as it looks in an article, with its code beside it; the frame keeps an article column's width. */
 .widgets > .sec-h { margin-top: 28px; }
+.widgets .wg-lead, .wgs > p { max-width: 62ch; }
+.wgs nav { margin: 14px 0; }
+.wgs nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.wgs nav a { display: inline-block; padding: 9px 0; font-size: 16px; font-weight: 600; }
+.wg { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 640px); gap: 20px 56px; align-items: start; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line-2); scroll-margin-top: 12px; }
+.wg-say { position: sticky; top: 20px; min-width: 0; }
+.wg-say h3 { margin: 0; font: 700 26px/1.12 var(--display); text-wrap: balance; }
+.wg-say p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.wg-item { display: block; margin-top: 16px; }
+.wg-item > span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.wg-item select { inline-size: 100%; min-block-size: 44px; padding: 6px 10px; font: inherit; font-size: 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 4px; }
+.wg button { min-block-size: 44px; padding: 6px 16px; font: 600 15px/1.25 var(--body); color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 4px; cursor: pointer; }
+.wg button.main, .wg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.wg-copy { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.wg details { margin-top: 10px; }
+.wg summary { padding-block: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.wg-theme { display: flex; flex-wrap: wrap; gap: 6px; }
+.wg-box { margin-top: 16px; padding: 10px 12px 12px; background: var(--sheet); border: 1px solid var(--line-2); }
+.wg-box > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wg-box h4 { margin: 0; font: 600 15px/1.3 var(--body); }
+.wg-box button { flex: none; padding-inline: 12px; font-size: 14px; }
+.wg-box p { font-size: 14px; line-height: 1.45; }
+.wg-box pre { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 var(--body); max-block-size: 150px; overflow: auto; }
+.wg-box code { font: inherit; }
+.wg iframe { display: block; inline-size: 100%; border: 1px solid var(--line-2); background: var(--bg); }
+@media (max-width: 900px) { .wgs nav { display: none; } .wg { margin-top: 28px; } .wg { grid-template-columns: minmax(0, 640px); } .wg-say { position: static; } }
 .corrections { scroll-margin-top: 16px; }
 .corrections p { max-width: 68ch; }

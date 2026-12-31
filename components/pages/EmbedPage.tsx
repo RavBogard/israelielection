@@ -14,17 +14,17 @@ import { seatContextForRender } from "@/lib/seat-context-server";
 import SeatGrid from "@/components/SeatGrid";
 import SeatBasis from "@/components/seat-context/SeatBasis";
 import CoalitionBuilder from "@/components/CoalitionBuilder";
-import { SeatsByRole } from "@/components/gov-graphics";
 import { nowStrings } from "@/components/coalition/now-strings";
 import { pageDict } from "@/lib/i18n/page-text";
 import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
 import EmbedFrame from "@/components/embeds/EmbedFrame";
 import EmbedFooter from "@/components/EmbedFooter";
-import DeadlineBoard from "@/components/government/DeadlineBoard";
+import DeadlinesWidget from "@/components/embeds/DeadlinesWidget";
+import SeatsWidget from "@/components/embeds/SeatsWidget";
+import "@/components/embeds/embeds.css";
 import { endings } from "@/lib/government-endings";
 import { israelDate } from "@/lib/home-since";
-import { pageText } from "@/lib/i18n/page-text";
 import { resultsNow } from "@/lib/results-live";
 
 export type EmbedKind = "deadlines" | "grid" | "average" | "builder";
@@ -53,7 +53,7 @@ export default async function EmbedPage({
   if (kind === "deadlines")
     return (
       <EmbedFrame lang={lang}>
-        <DeadlineBoard lang={lang} today={israelDate(resultsNow())} heading={pageText(lang)("Will Israel's government last?")} sources={false} />
+        <DeadlinesWidget lang={lang} today={israelDate(resultsNow())} />
         <EmbedFooter lang={lang} path="/government/how-it-could-end" widget="deadlines" asOf={endings.checked} />
       </EmbedFrame>
     );
@@ -61,7 +61,7 @@ export default async function EmbedPage({
   if (kind === "grid" && inOffice && !SAVED.some((k) => q.has(k)))
     return (
       <EmbedFrame lang={lang}>
-        <SeatsByRole lang={lang} />
+        <SeatsWidget lang={lang} />
         <EmbedFooter lang={lang} path="/government" widget="grid" asOf={governmentInOffice.checked} />
       </EmbedFrame>
     );
