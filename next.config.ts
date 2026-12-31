@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       "./data/charts/*.json",
     ],
     "/{,he/,ar/,fa/,de/,fr/,zh/}american-lens": ["./data/charts/*.json"],
+    "/api/card/vote-map": ["./public/vote-map/2022.json", "./public/vote-map/places.json", "./public/vote-map/boundaries.topo.json"],
     "/api/reference/worker": [
       "./data/timeline.json",
       "./data/party-history.json",

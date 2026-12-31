@@ -1,0 +1,5 @@
+.go-on { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 32px; margin: 36px 0; border-top: 2px solid var(--ink); }
+.go-on p { margin: 0; }
+.go-on a { display: block; height: 100%; padding: 14px 0 16px; border-bottom: 1px solid var(--line); font: 16px/1.45 var(--body); color: var(--ink-2); text-decoration: none; }
+.go-on b { display: block; font: 700 22px/1.25 var(--display); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.go-on a:hover b { text-decoration-thickness: 2px; }

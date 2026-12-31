@@ -1,5 +1,6 @@
 "use client";
 
+import { quietReplace } from "@/lib/quiet-history";
 import { countShare } from "@/lib/usage";
 import SeatBasis from "./seat-context/SeatBasis";
 import { useSeatContext } from "./seat-context/SeatContextProvider";
@@ -8,7 +9,7 @@ import { POST_COUNT, fill } from "@/lib/i18n/post-count";
 import RedLines from "./coalition/RedLines";
 import { contextToPoll, contextRoleTotals, contextVoteDependence, unmappedLists } from "@/lib/seat-context";
 import type { SharedSeatContext } from "@/lib/election-lifecycle/types";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {partyColor,partyInk,blocColorStrip,PARTY_FALLBACK} from "@/lib/party-colors";
 import { arrangementKey, restorationGate } from "@/lib/builder-state";
@@ -249,7 +250,7 @@ const pollPhrase = (poll: Poll, T: BuilderText, lang: Lang, dict: PageDict) =>
 const AGAINST = "color-mix(in srgb, var(--ink-3) 65%, var(--cell))";
 const OUTSIDE_NEXT: Record<SupportRole, SupportRole> = { opposition: "support", support: "abstain", abstain: "opposition", cabinet: "cabinet" };
 
-export default function CoalitionBuilder({ results = null, embedded = false, preset, stances, unstated, initialContext = null, pinned = false, sitting = false, dict = {} }: { /** Offer today's factions and open on the government in office . */ sitting?: boolean; /** The words `sitting` needs, in the page's language (coalition/now-strings.ts). */ dict?: PageDict;  results?: Poll | null; embedded?: boolean; preset?: Preset; stances?: StanceMap; unstated?: UnstatedMap; initialContext?: SharedSeatContext | null; pinned?: boolean }) {
+export default function CoalitionBuilder({ results = null, embedded = false, preset, stances, unstated, initialContext = null, pinned = false, sitting = false, dict = {}, next, call }: { /** Links onward, under the tool. */ next?: ReactNode; /** A vote the reader can call, by its address under /call. English only. */ call?: string;  /** Offer today's factions and open on the government in office . */ sitting?: boolean; /** The words `sitting` needs, in the page's language (coalition/now-strings.ts). */ dict?: PageDict;  results?: Poll | null; embedded?: boolean; preset?: Preset; stances?: StanceMap; unstated?: UnstatedMap; initialContext?: SharedSeatContext | null; pinned?: boolean }) {
   // On the home page the builder sits under the page's own heading, so its title is an h2.
   const lang = useLang();
   const T = builder[lang];
@@ -321,7 +322,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
     if (!ready.current || !gate.current.shouldWrite(arrangementKey(pollId, sel, roles))) return;
     const q = writeRoles(new URLSearchParams(window.location.search), sel, roles, allPartyIds);
     q.set("poll", pollId);
-    history.replaceState(history.state, "", `${window.location.pathname}?${q.toString().replace(/%2C/g, ",")}${window.location.hash}`);
+    quietReplace(`${window.location.pathname}?${q.toString().replace(/%2C/g, ",")}${window.location.hash}`);
   }, [pollId, sel, roles, allPartyIds]);
 
   const poll = choices.find((p) => p.id === pollId) ?? choices[0];
@@ -450,7 +451,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
             {T.startOver}
           </button>
         </div>
-        {isNow && !embedded && <div className="scenario-reading"><p><Link href={editionPath(MAY_9, lang)!}><b>{textFrom(dict)(NOW_WORDS.play)}</b></Link>. {textFrom(dict)(NOW_WORDS.playText)}</p></div>}
+        {isNow && !embedded && <div className="scenario-reading"><p><Link href={editionPath(MAY_9, lang)!}><b>{textFrom(dict)(NOW_WORDS.play)}</b></Link>. {textFrom(dict)(NOW_WORDS.playText)}{call && <> Or <Link href={`/call/${call}`}><b>call the vote</b></Link>, party by party, and send your guess to a friend.</>}</p></div>}
         {isNow && isGovernment && (
           <div className="scenario-reading">
             <p>{textFrom(dict)(NOW_WORDS.government, mediumDate(governmentInOffice.sworn, lang), governmentInOffice.vote.for, governmentInOffice.vote.against)} <Link href={editionPath("/government/how-it-could-end", lang)!}>{textFrom(dict)(NOW_WORDS.fall)}</Link></p>
@@ -581,6 +582,7 @@ export default function CoalitionBuilder({ results = null, embedded = false, pre
           </div>
         </aside>
       </div>
+      {!embedded && next}
       {isNow && <PledgeRecord dict={dict} lang={lang} />}
       {!selectedContext && <PollNote poll={poll} lang={lang} dict={dict} />}
       <p><Link href={editionPath(`/export/coalition?${writeRoles(new URLSearchParams({poll:poll.id,...(selectedContext ? {context:selectedContext.revision} : {})}),sel,roles,allPartyIds)}`,lang)!}>{T.exportLink}</Link></p>

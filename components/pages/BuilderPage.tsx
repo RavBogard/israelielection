@@ -4,6 +4,7 @@ import "@/components/interactives.css";
 import "@/components/coalition.css";
 import CoalitionBuilder, { type Preset } from "@/components/CoalitionBuilder";
 import { PollSources, ProfileSources } from "@/components/Sources";
+import GoOn, { openCall } from "@/components/GoOn";
 import SourcesBox from "@/components/SourcesBox";
 import { localizeStanceMap, stanceMap, type StanceMap } from "@/lib/cohesion";
 import { unstatedFrom, type Unstated, type UnstatedMap } from "@/lib/coalition-governing";
@@ -113,7 +114,7 @@ export default async function BuilderPage({ lang, revalidate, revision }: { lang
     <div className="ix builder-page">
       <div className="wrap">
         <ListSharesProvider shares={shares}>
-          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} />
+          <CoalitionBuilder initialContext={context} pinned={!!revision} results={results} preset={presetIn(lang)} sitting={sitting} dict={sitting ? pageDict(lang, nowStrings()) : undefined} stances={sitting ? withSitting(stancesIn(lang)) : stancesIn(lang)} unstated={unstatedIn(lang)} next={<GoOn lang={lang} />} call={lang === "en" ? openCall()?.id : undefined} />
         </ListSharesProvider>
 
         <SourcesBox count={allPolls.length + 10} lang={lang}>

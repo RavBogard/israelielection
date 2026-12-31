@@ -1,4 +1,5 @@
 "use client";
+import { quietReplace } from "@/lib/quiet-history";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { longDate, mediumDate } from "@/lib/format";
@@ -39,7 +40,7 @@ export default function May9Game({ initial, lang = "en", dict = {} }: { initial:
   useEffect(() => {
     const url = new URL(window.location.href);
     if (done) url.searchParams.set("run", run); else url.searchParams.delete("run");
-    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+    if (url.href !== window.location.href) quietReplace(url);
   }, [done, run]);
   // Each new screen starts at its own heading, for eyes and for screen readers. Not on arrival.
   useEffect(() => {
