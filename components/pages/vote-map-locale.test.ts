@@ -4,6 +4,7 @@ import VoteMapPage from "./VoteMapPage";
 import { leaderText } from "@/components/VoteMap";
 import { LANGS } from "@/lib/i18n";
 import { mapText, mapMessage, mapDate } from "@/lib/i18n/vote-map";
+import { localFigure } from "@/lib/i18n/figures";
 import { voteMix } from "@/lib/votemap-visual";
 import { historicalElections } from "@/lib/votemap-data";
 import { pageText } from "@/lib/i18n/page-text";
@@ -28,7 +29,7 @@ describe("vote-map editions", () => {
       ).toBe(t.unresolved);
       expect(
         leaderText(voteMix(election, [1, 100, 100, 100, 45, 45]), lang),
-      ).toContain("45.0%");
+      ).toContain(localFigure("45.0%", lang));
       const html = renderToStaticMarkup(VoteMapPage({ lang }));
       expect(html).toContain(pageText(lang)("How Israel voted"));
       for (const id of ["voters", "communities", "partners"]) expect(html).toContain(`id="${id}"`);

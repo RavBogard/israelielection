@@ -146,7 +146,7 @@ function About({
                   />
                   {blocText(b, lang).text}
                 </th>
-                <td>{seatFigure(totals[id])}</td>
+                <td>{seatFigure(totals[id], lang)}</td>
               </tr>
             );
           })}
@@ -295,7 +295,7 @@ export default function PartyMap({ heading, house }: { heading?: string | null; 
   }, [tip]);
 
   /** Members are whole; an average has a decimal. */
-  const fig = (v: number) => (house ? String(v) : seatFigure(v)), unit = house ? house.seats : t.seats;
+  const fig = (v: number) => (house ? String(v) : seatFigure(v, lang)), unit = house ? house.seats : t.seats;
   type Tile = { id: string; list: string; v: number; full: string; short: string; nameLang?: string; shortLang?: string; leader: string; leaderLang?: string };
   /** What the map draws: the government's roles over today's factions, or the campaign blocs over the seat allocation. */
   const groups: { id: string; label: string; v: number; tiles: Tile[] }[] = house

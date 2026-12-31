@@ -45,7 +45,7 @@ export default function PartyPreview({ party: p, headingId, lang, context:initia
   const s = listSeats(p.id);
   const seats = !s.n
     ? p.status ? <Loc v={partyText(p, "status", lang)} page={lang} /> : T.noPollFigures
-    : s.k === 0 ? T.seatsAllBelow(s.n) : s.nearThreshold ? T.seatsNear(s.k, s.n, seatFigure(s.passing!)) : T.seatsPasses(s.text ?? "", s.k, s.n);
+    : s.k === 0 ? T.seatsAllBelow(s.n) : s.nearThreshold ? T.seatsNear(s.k, s.n, seatFigure(s.passing!, lang)) : T.seatsPasses(s.text ?? "", s.k, s.n);
   return (
     <div className="profile preview" style={{ ["--qc" as string]: color }}>
       <div className="ident">

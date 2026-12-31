@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HISTORY_ELECTIONS, localityHistory } from "@/lib/locality-history";
 import { editionPath, type Lang } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import { mapText, mapMessage, mapDate } from "@/lib/i18n/vote-map";
 import type { VoteMapElection } from "@/lib/votemap";
 import type { MapMode } from "@/lib/votemap-visual";
@@ -53,9 +54,9 @@ export default function LocalityHistory({
     `/export/locality?${new URLSearchParams({ locality: String(code), election, list, mode })}`,
     lang,
   )!;
-  const number = (n: number) => n.toLocaleString("en-US"),
+  const number = (n: number) => localFigure(n.toLocaleString("en-US"), lang),
     share = (n: number | null | undefined) =>
-      n == null ? t.notAvailable : `${(n * 100).toFixed(2)}%`;
+      n == null ? t.notAvailable : localFigure(`${(n * 100).toFixed(2)}%`, lang);
   return (
     <section className="vm-history" aria-labelledby="vm-history-h">
       <h2 id="vm-history-h">

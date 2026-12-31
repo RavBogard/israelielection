@@ -6,6 +6,7 @@ import { currentElection } from "@/lib/political-record/elections";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./votemap.css";
 import { editionPath } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import { useLang } from "@/lib/i18n/lang";
 import { mapText, mapMessage, mapDate } from "@/lib/i18n/vote-map";
 import type { Lang } from "@/lib/i18n";
@@ -61,11 +62,15 @@ type Shape = { code: number; d: string; box: [number, number, number, number] };
 type Context = { westBank: number[][][]; gaza: number[][][] };
 type View = { x: number; y: number; w: number; h: number };
 
-const pct = (x: number, dp = 1) => `${(x * 100).toFixed(dp)}%`;
-const num = (n: number) => n.toLocaleString("en-US");
+/** Shares and counts as the reader's language writes them. For text only: a bar's width takes the plain number. */
+const figures = (lang: Lang) => ({
+  pct: (x: number, dp = 1) => localFigure(`${(x * 100).toFixed(dp)}%`, lang),
+  num: (n: number) => localFigure(n.toLocaleString("en-US"), lang),
+});
 
 export function leaderText(mix: VoteSlice[] | null, lang: Lang = "en") {
   const t = mapText(lang),
+    { pct } = figures(lang),
     l = localLeader(mix);
   return l.status === "named"
     ? mapMessage(t.lead, l.names[0], pct(l.share!))
@@ -85,6 +90,7 @@ function MixBar({
   lang: Lang;
 }) {
   const t = mapText(lang),
+    { pct } = figures(lang),
     name = (s: VoteSlice) => (s.other ? t.other : s.name);
   return (
     <div>
@@ -138,6 +144,7 @@ const townRadius = (valid: number, max: number, unit: number, scale: number) => 
 
 /** One year's votes as a bar of camps, with the shares written under it: colour never carries them alone. */
 function CampBar({ v, label, g }: { v: CampVotes | null; label: string; g: GovernmentMapText }) {
+  const { pct } = figures(useLang());
   if (!v) return null;
   const parts = [...CAMPS, "none" as const].map((c) => ({ c, share: v[c] / v.valid })).filter((p) => p.share > 0);
   return (
@@ -151,6 +158,7 @@ function CampBar({ v, label, g }: { v: CampVotes | null; label: string; g: Gover
 
 /** The 30 largest towns by valid votes, ordered by how far the share for the coalition parties and B'Yachad moved. */
 function Moves({ then, now, places, g, town, onPick }: { then: VoteMapElection; now: VoteMapElection; places: Places; g: GovernmentMapText; town: string; onPick: (code: number) => void }) {
+  const lang = useLang(), { pct } = figures(lang);
   const before = new Map(then.rows.map((r) => [r[0], r]));
   const rows = [...now.rows].sort((a, b) => b[3] - a[3]).slice(0, 30).flatMap((r) => {
     const a = campRow(then, before.get(r[0])), b = campRow(now, r);
@@ -168,7 +176,7 @@ function Moves({ then, now, places, g, town, onPick }: { then: VoteMapElection; 
               return (
                 <tr key={r.code}>
                   <th scope="row"><button type="button" onClick={() => onPick(r.code)}>{places[r.code]?.[0] || r.code}</button></th>
-                  <td>{pct(r.then)}</td><td>{pct(r.now)}</td><td><bdi dir="ltr">{mapMessage(g.points, `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}`)}</bdi></td>
+                  <td>{pct(r.then)}</td><td>{pct(r.now)}</td><td><bdi dir="ltr">{mapMessage(g.points, localFigure(`${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}`, lang))}</bdi></td>
                 </tr>
               );
             })}
@@ -182,6 +190,7 @@ function Moves({ then, now, places, g, town, onPick }: { then: VoteMapElection; 
 
 export default function VoteMap() {
   const lang = useLang(),
+    { pct, num } = figures(lang),
     t = mapText(lang),
     m = mapMessage,
     g = governmentMapText(lang),
@@ -1152,7 +1161,7 @@ export default function VoteMap() {
                     {t.localVotes} ({num(localValid)})
                   </span>
                   <span className="vm-bt">
-                    <span style={{ width: pct(localVotes / localValid) }} />
+                    <span style={{ width: `${(localVotes / localValid) * 100}%` }} />
                   </span>
                   <span className="vm-bv">{pct(localVotes / localValid)}</span>
                 </div>
@@ -1163,10 +1172,7 @@ export default function VoteMap() {
                   <span className="vm-bt">
                     <span
                       style={{
-                        width: pct(
-                          election.envelopes.votes[listIdx] /
-                            election.envelopes.valid,
-                        ),
+                        width: `${(election.envelopes.votes[listIdx] / election.envelopes.valid) * 100}%`,
                       }}
                     />
                   </span>

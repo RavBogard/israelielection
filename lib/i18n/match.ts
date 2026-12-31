@@ -416,7 +416,7 @@ const notes: Record<Lang, string[]> = {
   ],
   de: [
     "Die Sperrklausel",
-    "Eine Liste braucht 3.25% der gültigen Stimmen für Sitze. Stimmen für eine Liste unter dieser Schwelle wählen niemanden und werden nicht auf Verbündete übertragen.",
+    "Eine Liste braucht 3,25% der gültigen Stimmen für Sitze. Stimmen für eine Liste unter dieser Schwelle wählen niemanden und werden nicht auf Verbündete übertragen.",
     "Die größte Liste und ihre Partner",
     "Wähler können abwägen, ob sie einer großen Liste zum ersten Platz oder einem kleineren Partner über die Sperrklausel helfen. Keine der Entscheidungen legt eine gemeinsame Regierung fest.",
     "Die größte Liste bildet nicht automatisch die Regierung. Sitzarithmetik, belegte Zusagen und Unterstützung bei einer Vertrauensabstimmung sind getrennte Fragen.",
@@ -424,7 +424,7 @@ const notes: Record<Lang, string[]> = {
   ],
   fr: [
     "Le seuil électoral",
-    "Une liste doit recueillir 3.25% des suffrages valides pour recevoir des sièges. Les voix d’une liste sous ce seuil n’élisent personne et ne sont pas transférées à ses alliés.",
+    "Une liste doit recueillir 3,25 % des suffrages valides pour recevoir des sièges. Les voix d’une liste sous ce seuil n’élisent personne et ne sont pas transférées à ses alliés.",
     "La plus grande liste et ses partenaires",
     "Un électeur peut hésiter entre aider une grande liste à finir première et aider un petit partenaire à franchir le seuil. Aucun choix ne détermine quels partis gouverneront ensemble.",
     "La plus grande liste ne forme pas automatiquement le gouvernement. Calcul des sièges, engagements documentés et soutien lors d’un vote de confiance sont des questions distinctes.",

@@ -146,18 +146,18 @@ function Since({ now, lang }: { now: number; lang: Lang }) {
 
 const slipLabel = (label: string) => label.replace(/\s*\(.*\)$/, "");
 /** A single poll reports whole seats; keep a decimal only where a poll itself has one. */
-const pollSeats = (s: number) => (Number.isInteger(s) ? String(s) : seatFigure(s));
+const pollSeats = (s: number, lang: Lang) => (Number.isInteger(s) ? String(s) : seatFigure(s, lang));
 function PollSlip({ slip, lang }: { slip: Slip; lang: Lang }) {
   const t = HOME[lang].since, he = lang !== "en";
   // The bar runs in seat order (slip.blocs); the list under it runs in the site's bloc order.
   const listed = [...slip.blocs].sort((a, b) => blocRank(a.id) - blocRank(b.id));
-  const label = `${slip.label}, ${mediumDate(slip.date, lang)}: ${listed.map((b) => `${slipLabel(b.label)} ${pollSeats(b.seats)}`).join(", ")}`;
+  const label = `${slip.label}, ${mediumDate(slip.date, lang)}: ${listed.map((b) => `${slipLabel(b.label)} ${pollSeats(b.seats, lang)}`).join(", ")}`;
   const majority = listed.filter((b) => b.majority).map((b) => slipLabel(b.label));
   return (
     <li className="since-slip">
       <p className="ss-head"><b>{slip.label}</b> <span>{shortDate(slip.date, lang)}</span></p>
       <SeatBar segments={slip.blocs.map((b) => ({ key: b.id, seats: b.seats, color: `var(--b-${b.id})` }))} label={label} />
-      <ul className="ss-blocs">{listed.map((b) => <li key={b.id} className={b.majority ? "maj" : undefined}><span className="sw" style={{ background: `var(--b-${b.id})` }} aria-hidden="true" />{slipLabel(b.label)}<b>{pollSeats(b.seats)}</b></li>)}</ul>
+      <ul className="ss-blocs">{listed.map((b) => <li key={b.id} className={b.majority ? "maj" : undefined}><span className="sw" style={{ background: `var(--b-${b.id})` }} aria-hidden="true" />{slipLabel(b.label)}<b>{pollSeats(b.seats, lang)}</b></li>)}</ul>
       {slip.majority.length > 0 && <p className="ss-maj">{t.atMajority(he ? new Intl.ListFormat(lang).format(majority) : majority.join(t.and), MAJORITY)}</p>}
       {slip.url && <a className="ss-src" href={slip.url}>{t.source}</a>}
     </li>

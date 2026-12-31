@@ -1,5 +1,6 @@
 import type { Live } from "@/lib/results-live";
 import { locale, type Lang } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import resultsText from "@/lib/i18n/results";
 const EN = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 // Hebrew: day first, 24-hour, Israel time understood ("27.10, 23:41").
@@ -9,7 +10,7 @@ export default function ResultsFreshness({ live, lang = "en" }: { live: Extract<
   const t = resultsText[lang].freshness;
   const time = (value: string) => freshnessTime(value, lang);
   const env = live.count.envelopes;
-  const n = (x: number) => x.toLocaleString("en-US");
+  const n = (x: number) => localFigure(x.toLocaleString("en-US"), lang);
   return <aside className={`rs-freshness ${live.freshness}${live.freshness === "stale" ? " callout" : ""}`} aria-label={t.aria}>
     {live.fixture && <p><b>{t.fixture}</b></p>}
     <p><b>{live.freshness === "stale" ? t.stale : t.fresh}</b>{t.captured(time(live.fetchedAt))}{t.sourceTime(live.sourceUpdatedAt ? time(live.sourceUpdatedAt) : null)}{live.freshness === "stale" && t.attempt(time(live.attemptedAt))}</p>
