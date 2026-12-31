@@ -305,6 +305,12 @@ on($("ask"), "click", () => {
   const g = (i) => { const s = D.stops.find((x) => x.id == i); return s ? line(`data-go="${i}"`, s.t, s.when) : ""; }, votes = D.stops.filter((s) => s.kind == "vote" && !s.old), done = D.stops.find((s) => s.id == "f-raam");
   open(`<h2>${esc(T.pick)}</h2>${note(T.pickNote)}${h3(T.askMaybe)}${turns()}${done ? line('data-returns="1"', T.askReturn, "") : ""}${h3(T.askSaid)}${D.issues.map((I) => line(`data-issue="${I.id}"`, I.ask, "")).join("")}${h3(T.askVotes)}${votes.map((s) => g(s.id)).join("")}${h3(T.askTotals)}${D.stops.filter((s) => s.kind == "total").map((s) => g(s.id)).join("")}${h3(T.askPast)}${["v2021", "g2012", "g1993", "g2014", "b2026"].map(g).join("")}`);
 });
+/* Full screen, for a room: a clicker's page keys and the arrows move through time from anywhere. Not on phones, where a room is not watching. */
+if (!guest && document.fullscreenEnabled && matchMedia("(min-width: 760px)").matches) {
+  $("full").hidden = false; on($("full"), "click", () => void root.requestFullscreen().catch(() => { $("full").hidden = true; }));
+  on(document, "fullscreenchange", () => { if (!document.fullscreenElement) requestAnimationFrame(() => root.scrollIntoView({ block: "start", behavior: "instant" })); });
+  on(document, "keydown", (e) => { if (document.fullscreenElement != root || isOpen() || e.defaultPrevented) return; const d = { PageDown: 1, PageUp: -1, ArrowRight: dir, ArrowLeft: -dir }[e.key]; if (d) { e.preventDefault(); visit(D.stops.indexOf(V.stop) + d); } });
+}
 on($("about"), "click", () => open(`<h2>${esc(T.about)}</h2>${D.about.map(([h, p]) => h3(h) + ps([p])).join("")}${note(now.when)}`));
 const indexOf = (id) => D.stops.findIndex((s) => s.id == id);
 on($("body"), "click", (e) => {

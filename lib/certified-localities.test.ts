@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { certifiedLocalities } from "./certified-localities";
-import type { FinalResult } from "./final-result";
+import saved from "@/data/vote-map-2026.json";
+import { GET } from "@/app/api/vote-map/2026/route";
+import { finalResult, votersOf, type FinalResult } from "./final-result";
 
 const raw = "סמל ישוב,בזב,מצביעים,פסולים,כשרים,מחל,דרך,עם,ני\n5000,400,300,10,290,100,150,40,0\n6100,300,200,0,200,150,30,19,1\n9999,0,110,10,100,60,38,2,0";
 const record = { raw, current: { capturedAt: "2026-11-08T00:06:17Z", sourceUpdatedAt: null } } as unknown as Parameters<typeof certifiedLocalities>[0];
@@ -19,5 +21,14 @@ describe("the certified 2026 vote by locality", () => {
     expect(certifiedLocalities(record, { ...final, lists: [{ id: "likud", votes: 311, seats: 60 }] })).toBeNull();
     expect(certifiedLocalities(null, final)).toBeNull();
     expect(certifiedLocalities({ ...record!, raw: "broken" }, final)).toBeNull();
+  });
+  it("keeps a saved copy equal to the certified result, for when the store does not answer", async () => {
+    const sum = (k: number) => (saved.rows as number[][]).reduce((n, r) => n + r[k], 0);
+    expect(sum(3) + saved.envelopes.valid).toBe(finalResult.valid);
+    expect(saved.national.voted).toBe(votersOf(finalResult));
+    saved.lists.forEach((l, i) => expect(sum(4 + i) + saved.envelopes.votes[i], l.name).toBe(l.votes));
+    for (const l of finalResult.lists.filter((x) => x.seats > 0)) expect(saved.lists.map((x) => x.votes)).toContain(l.votes);
+    const r = await GET();
+    expect(r.status).toBe(200); expect((await r.json()).rows).toHaveLength(saved.rows.length);
   });
 });
