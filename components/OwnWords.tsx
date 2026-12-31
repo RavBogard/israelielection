@@ -5,7 +5,7 @@ import "./own-words.css";
 export default function OwnWords({ pair }: { pair: Pair }) {
   return (
     <section className="ow">
-      <h2>Each side in its own words</h2>
+      <h2>For and against</h2>
       <p>{pair.ask}</p>
       <div className="ow-two">
         {pair.voices.map((v) => (
