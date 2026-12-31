@@ -1,21 +1,20 @@
-import Link from "next/link";
-import PageHead from "@/components/PageHead";
 import { SourceItems } from "@/components/SourceList";
 import ClauseLinks from "@/components/government/ClauseLinks";
 import data from "@/data/abroad.json";
 import type { Ref } from "@/lib/coalition-agreements";
 import { mediumDate } from "@/lib/format";
-import { editionPath, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import { pageText } from "@/lib/i18n/page-text";
 import "./abroad.css";
 
-/** /abroad: what the government means for Jews and Israelis outside Israel, subject by subject. Words in data/abroad.json. */
-export default function AbroadPage({ lang = "en" }: { lang?: Lang }) {
-  const t = pageText(lang), link = (p: string) => editionPath(p, lang)!;
+/** Under For Americans: what the government means for Jews and Israelis outside Israel, subject by subject. Words in data/abroad.json. */
+export default function Abroad({ lang = "en" }: { lang?: Lang }) {
+  const t = pageText(lang);
   const topics = (id: string) => data.topics.filter((x) => x.status === id);
   return (
-    <div className="wrap ab">
-      <PageHead title={t("If you live abroad")} standfirst={t(data.standfirst)} />
+    <section id="abroad" className="ab" aria-labelledby="abroad-h">
+      <h2 id="abroad-h">{t("If you live abroad")}</h2>
+      <p className="ab-lead">{t(data.standfirst)}</p>
       <figure className="ab-glance" data-testid="abroad-glance">
         <dl>
           {data.statuses.map((s) => (
@@ -29,7 +28,7 @@ export default function AbroadPage({ lang = "en" }: { lang?: Lang }) {
       </figure>
       {data.statuses.flatMap((s) => topics(s.id).map((x) => (
         <section key={x.id} aria-labelledby={x.id}>
-          <h2 id={x.id}>{t(x.title)}</h2>
+          <h3 id={x.id}>{t(x.title)}</h3>
           <p className="ab-status"><i className={`ab-sw ${s.id}`} aria-hidden="true" />{t(s.name)}</p>
           <dl>
             <div><dt>{t("The situation now")}</dt><dd>{t(x.now)}</dd></div>
@@ -39,16 +38,7 @@ export default function AbroadPage({ lang = "en" }: { lang?: Lang }) {
           <p className="fig-src">{x.refs.length > 0 && <><ClauseLinks refs={x.refs as Ref[]} lang={lang} />; </>}<SourceItems list={x.sources} lang={lang} /></p>
         </section>
       )))}
-      <section aria-labelledby="ab-more">
-        <h2 id="ab-more">{t("Read next")}</h2>
-        <ul className="ab-more">
-          <li><Link href={link("/government#agreements")}>{t("What the coalition agreements promise")}</Link></li>
-          <li><Link href={link("/issues/religion-state")}>{t("Religion and state")}</Link></li>
-          <li><Link href={link("/government/how-it-could-end")}>{t("The deadlines that matter")}</Link></li>
-          <li><Link href={link("/american-lens")}>{t("The American lens")}</Link></li>
-        </ul>
-      </section>
       <p className="fig-src">{t("Checked {0}. We read the Hebrew agreements with automated translation, and no Hebrew-reading lawyer has reviewed this page.", mediumDate(data.checked, lang))}</p>
-    </div>
+    </section>
   );
 }

@@ -26,8 +26,7 @@ import { allPolls, parties } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { isExit } from "@/lib/polls";
 import { resultsConfig, resultsNow } from "@/lib/results-live";
-import type { NavGroup, NavItem } from "@/lib/site";
-import { resourcesText } from "@/lib/i18n/resources";
+import type { NavGroup } from "@/lib/site";
 import "../../globals.css";
 import "@/components/site-nav.css";
 import "@/components/he-chrome.css";
@@ -74,8 +73,6 @@ const GROUPS: NavGroup[] = HE_NAV_GROUPS.map((g) =>
         }),
       },
 );
-/** The footer lists few pages, so it needs the one that lists them all; the Hebrew menus do not carry it. */
-const FOOT_UTILITIES: NavItem[] = HE_NAV_UTILITIES.flatMap((n) => (n.href === "/he/search" ? [n, { href: "/he/resources", label: resourcesText("he").title, description: "" }] : [n]));
 
 const closedBy = (iso: string) => Date.now() >= Date.parse(iso);
 
@@ -105,7 +102,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             {children}
           </main>
           <ChromeGate>
-          <SiteFooter lang="he" description={t.description} groups={GROUPS} utilities={FOOT_UTILITIES} closed={closedBy(pollsClose)} />
+          <SiteFooter lang="he" description={t.description} groups={GROUPS} utilities={HE_NAV_UTILITIES} closed={closedBy(pollsClose)} />
           </ChromeGate>
         </SeatContextProvider></HebrewProvider>
       </body>

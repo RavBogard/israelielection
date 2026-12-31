@@ -19,7 +19,7 @@ it("captures contextual path/query/hash on a Vercel preview without allowing arb
       target = { href: "" };
     link.props.onClick({ currentTarget: target });
     const url = new URL(target.href, "https://www.israelvotes.org");
-    expect(url.pathname).toBe("/he/corrections");
+    expect(url.pathname).toBe("/he/widgets");
     expect(url.searchParams.get("url")).toBe(
       "https://www.israelvotes.org/he/coalition-builder?with=likud&support=utj#arrangement",
     );

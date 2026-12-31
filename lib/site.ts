@@ -23,30 +23,25 @@ export const NAV_GROUPS: readonly NavGroup[] = [
  ]},
  {id:"parties",label:"Parties",items:[
   {href:"/parties",label:"The parties",aliases:["Party Map"],description:"Which side each party in the Knesset is on, with sources."},
-  {href:"/compare",label:"Compare positions",aliases:["Compare party positions"],description:"Recorded positions on major issues, side by side, with sources."},
  ]},
  {id:"voters",label:"Issues and voters",items:[
-  {href:"/issues",label:"Issues",aliases:["Policies"],description:"Seven questions that divide Israel, and where parties stand."},
+  {href:"/issues",label:"Issues",aliases:["Policies","Compare positions","Compare party positions"],description:"Seven questions that divide Israel, and where parties stand."},
   {href:"/vote-map",label:"How Israel voted",aliases:["Vote map","Historical vote map","Communities","Voter communities"],description:"Turnout, party gains and losses, and how towns voted in 2026."},
-  {href:"/abroad",label:"If you live abroad",aliases:["Diaspora"],description:"What the new government means for Jews and Israelis abroad."},
-  {href:"/american-lens",label:"American lens",aliases:["The American lens"],description:"Where American political categories help or misread Israel."},
+  {href:"/american-lens",label:"American lens",aliases:["The American lens","If you live abroad","Diaspora"],description:"Where American political categories help or misread Israel."},
  ]},
  {id:"elections",label:"Elections and polls",items:[
   {href:"/results",label:"Results",afterClose:true,description:"The official count on election night, with its source and time."},
  ]},
  {id:"how",label:"How it works",items:[
-  {href:"/how-it-works",label:"Guides",aliases:["How elections work"],description:"The ballot, who can vote, seats and forming a government."},
-  {href:"/timeline",label:"Timeline",aliases:["Political timeline"],description:"Elections, prime ministers and key events from 1977 to 2026."},
+  {href:"/how-it-works",label:"Guides",aliases:["How elections work","Timeline","Political timeline"],description:"The ballot, who can vote, seats and forming a government."},
   {href:"/glossary",label:"Glossary",description:"Election vocabulary, Hebrew terms and pronunciations."},
  ]},
 ];
 export const NAV_UTILITIES: readonly NavItem[] = [
  {href:"/start",label:"Start here",description:"The government in office, in about five minutes and five figures."},
- {href:"/search",label:"Search",description:"Find parties, leaders, issues and terms by name or alias."},
- {href:"/resources",label:"All resources",aliases:["Reference library"],description:"Every section and tool on one page, with a picture of each."},
- {href:"/widgets",label:"Widgets for your site",aliases:["Embeds"],description:"Free charts and a deadline countdown to put on your own page."},
+ {href:"/search",label:"Search",aliases:["All resources","Reference library"],description:"Find parties, leaders, issues and terms by name or alias."},
+ {href:"/widgets",label:"Widgets for your site",aliases:["Embeds","Media inquiries and corrections","Media and corrections"],description:"Free charts and a deadline countdown to put on your own page."},
  {href:"/about",label:"About and method",short:"About",description:"The project, its sourcing, automation and privacy."},
- {href:"/corrections",label:"Media inquiries and corrections",short:"Media and corrections",description:"Contact Rabbi Daniel Bogard, or draft an account-free correction."},
 ];
 /** Canonical page entries only: section anchors must not leak into XML or search. */
 export const NAV: readonly NavItem[] = [...NAV_GROUPS.flatMap(g=>g.items.filter(n=>!n.href.includes("#"))),...NAV_UTILITIES];

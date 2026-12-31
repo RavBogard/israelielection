@@ -416,3 +416,7 @@
 .article .rtl-words .bl, .article .rtl-words .lab, .article .rtl-words .cv-legend > span, .article .rtl-words .cv-axis span, .article .rtl-words .cv-pt { unicode-bidi: plaintext; text-align: left; } /* physical: chart geometry */
 .article .rtl-words .cv-sparks .ls { unicode-bidi: plaintext; text-align: left; } /* physical: chart geometry */
 .article .rtl-words .cv-sparks .ls.end { text-align: right; } /* physical: chart geometry */
+/* A link from a page's head to a whole part further down, and that part. */
+.part-jump { margin: 0 0 18px; font-size: 16px; }
+.part-jump a { display: inline-flex; align-items: center; min-height: 44px; }
+.compare-part { margin-top: 24px; scroll-margin-top: 16px; }

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { alternates } from "@/lib/canonical";
 import PolicyRecords from "@/components/reference/PolicyRecords";
+import CompareSection from "@/components/compare/CompareSection";
 import SectionIndex from "@/components/article/SectionIndex";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import { seatBasisPhrase } from "@/lib/i18n/post-count";
 import { SplitMini } from "@/components/article/Article";
+import compareText from "@/lib/i18n/compare";
 import { issueIndex } from "@/lib/content";
 import type { IssueSlug } from "@/lib/articles";
 import { clausesFor } from "@/lib/coalition-agreements";
@@ -40,6 +42,8 @@ export default async function Page() {
       title="Issues"
       intro={lead(seatBasisPhrase(context, "en"))}
       items={items}
+      jump={{ href: "#compare", label: compareText.en.title }}
+      after={<CompareSection lang="en" />}
       records={<PolicyRecords lang="en" />}
       extra={{ href: "/american-lens", title: lens.title, dek: lens.dek, label: "Also" }}
     />

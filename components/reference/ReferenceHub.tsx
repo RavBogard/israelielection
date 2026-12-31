@@ -12,6 +12,9 @@ import CurrentParliament from "../seat-context/CurrentParliament";
 import SeatBasis from "../seat-context/SeatBasis";
 import { forecastPresentation } from "../live-forecast/LiveForecast";
 import QualifiedRecords from "./QualifiedRecords";
+import compareText from "@/lib/i18n/compare";
+import CompareSection from "../compare/CompareSection";
+import TurningPoints from "../history/TurningPoints";
 import PolicyRecords from "./PolicyRecords";
 import ReferenceList, { sectionTitle } from "./ReferenceList";
 import CampaignArchive from "../CampaignArchive";
@@ -152,8 +155,12 @@ export default async function ReferenceHub({
       )}
       {kind === "reference" && (
         <>
+          {id === "/issues/" && <p className="part-jump"><a href="#compare">{compareText[lang].title}</a></p>}
           {id === "/issues/" && (await PolicyRecords({ lang }))}
           <ReferenceList lang={lang} prefix={id} />
+          {id === "/issues/" && (await CompareSection({ lang }))}
+          {id === "/how-it-works/" && <p><Link href={href("/glossary")}>{sectionTitle("/glossary", lang)}</Link></p>}
+          {id === "/how-it-works/" && <TurningPoints lang={lang} />}
         </>
       )}
     </div>

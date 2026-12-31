@@ -17,12 +17,12 @@ vi.mock("@/lib/reference/catalog", async (original) => ({
     contentLang: "en",
   }),
 }));
-import CorrectionsPage from "./CorrectionsPage";
+import Corrections from "./Corrections";
 describe("localized correction tools", () => {
   it("renders seven genuine forms with honest unsent states and preserved register identities/sources", () => {
     for (const lang of LANGS) {
       const t = correctionText(lang),
-        html = renderToStaticMarkup(CorrectionsPage({ lang }));
+        html = renderToStaticMarkup(Corrections({ lang }));
       expect(
         Object.values(t).every(
           (value) => typeof value === "string" && value.length > 0,
@@ -45,7 +45,7 @@ describe("localized correction tools", () => {
         for (const evidence of entry.evidence)
           expect(html).toContain(evidence.url);
       }
-      if (lang !== "en") expect(html).toContain("/corrections?original=en");
+      if (lang !== "en") expect(html).toContain("/widgets?original=en#corrections");
     }
   });
   it("localizes generated drafts and preserves the approved recipient and exact contextual assumptions", () => {
@@ -68,7 +68,7 @@ describe("localized correction tools", () => {
       expect(body).toContain("61 & 60");
       expect(reportText(report, lang)).toBe(body);
       expect(correctionHref(report.page, lang)).toContain(
-        `${lang === "en" ? "" : "/" + lang}/corrections?url=`,
+        `${lang === "en" ? "" : "/" + lang}/widgets?url=`,
       );
     }
   });

@@ -6,6 +6,10 @@ export const privateAnalyticsPath = (path: string) =>
   /^\/(?:(?:he|ar|fa|de|fr|zh)\/)?embed(?:\/|$)/.test(path) ||
   /^\/(?:(?:he|ar|fa|de|fr|zh)\/)?(?:match|corrections)(?:\/|$)/.test(path);
 
+/** Also a correction report opened from another page: its address carries that page's, with the reader's own choices in it. */
+export const privateAnalyticsUrl = (url: URL) =>
+  privateAnalyticsPath(url.pathname) || (/\/widgets\/?$/.test(url.pathname) && url.searchParams.has("url"));
+
 /** Disable before native history updates, including when gtag wraps our wrapper.
  * The flag stays latched for this document so later page-referrer events cannot
  * disclose the previous answer/token URL. A full document load resets it.
@@ -14,7 +18,7 @@ export const privateAnalyticsPath = (path: string) =>
 export function privateAnalyticsReferrer(referrer: string, origin: string) {
   try {
     const url = new URL(referrer);
-    return url.origin === origin && privateAnalyticsPath(url.pathname);
+    return url.origin === origin && privateAnalyticsUrl(url);
   } catch {
     return false;
   }
@@ -32,8 +36,8 @@ export function installAnalyticsPrivacyGuard(
   };
   const disable = (url?: string | URL | null) => {
     if (
-      privateAnalyticsPath(
-        new URL(url ?? target.location.href, target.location.href).pathname,
+      privateAnalyticsUrl(
+        new URL(url ?? target.location.href, target.location.href),
       )
     )
       suppress();

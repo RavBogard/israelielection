@@ -1,7 +1,8 @@
 import { expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import TimelinePage from "./TimelinePage";
+import TurningPoints from "@/components/history/TurningPoints";
+import { TURNING_POINTS } from "@/lib/turning-points";
 import FamilyTree from "@/components/history/FamilyTree";
 import { LANGS, editionPath } from "@/lib/i18n";
 import {
@@ -10,7 +11,7 @@ import {
   historicalMonth,
   historyKind,
 } from "@/lib/i18n/history";
-import { historyPartyLabels, historicalMetadata } from "@/lib/history-pages";
+import { historyPartyLabels } from "@/lib/history-pages";
 import { filterHistories, histories } from "@/lib/party-history";
 import { governmentAt, monthOf } from "@/lib/timeline";
 import timeline from "@/data/timeline.json";
@@ -19,26 +20,22 @@ it("all seven historical editions localize controls and dates, preserve records/
   const before = JSON.stringify({ timeline, partyHistory });
   for (const lang of LANGS) {
     const t = historyText(lang),
-      time = renderToStaticMarkup(createElement(TimelinePage, { lang })),
+      time = renderToStaticMarkup(createElement(TurningPoints, { lang })),
       family = renderToStaticMarkup(createElement(FamilyTree, { lang }));
     for (const value of Object.values(t)) expect(value).toBeTruthy();
-    expect(time).toContain(t.previous);
-    expect(time).toContain(t.next);
-    expect(time).toContain('type="range"');
-    expect(time).toContain(t.archive);
-    expect(time).not.toContain("In office");
+    expect(time).toContain('id="timeline"');
+    // About thirty dates, each a real event of the record, in the reader's language.
+    expect(time.match(/<li>/g)!.length).toBe(TURNING_POINTS.length + 4);
+    expect(time).toContain(`lang="${lang}"`);
     expect(family).toContain('id="family-tree"');
     expect(family).toContain(t.historyTitle);
     expect(family).toContain(editionPath("/parties/likud", lang)!);
-    if (lang !== "en") {
-      // The timeline is translated in every edition.
-      expect(time).not.toContain(t.original);
-      expect(time).toContain(`lang="${lang}"`);
-      expect(historicalMetadata("timeline", lang).robots).toBeUndefined();
-    }
-    expect(time).toContain("1977");
+    if (lang !== "fa" && lang !== "ar") expect(time).toContain("1977");
   }
   expect(JSON.stringify({ timeline, partyHistory })).toBe(before);
+});
+it("picks turning points that exist, once each", () => {
+  for (const d of TURNING_POINTS) expect(timeline.events.filter((e) => e.date === d), d).toHaveLength(1);
 });
 it("party search recognizes reviewed current labels in every script and preserves canonical family filters after data translation", () => {
   for (const lang of LANGS) {

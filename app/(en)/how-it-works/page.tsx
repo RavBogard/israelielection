@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
+import TurningPoints from "@/components/history/TurningPoints";
 import SectionIndex from "@/components/article/SectionIndex";
 import OnePage from "@/components/article/OnePage";
 import { guideIndex } from "@/lib/content";
@@ -19,5 +20,5 @@ export default async function Page() {
   };
   const items = guides.map((s) => ({ href: s.href, title: s.meta.title, dek: s.meta.dek }));
   const band = <OnePage voting={panel("voting")} seats={panel("seats")} forming={panel("forming-a-government")} whoVotes={panel("who-votes")} />;
-  return <SectionIndex title="How it works" intro={LEAD} band={band} items={items} extra={{ href: "/vote-map", title: "Vote map", dek: "How each locality voted, 2019–2022, list by list.", label: "Also" }} />;
+  return <SectionIndex title="How it works" intro={LEAD} band={band} items={items} after={<TurningPoints lang="en" />} extra={{ href: "/glossary", title: "Glossary", dek: "Election vocabulary, Hebrew terms and pronunciations.", label: "Also" }} />;
 }

@@ -54,7 +54,7 @@ export default function CorrectionReport({ lang = "en" }: { lang?: Lang }) {
       className="correction-report"
       aria-labelledby="report-title"
     >
-      <h2 id="report-title">{t.report}</h2>
+      <h3 id="report-title">{t.report}</h3>
       <p>
         {t.responsible}: <bdi lang="en">{channel.reviewer}</bdi>.{" "}
         {t.draftNotice}

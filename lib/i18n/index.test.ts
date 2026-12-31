@@ -19,7 +19,7 @@ describe("edition paths", () => {
     expect(pathLang("/faraway")).toBe("en");
   });
   it("knows which English pages have a Hebrew edition", () => {
-    for (const p of ["/", "/vote-map", "/coalition-builder", "/compare", "/parties/likud", "/results", "/vote-map?poll=x", "/compare/", "/about", "/how-it-works", "/elections/il-knesset-26", "/news/2026-10-05", "/subscriptions/confirm"]) expect(hasHebrew(p)).toBe(true);
+    for (const p of ["/", "/vote-map", "/coalition-builder", "/parties/likud", "/results", "/vote-map?poll=x", "/about/", "/about", "/how-it-works", "/elections/il-knesset-26", "/news/2026-10-05", "/subscriptions/confirm"]) expect(hasHebrew(p)).toBe(true);
     for (const p of ["/parties", "/glossary"]) expect(hasHebrew(p)).toBe(true);
     for (const p of ["/parties/likud/extra", "/vote-mapx", "/policies", "/changes", "/reference"]) expect(hasHebrew(p)).toBe(false);
   });
@@ -46,7 +46,7 @@ describe("edition paths", () => {
   });
   it("finds the other edition of a page when there is one", () => {
     expect(otherEdition("/vote-map")).toEqual({ lang: "he", href: "/he/vote-map" });
-    expect(otherEdition("/he/compare")).toEqual({ lang: "en", href: "/compare" });
+    expect(otherEdition("/he/issues")).toEqual({ lang: "en", href: "/issues" });
     expect(otherEdition("/glossary")).toEqual({lang:"he",href:"/he/glossary"});
     expect(otherEdition("/he/glossary")).toEqual({lang:"en",href:"/glossary"});
   });

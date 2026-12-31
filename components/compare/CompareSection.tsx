@@ -1,15 +1,12 @@
-import "@/components/article/article.css";
 import UnprofiledLists from "../election-readiness/UnprofiledLists";
 import { seatContextForRender } from "@/lib/seat-context-server";
 import SeatBasis from "@/components/seat-context/SeatBasis";
 import Compare, { type CompareParty, type Preset } from "@/components/Compare";
 import { matrixRows, matrixText } from "@/components/compare/model";
 import Signed from "@/components/compare/Signed";
-import PageHead from "@/components/PageHead";
 import { blocs, parties } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
 import compareText from "@/lib/i18n/compare";
-import { pageText } from "@/lib/i18n/page-text";
 import { blocText, partyText } from "@/lib/i18n/overlays";
 import { lettersOf } from "@/lib/letters";
 import { outgoingGovernment } from "@/lib/outgoing-government";
@@ -23,8 +20,8 @@ const CORE_OPPOSITION = ["yashar", "byachad", "dem", "yb"];
 
 
 
-/** The comparison page (/compare, /he/compare). Hebrew reads every data string through lib/i18n/overlays. */
-export default async function ComparePage({ lang }: { lang: Lang }) {
+/** Every list's answers side by side, under the issues, then what the governing parties signed. Hebrew reads every data string through lib/i18n/overlays. */
+export default async function CompareSection({ lang }: { lang: Lang }) {
   const context = await seatContextForRender();
   const listed=parties.filter(p=>p.coalitionCard!=="hidden"||(context?.pointSeats[p.id]??0)>0),ids=listed.map(p=>p.id),rows=matrixRows(ids);
   const T = compareText[lang];
@@ -57,10 +54,9 @@ export default async function ComparePage({ lang }: { lang: Lang }) {
   ];
   const text = he ? matrixText(rows, lang) : undefined;
   return (
-    <div className="wrap article-page">
-      <PageHead title={T.title} standfirst={<>{sitting ? W.standfirst : T.standfirst}</>} />
-      {sitting && <p className="sg-jump"><a href="#signed">{pageText(lang)("What they promised, and what they signed")}</a></p>}
-
+    <section id="compare" className="compare-part" aria-labelledby="compare-h">
+      <h2 id="compare-h" className="sec-h">{T.title}</h2>
+      <p className="sg-lead">{sitting ? W.standfirst : T.standfirst}</p>
       {!sitting && <><SeatBasis context={context} lang={lang} share />
       <UnprofiledLists initial={context} knownIds={ids} lang={lang}/></>}
       <Compare
@@ -75,6 +71,6 @@ export default async function ComparePage({ lang }: { lang: Lang }) {
         text={text}
       />
       {sitting && <Signed rows={rows} text={text} lang={lang} />}
-    </div>
+    </section>
   );
 }

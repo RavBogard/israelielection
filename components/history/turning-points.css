@@ -1,0 +1,8 @@
+/* Turning points, 1977 to now: the date beside what happened, above it on a phone. */
+.tp { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.tp li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+.tp time { font: 600 15px/1.5 var(--body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tp h3 { margin: 0 0 4px; font: 700 19px/1.25 var(--display); color: var(--ink); }
+.tp p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+.tp p.fig-src { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 640px) { .tp li { grid-template-columns: minmax(0, 1fr); } }

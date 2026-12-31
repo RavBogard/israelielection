@@ -12,6 +12,8 @@ export default function SectionIndex({
   foot,
   band,
   records,
+  jump,
+  after,
 }: {
   title: string;
   intro: string;
@@ -23,11 +25,16 @@ export default function SectionIndex({
   band?: ReactNode;
   /** Dated records that belong to the section, folded after the items. */
   records?: ReactNode;
+  /** A link from the head to a part further down. */
+  jump?: { href: string; label: string };
+  /** Whole parts of the page below the list, at the page's full width. */
+  after?: ReactNode;
 }) {
   return (
     <div className="wrap article-page">
       <div className="sindex">
         <PageHead title={title} standfirst={intro} />
+        {jump && <p className="part-jump"><a href={jump.href}>{jump.label}</a></p>}
         {band}
         <ul className="items">
           {items.map((s) => (
@@ -51,6 +58,7 @@ export default function SectionIndex({
           </div>
         )}
       </div>
+      {after}
     </div>
   );
 }

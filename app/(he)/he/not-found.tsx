@@ -9,7 +9,7 @@ const LINKS = [
   { href: "/he", label: "לעמוד הראשי" },
   { href: "/he/results", label: "תוצאות" },
   { href: "/he/coalition-builder", label: "מרכיבים קואליציה" },
-  { href: "/he/compare", label: "השוואת עמדות" },
+  { href: "/he/issues#compare", label: "השוואת עמדות" },
   { href: "/search", label: "חיפוש (באנגלית)", en: true },
 ];
 

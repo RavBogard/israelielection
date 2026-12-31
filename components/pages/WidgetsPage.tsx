@@ -2,8 +2,10 @@ import "@/lib/i18n/overlays";
 import "@/components/embed.css";
 import WidgetPicker, { type Choice } from "@/components/embeds/WidgetPicker";
 import { PICKER_WORDS } from "@/components/embeds/picker-words";
+import Corrections from "@/components/Corrections";
 import PageHead from "@/components/PageHead";
 import { editionPath, type Lang } from "@/lib/i18n";
+import { correctionText } from "@/lib/i18n/corrections";
 import { pageDict, pageText } from "@/lib/i18n/page-text";
 import { widgetItems } from "@/lib/widget-items";
 import { FULL, WIDGETS } from "@/lib/widgets";
@@ -21,7 +23,9 @@ export default function WidgetsPage({ lang = "en" }: { lang?: Lang }) {
     .map((w) => ({ id: w.id, height: w.height, title: t(w.title), text: t(w.text), items: w.items, picture: picture(w.id) }));
   return (
     <div className="wrap article-page widgets" data-testid="widgets">
-      <PageHead title={t("Put these on your site")} standfirst={t("For news sites, congregations, schools and blogs. Each widget updates itself when the facts change.")} />
+      <PageHead title={t("For reporters")} standfirst={<>{t("Charts for your own site, a contact for interviews, and a way to report a mistake.")} <a href="#corrections">{correctionText(lang).title}</a></>} />
+      <h2 className="sec-h">{t("Put these on your site")}</h2>
+      <p>{t("For news sites, congregations, schools and blogs. Each widget updates itself when the facts change.")}</p>
       <WidgetPicker choices={choices} dict={pageDict(lang, Object.values(PICKER_WORDS))} lang={lang} />
       <section aria-labelledby="w-terms">
         <h2 id="w-terms">{t("Using them")}</h2>
@@ -29,6 +33,7 @@ export default function WidgetsPage({ lang = "en" }: { lang?: Lang }) {
         <p>{t("The widgets set no cookies, show no ads and do not track your readers. When a reader taps through to this site, we can see which site sent them.")}</p>
         <p>{t("In your editor, look for a block called “Embed”, “Custom HTML” or “iframe”. If your system removes scripts, the widget still works, at the height in the code.")}</p>
       </section>
+      <Corrections lang={lang} />
     </div>
   );
 }
