@@ -55,3 +55,14 @@ describe("the preview picture", () => {
     expect(count("civil-marriage-signed").slice(0, 2)).toEqual([54, 66]);
   });
 });
+
+describe("the moment pages", () => {
+  // The live site reads the seat count on each request. A page with an empty generateStaticParams
+  // is treated as prebuilt, and doing that there answers every address with a 500 (seen 2026-12-31).
+  it("are not declared as prebuilt in any language", async () => {
+    const { globSync, readFileSync } = await import("node:fs");
+    const pages = globSync("app/**/seats/*/page.tsx");
+    expect(pages).toHaveLength(7);
+    for (const page of pages) expect(readFileSync(page, "utf8")).not.toMatch(/export (const|function) generateStaticParams/);
+  });
+});
