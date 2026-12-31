@@ -1,13 +1,7 @@
 import "@/lib/i18n/overlays";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DeadlineBoard from "@/components/government/DeadlineBoard";
-import VoteTest from "@/components/government/VoteTest";
 import { voteTestStrings } from "@/components/government/vote-test-strings";
-import "@/components/government/government-in-office.css";
-import "@/components/government/government-endings.css";
-import { FactionKey, RoleBar } from "@/components/gov-graphics";
-import { SeatsHeading } from "@/components/gov-graphics/SeatsByRole";
 import EmbedFooter from "@/components/EmbedFooter";
 import LivingHall from "@/components/hall/LivingHall";
 import { endings, watched } from "@/lib/government-endings";
@@ -23,8 +17,11 @@ import { votesMeta } from "@/lib/knesset";
 import { resultsNow } from "@/lib/results-live";
 import { aboutVote, widgetItems, widgetVote } from "@/lib/widget-items";
 import { embedMetadata, isWidget, ORIGIN, WIDGETS } from "@/lib/widgets";
+import CountWidget from "./CountWidget";
+import DeadlinesWidget from "./DeadlinesWidget";
 import EmbedFrame from "./EmbedFrame";
 import PartyWidget from "./PartyWidget";
+import SeatsWidget from "./SeatsWidget";
 import VoteWidget from "./VoteWidget";
 import "./embeds.css";
 
@@ -54,8 +51,8 @@ export default async function WidgetPage({ params, lang }: Props & { lang: Lang 
     const f = g.factions.find((x) => x.id === item);
     if (f) return <EmbedFrame lang={lang}><PartyWidget faction={f} lang={lang} />{foot(f.partyId ? `/parties/${f.partyId}` : "/parties", g.checked)}</EmbedFrame>;
   }
-  if (widget === "countdown" && watched.some((w) => w.id === item)) return <EmbedFrame lang={lang}><DeadlineBoard lang={lang} today={israelDate(resultsNow())} heading={t("Will Israel's government last?")} sources={false} only={item} />{foot("/government/how-it-could-end", endings.checked)}</EmbedFrame>;
-  if (widget === "seats" && item === "now") return <EmbedFrame lang={lang}><h1 className="ew-h"><SeatsHeading lang={lang} /></h1><div className="ew-bar"><RoleBar lang={lang} size="l" legend={false} /></div><FactionKey lang={lang} />{foot("/government", g.checked)}</EmbedFrame>;
-  if (widget === "count" && item === "budget") return <EmbedFrame lang={lang} className="gio ge"><h1 className="ew-h">{t("Would a budget pass?")}</h1><VoteTest dict={pageDict(lang, voteTestStrings())} lang={lang} only="budget" />{foot("/government/how-it-could-end", endings.checked)}</EmbedFrame>;
+  if (widget === "countdown" && watched.some((w) => w.id === item)) return <EmbedFrame lang={lang}><DeadlinesWidget lang={lang} today={israelDate(resultsNow())} only={item} />{foot("/government/how-it-could-end", endings.checked)}</EmbedFrame>;
+  if (widget === "seats" && item === "now") return <EmbedFrame lang={lang}><SeatsWidget lang={lang} brief />{foot("/government", g.checked)}</EmbedFrame>;
+  if (widget === "count" && item === "budget") return <EmbedFrame lang={lang}><CountWidget dict={pageDict(lang, [...voteTestStrings(), "Would a budget pass?", "Tap a party to change its vote.", "Arithmetic on today's seats, not a forecast."])} lang={lang} />{foot("/government/how-it-could-end", endings.checked)}</EmbedFrame>;
   return <EmbedFrame lang={lang}><p className="ew-text">{t("This one is no longer kept up to date.")} <Link href={`${ORIGIN}${editionPath("/", lang)}`} target="_blank" data-out>{t("See the latest at israelvotes.org")}</Link></p></EmbedFrame>;
 }

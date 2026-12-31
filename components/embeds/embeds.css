@@ -1,56 +1,118 @@
-/* The small widgets (components/embeds): each fits an article column from 280 pixels up. */
-.ew-h { margin: 0; font: 700 22px/1.15 var(--display); color: var(--ink); text-wrap: balance; }
-.ew-when { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
-.embed-page .ew-text { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--text); max-width: 62ch; }
-.ew-text small { font-size: 13px; color: var(--ink-2); }
-.embed-page .ew-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
-.ew-bar { margin-top: 18px; }
+/* The small widgets (components/embeds): each fits an article column from 280 pixels up. One language of figures: a person is a member, in their party's colour. */
+.embed-page { container: ew / inline-size; }
+.ew-h { margin: 0; font: 700 24px/1.12 var(--display); letter-spacing: -.005em; color: var(--ink); text-wrap: balance; }
+.embed-page h2.ew-h2 { margin: 14px 0 2px; font: 700 17px/1.25 var(--display); color: var(--ink); }
+.embed-page .ew-when { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.ew-when b { color: var(--ink); }
+.embed-page .ew-text { margin: 8px 0 0; font-size: 15px; line-height: 1.42; color: var(--text); max-width: 66ch; text-wrap: pretty; }
+.embed-page .ew-lead { margin: 10px 0 0; font-size: 16px; line-height: 1.42; color: var(--text); text-wrap: pretty; }
+.ew-lead b, .ew-text b { color: var(--ink); }
+.embed-page .ew-note { margin: 10px 0 0; font-size: 13px; line-height: 1.42; color: var(--ink-2); }
+.embed-page ul, .embed-page ol { list-style: none; margin: 0; padding: 0; }
+@container ew (min-width: 560px) { .ew-h { font-size: 28px; } .embed-page .ew-lead { font-size: 17px; } }
 
-/* A vote: for and against side by side, whoever did neither under them. */
-.ew-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 16px; }
-.ew-side { min-width: 0; border-top: 1px solid var(--line-2); padding-top: 8px; }
-.ew-for, .ew-against { border-top: 3px solid var(--ink); }
-.ew-side:nth-child(n+3) { grid-column: 1 / -1; }
-.ew-side h2 { margin: 0; font: 600 15px/1.3 var(--body); }
-.ew-side h2 b { font: 700 34px/1 var(--display); margin-inline-end: 4px; font-variant-numeric: tabular-nums; }
-.ew-side:nth-child(n+3) h2 b { font-size: 20px; }
-.ew-squares { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; }
-.ew-squares i, .ew-side li i { flex: none; inline-size: 14px; block-size: 14px; background: var(--pc); box-shadow: inset 0 0 0 1px var(--psx); }
-.ew-squares i.broke { outline: 2px solid var(--ink); outline-offset: 1px; margin: 3px; }
-.ew-side:nth-child(n+3) .ew-squares i { inline-size: 10px; block-size: 10px; background: color-mix(in srgb, var(--pc) 35%, var(--bg)); }
-.ew-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1px 12px; font-size: 13.5px; line-height: 1.5; color: var(--text); }
-.ew-side h2 small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--ink-2); }
-.ew-side li i { display: inline-block; inline-size: 9px; block-size: 9px; margin-inline-end: 5px; }
-.ew-side li b { font-variant-numeric: tabular-nums; }
-.embed-page details { margin-top: 12px; }
-.embed-page summary { cursor: pointer; font-weight: 600; min-height: 28px; font-size: 14.5px; }
+/* Two crowds across an aisle, filling from it outward and from the floor up. */
+.ew-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 14px; }
+.ew-side { min-width: 0; display: grid; grid-template-rows: auto 1fr auto; --pp: 20px; }
+.embed-page .ew-side h2 { margin: 0 0 6px; font: 600 15px/1.2 var(--body); color: var(--ink); }
+.ew-side h2 b { font: 800 46px/.9 var(--display); letter-spacing: -.02em; margin-inline-end: 3px; font-variant-numeric: tabular-nums; }
+.ew-against h2 { text-align: end; }
+.ew-crowd { display: flex; flex-wrap: wrap-reverse; align-content: flex-start; padding-block-end: 5px; border-block-end: 2px solid var(--ink); }
+.ew-for .ew-crowd { flex-direction: row-reverse; }
+.ew-side li { display: flex; align-items: center; gap: 7px; min-block-size: 25px; font-size: 14px; line-height: 1.25; color: var(--text); border-block-end: 1px solid var(--line); }
+.ew-side li .pp { --pp: 16px; }
+.ew-side li b { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--ink); }
+@container ew (min-width: 560px) { .ew-sides { gap: 0 32px; } .ew-side { --pp: 26px; } .ew-side h2 b { font-size: 60px; } .ew-side li { font-size: 15px; } }
+.ew-rest { margin-top: 10px; font-size: 14px; line-height: 1.42; }
+.embed-page .ew-rest h2 { display: inline; margin: 0; font: 600 14px/1.42 var(--body); color: var(--ink); }
+.embed-page .ew-rest p { display: inline; margin: 0; color: var(--ink-2); }
+.ew-rest h2:not(:last-child)::after { content: ": "; white-space: pre; }
+.embed-page details { margin-top: 8px; }
+.embed-page summary { cursor: pointer; font-weight: 600; min-height: 32px; padding-block: 6px; font-size: 14.5px; }
 .ew-names h3 { margin: 12px 0 0; font: 700 16px/1.3 var(--display); }
-.ew-names p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; }
+.ew-names p { margin: 3px 0 0; font-size: 14px; line-height: 1.5; }
+
+/* The vote a reader sets: the same crowds, and every party is a button. */
+.ew-verdict { margin: 4px 0 0; font: 800 30px/1.1 var(--display); color: var(--ink); }
+.ew-count .ew-crowd { min-block-size: 24px; cursor: pointer; }
+.ew-count .ew-side { --pp: 16px; }
+.ew-count .ew-side li { border: 0; }
+.ew-count .ew-side ul { padding-top: 5px; }
+.ew-count .ew-side li button { display: flex; align-items: center; gap: 6px; inline-size: 100%; min-block-size: 33px; margin-block-end: 3px; padding: 2px 7px 2px 5px; font: inherit; font-size: 13px; line-height: 1.15; text-align: start; color: var(--ink); background: var(--sheet); border: 1px solid var(--line-2); border-radius: 6px; cursor: pointer; }
+.ew-count .ew-side li button:hover { border-color: var(--ink); }
+.ew-count .ew-abstain { grid-column: 1 / -1; margin-top: 8px; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 4px 12px; }
+.ew-count .ew-abstain h2 { margin: 0; }
+.ew-count .ew-abstain h2 b { font-size: 26px; }
+.ew-count .ew-abstain .ew-crowd { flex-wrap: wrap; border: 0; padding: 0; }
+.ew-count .ew-abstain ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; padding: 0; }
+.ew-try { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ew-try button { min-block-size: 36px; padding: 4px 12px; font: 600 13.5px/1.2 var(--body); color: var(--ink); background: none; border: 1px solid var(--line-2); border-radius: 18px; cursor: pointer; }
+.ew-try button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@container ew (max-width: 559px) { .ew-count .ew-abstain .ew-crowd { display: none; } .ew-count .ew-abstain ul { grid-column: 2; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0 6px; } .ew-count .ew-text { font-size: 14.5px; } }
+@container ew (min-width: 560px) { .ew-count .ew-side { --pp: 24px; } .ew-count .ew-abstain ul { gap: 0 32px; } }
+
+/* Who sits where: the chamber beside its parties, or over them. */
+.ew-house { display: grid; gap: 14px; margin-top: 12px; }
+.ew-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.ew-roles > div { min-width: 0; }
+.ew-roles section + section { margin-top: 12px; }
+.embed-page .ew-roles h2 { margin: 0 0 2px; font: 600 15px/1.2 var(--body); color: var(--ink); }
+.ew-roles h2 b { font: 700 24px/1 var(--display); margin-inline-end: 3px; }
+.ew-roles li { display: flex; align-items: center; gap: 7px; min-block-size: 26px; font-size: 14.5px; line-height: 1.25; color: var(--text); border-block-start: 1px solid var(--line); }
+.ew-roles li .pp { --pp: 17px; }
+.ew-roles li b { margin-inline-start: auto; color: var(--ink); font-variant-numeric: tabular-nums; }
+@container ew (min-width: 560px) { .ew-roles { gap: 0 32px; } .ew-seats:not(.brief) .ch { max-inline-size: 470px; } .brief .ew-house { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; } }
+.brief .ew-roles { display: block; }
+.brief .ew-roles section { margin-top: 5px; }
+.embed-page .brief .ew-roles :is(h2, ul, li b) { display: inline; margin: 0; border: 0; font-size: 13.5px; line-height: 1.5; }
+.brief .ew-roles h2 b { font: 700 15px/1 var(--body); }
+.brief .ew-roles li .pp { --pp: 13px; display: inline-block; vertical-align: -2px; margin-inline-end: 3px; }
+.embed-page .brief .ew-roles li { display: inline-block; min-block-size: 0; border: 0; margin-inline-start: 7px; font-size: 13.5px; }
 
 /* A party. */
-.ew-party { border-top: 8px solid var(--pc); padding-top: 12px; }
-.ew-party .ew-h { font-size: 26px; }
-.ew-facts { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; font-size: 14.5px; line-height: 1.35; }
-.ew-facts b { font: 700 48px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
-.ew-party .gg { margin: 0 0 14px; }
+.ew-party .ew-h { font-size: 28px; }
+.ew-two { display: grid; gap: 4px 28px; margin-top: 10px; }
+.ew-party .ch { max-inline-size: 300px; }
+@container ew (min-width: 560px) { .ew-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } .ew-party .ch { max-inline-size: none; } }
+.ew-record li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 5px 0; border-block-start: 1px solid var(--line); font-size: 14px; line-height: 1.3; color: var(--text); }
+.ew-record b { flex: none; color: var(--ink); text-align: end; }
+.ew-record b span { display: block; }
 
-/* The countdown with one date, and the vote a reader sets. */
-.embed-page .db-one .db-cards { grid-template-columns: minmax(0, 1fr); }
-.embed-page .db-one .db-left { font-size: 52px; }
-.embed-page.ge { max-width: none; margin: 0; }
-.embed-page.ge .vt { margin: 0; }
-.embed-page.ge .vt-verdict { margin-top: 12px; }
-.embed-page.ge .embed-foot { font-size: 12.5px; color: var(--ink-3); max-width: none; margin-top: 16px; }
-
-/* The bar's key: a role, then its parties. */
-.gg.gg-fkey { margin: 14px 0 0; }
-.gg-fkey p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text); }
-.gg-fkey b { margin-inline-end: 6px; }
-.gg-fkey span { white-space: nowrap; margin-inline-end: 10px; }
-.gg-fkey .gg-sw { inline-size: 10px; block-size: 10px; margin-inline-end: 4px; }
+/* The dates that could end the government, on the government's own calendar. */
+.dc-cal { margin: 14px 0 0; }
+.dc-grid { display: grid; gap: 2px; grid-template-rows: 18px; grid-auto-rows: 12px; }
+.dc-grid i { position: relative; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line-2); border-radius: 1px; }
+.dc-grid i.gone { background: var(--ink-3); box-shadow: none; }
+.dc-grid i.now { box-shadow: inset 0 0 0 2px var(--ink); }
+.dc-m { font-size: 13px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
+.dc-grid i.due { z-index: 1; }
+.dc-grid i.due b, .dc-n { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 14px/1 var(--body); font-style: normal; }
+.dc-grid i.due b { position: absolute; inset-block-start: calc(50% - 12px); inset-inline-start: calc(50% - 12px); box-shadow: 0 0 0 2px var(--bg); }
+.embed-page .dc-cal figcaption { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.dc-n { flex: none; }
+.dc-says { display: block; }
+:is(.dc-says, .dc-when)::first-letter { text-transform: uppercase; }
+.dc ol { display: grid; gap: 14px 24px; margin-top: 14px; }
+.embed-page .dc-left { display: flex; align-items: center; gap: 9px; margin: 0; font: 800 32px/1.05 var(--display); letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.embed-page .dc-left.dc-state { font-size: 22px; }
+.embed-page .dc-t { margin: 5px 0 0; font: 700 17px/1.25 var(--body); color: var(--ink); text-wrap: balance; }
+.embed-page .dc-when { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.embed-page .dc-if { margin: 5px 0 0; font-size: 14.5px; line-height: 1.42; color: var(--text); text-wrap: pretty; }
+.dc-if b { color: var(--ink); }
+.dc-one ol { margin: 0; }
+.embed-page .dc-one .dc-left { font-size: 52px; }
+.embed-page .dc-one .dc-t { font: 700 22px/1.15 var(--display); }
+@container ew (min-width: 560px) { .dc:not(.dc-one) ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dc-grid { grid-auto-rows: 15px; gap: 3px; } .embed-page .dc:not(.dc-one) .dc-left { gap: 7px; font-size: 23px; } .embed-page .dc-one .dc-left { font-size: 68px; } }
 
 /* The 120 seats: a fixed height, because the frame takes its height from the widget and not the other way round. */
 .embed-page.ew-hall { padding: 0 0 16px; }
 .ew-hall .lh-box { height: 680px; }
 .ew-hall .lh-foot { padding: 6px 16px 0; }
 .ew-hall .embed-foot { margin: 6px 16px 0; }
+/* Nothing covers the seats: the hint to swipe stands under them until the first swipe. */
+.ew-hall #hall-stage { margin-block-end: 26px; }
+.ew-hall #hall-hint { top: -27px; right: auto; left: 0; transform: none; inline-size: 100%; padding: 0; border-radius: 0; background: none; color: var(--h-soft); text-align: center; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
+@container hall (max-width: 379px) { .ew-hall #hall-hint { font-size: 12.5px; } }
+.ew-hall #hall-numl { max-width: 96px; font-size: 12.5px; }
+@container hall (min-width: 560px) { .ew-hall #hall-words { height: 122px; } .ew-hall #hall-numl { max-width: 160px; font-size: 14px; } }
+.ew-hall #hall-strip { overflow-x: clip; }

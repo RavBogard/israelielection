@@ -27,7 +27,7 @@ export const NAV_UNDER: readonly NavItem[] = [
 export const NAV_UTILITIES: readonly NavItem[] = [
  {href:"/search",label:"Search",aliases:["All resources","Reference library"],description:"Find parties, leaders, issues and terms by name or alias."},
  {href:"/results",label:"The 2026 election",aliases:["Results","Polls","Forecast","Elections"],afterClose:true,description:"The official count on election night, with its source and time."},
- {href:"/widgets",label:"For reporters",aliases:["Widgets for your site","Embeds","Media inquiries and corrections","Media and corrections"],description:"Free charts and a deadline countdown to put on your own page."},
+ {href:"/widgets",label:"For reporters",aliases:["Widgets for your site","Embeds","Media inquiries and corrections","Media and corrections"],description:"Charts and a deadline countdown to put on your own page."},
  {href:"/about",label:"About",aliases:["About and method"],description:"The project, its sourcing, automation and privacy."},
 ];
 /** Canonical page entries, for search, the sitemap and lists of links. */

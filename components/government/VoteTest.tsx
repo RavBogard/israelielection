@@ -10,10 +10,10 @@ const UNITS = voteUnits();
 const first = (t: TestId) => endings.scenarios.find((s) => s.test === t)!;
 
 /** Three votes that decide the government's future, on today's factions. The reader sets who votes how; the bar and the verdict are arithmetic. */
-export default function VoteTest({ dict, lang, only }: { dict: PageDict; lang: Lang; /** One vote and no tabs, with the parties folded away: the widget. */ only?: TestId }) {
+export default function VoteTest({ dict, lang }: { dict: PageDict; lang: Lang }) {
   const tx = textFrom(dict);
-  const [test, setTest] = useState<TestId>(only ?? "budget");
-  const [votes, setVotes] = useState(first(only ?? "budget").votes);
+  const [test, setTest] = useState<TestId>("budget");
+  const [votes, setVotes] = useState(first("budget").votes);
   const t = endings.tests.find((x) => x.id === test)!;
   const c = countVotes(votes, t.rule);
   const scenario = endings.scenarios.find((s) => s.test === test && UNITS.every((u) => s.votes[u.id] === votes[u.id]));
@@ -23,9 +23,9 @@ export default function VoteTest({ dict, lang, only }: { dict: PageDict; lang: L
   return (
     <figure className="vt" data-usage="vote_test" data-testid="vote-test" aria-labelledby="vt-h">
       <h2 id="vt-h" className="sr-only">{tx("Try the votes")}</h2>
-      {!only && <div className="vt-tabs" role="group" aria-label={tx("Which vote")}>
+      <div className="vt-tabs" role="group" aria-label={tx("Which vote")}>
         {endings.tests.map((x) => <button key={x.id} type="button" aria-pressed={x.id === test} onClick={() => pick(x.id)}>{tx(x.label)}</button>)}
-      </div>}
+      </div>
       <p className="vt-verdict" role="status"><b className={c.passes ? "yes" : ""}>{verdict}</b><span>{line}</span></p>
       <div className="vt-bar" role="img" aria-label={`${tx("{0}, of 120.", line)}${t.rule === "61" ? ` ${tx("{0} needed.", MAJORITY)}` : ""}`}>
         {CHOICES.map(({ v }) => c[v] > 0 && <span key={v} className={v} style={{ inlineSize: `${(c[v] / 120) * 100}%` }}><b>{c[v]}</b></span>)}
@@ -36,7 +36,7 @@ export default function VoteTest({ dict, lang, only }: { dict: PageDict; lang: L
         {endings.scenarios.filter((s) => s.test === test).map((s) => <button key={s.id} type="button" aria-pressed={s === scenario} onClick={() => setVotes(s.votes)}>{tx(s.title)}</button>)}
       </div>
       <p className="vt-read">{tx(scenario ? scenario.text : "Your own line-up.")} <b>{tx(c.passes ? "If it passes:" : "If it fails:")}</b> {tx(c.passes ? t.pass : t.fail)}</p>
-      <details className="vt-set" open={!only}>
+      <details className="vt-set" open>
         <summary>{tx("Set how each faction votes")}</summary>
         <ul>
           {UNITS.map((u) => (
