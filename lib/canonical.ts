@@ -2,6 +2,7 @@ import briefingsJson from "@/data/briefings/_index.json";
 import type {Briefing} from "./briefing";
 import {briefingSentence} from "./briefing-locale";
 import type { Metadata } from "next";
+import { hallLangs } from "./hall/langs";
 import { HE_PUBLIC, LANGS, enPath, editionPath } from "./i18n";
 import { sourceForPath,translatedReference,toolTextEdition } from "./reference/catalog";
 
@@ -12,6 +13,7 @@ export const RSS = { "application/rss+xml": [{ url: "/news/feed.xml", title: "Is
 export function languages(en: string, announce = HE_PUBLIC): Record<string, string> | undefined {
   if (!announce) return undefined;
   if (!editionPath(en, "he")) return undefined;
+  if (en.startsWith("/seats/")) return hallLangs.length > 1 ? { ...Object.fromEntries(hallLangs.map((lang) => [lang, editionPath(en, lang)!])), "x-default": en } : undefined;
   const source=sourceForPath(en);
   const toolSources=en==="/start"?["tools:journeys","tools:voting-rights"]:en==="/match"?["tools:quiz"]:en==="/glossary"?["tools:glossary"]:en==="/corrections"?["tools:corrections"]:en==="/timeline"?["tools:timeline"]:en==="/party-history"?["tools:party-history"]:en==="/vote-map"?["tools:vote-map-guide"]:[];
   if(toolSources.length){const ready=LANGS.filter(lang=>lang==="en"||toolSources.every(id=>toolTextEdition(id,lang)?.state==="ready"));return ready.length>1?{...Object.fromEntries(ready.map(lang=>[lang,editionPath(en,lang)!])),"x-default":en}:undefined;}

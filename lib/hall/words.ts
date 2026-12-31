@@ -4,7 +4,7 @@
  */
 export const HALL_WORDS = {
   floor: "The Knesset’s 120 seats", time: "Move through time", past: "The past", today: "Today", maybe: "What could happen", hint: "Swipe the hall to move through time",
-  pick: "Pick a question", pickNote: "The seats will move to show the answer.", why: "Why?", whyLong: "Why, and sources", close: "Close", details: "Details", about: "About this picture", failed: "The hall did not load.", again: "Try again",
+  pick: "Pick a question", pickNote: "The seats will move to show the answer.", why: "Why?", whyLong: "Why, and sources", close: "Close", details: "Details", about: "About this picture", failed: "The hall did not load.", again: "Try again", send: "Send this", sent: "Link copied",
   for: "For", against: "Against", abstained: "Abstained", present: "Present", none: "No vote recorded", presentOrNone: "Present, or no vote recorded", notCounted: "Not in the count", dissolve: "To dissolve", out: "Sits out",
   signed: "Signed", notSigned: "Not a party to it", unsaid: "Has not said, or no position found", said: "What they said", signedTab: "What they signed",
   asOf: "Today, as of {0}", turn: "Possible turning point {0} of {1} · {2}", noBudget: "If there is no budget · {0}",

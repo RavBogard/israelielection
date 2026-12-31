@@ -20,7 +20,8 @@ export default function LangSwitch() {
   return (
     <div className="lang-toggle">
       <select aria-label={chrome[lang].langGroup} value={lang} onChange={event => {
-        const to = event.target.value as Lang;
+        // The 120 seats write their moment into the address without telling the router, so read the address itself.
+        const to = event.target.value as Lang, path = window.location.pathname;
         remember(to);
         const same = editionPath(path, to);
         window.location.assign(same ? `${same}${location.search}${location.hash}` : target(path, to));
@@ -37,7 +38,8 @@ export function LangLink() {
   return <span className="language-links">{LANGS.filter(l => l !== lang).map(l => (
     <a key={l} className="lang-switch" href={target(path, l)} hrefLang={l} lang={l} dir={isRtl(l) ? "rtl" : "ltr"} onClick={event => {
       remember(l);
-      if (editionPath(path, l)) event.currentTarget.href = `${event.currentTarget.pathname}${location.search}${location.hash}`;
+      const same = editionPath(window.location.pathname, l);
+      if (same) event.currentTarget.href = `${same}${location.search}${location.hash}`;
     }}>{NAME[l]}</a>
   ))}</span>;
 }

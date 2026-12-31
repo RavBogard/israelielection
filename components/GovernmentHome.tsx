@@ -11,6 +11,7 @@ import { MAJORITY } from "@/lib/coalition";
 import { longDate } from "@/lib/format";
 import { hallData } from "@/lib/hall/build";
 import { hallLangs } from "@/lib/hall/langs";
+import { findMoment, momentWords } from "@/lib/hall/moments";
 import type { HallWords } from "@/lib/hall/words";
 import { houseState, partnerLoss, rebels } from "@/lib/gov-graphics";
 import { governmentInOffice as g, ROLES, seatsOf, stepState } from "@/lib/government-in-office";
@@ -36,7 +37,7 @@ const TOTAL = g.factions.reduce((a, f) => a + f.seats, 0);
 const BLOC = opposition.camps.find((c) => c.id === "netanyahu")!.factions.map((id) => g.factions.find((f) => f.id === id)!).filter(Boolean);
 
 /** The hall's words that arrive in the page itself; the rest come with its record. */
-const FRAME = ["floor", "time", "past", "today", "maybe", "hint", "pick", "why", "whyLong", "close", "details", "about", "failed", "again"] as const;
+const FRAME = ["floor", "time", "past", "today", "maybe", "hint", "pick", "why", "whyLong", "close", "details", "about", "failed", "again", "send"] as const;
 
 /** A link to a page behind an answer, marked where that page is in English only. */
 function To({ path, lang, children }: { path: string; lang: Lang; children: ReactNode }) {
@@ -56,7 +57,7 @@ function Tile({ id, path, lang, picture, title, children }: { id?: string; path:
  * holding the full graphics. Everything is read from data/government-in-office.json; the words are in
  * lib/i18n/government-home.ts. No odds, and no order of likelihood.
  */
-export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** YYYY-MM-DD in Israel. */ today: string; news?: ReactNode }) {
+export default function GovernmentHome({ lang, today, news, moment }: { lang: Lang; /** YYYY-MM-DD in Israel. */ today: string; news?: ReactNode; /** Opens the 120 seats on this moment instead of today. */ moment?: string }) {
   const t = GOVERNMENT_HOME[lang], s = STANDING[lang], gg = GOV_GRAPHICS[lang], tools = HOME[lang].tools, n = (x: number) => x.toLocaleString(locale(lang)), name = (id: string) => factionName(id, lang);
   const list = (ids: string[]) => new Intl.ListFormat(locale(lang), { type: "conjunction" }).format(ids.map(name)), stop = lang === "zh" ? "。" : ". ";
   const pm = personName(g.pm, lang), house = houseState(), loss = partnerLoss();
@@ -71,10 +72,10 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
     return { id: f.id, name: name(f.id), seats: f.seats, role, style: paint(f), title: `${name(f.id)}, ${gg.roles[role]}: ${n(f.seats)}`,
       without: row && { left: n(row.left), short: short!, line: `${gg.leaves.without(name(f.id))}: ${n(row.left)} (${short})`, href: editionPath(withoutPartner(f.id), lang)! } };
   }));
-  let living: { now: { when: string; t: string; s: string }; words: Pick<HallWords, (typeof FRAME)[number]> } | null = null;
+  let living: { first: { when: string; title: string; text: string; era: "past" | "now" | "maybe" }; words: Pick<HallWords, (typeof FRAME)[number]> } | null = null;
   if (hallLangs.includes(lang)) {
-    const { stops, words } = hallData(lang, today);
-    living = { now: stops.find((x) => x.id === "now")!, words: Object.fromEntries(FRAME.map((k) => [k, words[k]])) as Pick<HallWords, (typeof FRAME)[number]> };
+    const data = hallData(lang, today), { stops, words } = data, at = (moment && findMoment(data, moment)) || { stop: stops.find((x) => x.id === "now")!, issue: null, signed: false, branch: 0 };
+    living = { first: { ...momentWords(data, at), era: at.stop.era }, words: Object.fromEntries(FRAME.map((k) => [k, words[k]])) as Pick<HallWords, (typeof FRAME)[number]> };
   }
   const side = (
     <>
@@ -87,7 +88,7 @@ export default function GovernmentHome({ lang, today, news }: { lang: Lang; /** 
     <div className={living ? "gov-home gh-living" : "gov-home"} data-testid="government-home">
       {living ? (
         <section id="gh-who" aria-labelledby="hall-title" data-testid="gh-who">
-          <LivingHall lang={lang} first={{ when: living.now.when, title: living.now.t, text: living.now.s }} words={living.words}>{side}</LivingHall>
+          <LivingHall lang={lang} first={living.first} words={living.words}>{side}</LivingHall>
         </section>
       ) : (
         <section className="gh-hero wrap" id="gh-who" aria-labelledby="gh-lasts" data-testid="gh-who">
