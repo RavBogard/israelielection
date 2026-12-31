@@ -2,19 +2,121 @@
   "note": "The case on each side of an open question, in the words of someone making it (lib/own-words.ts). One quotation a side, copied exactly from the source and no longer than 125 characters. English only. A pair shows nowhere until `approved` holds the day a person approved both quotations; a changed quotation needs approval again. `on` names the home page's stops and issues, and `call` the vote to call, where the pair appears.",
   "pairs": [
     {
-      "id": "service-law", "on": ["f-law", "i-draft"], "call": "draft-law", "approved": "2026-12-31", "ask": "Should the service law pass?",
-      "for": { "quote": "it is possible to chart a path of agreement rather than coercion, understandings rather than sanctions", "who": "Yaakov Asher", "role": "chairman of United Torah Judaism", "source": { "name": "Times of Israel", "date": "2026-12-20", "url": "https://www.timesofisrael.com/eisenkots-cabinet-approves-framework-for-advancing-ultra-orthodox-draft-exemptions/" } },
-      "against": { "quote": "Our children are already giving everything. How much more can we ask of them?", "who": "Naftali Bennett", "role": "former prime minister", "source": { "name": "All Israel News", "date": "2026-12-21", "url": "https://allisraelnews.com/eisenkot-govt-approves-roadmap-for-new-idf-draft-law-enshrining-service-exemptions-for-ultra-orthodox" } }
+      "id": "service-law",
+      "on": [
+        "f-law",
+        "i-draft"
+      ],
+      "call": "draft-law",
+      "approved": "2026-12-31",
+      "ask": "Should the service law pass?",
+      "for": {
+        "quote": "it is possible to chart a path of agreement rather than coercion, understandings rather than sanctions",
+        "who": "Yaakov Asher",
+        "role": "chairman of United Torah Judaism",
+        "source": {
+          "name": "Times of Israel",
+          "date": "2026-12-20",
+          "url": "https://www.timesofisrael.com/eisenkots-cabinet-approves-framework-for-advancing-ultra-orthodox-draft-exemptions/"
+        }
+      },
+      "against": {
+        "quote": "Our children are already giving everything. How much more can we ask of them?",
+        "who": "Naftali Bennett",
+        "role": "former prime minister",
+        "source": {
+          "name": "All Israel News",
+          "date": "2026-12-21",
+          "url": "https://allisraelnews.com/eisenkot-govt-approves-roadmap-for-new-idf-draft-law-enshrining-service-exemptions-for-ultra-orthodox"
+        }
+      }
     },
     {
-      "id": "inquiry", "on": ["i-inquiry"], "call": null, "approved": "2026-12-31", "ask": "Is this the right inquiry into October 7?",
-      "for": { "quote": "It is the surest way to learn and prevent another disaster.", "who": "Gadi Eisenkot", "role": "prime minister", "source": { "name": "JNS", "date": "2026-12-14", "url": "https://www.jns.org/news/israel-news/likud-blasts-eisenkots-planned-oct-7-state-inquiry" } },
-      "against": { "quote": "a political commission of inquiry whose results are written in advance", "who": "Bezalel Smotrich", "role": "chairman of Religious Zionism", "source": { "name": "JNS", "date": "2026-12-14", "url": "https://www.jns.org/news/israel-news/likud-blasts-eisenkots-planned-oct-7-state-inquiry" } }
+      "id": "inquiry",
+      "on": [
+        "i-inquiry"
+      ],
+      "call": null,
+      "approved": "2026-12-31",
+      "ask": "Is this the right inquiry into October 7?",
+      "for": {
+        "quote": "It is the surest way to learn and prevent another disaster.",
+        "who": "Gadi Eisenkot",
+        "role": "prime minister",
+        "source": {
+          "name": "JNS",
+          "date": "2026-12-14",
+          "url": "https://www.jns.org/news/israel-news/likud-blasts-eisenkots-planned-oct-7-state-inquiry"
+        }
+      },
+      "against": {
+        "quote": "a political commission of inquiry whose results are written in advance",
+        "who": "Bezalel Smotrich",
+        "role": "chairman of Religious Zionism",
+        "source": {
+          "name": "JNS",
+          "date": "2026-12-14",
+          "url": "https://www.jns.org/news/israel-news/likud-blasts-eisenkots-planned-oct-7-state-inquiry"
+        }
+      }
     },
     {
-      "id": "budget", "on": ["f-budget"], "call": "budget", "approved": "2026-12-31", "ask": "Is the government’s budget on the right track?",
-      "for": { "quote": "The decision is to move forward with a two-year budget that offers a positive vision", "who": "Gadi Eisenkot", "role": "prime minister", "source": { "name": "Jerusalem Post", "date": "2026-12-28", "url": "https://www.jpost.com/israel-news/article-919599" } },
-      "against": { "quote": "trampling all over budget limits in a way that will inevitably lead to higher VAT and other taxes", "who": "Bezalel Smotrich", "role": "chairman of Religious Zionism, former finance minister", "source": { "name": "Israel National News", "date": "2026-12-28", "url": "https://www.israelnationalnews.com/news/439793" } }
+      "id": "budget",
+      "on": [
+        "f-budget"
+      ],
+      "call": "budget",
+      "approved": "2026-12-31",
+      "ask": "Is the government’s budget on the right track?",
+      "for": {
+        "quote": "The decision is to move forward with a two-year budget that offers a positive vision",
+        "who": "Gadi Eisenkot",
+        "role": "prime minister",
+        "source": {
+          "name": "Jerusalem Post",
+          "date": "2026-12-28",
+          "url": "https://www.jpost.com/israel-news/article-919599"
+        }
+      },
+      "against": {
+        "quote": "trampling all over budget limits in a way that will inevitably lead to higher VAT and other taxes",
+        "who": "Bezalel Smotrich",
+        "role": "chairman of Religious Zionism, former finance minister",
+        "source": {
+          "name": "Israel National News",
+          "date": "2026-12-28",
+          "url": "https://www.israelnationalnews.com/news/439793"
+        }
+      }
+    },
+    {
+      "id": "raam",
+      "on": [
+        "f-raam"
+      ],
+      "call": null,
+      "approved": "2026-12-31",
+      "ask": "Should Ra’am be let into the government?",
+      "for": {
+        "quote": "The real answer to racism, violence and incitement is for us to join the government",
+        "who": "Yoav Segalovitz",
+        "role": "Knesset member, Ra’am",
+        "source": {
+          "name": "Times of Israel",
+          "date": "2026-12-29",
+          "url": "https://www.timesofisrael.com/mansour-abbas-said-to-set-one-month-deadline-for-eisenkot-to-include-raam-in-coalition/"
+        }
+      },
+      "against": {
+        "quote": "Abbas seeks to join the government in order to dismantle Israel from within",
+        "who": "Bezalel Smotrich",
+        "role": "Religious Zionism leader, then finance minister",
+        "source": {
+          "name": "World Israel News",
+          "date": "2026-11-27",
+          "url": "https://worldisraelnews.com/likud-blasts-abbas-over-anticipated-hamas-terror-declaration/"
+        }
+      }
     }
   ]
 }
