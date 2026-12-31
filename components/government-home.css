@@ -14,6 +14,13 @@
 .gov-home .gh-links small, .gov-home .gh-tiles small { font-size: 13px; color: var(--ink-2); }
 .gov-home .gh-side .fig-src { margin-top: 10px; }
 
+/* Under the living hall the same facts sit in a row. */
+.gov-home.gh-living { padding-top: 0; }
+.gov-home .lh-foot .gh-roles { flex: 1 1 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gov-home .lh-foot .gh-roles li { border-top: 0; }
+.gov-home .lh-foot :is(.gh-links, .fig-src) { margin-top: 0; }
+.home .gov-home .wrap.gh-hero { padding-bottom: 0; }
+
 /* The four roles, each with the seat it wears in the hall. */
 .gov-home .gh-roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .gov-home .gh-roles li { display: grid; grid-template-columns: 13px auto minmax(0, 1fr); gap: 9px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.2; color: var(--ink-2); }
@@ -46,6 +53,7 @@
   .gov-home { padding-top: 24px; }
   .gov-home .gh-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "intro" "hall" "side"; gap: 22px; }
   .gov-home .gh-answer { margin-top: 12px; }
+  .gov-home .lh-foot .gh-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gov-home .gh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
   .home .gov-home .gh-tiles .t { font-size: 19px; }
   .gov-home .gh-tiles .p { font-size: 13.5px; }

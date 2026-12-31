@@ -173,7 +173,7 @@ export default async function HomePage({ lang, revalidate }: { lang: Lang; reval
   // Once a government is sworn in, the home becomes the standing reference (Daniel, 2026-10-28), from the hand-checked
   // record or the Knesset lifecycle record (Daniel, 2026-12-30; lib/standing-home.ts).
   const government = standingGovernment(lifecycle, now);
-  if (government?.checked) return <div className="home"><div className="wrap"><GovernmentHome lang={lang} today={israelDate(now)} news={news} /></div></div>;
+  if (government?.checked) return <div className="home"><GovernmentHome lang={lang} today={israelDate(now)} news={news} /></div>;
   if (government) return <div className="home"><div className="wrap"><StandingHome government={government} lang={lang} news={news} /></div></div>;
   const n = night(live, resultsConfig, now), hero = homeHero(n.phase);
   const results = live.state === "open" ? resultsAsPoll(live.count, resultsConfig, live.fetchedAt, live) : null;
