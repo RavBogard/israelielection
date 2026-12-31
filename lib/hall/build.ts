@@ -47,7 +47,7 @@ export type HallIssue = {
   pos: Record<string, { stance: string | null; text: string; source: string; url: string; via: boolean }>;
 };
 export type HallData = {
-  rtl: boolean; words: HallWords; about: [string, string][]; stops: Stop[]; issues: HallIssue[]; rebels: string[];
+  rtl: boolean; /** Width of one date on the strip, in pixels. */ step: number; words: HallWords; about: [string, string][]; stops: Stop[]; issues: HallIssue[]; rebels: string[];
   members: Record<string, { n: string; h?: string; href?: string }>;
   party: Record<string, { n: string; r: Role; l: string; k: number; note: string; now: string | null; src: Src[] }>;
   base: Record<"budget" | "dissolve", Record<string, Vote>>; returns: Record<string, Vote>; rules: Record<"budget" | "dissolve", { ask: string; pass: string; fail: string }>;
@@ -88,6 +88,8 @@ function record(lang: Lang, today: string): HallData {
   };
   const srcs = (list: readonly GovSource[]) => list.map(src);
   const month = (iso: string, style: "short" | "long") => new Intl.DateTimeFormat(locale(lang), { month: style, year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+  // Persian short dates put the month first and read as the wrong day, so its strip names the month.
+  const brief = (iso: string) => (lang === "fa" ? new Intl.DateTimeFormat(locale(lang), { month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)) : shortDate(iso, lang));
   const party = Object.fromEntries(g.factions.map((f) => {
     const role = f.partyId ? partyRoles.parties[f.partyId] : undefined, own = f.id === f.partyId && f.id !== "rz" ? role : undefined;
     return [f.id, { n: factionName(f.id, lang), r: f.role, l: nameIn(members.find((m) => m.name === f.leader) ?? { name: f.leader, he: f.leader }, lang).text, k: f.seats, note: t(f.note), now: own ? t(own.now) : null, src: role ? srcs(role.sources) : [] }];
@@ -115,14 +117,14 @@ function record(lang: Lang, today: string): HallData {
       const m = l.find((x) => castOf(v, x.id)) ?? l.find((x) => couldVote(v, x)), cast = m && castOf(v, m.id), faction = (m ?? l[0]).faction, whole = partyLine(v, faction);
       return [k, m ? String(m.id) : null, faction, cast ? C[cast] : "n", whole && (cast === "for" || cast === "against") && cast !== whole ? 1 : 0];
     });
-    return [{ id: `v${id}`, kind: "vote", date, era: "now", lab: shortDate(date, lang), when: mediumDate(date, lang), t: t(title), s: t(s), txt: txt.map((x) => t(x)), src: [[t(HALL_WORDS.record), voteUrl(id)], ...srcs(sources)], seats, need61 }];
+    return [{ id: `v${id}`, kind: "vote", date, era: "now", lab: brief(date), when: mediumDate(date, lang), t: t(title), s: t(s), txt: txt.map((x) => t(x)), src: [[t(HALL_WORDS.record), voteUrl(id)], ...srcs(sources)], seats, need61 }];
   };
   const totals = (id: string, step: string, date: string, title: string, s: string): Stop => {
     const b = bill(id), v = b.votes[step];
-    return { id: `t-${id}`, kind: "total", date, era: "now", lab: shortDate(date, lang), when: mediumDate(date, lang), t: t(title), s: t(s), txt: [t(b.what), t(b.next)], src: srcs(b.sources), counts: [v.for, v.against] };
+    return { id: `t-${id}`, kind: "total", date, era: "now", lab: brief(date), when: mediumDate(date, lang), t: t(title), s: t(s), txt: [t(b.what), t(b.next)], src: srcs(b.sources), counts: [v.for, v.against] };
   };
   const event = (date: string) => timelineJson.events.find((e) => e.date === date)!.source as GovSource;
-  const at = (id: string, date: string, rest: Omit<Stop, "id" | "date" | "lab" | "when" | "era"> & Partial<Stop>): Stop => ({ id, date, era: "now", lab: shortDate(date, lang), when: mediumDate(date, lang), ...rest });
+  const at = (id: string, date: string, rest: Omit<Stop, "id" | "date" | "lab" | "when" | "era"> & Partial<Stop>): Stop => ({ id, date, era: "now", lab: brief(date), when: mediumDate(date, lang), ...rest });
 
   const ag = bill("attorney-general"), tv = bill("broadcasting"), war = bill("war-damage"), motions = exit("replace");
   const elected = finalJson.lists.filter((l) => l.seats > 0).map((l) => [l.id, l.id === "rz" ? t("Religious Zionism–Zehut") : factionName(l.id, lang), l.seats, "o"] as [string, string, number, "o"]);
@@ -154,7 +156,7 @@ function record(lang: Lang, today: string): HallData {
     { id: "f-any", open: true, date: checked, lab: t("Any day"), about: t("any day"), test: "dissolve", hinge: ["utj", "raam"], circled: t("UTJ’s five and Ra’am’s eight"), start: 0, t: t("Could the opposition end it tomorrow?"), setup: t("It takes 61 votes to dissolve the Knesset."),
       forks: [{ label: t("UTJ joins them"), side: side("dissolve-utj"), text: t("Even with UTJ they have 56, five short.") }, { label: t("Ra’am joins too"), side: side("dissolve-raam"), text: t("With UTJ and Ra’am they have 64, and an election follows.") }],
       txt: [t(exit("dissolve").text)], src: srcs(exit("dissolve").sources) },
-    { id: "f-raam", open: ahead(raam), date: raam.date, about: t("About {0}", shortDate(raam.date, lang)), test: "budget", hinge: ["raam"], circled: t("Ra’am’s eight"), start: 1, t: t("Does Ra’am keep backing the government?"), setup: t("Its leader reportedly gave Eisenkot a month to let it in."),
+    { id: "f-raam", open: ahead(raam), date: raam.date, about: t("About {0}", brief(raam.date)), test: "budget", hinge: ["raam"], circled: t("Ra’am’s eight"), start: 1, t: t("Does Ra’am keep backing the government?"), setup: t("Its leader reportedly gave Eisenkot a month to let it in."),
       forks: [{ label: t("It votes yes"), side: side("december"), text: t("With its votes, a budget passes by seven votes.") }, { label: t("It sits out"), side: side("no-raam"), text: t("If it only sits out, a budget fails by one vote.") }],
       txt: [t(raam.text), t(watched.find((w) => w.id === "raam")!.ifMissed), tension("raam")], src: srcs([raam.source]) },
     { id: "f-law", open: ahead(law), date: law.date, test: "budget", hinge: ["utj"], circled: t("UTJ’s five"), start: 1, t: t("Does UTJ turn over the draft?"), setup: t("A service law is due. Until it passes, no final budget vote."),
@@ -164,12 +166,12 @@ function record(lang: Lang, today: string): HallData {
       forks: [{ label: t("Both stay"), side: side("december"), text: t("If Ra’am and UTJ both stay, it passes and the government carries on.") }, { label: t("Both turn"), side: side("no-utj", { raam: "abstain" }), text: t("If both turn, it fails. The next day the Knesset dissolves.") }],
       txt: [t(budget.text), t(endings.deadline.text)], src: srcs([budget.source, ...endings.deadline.sources]) },
   ] as Ahead[]).filter((x) => x.open).map(({ open, ...x }) => (void open, x));
-  stops.push(at("f-ahead", checked, { kind: "road", era: "maybe", lab: t("Ahead"), when: t("From here on, nothing has happened yet"), t: t("The possible turning points"), s: t("Each date ahead asks one question. The seats show both answers. Most turn on these 17 votes."), src: [],
+  stops.push(at("f-ahead", checked, { kind: "road", era: "maybe", lab: t("To come"), when: t("From here on, nothing has happened yet"), t: t("The possible turning points"), s: t("Each date ahead asks one question. The seats show both answers. Most turn on these 17 votes."), src: [],
     txt: [t("The 17 are Ra’am’s eight, United Torah Judaism’s other five, and the four coalition members who voted against the government on its first day. Which 17 to watch is our reading. The Joint List and others could matter too."), t("At each stop, choose an answer and watch who crosses. Or hold any party and drag it to try your own.")] }));
-  turns.forEach(({ setup, about, lab, ...x }, i) => stops.push({ ...x, kind: "what", era: "maybe", s: setup, turn: i + 1, lab: lab ?? shortDate(x.date, lang), when: t(HALL_WORDS.turn, String(i + 1), String(turns.length), about ?? shortDate(x.date, lang)) }));
+  turns.forEach(({ setup, about, lab, ...x }, i) => stops.push({ ...x, kind: "what", era: "maybe", s: setup, turn: i + 1, lab: lab ?? brief(x.date), when: t(HALL_WORDS.turn, String(i + 1), String(turns.length), about ?? brief(x.date)) }));
   if (ahead(budget)) {
     const route = fullRoute(endings.routes.find((r) => r.id === "budget")!);
-    stops.push(at("f-empty", dissolvedOn, { kind: "empty", era: "maybe", when: t(HALL_WORDS.noBudget, mediumDate(dissolvedOn, lang)), t: t("No budget? The hall empties"), s: t("If none has passed by {0}, the Knesset dissolves by law. Nobody has to vote for it.", longDate(budget.date, lang)),
+    stops.push(at("f-empty", dissolvedOn, { kind: "empty", era: "maybe", when: t(HALL_WORDS.noBudget, mediumDate(dissolvedOn, lang)), t: t("No budget? The Knesset empties"), s: t("If none has passed by {0}, the Knesset dissolves by law. Nobody has to vote for it.", longDate(budget.date, lang)),
       txt: [t(route.text), t(route.after).replace("{dissolved}", longDate(dissolvedOn, lang)).replace("{election}", longDate(budgetElection, lang))], src: srcs(route.sources) }));
   }
 
@@ -179,7 +181,7 @@ function record(lang: Lang, today: string): HallData {
     const docs = [...new Set(list.flatMap((c) => c.refs.map((r) => r.doc)))].map(docOf);
     return {
       id, ask: t(ask), said: t(said), signed: t(signed), stances: data.stances!.map((s, i) => [s.id, positionText(file, data, `stances.${i}.label`, lang).text]), note: positionText(file, data, "note", lang).text,
-      clauses: list.map((c) => [t(c.title), t(c.text)]), soFar: p && state ? `${t(state === "passed" ? "Date passed" : agreements.grades[state].name)}. ${p.texts.map((x) => t(x)).join(" ")}` : null,
+      clauses: list.map((c) => [t(c.title), t(c.text)]), soFar: p && state ? `${t(state === "passed" ? "Date passed, not yet checked" : agreements.grades[state].name)}. ${p.texts.map((x) => t(x)).join(" ")}` : null,
       src: [...docs.map((d): Src => [t("{0} (Hebrew)", t(d.name)), d.url]), ...list.flatMap((c) => srcs(c.sources))],
       pos: Object.fromEntries(g.factions.map((f) => {
         const row = data.rows.find((r: PositionRow) => r.party === (ANSWERED_AS[f.id] ?? f.id))!, silent = f.id === "zehut" && axis !== "war";
@@ -189,7 +191,7 @@ function record(lang: Lang, today: string): HallData {
   };
   const rule = (id: "budget" | "dissolve") => { const x = endings.tests.find((y) => y.id === id)!; return { ask: t(x.ask), pass: t(x.pass), fail: t(x.fail) }; };
   return {
-    rtl: isRtl(lang), stops, party, members: people,
+    rtl: isRtl(lang), step: ["en", "he"].includes(lang) ? 68 : 80, stops, party, members: people,
     words: Object.fromEntries(Object.entries(HALL_WORDS).map(([k, x]) => [k, t(x)])) as HallWords, about: HALL_ABOUT.map(([h, p]) => [t(h), t(p)]),
     rebels: endings.dissenters.map((d) => String(members.find((m) => m.name === d.name)!.id)),
     base: { budget: side("december"), dissolve: side("dissolve-utj", { utj: "against" }) }, returns: side("dissenters-return"), rules: { budget: rule("budget"), dissolve: rule("dissolve") },
