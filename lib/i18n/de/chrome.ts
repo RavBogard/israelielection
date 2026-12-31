@@ -38,7 +38,7 @@ const en: Chrome = {
         stale: "Gespeicherte Anzahl (veraltet)",
         early: "Fr\u00FChe Z\u00E4hlung",
         count: "Die Z\u00E4hlung bisher",
-        localities: (n: number) => `${n.toLocaleString("en-US")} regul\u00E4re Orte`,
+        localities: (n: number) => `${n.toLocaleString("de")} regul\u00E4re Orte`,
         turnout: (pct: string) => `, Wahlbeteiligung wurde gez\u00E4hlt ${pct}%`,
         captured: "Erfasst",
         israelTime: "Israelische Zeit",

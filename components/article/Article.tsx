@@ -1,4 +1,5 @@
 import { positionText, partyText } from "@/lib/i18n/overlays";
+import { localFigure } from "@/lib/i18n/figures";
 import compareCopy from "@/lib/i18n/compare";
 import { editionPath } from "@/lib/i18n";
 import { searchText } from "@/lib/i18n/search";
@@ -209,7 +210,7 @@ export function Chart({
   const print = (r: ChartRow) =>
     r.display
       ? chartText(c, r.display)
-      : `${r.value}${unit === "%" ? "%" : unit ? ` ${chartText(c, unit)}` : ""}`;
+      : `${localFigure(`${r.value}${unit === "%" ? "%" : ""}`, lang)}${unit && unit !== "%" ? ` ${chartText(c, unit)}` : ""}`;
   const bars = c.kind === "bars" ? barRefs(c, print) : null;
   const xOf = (v: number) => Math.max(0, Math.min(100, (v / max) * 100));
   const vm = compact ? null : voteMapLink(id);

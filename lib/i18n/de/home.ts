@@ -22,7 +22,7 @@ const en: HomeText = {
         pickPollsters: (n: number) => `${n} Umfrageinstitute`,
         pickPoll: "Welche Umfrage",
         basisPoll: (label: string, date: string) => `${label} Umfrage, ${date}`,
-        pollSource: (label: string, firm: string | null, n: number | null, date: string): Bits => [label, firm ? ` (${firm})` : "", n ? `, ${n.toLocaleString("en")} Befragte` : "", `, ver\u00F6ffentlicht am ${date}. `],
+        pollSource: (label: string, firm: string | null, n: number | null, date: string): Bits => [label, firm ? ` (${firm})` : "", n ? `, ${n.toLocaleString("de")} Befragte` : "", `, ver\u00F6ffentlicht am ${date}. `],
         latestNote: "Die neueste Umfrage jedes Herausgebers aus den letzten 14 Tagen, die neueste zuerst; Die Sitze einer Umfrage sind ihre eigenen. ",
         pollReport: "Umfragebericht",
         everyPoll: "Alle Umfragen",

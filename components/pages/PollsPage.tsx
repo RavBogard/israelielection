@@ -184,7 +184,7 @@ export default async function PollsPage({ lang }: { lang: Lang }) {
         <ElectionRecord context={context} lang={lang}/>
       <PageHead
           title={context ? R.pollsTitle : t.title}
-          standfirst={context && countRef ? fill(official ? R.pollsStandfirstOfficial : R.pollsStandfirst, { bn: blocName.net, bo: blocName.opp, n: countRef.net, o: countRef.opp, an: seatFigure(avg.net), ao: seatFigure(avg.opp) }) : averageFinding(avg, lang)}
+          standfirst={context && countRef ? fill(official ? R.pollsStandfirstOfficial : R.pollsStandfirst, { bn: blocName.net, bo: blocName.opp, n: countRef.net, o: countRef.opp, an: seatFigure(avg.net, lang), ao: seatFigure(avg.opp, lang) }) : averageFinding(avg, lang)}
         />
 
         <BlocRace title={raceFinding(race, lang)} trend={race} dots={raceDots} labels={blocName} hollowNames={variant.pollsters} windowDays={cfg.currentWindowDays} until={resultsConfig.election} countRef={countRef}>

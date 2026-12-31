@@ -59,7 +59,7 @@ export default function SeatSparkline({ series, result, id, name, avg, projectio
   return (
     <>
       <div className="pp-sparkwrap">
-      <svg className="pp-spark pstroke" style={strokeVars(id)} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={P.aria(name, reported.length, md(series[0].date), md(series[series.length - 1].date), last.below ? P.below : lang === "en" ? String(last.seats) : P.seats(last.seats!), avg !== null ? seatFigure(avg) : null)}>
+      <svg className="pp-spark pstroke" style={strokeVars(id)} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={P.aria(name, reported.length, md(series[0].date), md(series[series.length - 1].date), last.below ? P.below : lang === "en" ? String(last.seats) : P.seats(last.seats!), avg !== null ? seatFigure(avg, lang) : null)}>
         {seatTicks(low, high).map((n) => (
           <g key={n}>
             <line className="grid" x1={PAD.l} x2={W - PAD.r} y1={y(n)} y2={y(n)} />
@@ -92,7 +92,7 @@ export default function SeatSparkline({ series, result, id, name, avg, projectio
       <div aria-hidden="true">
         {seatTicks(low, high).map((n) => <span key={n} className="sl y" style={at(PAD.l - 8, y(n))}>{n}</span>)}
         {ref !== null && <span className="sl ref" style={at(W - PAD.r, y(ref) - 4)}>2022: {ref}</span>}
-        {avg !== null && <span className="sl avg" style={at(W - PAD.r + 7, y(avg))}>{seatFigure(avg)}</span>}
+        {avg !== null && <span className="sl avg" style={at(W - PAD.r + 7, y(avg))}>{seatFigure(avg, lang)}</span>}
         {projection !== null && <span className="sl proj" style={at(W - PAD.r + 7, y(projection) + (avg !== null && Math.abs(y(projection) - y(avg)) < 14 ? 14 : 0))}>{projection}</span>}
         <span className="sl x" style={at(PAD.l, H - 3)}>{shortDate(series[0].date, lang)}</span>
         <span className="sl x mid" style={at(x(Date.parse(mid)), H - 3)}>{shortDate(mid, lang)}</span>
@@ -100,7 +100,7 @@ export default function SeatSparkline({ series, result, id, name, avg, projectio
       </div>
       </div>
       <p className="fig-key pp-key pstroke" style={strokeVars(id)}>
-        {avg !== null && <span className="k"><i className="avg" /> {avgLabel}, {seatFigure(avg)}</span>}
+        {avg !== null && <span className="k"><i className="avg" /> {avgLabel}, {seatFigure(avg, lang)}</span>}
         {projection !== null && <span className="k"><i className="proj" /> {official ? W2.seatsWon : W2.projection}, {projection}</span>}
         <span className="k"><i className="solid" style={{ background: "var(--psx)" }} /> {hollow ? P.othersJoined(mainPollsters) : P.joined(mainPollsters)}</span>
         {hollow && <span className="k"><i className="ring" style={{ borderColor: "var(--psx)" }} /> {hollowNames.map(pollsterName).join(G.and)}{P.hollowNote}</span>}

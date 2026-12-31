@@ -8,7 +8,7 @@ import "./bloc-race.css";
 
 const BLOCS = ["net", "opp"] as const;
 /** A gap in seats, one decimal always, as every average figure on the site. */
-const signed = (n: number) => { const v = seatFigure(Math.abs(n)); return v === "0.0" ? v : `${n > 0 ? "+" : "−"}${v}`; };
+const signed = (n: number, lang: Lang) => { const v = seatFigure(Math.abs(n), lang); return Math.round(n * 10) === 0 ? v : `${n > 0 ? "+" : "−"}${v}`; };
 /** Scale ticks are whole seats. */
 const tick = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 
@@ -51,7 +51,7 @@ export default function HouseEffects({ rows, labels, hollowNames, title, lang = 
                         <i className="zero" />
                         <i className={`bar${hollow ? " hollow" : ""}`} style={{ left: `${Math.min(50, pos(g))}%`, width: `${Math.abs(pos(g) - 50)}%`, ["--c" as string]: `var(--b-${b})` }} />
                       </span>
-                      <span className="he-v"><Ltr lang={lang}>{signed(g)}</Ltr><span className="sr-only">{T.common.seats}</span></span></span>
+                      <span className="he-v"><Ltr lang={lang}>{signed(g, lang)}</Ltr><span className="sr-only">{T.common.seats}</span></span></span>
                     </td>
                   );
                 })}
@@ -74,7 +74,7 @@ export default function HouseEffects({ rows, labels, hollowNames, title, lang = 
         <div className="table-scroll" tabIndex={0} role="region" aria-label={t.tableAria}>
           <table className="data-table">
             <thead><tr><th scope="col">{t.pollster}</th><th scope="col">{t.published}</th>{BLOCS.map((b) => <th key={b} scope="col" className="num">{labels[b]}</th>)}</tr></thead>
-            <tbody>{rows.flatMap((r) => r.polls.map(({ poll, gap }) => <tr key={poll.id}><th scope="row"><Tx text={pollsterName(r.pollster, lang)} lang={lang} /></th><td>{mediumDate(poll.published, lang)}</td>{BLOCS.map((b) => <td key={b} className="num"><Ltr lang={lang}>{signed(gap[b])}</Ltr></td>)}</tr>))}</tbody>
+            <tbody>{rows.flatMap((r) => r.polls.map(({ poll, gap }) => <tr key={poll.id}><th scope="row"><Tx text={pollsterName(r.pollster, lang)} lang={lang} /></th><td>{mediumDate(poll.published, lang)}</td>{BLOCS.map((b) => <td key={b} className="num"><Ltr lang={lang}>{signed(gap[b], lang)}</Ltr></td>)}</tr>))}</tbody>
           </table>
         </div>
       </details>

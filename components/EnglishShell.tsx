@@ -1,13 +1,11 @@
 import SeatContextProvider from "@/components/seat-context/SeatContextProvider";
-import { FootSupport } from "@/components/Support";
 import type { SharedSeatContext } from "@/lib/election-lifecycle/types";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import ChromeGate from "@/components/ChromeGate";
 import Logo from "@/components/Logo";
-import EditionDescription from "@/components/EditionDescription";
+import SiteFooter from "@/components/SiteFooter";
 import ExitBlocLine from "./ExitBlocLine";
 import GovernmentLine from "./GovernmentLine";
 import { standingGovernment, type StandingGovernment } from "@/lib/standing-home";
@@ -19,7 +17,6 @@ import { weeklies } from "@/lib/weekly";
 import { emailOpen } from "@/lib/weekly-email";
 import { allPolls } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
-import { visibleNavItems } from "@/lib/navigation";
 import { isExit } from "@/lib/polls";
 import { RSS } from "@/lib/canonical";
 import { frank, sans } from "@/lib/fonts";
@@ -78,40 +75,7 @@ export default function EnglishShell({ children, seatContext = null, government 
           {children}
         </main>
         <ChromeGate>
-        <footer className="site-foot">
-          <div className="row">
-            <div className="about">
-              <Logo />
-              <EditionDescription legacy={DESCRIPTION}/>
-              <p>
-                A project of <a href="https://danielbogard.com">Rabbi Daniel Bogard</a>.
-              </p>
-              <FootSupport />
-              <ul className="foot-links">
-                {NAV_UTILITIES.filter((n) => n.href !== "/subscriptions" || emailOpen()).map((n) => (
-                  <li key={n.href}>
-                    <Link href={n.href}>{n.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {/* The header menus' rule: election-night pages join once polls close. Search, the sitemap and All resources always list them. */}
-            <nav className="cols" aria-label="Site map">
-              {NAV_GROUPS.map((g) => (
-                <div key={g.label}>
-                  <p className="lbl">{g.label}</p>
-                  <ul>
-                    {visibleNavItems(g.items, closedBy(pollsClose), "", !!government).map((n) => (
-                      <li key={n.href}>
-                        <Link href={n.href}>{n.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-          </div>
-        </footer>
+        <SiteFooter description={DESCRIPTION} groups={NAV_GROUPS} utilities={NAV_UTILITIES.filter((n) => n.href !== "/subscriptions" || emailOpen())} closed={closedBy(pollsClose)} governing={!!government} />
         </ChromeGate>
       </SeatContextProvider></body>
       {/* Google Analytics on the production site only, so preview deploys do not count. */}

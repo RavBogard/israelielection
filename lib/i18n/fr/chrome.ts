@@ -38,7 +38,7 @@ const en: Chrome = {
         stale: "Nombre enregistr\u00E9 (p\u00E9rim\u00E9)",
         early: "D\u00E9compte pr\u00E9coce",
         count: "Le d\u00E9compte jusqu'\u00E0 pr\u00E9sent",
-        localities: (n: number) => `${n.toLocaleString("en-US")} localit\u00E9s r\u00E9guli\u00E8res`,
+        localities: (n: number) => `${n.toLocaleString("fr")} localit\u00E9s r\u00E9guli\u00E8res`,
         turnout: (pct: string) => `, taux de participation o\u00F9 compt\u00E9 ${pct}%`,
         captured: "Relev\u00E9",
         israelTime: "Heure d'Isra\u00EBl",

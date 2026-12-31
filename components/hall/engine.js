@@ -184,6 +184,8 @@ function paint() {
   if (what) { const f = count("for"), a = count("against"), say = s.forks[V.branch]?.text || (V.test == "budget" ? fill(win() ? T.minePasses : T.mineFails, f, a) : fill(win() ? T.mineEnough : T.mineShort, f)); html = `${esc(sub)} <b>${esc(say)}</b>`; sub += " " + say; }
   $("when").textContent = when;
   if (t + sub != lastWords) { const same = $("title").textContent == t; $("title").textContent = t; if (html) $("sub").innerHTML = html; else $("sub").textContent = sub; $("words").classList.remove("in"); if (!seg && !same) { void $("words").offsetWidth; $("words").classList.add("in"); } lastWords = t + sub; }
+  // Some languages need a line more than English: the words shrink a step rather than run onto the seats.
+  const words = $("words"), low = $("sub"); words.classList.remove("tight"); if (low.offsetTop + low.offsetHeight > words.clientHeight) words.classList.add("tight");
   const si = D.stops.indexOf(s); if (si < nowI) lastPast = si;
   root.querySelectorAll("#hall-eras button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.e == (si < nowI ? "past" : si > nowI ? "maybe" : "now")));
   cv.setAttribute("aria-label", `${t}. ${sub}`);
@@ -310,9 +312,9 @@ on($("switch"), "click", (e) => { const d = e.target.closest("button")?.dataset;
 on($("chips"), "click", (e) => { const b = e.target.closest("button"); if (b) focusParty(b.dataset.p); });
 
 /* ---------- time: one position, held by the finger ---------- */
-const rail = $("rail"), STEP = 68, FORK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 33V21M17 21C17 13 7 14 7 5M17 21C17 13 27 14 27 5M3 9l4-5 4 5M23 9l4-5 4 5"/></svg>';
+const rail = $("rail"), STEP = D.step, FORK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 33V21M17 21C17 13 7 14 7 5M17 21C17 13 27 14 27 5M3 9l4-5 4 5M23 9l4-5 4 5"/></svg>';
 const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), tallies = (s) => (s.counts || (s.seats && s.kind == "vote" ? [s.seats.filter((x) => x[3] == "f").length, s.seats.filter((x) => x[3] == "a").length] : null));
-rail.innerHTML = D.stops.map((s, i) => {
+root.style.setProperty("--st", STEP + "px"); rail.innerHTML = D.stops.map((s, i) => {
   const h = (n) => Math.round(n / 120 * 36) + "px", c = tallies(s), bar = c ? `<u class="v n" style="height:${h(c[1])}"></u><u class="v" style="height:${h(c[0])}"></u>` : s.co ? `<u style="height:${h(s.co)}"></u>` : s.kind == "what" ? FORK : s.kind == "road" ? "<em>?</em>" : '<u style="height:3px"></u>';
   return `<button type="button" tabindex="-1" class="st${i > nowI ? " ah" : ""}${i == nowI + 1 ? " f0" : ""}" data-i="${i}" aria-label="${esc(`${s.when}: ${s.t}`)}"><i>${bar}</i>${esc(s.lab)}</button>`;
 }).join("");
@@ -384,7 +386,7 @@ let started = false; const timers = [];
 const ro = new ResizeObserver(() => {
   const r = $("stage").getBoundingClientRect(); if (!r.width || (r.width == W && r.height == H)) return; W = r.width; H = r.height; dpr = Math.min(3, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; sprites.clear();
   if (started) { const h = $("hint").hidden; go(); $("hint").hidden = h; return; }
-  started = true; const i = indexOf(new URLSearchParams(location.search).get("hall")); if (i >= 0) setStop(D.stops[i]);
+  started = true; const i = indexOf(new URLSearchParams(location.search).get("moment")); if (i >= 0) setStop(D.stops[i]);
   for (const a of A) { a.x = W / 2; a.y = H + 40; a.al = 0; } go(true); if (i >= 0) for (const a of A) a.wait = 0;
   timers.push(setTimeout(() => $("hint").classList.add("on"), still ? 300 : 5000), setTimeout(() => $("hint").classList.remove("on"), 14000));
 });

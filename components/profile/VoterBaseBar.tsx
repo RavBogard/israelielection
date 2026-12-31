@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import profileText from "@/lib/i18n/profile";
 import type { VoterBase } from "./model";
 
@@ -20,7 +21,7 @@ export default function VoterBaseBar({ base, color, lang = "en" }: { base: Voter
         {base.groups.map((g, i) => (
           <li key={g.label}>
             <i style={{ background: tint(i) }} />
-            <b>{g.pct}%</b> {g.label}
+            <b>{localFigure(`${g.pct}%`, lang)}</b> {g.label}
           </li>
         ))}
       </ul>

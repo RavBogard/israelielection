@@ -30,7 +30,7 @@ export const widgetPath = (id: string, item: string | null, lang: Lang, theme: T
 const quote = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 /** Works alone where scripts are stripped; with the script, the frame takes the widget's own height. */
 export const embedCode = (path: string, height: number, title: string, origin = ORIGIN) =>
-  `<iframe src="${quote(origin + path)}" title="${quote(title)}" width="100%" height="${height}" frameborder="0" style="border:0;display:block;max-width:640px;margin:0 auto" loading="lazy"></iframe>\n<script async src="${origin}/embed.js"></script>`;
+  `<iframe src="${quote(origin + path)}" title="${quote(title)}" width="100%" height="${height}" frameborder="0" style="border:0;display:block;max-width:640px;margin:16px auto" loading="lazy"></iframe>\n<script async src="${origin}/embed.js"></script>`;
 
 /** Which widget an address names, or null for any other address. Accepts both domains and every edition. */
 export function readEmbedUrl(url: string): { path: string; id: string; item: string | null; lang: Lang; height: number } | null {

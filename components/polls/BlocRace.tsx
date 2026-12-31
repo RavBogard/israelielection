@@ -16,7 +16,6 @@ export type RaceDot = { id: string; date: string; pollster: string; net: number;
 /** The count (or official result) as a reference: each contender bloc's seats, drawn as a dashed line and a table column. */
 export type CountRef = { net: number; opp: number; official: boolean };
 const DAY = 86400_000, MAJ = 61, BLOCS = ["net", "opp"] as const;
-const one = seatFigure;
 
 /**
  * The bloc race: the Netanyahu and Anti-Netanyahu bloc totals of the site average on each poll
@@ -25,7 +24,7 @@ const one = seatFigure;
  * still to come are left plain. `children` sit under the key (the counter and the cite line).
  */
 export default function BlocRace({ trend, dots, labels, hollowNames, windowDays, until, title, countRef, children }: { trend: BlocPoint[]; dots: RaceDot[]; labels: Record<"net" | "opp", string>; hollowNames: string[]; windowDays: number; until: string; title: string; countRef?: CountRef; children?: ReactNode }) {
-  const lang = useLang(), he = lang !== "en", T = POLLS[lang], R = T.race, END = R.end;
+  const lang = useLang(), one = (n: number) => seatFigure(n, lang), he = lang !== "en", T = POLLS[lang], R = T.race, END = R.end;
   const sd = (d: string) => shortDate(d, lang), md = (d: string) => mediumDate(d, lang);
   const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
