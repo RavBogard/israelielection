@@ -108,7 +108,8 @@ export async function momentPicture(D: HallData, m: Moment, lang: Lang, own?: To
   const g = GROUND[m.issue ? "now" : m.stop.era], S = seating(D, m), words = own ?? momentWords(D, m), he = lang === "he", told = DRAWN.includes(lang), { width: W, height: H } = roomFor(lang, words.title);
   const sans = he ? "Frank Ruhl Libre" : "Public Sans", say = (s: string) => (he ? visualOrder(s) : s);
   const svg: ReactNode[] = [], notes: ReactNode[] = [];
-  const note = (key: string, x: number, y: number, body: ReactNode, side: "start" | "middle" | "end" = "middle", size = 22) => notes.push(<div key={key} style={{ position: "absolute", top: y, ...(side === "start" ? { left: x } : side === "end" ? { right: W - x } : { left: x - 300, width: 600, justifyContent: "center" }), display: "flex", alignItems: "baseline", whiteSpace: "nowrap", fontFamily: sans, fontWeight: he ? 700 : 600, fontSize: size, lineHeight: 1, color: g.ink }}>{body}</div>);
+  // Always placed from the left: the renderer gives the wrapper around `body` no width, so `right` would leave the picture.
+  const note = (key: string, x: number, y: number, body: ReactNode, side: "start" | "middle" | "end" = "middle", size = 22) => notes.push(<div key={key} style={{ position: "absolute", top: y, ...(side === "start" ? { left: x } : side === "end" ? { left: x - 600, width: 600, justifyContent: "flex-end" } : { left: x - 300, width: 600, justifyContent: "center" }), display: "flex", alignItems: "baseline", whiteSpace: "nowrap", fontFamily: sans, fontWeight: he ? 700 : 600, fontSize: size, lineHeight: 1, color: g.ink }}>{body}</div>);
   const label = (s: string) => (told ? say(s) : "");
   const big = (n: number, size: number) => <span style={{ fontFamily: "Frank Ruhl Libre", fontWeight: 700, fontSize: size, lineHeight: 0.8, margin: "0 10px" }}>{String(n)}</span>;
   // Where the labels cannot be drawn, a tick and a cross say which side is which.
