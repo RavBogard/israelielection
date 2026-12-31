@@ -13,7 +13,7 @@ import type { IssueSlug } from "@/lib/articles";
 import { clausesFor } from "@/lib/coalition-agreements";
 import { meta as lens } from "@/content/american-lens.mdx";
 
-export const metadata: Metadata = { title: "Issues", description: "Seven questions that divide Israel: where the lists in the Knesset stand on each, and what the governing parties agreed about it.", alternates: alternates("/issues") };
+export const metadata: Metadata = { title: "The issues", description: "Seven questions that divide Israel: where the lists in the Knesset stand on each, and what the governing parties agreed about it.", alternates: alternates("/issues") };
 
 /** The page head says one thing; the rest of the intro is the American lens card below. */
 const lead = (basis: string) => `Seven questions that divide Israel. Under each: how the Knesset splits, by the lists' campaign answers and ${basis}, and what the governing parties agreed in December.`;
@@ -39,7 +39,7 @@ export default async function Page() {
   const items = (await issueIndex()).map((s) => ({ href: s.href, title: s.meta.title, dek: s.meta.dek, figure: <Figure issue={s.href.split("/").at(-1) as IssueSlug} /> }));
   return (
     <SectionIndex
-      title="Issues"
+      title="The issues"
       intro={lead(seatBasisPhrase(context, "en"))}
       items={items}
       jump={{ href: "#compare", label: compareText.en.title }}

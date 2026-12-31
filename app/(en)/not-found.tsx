@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Not found",
 };
 
-const WANTED = ["/search", "/start", "/results", "/how-it-works", "/parties"];
+const WANTED = ["/search", "/this-week", "/results", "/how-it-works", "/parties"];
 const links = [{ href: "/", label: "The home page" }, ...WANTED.flatMap((h) => NAV.filter((n) => n.href === h))];
 
 export default function NotFound() {

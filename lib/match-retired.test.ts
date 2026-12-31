@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
-import { NAV, NAV_GROUPS, NAV_UTILITIES } from "./site";
+import { NAV } from "./site";
 
 describe("Party match is retired (Daniel, 2026-10-28)", () => {
   it("is out of every menu", () => {
-    const hrefs = [...NAV_GROUPS.flatMap((g) => g.items), ...NAV_UTILITIES, ...NAV].map((n) => n.href);
+    const hrefs = NAV.map((n) => n.href);
     expect(hrefs.filter((h) => /(^|\/)match$/.test(h))).toEqual([]);
   });
   it("redirects /match and every edition's match page to the party map, temporarily", async () => {

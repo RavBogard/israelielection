@@ -16,7 +16,7 @@ export const isRtl = (lang: Lang) => RTL_LANGS.includes(lang as ToolLang);
 export const locale = (lang: Lang) => ({ en: "en-US", he: "he-IL", ar: "ar-u-nu-latn", fa: "fa-u-ca-gregory-nu-latn", de: "de-DE", fr: "fr-FR", zh: "zh-CN" })[lang];
 
 /** The English paths with a Hebrew edition. `[id]` matches one segment (a party id). */
-export const HE_PATHS = ["/", "/this-week", "/coalition-builder", "/coalition-builder/get-to-may-9", "/parties/[id]", "/results", "/government", "/government/how-it-could-end", "/elections/[id]", "/parliament/[member]", "/issues", "/issues/[slug]", "/communities/[slug]", "/how-it-works", "/how-it-works/[slug]", "/about", "/american-lens", "/seats/[moment]", "/embed/[widget]/[item]", "/search", "/news/[date]", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/[kind]", "/parties", "/start", "/match", "/glossary", "/widgets", "/vote-map"] as const;
+export const HE_PATHS = ["/", "/this-week", "/coalition-builder", "/coalition-builder/get-to-may-9", "/parties/[id]", "/results", "/government", "/government/how-it-could-end", "/elections/[id]", "/parliament/[member]", "/issues", "/issues/[slug]", "/communities/[slug]", "/how-it-works", "/how-it-works/[slug]", "/about", "/american-lens", "/seats/[moment]", "/embed/[widget]/[item]", "/search", "/news/[date]", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/[kind]", "/parties", "/match", "/glossary", "/widgets", "/vote-map"] as const;
 
 /**
  * Whether the Hebrew edition is announced: hreflang links on English pages, sitemap entries, and indexing of

@@ -13,7 +13,7 @@ import {
 } from "@/lib/reference/catalog";
 import { referenceTitle } from "@/lib/reference/title";
 import { ui } from "@/lib/i18n/ui";
-import chrome, { HE_NAV_GROUPS } from "@/lib/i18n/chrome";
+import chrome, { HE_NAV } from "@/lib/i18n/chrome";
 import "@/lib/i18n/overlays";
 import "@/components/article/article.css";
 import "@/components/glossary.css";
@@ -40,7 +40,7 @@ export default async function GlossaryPage({ lang = "en" }: { lang?: Lang }) {
     }).map(([href, label]) => {
       const text =
         lang === "he"
-          ? (HE_NAV_GROUPS.flatMap((g) => g.items).find(
+          ? (HE_NAV.find(
               (n) => n.href === href || n.href === "/he" + href,
             )?.label ?? label)
           : ui(lang, label);

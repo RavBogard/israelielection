@@ -89,64 +89,28 @@ const chrome = {
 export default chrome;
 export type Chrome = typeof en;
 
-/**
- * The Hebrew edition's menus: the same groups in the same order as NAV_GROUPS (lib/navigation.test.ts keeps them in
- * step), plus the parties by name (filled in by the layout from the party data). Results joins once polls close, as
- * in English.
- */
-type HeItem = { href: string; label: string; description: string; short?: string; hrefLang?: Lang; afterClose?: true };
-export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
-  {
-    id: "government",
-    label: "הממשלה",
-    items: [
-      { href: "/he/government", label: "הממשלה והרכבתה", description: "הממשלה, איך הורכבה והמקורות לכך." },
-      { href: "/he/this-week", label: "השבוע בכנסת", description: "ישיבות שכדאי לעקוב אחריהן, החדשות, ההצבעות והצעות החוק." },
-      { href: "/he/government/how-it-could-end", label: "האם היא תחזיק מעמד?", description: "המועדים שעלולים לסיים את כהונתה, וכל הדרכים החוקיות לכך." },
-      { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
-      { href: "/he/coalition-builder/get-to-may-9", label: "להגיע ל־9 במאי", description: "משחק: להעביר את חוק השירות ואת התקציב לפני שהזמן נגמר." },
-    ],
-  },
-  {
-    id: "parties",
-    label: "מפלגות ועמדות",
-    items: [
-      { href: "/he/parties", label: "מפת המפלגות", description: "כל הרשימות לפי מספר המנדטים, ולכל אחת פרופיל עם מקורות." },
-    ],
-  },
-  // One link per party to its Hebrew profile, filled in by app/(he)/he/layout.tsx.
-  { id: "lists", label: "פרופילים", items: [] },
-  {
-    id: "voters",
-    label: "סוגיות ובוחרים",
-    items: [
-      { href: "/he/issues", label: "סוגיות", description: "שבע שאלות שמפצלות את ישראל, ועמדות המפלגות בהן." },
-      { href: "/he/vote-map", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב־2026." },
-      { href: "/he/american-lens", label: "נקודת המבט האמריקאית", description: "איפה מושגים פוליטיים אמריקאיים עוזרים להבין את ישראל, ואיפה הם מטעים." },
-    ],
-  },
-  {
-    id: "elections",
-    label: "בחירות וסקרים",
-    items: [
-      { href: "/he/results", label: "תוצאות", afterClose: true, description: "ספירת הקולות בליל הבחירות, עם המקור ושעת העדכון." },
-    ],
-  },
-  {
-    id: "how",
-    label: "מדריכים",
-    items: [
-      { href: "/he/how-it-works", label: "איך הבחירות עובדות", description: "הפתק, זכות הבחירה, חלוקת המנדטים והרכבת הממשלה." },
-      { href: "/he/glossary", label: "מילון מונחים", description: "מונחי הבחירות, עם התעתיק וההגייה באנגלית." },
-    ],
-  },
+/** The Hebrew edition's menu, in the same order as NAV_MENU (lib/navigation.test.ts keeps them in step). */
+type HeItem = { href: string; label: string; description: string; hrefLang?: Lang; afterClose?: true };
+export const HE_NAV_MENU: HeItem[] = [
+  { href: "/he/this-week", label: "השבוע", description: "ישיבות שכדאי לעקוב אחריהן, החדשות, ההצבעות והצעות החוק." },
+  { href: "/he/government/how-it-could-end", label: "האם היא תחזיק מעמד?", description: "המועדים שעלולים לסיים את כהונתה, וכל הדרכים החוקיות לכך." },
+  { href: "/he/government", label: "הממשלה", description: "הממשלה, איך הורכבה והמקורות לכך." },
+  { href: "/he/coalition-builder", label: "מרכיבים קואליציה", description: "בחרו מפלגות מכל סקר ובדקו אם מגיעים ל-61." },
+  { href: "/he/parties", label: "מפלגות וחברי כנסת", description: "כל הרשימות לפי מספר המנדטים, ולכל אחת פרופיל עם מקורות." },
+  { href: "/he/issues", label: "הסוגיות", description: "שבע שאלות שמפצלות את ישראל, ועמדות המפלגות בהן." },
+  { href: "/he/vote-map", label: "איך הצביעה ישראל", description: "שיעור ההצבעה, עליות וירידות של המפלגות ואיך הצביעו היישובים ב־2026." },
+  { href: "/he/american-lens", label: "לאמריקאים", description: "איפה מושגים פוליטיים אמריקאיים עוזרים להבין את ישראל, ואיפה הם מטעים." },
+  { href: "/he/how-it-works", label: "איך זה עובד", description: "הפתק, זכות הבחירה, חלוקת המנדטים והרכבת הממשלה." },
 ];
-/** The utilities: Home, Search and About sit in the bar; the rest at the foot of every open panel, the phone menu and the footer. */
+export const HE_NAV_UNDER: HeItem[] = [
+  { href: "/he/coalition-builder/get-to-may-9", label: "להגיע ל־9 במאי", description: "משחק: להעביר את חוק השירות ואת התקציב לפני שהזמן נגמר." },
+  { href: "/he/glossary", label: "מילון מונחים", description: "מונחי הבחירות, עם התעתיק וההגייה באנגלית." },
+];
 export const HE_NAV_UTILITIES: HeItem[] = [
-  { href: "/he", label: "ראשי", description: "" },
   { href: "/he/search", label: "חיפוש", description: "" },
+  { href: "/he/results", label: "בחירות 2026", afterClose: true, description: "ספירת הקולות בליל הבחירות, עם המקור ושעת העדכון." },
+  { href: "/he/widgets", label: "לעיתונאים", description: "" },
   { href: "/he/about", label: "אודות", description: "" },
-  { href: "/he/start", label: "מסלול היכרות", description: "" },
-  { href: "/he/widgets", label: "וידג׳טים לאתר שלכם", description: "" },
 ];
-export const HE_NAV_BAR = ["/he", "/he/search", "/he/about"];
+/** Every page of the Hebrew menus, for a page's name by its address. */
+export const HE_NAV: HeItem[] = [...HE_NAV_MENU, ...HE_NAV_UNDER, ...HE_NAV_UTILITIES];

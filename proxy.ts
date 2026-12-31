@@ -34,5 +34,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/this-week", "/coalition-builder", "/coalition-builder/get-to-may-9", "/parties/:id", "/results", "/government", "/government/how-it-could-end", "/elections/:id", "/parliament/:member", "/issues", "/issues/:slug", "/communities/:slug", "/how-it-works", "/how-it-works/:slug", "/about", "/american-lens", "/seats/:moment", "/embed/:widget/:item", "/search", "/news/:date", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/:kind", "/parties", "/start", "/match", "/glossary", "/widgets", "/vote-map"],
+  matcher: ["/", "/this-week", "/coalition-builder", "/coalition-builder/get-to-may-9", "/parties/:id", "/results", "/government", "/government/how-it-could-end", "/elections/:id", "/parliament/:member", "/issues", "/issues/:slug", "/communities/:slug", "/how-it-works", "/how-it-works/:slug", "/about", "/american-lens", "/seats/:moment", "/embed/:widget/:item", "/search", "/news/:date", "/subscriptions/confirm", "/embed/deadlines", "/embed/grid", "/embed/average", "/embed/builder", "/export/:kind", "/parties", "/match", "/glossary", "/widgets", "/vote-map"],
 };

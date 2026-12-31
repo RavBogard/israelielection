@@ -1,17 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { CountSummary } from "@/app/api/count/route";
-import { averageMeter, clip, firstExit, navFacts, nightMeter } from "./nav-facts";
+import { averageMeter, clip, firstExit, nightMeter } from "./nav-facts";
 import type { Party, Poll } from "./types";
 
 const seats = { net: 54.64, opp: 48.8, mid: 4.1, arab: 12.5 };
 const open = (phase: "early" | "count", freshness: "fresh" | "stale" = "fresh") => ({ state: "open", phase, freshness, fetchedAt: "", attemptedAt: "", sourceUpdatedAt: null, valid: 1, localities: 1, turnout: null, envelopes: null, blocs: [{ id: "net", label: "", seats: 58 }, { id: "opp", label: "", seats: 50 }, { id: "mid", label: "", seats: 2 }, { id: "arab", label: "", seats: 10 }] }) as CountSummary;
 
 describe("menu facts", () => {
-  it("keeps only the facts that change: the newest poll and briefing dates", () => {
-    expect(navFacts({ newestPoll: "2026-10-06", newestSummary: "2026-10-05" })).toEqual({ government: "Summary Oct 5", elections: "Poll Oct 6" });
-    expect(navFacts({})).toEqual({});
-    expect(navFacts({ newestSummary: "2026-10-05" })).toEqual({ government: "Summary Oct 5" });
-  });
   it("clips captions at a word", () => {
     expect(clip("short", 10)).toBe("short");
     expect(clip("The High Court rejected a petition", 20)).toBe("The High Court…");
@@ -40,10 +35,6 @@ describe("masthead seat meter", () => {
 });
 
 describe("the Hebrew masthead", () => {
-  it("dates the menu facts day first", () => {
-    expect(navFacts({ newestPoll: "2026-10-06", newestSummary: "2026-10-05" }, "he")).toEqual({ government: "סיכום 5.10", elections: "סקר 6.10" });
-    expect(navFacts({ newestSummary: "2026-10-05" }, "he")).toEqual({ government: "סיכום 5.10" });
-  });
   it("reads the meter in Hebrew and links to the Hebrew pages", () => {
     expect(averageMeter(seats, "2026-10-05", "he")).toMatchObject({ href: "/he/results#polls", value: "54.6", text: "גוש נתניהו, ממוצע 5.10" });
     expect(nightMeter(false, open("count"), null, "he")).toBeNull();

@@ -7,16 +7,11 @@ import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import { editionPath, isRtl } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
 import { ui } from "@/lib/i18n/ui";
-import { partyText } from "@/lib/i18n/overlays";
 import { frank, sans } from "@/lib/fonts";
 import { arabic } from "@/lib/fonts-arabic";
 import { GA_ID } from "@/lib/analytics";
-import { NAV_GROUPS, NAV_UTILITIES, type NavGroup, type NavItem } from "@/lib/site";
-import { allPolls, parties } from "@/lib/data";
-import { navFacts } from "@/lib/nav-facts";
-import { isExit } from "@/lib/polls";
+import { NAV_MENU, NAV_UTILITIES, type NavItem } from "@/lib/site";
 import { resultsConfig, resultsNow } from "@/lib/results-live";
-import { weeklies } from "@/lib/weekly";
 import { emailOpen } from "@/lib/weekly-email";
 import Logo from "./Logo";
 import SiteFooter from "./SiteFooter";
@@ -49,27 +44,21 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
   const t = chrome[lang];
   const translateItem = (n: NavItem): NavItem => {
     const href = editionPath(n.href, lang);
-    return { ...n, href: href ?? n.href, label: ui(lang, n.label), description: ui(lang, n.description), short: n.short ? ui(lang, n.short) : undefined, hrefLang: href ? lang : "en" };
+    return { ...n, href: href ?? n.href, label: ui(lang, n.label), description: ui(lang, n.description), hrefLang: href ? lang : "en" };
   };
-  const groups: NavGroup[] = NAV_GROUPS.map(g => ({ ...g, label: ui(lang, g.label), items: g.items.map(translateItem) }));
-  groups.splice(2, 0, { id: "lists", label: ui(lang, "Party profiles"), items: parties.map(p => {
-    const name = partyText(p, "name", lang), leader = partyText(p, "leader", lang);
-    return { href: `/${lang}/parties/${p.id}`, label: name.text, lang: name.lang, description: leader.text };
-  }) });
-  const utilities: NavItem[] = [{ href: `/${lang}`, label: ui(lang, "Home"), description: "" }, ...NAV_UTILITIES.map(translateItem)];
+  const menu = NAV_MENU.map(translateItem), utilities = NAV_UTILITIES.map(translateItem);
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   const closed = closedBy(pollsClose);
-  const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestSummary: weeklies[0]?.date }, lang);
   return <html lang={lang} suppressHydrationWarning dir={isRtl(lang) ? "rtl" : "ltr"} className={`${frank.variable} ${sans.variable} ${isRtl(lang) ? arabic.variable : ""}`}>
     <body className="min-h-screen flex flex-col">
       <Provider><SeatContextProvider initial={seatContext}>
         <ChromeGate><a href="#main" className="skip">{t.skip}</a>
         <header className="masthead he-masthead">
-          <div className="row"><Logo lang={lang} />{!government && <Countdown lang={lang} />}<SiteNav email={emailOpen()} facts={facts} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} groups={groups} utilities={utilities} bar={[`/${lang}`, "/search", "/about"]} home={`/${lang}`} /></div>
+          <div className="row"><Logo lang={lang} />{!government && <Countdown lang={lang} />}<SiteNav email={emailOpen()} governing={!!government} pollsClose={pollsClose} closedAtRender={closed} menu={menu} utilities={utilities} home={`/${lang}`} /></div>
           {government ? <GovernmentLine government={government} lang={lang} /> : <ExitBlocLine lang={lang} />}
         </header></ChromeGate>
         <main id="main" className="flex-1">{children}</main>
-        <ChromeGate><SiteFooter lang={lang} description={t.description} groups={groups} utilities={utilities} closed={closed}
+        <ChromeGate><SiteFooter lang={lang} description={t.description} utilities={utilities} closed={closed}
           note={ui(lang, "Machine-translated edition. Source material that has changed or has no translation is shown in English.")} /></ChromeGate>
       </SeatContextProvider></Provider>
     </body>

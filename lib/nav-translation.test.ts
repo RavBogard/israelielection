@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NAV_GROUPS, NAV_UTILITIES } from "./site";
+import { NAV } from "./site";
 import { ui } from "./i18n/ui";
 import { referenceText } from "./i18n/reference";
 import { type Lang } from "./i18n";
@@ -20,8 +20,7 @@ const SAME_OK: Partial<Record<Lang, string[]>> = {
 
 describe.each(["ar", "fa", "de", "fr", "zh"] as const)("%s navigation", (lang) => {
   it("translates every menu label and blurb", () => {
-    const items = [...NAV_GROUPS.flatMap((g) => g.items), ...NAV_UTILITIES];
-    const strings = [...NAV_GROUPS.map((g) => g.label), ...items.flatMap((n) => [n.label, n.description, n.short ?? ""])].filter(Boolean);
+    const strings = NAV.flatMap((n) => [n.label, n.description]);
     const left = [...new Set(strings)].filter((s) => ui(lang, s) === s && !(SAME_OK[lang] ?? []).includes(s));
     expect(left).toEqual([]);
   });

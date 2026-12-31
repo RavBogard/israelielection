@@ -12,12 +12,8 @@ import { standingGovernment, type StandingGovernment } from "@/lib/standing-home
 import SiteNav from "@/components/SiteNav";
 import { resultsConfig } from "@/lib/results-live";
 import Countdown from "@/components/Countdown";
-import { DESCRIPTION, NAV_GROUPS, NAV_UTILITIES } from "@/lib/site";
-import { weeklies } from "@/lib/weekly";
+import { DESCRIPTION, NAV_UTILITIES } from "@/lib/site";
 import { emailOpen } from "@/lib/weekly-email";
-import { allPolls } from "@/lib/data";
-import { navFacts } from "@/lib/nav-facts";
-import { isExit } from "@/lib/polls";
 import { RSS } from "@/lib/canonical";
 import { frank, sans } from "@/lib/fonts";
 import { GA_ID } from "@/lib/analytics";
@@ -41,11 +37,6 @@ export const EN_METADATA: Metadata = {
 
 export const VIEWPORT = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f5f1" }, { media: "(prefers-color-scheme: dark)", color: "#121210" }] };
 
-const FACTS = navFacts({
-  newestPoll: allPolls.find((p) => !isExit(p))?.published,
-  newestSummary: weeklies[0]?.date,
-});
-
 /** Whether polls have closed as this page renders; the menus re-check in the browser. */
 const closedBy = (iso: string) => Date.now() >= Date.parse(iso);
 
@@ -66,7 +57,7 @@ export default function EnglishShell({ children, seatContext = null, government 
           <div className="row">
             <Logo />
             {!government && <Countdown />}
-            <SiteNav email={emailOpen()} facts={FACTS} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
+            <SiteNav email={emailOpen()} governing={!!government} pollsClose={pollsClose} closedAtRender={closedBy(pollsClose)} />
           </div>
           {government ? <GovernmentLine government={government} /> : <ExitBlocLine />}
         </header>
@@ -75,7 +66,7 @@ export default function EnglishShell({ children, seatContext = null, government 
           {children}
         </main>
         <ChromeGate>
-        <SiteFooter description={DESCRIPTION} groups={NAV_GROUPS} utilities={NAV_UTILITIES} closed={closedBy(pollsClose)} />
+        <SiteFooter description={DESCRIPTION} utilities={NAV_UTILITIES} closed={closedBy(pollsClose)} />
         </ChromeGate>
       </SeatContextProvider></body>
       {/* Google Analytics on the production site only, so preview deploys do not count. */}
