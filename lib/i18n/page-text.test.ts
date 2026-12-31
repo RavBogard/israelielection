@@ -50,6 +50,7 @@ import oppositionJson from "@/data/opposition.json";
 import rolesJson from "@/data/party-roles.json";
 import recentJson from "@/data/timeline-26.json";
 import votersJson from "@/data/voters-2026.json";
+import { hallData } from "@/lib/hall/build";
 import { partyNow, partyRoles } from "@/lib/party-now";
 import { TOOL_LANGS, type Lang } from "./index";
 import { recentIn } from "./recent-timeline";
@@ -81,6 +82,7 @@ function render(lang: Lang) {
     ...Object.keys(partyRoles.parties).map((id) => createElement(PartyNow, { now: partyNow(id)!, name: id, lang })),
   ].map((e) => renderToStaticMarkup(e));
   recentIn(lang);
+  hallData(lang, "2026-12-30");
   pageDict(lang, [...nowStrings(), ...may9Strings(), ...Object.values(PAGE_WORDS), ...Object.values(CARD_WORDS), ...BY_STATE, ...pollSentences, ...referenceDocuments.map((d) => d.title), ...Object.values(POLLS_NOW_META), ...Object.values(PAGE_META).flatMap((m) => [m.title, m.description]), ...thisWeekStrings(), ...partnerTownStrings(), ...Object.keys(COMMUNITY_TOWNS).flatMap(communityStrings)]);
   Object.values(partyRoles.parties).forEach((p) => pageText(lang)(p.status));
   return html;

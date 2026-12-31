@@ -1,21 +1,18 @@
 import SeatContextProvider from "@/components/seat-context/SeatContextProvider";
 import ChromeGate from "@/components/ChromeGate";
-import { FootSupport } from "@/components/Support";
 import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 // Loads the Hebrew interface words before this module reads them (lib/i18n/he-text.ts).
 import "@/lib/i18n/he/register";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import Logo from "@/components/Logo";
-import EditionDescription from "@/components/EditionDescription";
+import SiteFooter from "@/components/SiteFooter";
 import Countdown from "@/components/Countdown";
 import GovernmentLine from "@/components/GovernmentLine";
 import { standingGovernment } from "@/lib/standing-home";
 import ExitBlocLine from "@/components/ExitBlocLine";
 import SiteNav from "@/components/SiteNav";
-import { LangLink } from "@/components/LangSwitch";
 import { GA_ID } from "@/lib/analytics";
 import { frank, sans } from "@/lib/fonts";
 import { heSans } from "@/lib/fonts-he";
@@ -27,10 +24,10 @@ import { weeklies } from "@/lib/weekly";
 import { emailOpen } from "@/lib/weekly-email";
 import { allPolls, parties } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
-import { visibleNavItems } from "@/lib/navigation";
 import { isExit } from "@/lib/polls";
 import { resultsConfig, resultsNow } from "@/lib/results-live";
-import type { NavGroup } from "@/lib/site";
+import type { NavGroup, NavItem } from "@/lib/site";
+import { resourcesText } from "@/lib/i18n/resources";
 import "../../globals.css";
 import "@/components/site-nav.css";
 import "@/components/he-chrome.css";
@@ -77,10 +74,10 @@ const GROUPS: NavGroup[] = HE_NAV_GROUPS.map((g) =>
         }),
       },
 );
-/** Bloc labels for the results strip, as the overlay gives them. */
+/** The footer lists few pages, so it needs the one that lists them all; the Hebrew menus do not carry it. */
+const FOOT_UTILITIES: NavItem[] = HE_NAV_UTILITIES.flatMap((n) => (n.href === "/he/search" ? [n, { href: "/he/resources", label: resourcesText("he").title, description: "" }] : [n]));
 
 const closedBy = (iso: string) => Date.now() >= Date.parse(iso);
-const inEnglish = (lang?: string) => (lang === "en" ? ` ${t.inEnglish}` : "");
 
 export default async function HebrewLayout({ children }: { children: ReactNode }) {
   // RESULTS_FIXTURE (next dev only) rehearses the night, as in the English shell.
@@ -108,49 +105,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             {children}
           </main>
           <ChromeGate>
-          <footer className="site-foot he-foot">
-            <div className="row">
-              <div className="about">
-                <Logo lang="he" />
-                <EditionDescription legacy={t.description} lang="he"/>
-                <p>{t.footNote}</p>
-                <p>
-                  {t.bylineBefore}
-                  <a href="https://danielbogard.com" hrefLang="en">{t.bylineName}</a>
-                  {t.bylineAfter}
-                </p>
-                <FootSupport lang="he" />
-                <ul className="foot-links">
-                  {HE_NAV_UTILITIES.map((n) => (
-                    <li key={n.href}>
-                      <Link href={n.href} hrefLang={n.hrefLang}>{n.label}{inEnglish(n.hrefLang)}</Link>
-                    </li>
-                  ))}
-                  <li>
-                    <LangLink />
-                  </li>
-                </ul>
-              </div>
-              {/* As in English: election-night pages join once polls close. */}
-              <nav className="cols" aria-label={t.siteMapLabel}>
-                {GROUPS.map((g) => (
-                  <div key={g.id}>
-                    <p className="lbl">{g.label}</p>
-                    <ul>
-                      {visibleNavItems(g.items, closedBy(pollsClose), "", !!government).map((n) => (
-                        <li key={n.href}>
-                          <Link href={n.href} hrefLang={n.hrefLang}>
-                            {n.lang === "en" ? <span lang="en" dir="ltr">{n.label}</span> : n.label}
-                            {inEnglish(n.hrefLang)}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </nav>
-            </div>
-          </footer>
+          <SiteFooter lang="he" description={t.description} groups={GROUPS} utilities={FOOT_UTILITIES} closed={closedBy(pollsClose)} governing={!!government} />
           </ChromeGate>
         </SeatContextProvider></HebrewProvider>
       </body>

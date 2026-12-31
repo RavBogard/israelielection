@@ -184,6 +184,8 @@ function paint() {
   if (what) { const f = count("for"), a = count("against"), say = s.forks[V.branch]?.text || (V.test == "budget" ? fill(win() ? T.minePasses : T.mineFails, f, a) : fill(win() ? T.mineEnough : T.mineShort, f)); html = `${esc(sub)} <b>${esc(say)}</b>`; sub += " " + say; }
   $("when").textContent = when;
   if (t + sub != lastWords) { const same = $("title").textContent == t; $("title").textContent = t; if (html) $("sub").innerHTML = html; else $("sub").textContent = sub; $("words").classList.remove("in"); if (!seg && !same) { void $("words").offsetWidth; $("words").classList.add("in"); } lastWords = t + sub; }
+  // Some languages need a line more than English: the words shrink a step rather than run onto the seats.
+  const words = $("words"), low = $("sub"); words.classList.remove("tight"); if (low.offsetTop + low.offsetHeight > words.clientHeight) words.classList.add("tight");
   const si = D.stops.indexOf(s); if (si < nowI) lastPast = si;
   root.querySelectorAll("#hall-eras button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.e == (si < nowI ? "past" : si > nowI ? "maybe" : "now")));
   cv.setAttribute("aria-label", `${t}. ${sub}`);
@@ -310,9 +312,9 @@ on($("switch"), "click", (e) => { const d = e.target.closest("button")?.dataset;
 on($("chips"), "click", (e) => { const b = e.target.closest("button"); if (b) focusParty(b.dataset.p); });
 
 /* ---------- time: one position, held by the finger ---------- */
-const rail = $("rail"), STEP = 68, FORK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 33V21M17 21C17 13 7 14 7 5M17 21C17 13 27 14 27 5M3 9l4-5 4 5M23 9l4-5 4 5"/></svg>';
+const rail = $("rail"), STEP = D.step, FORK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 33V21M17 21C17 13 7 14 7 5M17 21C17 13 27 14 27 5M3 9l4-5 4 5M23 9l4-5 4 5"/></svg>';
 const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), tallies = (s) => (s.counts || (s.seats && s.kind == "vote" ? [s.seats.filter((x) => x[3] == "f").length, s.seats.filter((x) => x[3] == "a").length] : null));
-rail.innerHTML = D.stops.map((s, i) => {
+root.style.setProperty("--st", STEP + "px"); rail.innerHTML = D.stops.map((s, i) => {
   const h = (n) => Math.round(n / 120 * 36) + "px", c = tallies(s), bar = c ? `<u class="v n" style="height:${h(c[1])}"></u><u class="v" style="height:${h(c[0])}"></u>` : s.co ? `<u style="height:${h(s.co)}"></u>` : s.kind == "what" ? FORK : s.kind == "road" ? "<em>?</em>" : '<u style="height:3px"></u>';
   return `<button type="button" tabindex="-1" class="st${i > nowI ? " ah" : ""}${i == nowI + 1 ? " f0" : ""}" data-i="${i}" aria-label="${esc(`${s.when}: ${s.t}`)}"><i>${bar}</i>${esc(s.lab)}</button>`;
 }).join("");
@@ -392,7 +394,7 @@ function sync() {
   syncT = setTimeout(() => { const to = address(), here = location.pathname; if (gone || (here != home && !here.startsWith(SEATS)) || (to == here && !location.search.includes("votes=")) || to == here + location.search) return; History.prototype.replaceState.call(history, history.state, "", to); }, 300);
 }
 function arrive() {
-  const q = new URLSearchParams(location.search), m = location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : null, old = m ? null : D.stops[indexOf(q.get("hall"))];
+  const q = new URLSearchParams(location.search), m = location.pathname.startsWith(SEATS) ? findMoment(D, location.pathname.slice(SEATS.length)) : null, old = m ? null : D.stops[indexOf(q.get("moment") ?? q.get("hall"))];
   if (old) setStop(old); if (!m) return !!old;
   setStop(m.stop); V.issue = m.issue; V.signed = m.signed; if (m.stop.kind == "what") { choose(m.stop, m.branch); const mix = readMix(m.stop.forks[m.stop.start].side, q.get("votes")); if (mix) { V.side = mix; V.branch = -1; } } return true;
 }

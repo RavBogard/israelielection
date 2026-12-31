@@ -1,10 +1,8 @@
 import ChromeGate from "@/components/ChromeGate";
 import SeatContextProvider from "./seat-context/SeatContextProvider";
-import { FootSupport } from "@/components/Support";
 import { lifecycleForRender, seatContextForRender } from "@/lib/seat-context-server";
 import type { Metadata } from "next";
 import type { ComponentType, ReactNode } from "react";
-import Link from "next/link";
 import PrivacyAwareAnalytics from "@/components/PrivacyAwareAnalytics";
 import { editionPath, isRtl } from "@/lib/i18n";
 import chrome from "@/lib/i18n/chrome";
@@ -14,7 +12,6 @@ import { frank, sans } from "@/lib/fonts";
 import { arabic } from "@/lib/fonts-arabic";
 import { GA_ID } from "@/lib/analytics";
 import { NAV_GROUPS, NAV_UTILITIES, type NavGroup, type NavItem } from "@/lib/site";
-import { visibleNavItems } from "@/lib/navigation";
 import { allPolls, parties } from "@/lib/data";
 import { navFacts } from "@/lib/nav-facts";
 import { isExit } from "@/lib/polls";
@@ -22,13 +19,12 @@ import { resultsConfig, resultsNow } from "@/lib/results-live";
 import { weeklies } from "@/lib/weekly";
 import { emailOpen } from "@/lib/weekly-email";
 import Logo from "./Logo";
-import EditionDescription from "./EditionDescription";
+import SiteFooter from "./SiteFooter";
 import Countdown from "./Countdown";
 import GovernmentLine from "@/components/GovernmentLine";
 import { standingGovernment } from "@/lib/standing-home";
 import ExitBlocLine from "./ExitBlocLine";
 import SiteNav from "./SiteNav";
-import { LangLink } from "./LangSwitch";
 import "@/app/globals.css";
 import "./site-nav.css";
 import "./he-chrome.css";
@@ -64,7 +60,6 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
   const pollsClose = process.env.NODE_ENV === "development" && process.env.RESULTS_FIXTURE ? "2000-01-01T00:00:00Z" : resultsConfig.pollsClose;
   const closed = closedBy(pollsClose);
   const facts = navFacts({ newestPoll: allPolls.find(p => !isExit(p))?.published, newestSummary: weeklies[0]?.date }, lang);
-  const english = (n: NavItem) => n.hrefLang === "en" ? ` ${t.inEnglish}` : "";
   return <html lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"} className={`${frank.variable} ${sans.variable} ${isRtl(lang) ? arabic.variable : ""}`}>
     <body className="min-h-screen flex flex-col">
       <Provider><SeatContextProvider initial={seatContext}>
@@ -74,15 +69,8 @@ export default async function RtlLayout({ children, lang, provider: Provider }: 
           {government ? <GovernmentLine government={government} lang={lang} /> : <ExitBlocLine lang={lang} />}
         </header></ChromeGate>
         <main id="main" className="flex-1">{children}</main>
-        <ChromeGate><footer className="site-foot he-foot"><div className="row">
-          <div className="about"><Logo lang={lang} /><EditionDescription legacy={t.description} lang={lang}/>
-            <p>{ui(lang, "Machine-translated edition. Source material that has changed or has no translation is shown in English.")}</p>
-            <p>{t.bylineBefore}<a href="https://danielbogard.com" hrefLang="en">{t.bylineName}</a>{t.bylineAfter}</p>
-            <FootSupport lang={lang} />
-            <ul className="foot-links">{utilities.map(n => <li key={n.href}><Link href={n.href} hrefLang={n.hrefLang}>{n.label}{english(n)}</Link></li>)}<li><LangLink /></li></ul>
-          </div>
-          <nav className="cols" aria-label={t.siteMapLabel}>{groups.map(g => <div key={g.id}><p className="lbl">{g.label}</p><ul>{visibleNavItems(g.items, closed, "", !!government).map(n => <li key={n.href}><Link href={n.href} hrefLang={n.hrefLang}>{n.lang === "en" ? <span lang="en" dir="ltr">{n.label}</span> : n.label}{english(n)}</Link></li>)}</ul></div>)}</nav>
-        </div></footer></ChromeGate>
+        <ChromeGate><SiteFooter lang={lang} description={t.description} groups={groups} utilities={utilities} closed={closed} governing={!!government}
+          note={ui(lang, "Machine-translated edition. Source material that has changed or has no translation is shown in English.")} /></ChromeGate>
       </SeatContextProvider></Provider>
     </body>
     {process.env.VERCEL_ENV === "production" && <PrivacyAwareAnalytics gaId={GA_ID} />}
