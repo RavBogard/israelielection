@@ -1,0 +1,54 @@
+"use client";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { preload } from "react-dom";
+import type { HallData } from "@/lib/hall/build";
+import type { HallWords } from "@/lib/hall/words";
+import "./living-hall.css";
+
+type Shown = "floor" | "time" | "past" | "today" | "maybe" | "hint" | "pick" | "why" | "whyLong" | "close" | "details" | "about" | "failed" | "again";
+
+/**
+ * The hall of 120 seats at the top of the home page: swipe it to move through time, hold a party to carry it, tap a seat
+ * to see who sits there. The words of today arrive in the page itself; the figures (engine.js) and the rest of the record
+ * (app/api/hall) load after it, so a slow phone reads first and watches second. The engine owns everything inside this
+ * frame once it starts, so nothing here may change with state except the two notices.
+ */
+export default function LivingHall({ lang, first, words: t, children }: { lang: string; first: { when: string; title: string; text: string }; words: Pick<HallWords, Shown>; children?: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null), [tries, setTries] = useState(0), [failed, setFailed] = useState(false), url = `/api/hall/${lang}`;
+  preload(url, { as: "fetch", crossOrigin: "anonymous" });
+  useEffect(() => {
+    let stop: (() => void) | undefined, left = false;
+    Promise.all([import("./engine"), fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<HallData>; })])
+      .then(([{ mountHall }, data]) => { if (!left && root.current) stop = mountHall(root.current, data); })
+      .catch(() => { if (!left) setFailed(true); });
+    return () => { left = true; stop?.(); };
+  }, [url, tries]);
+  return (
+    <div className="lh" ref={root} data-era="now" data-testid="living-hall">
+      <div className="lh-box">
+        <div id="hall-words" aria-live="polite">
+          <div id="hall-line"><p id="hall-when">{first.when}</p><button type="button" id="hall-why">{t.why}</button></div>
+          <h1 id="hall-title">{first.title}</h1>
+          <p id="hall-sub">{first.text}</p>
+        </div>
+        <div id="hall-stage">
+          <canvas id="hall-floor" role="img" aria-label={t.floor} />
+          <div id="hall-marks" />
+          <div id="hall-mid"><b id="hall-num" /><span id="hall-numl" /></div>
+          <div id="hall-tip" hidden />
+          <div id="hall-switch" hidden />
+          {failed && <p className="lh-failed" role="status">{t.failed} <button type="button" onClick={() => { setFailed(false); setTries((n) => n + 1); }}>{t.again}</button></p>}
+        </div>
+        <div id="hall-time" role="group" aria-label={t.time}>
+          <div id="hall-eras"><button type="button" data-e="past">{t.past}</button><button type="button" data-e="now" aria-pressed="true">{t.today}</button><button type="button" data-e="maybe">{t.maybe}</button></div>
+          <div id="hall-track"><div id="hall-rail" /><i id="hall-needle" /></div>
+          <div id="hall-hint">{t.hint}</div>
+        </div>
+        <div id="hall-strip"><button type="button" id="hall-ask">{t.pick}</button><div id="hall-chips" /></div>
+      </div>
+      <div className="lh-foot">{children}<button type="button" id="hall-about">{t.about}</button></div>
+      <div id="hall-veil" hidden />
+      <div id="hall-sheet" role="dialog" aria-modal="true" aria-label={t.details} tabIndex={-1} inert><button type="button" id="hall-close" aria-label={t.close} /><div id="hall-body" /></div>
+    </div>
+  );
+}

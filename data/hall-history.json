@@ -1,0 +1,3150 @@
+{
+ "note": "Written by hand. Governments and votes the hall on the home page can go back to; lib/hall/build.ts adds everything since November 2026 from the site's own records.",
+ "stops": [
+  {
+   "id": "g1992",
+   "d": "1992-07-13",
+   "pm": "Yitzhak Rabin",
+   "t": "Rabin governs with one seat to spare",
+   "s": "Labor, Meretz and Shas: 62 of 120 seats.",
+   "co": 62,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "1992",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/1992/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "25",
+     "url": "https://en.wikipedia.org/wiki/Twenty-fifth_government_of_Israel"
+    }
+   ],
+   "parts": [
+    [
+     "labor",
+     "Labor",
+     44,
+     "c"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     12,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     6,
+     "c"
+    ],
+    [
+     "likud",
+     "Likud",
+     32,
+     "o"
+    ],
+    [
+     "tzomet",
+     "Tzomet",
+     8,
+     "o"
+    ],
+    [
+     "nrp",
+     "National Religious Party",
+     6,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     3,
+     "o"
+    ],
+    [
+     "moledet",
+     "Moledet",
+     3,
+     "o"
+    ],
+    [
+     "raam",
+     "Arab Democratic Party",
+     2,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g1993",
+   "d": "1993-09-14",
+   "pm": "Yitzhak Rabin",
+   "t": "Shas leaves, and Rabin stays",
+   "s": "56 seats, with five more from Hadash and the Arab Democratic Party backing him from outside.",
+   "co": 56,
+   "src": [
+    {
+     "name": "JNS, on minority governments",
+     "date": "2026-11-15",
+     "url": "https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "25",
+     "url": "https://en.wikipedia.org/wiki/Twenty-fifth_government_of_Israel"
+    }
+   ],
+   "txt": [
+    "He governed without a majority until he was assassinated in November 1995. Like Eisenkot now, he relied on votes from outside."
+   ],
+   "parts": [
+    [
+     "labor",
+     "Labor",
+     44,
+     "c"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     12,
+     "c"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     3,
+     "s"
+    ],
+    [
+     "raam",
+     "Arab Democratic Party",
+     2,
+     "s"
+    ],
+    [
+     "shas",
+     "Shas",
+     6,
+     "o"
+    ],
+    [
+     "likud",
+     "Likud",
+     32,
+     "o"
+    ],
+    [
+     "tzomet",
+     "Tzomet",
+     8,
+     "o"
+    ],
+    [
+     "nrp",
+     "National Religious Party",
+     6,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     4,
+     "o"
+    ],
+    [
+     "moledet",
+     "Moledet",
+     3,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g1996",
+   "d": "1996-06-18",
+   "pm": "Benjamin Netanyahu",
+   "t": "Netanyahu wins his first term",
+   "s": "Six lists, 66 seats.",
+   "co": 66,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "1996",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/1996/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "27",
+     "url": "https://en.wikipedia.org/wiki/Twenty-seventh_government_of_Israel"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud–Gesher–Tzomet",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     10,
+     "c"
+    ],
+    [
+     "nrp",
+     "National Religious Party",
+     9,
+     "c"
+    ],
+    [
+     "yba",
+     "Yisrael BaAliyah",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     4,
+     "c"
+    ],
+    [
+     "third",
+     "Third Way",
+     4,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     34,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     9,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash–Balad",
+     5,
+     "o"
+    ],
+    [
+     "raam",
+     "Arab Democratic Party list",
+     4,
+     "o"
+    ],
+    [
+     "moledet",
+     "Moledet",
+     2,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g1999",
+   "d": "1999-07-06",
+   "pm": "Ehud Barak",
+   "t": "Barak builds seven lists into one government",
+   "s": "75 seats. A year later most of them had walked out.",
+   "co": 75,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "1999",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/1999/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "JNS, on minority governments",
+     "date": "2026-11-15",
+     "url": "https://www.jns.org/analysis/from-rabin-to-eisenkot-the-possibilities-and-limits-of-minority-government"
+    }
+   ],
+   "parts": [
+    [
+     "labor",
+     "One Israel",
+     26,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     17,
+     "c"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     10,
+     "c"
+    ],
+    [
+     "yba",
+     "Yisrael BaAliyah",
+     6,
+     "c"
+    ],
+    [
+     "center",
+     "Center Party",
+     6,
+     "c"
+    ],
+    [
+     "nrp",
+     "National Religious Party",
+     5,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     5,
+     "c"
+    ],
+    [
+     "likud",
+     "Likud",
+     19,
+     "o"
+    ],
+    [
+     "shinui",
+     "Shinui",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "nu",
+     "National Union",
+     4,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     3,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     2,
+     "o"
+    ],
+    [
+     "ameh",
+     "Am Ehad",
+     2,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2001",
+   "d": "2001-03-07",
+   "pm": "Ariel Sharon",
+   "t": "Sharon’s unity government",
+   "s": "78 seats. The total is sourced, but we have not confirmed it party by party, so these seats have no names or colors.",
+   "co": 78,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "29",
+     "url": "https://en.wikipedia.org/wiki/Twenty-ninth_government_of_Israel"
+    }
+   ],
+   "gap": true,
+   "parts": [
+    [
+     "unk",
+     "Coalition, not broken down",
+     78,
+     "c"
+    ],
+    [
+     "unk2",
+     "Outside it, not broken down",
+     42,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2003",
+   "d": "2003-02-28",
+   "pm": "Ariel Sharon",
+   "t": "Sharon, with Shinui and without the Haredi parties",
+   "s": "Four factions, 68 seats.",
+   "co": 68,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2003",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2003/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "30",
+     "url": "https://en.wikipedia.org/wiki/Thirtieth_government_of_Israel"
+    }
+   ],
+   "txt": [
+    "Likud's 40 are the 38 it won and two from Yisrael BaAliyah, which merged into it. The National Religious Party joined on March 3."
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     40,
+     "c"
+    ],
+    [
+     "shinui",
+     "Shinui",
+     15,
+     "c"
+    ],
+    [
+     "nu",
+     "National Union",
+     7,
+     "c"
+    ],
+    [
+     "nrp",
+     "National Religious Party",
+     6,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     19,
+     "o"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     6,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     5,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash–Ta'al",
+     3,
+     "o"
+    ],
+    [
+     "ameh",
+     "Am Ehad",
+     3,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     2,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2006",
+   "d": "2006-05-04",
+   "pm": "Ehud Olmert",
+   "t": "Kadima takes the center of the hall",
+   "s": "A party less than a year old leads 67 seats.",
+   "co": 67,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2006",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2006/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "31",
+     "url": "https://en.wikipedia.org/wiki/Thirty-first_government_of_Israel"
+    }
+   ],
+   "parts": [
+    [
+     "kadima",
+     "Kadima",
+     29,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     19,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     12,
+     "c"
+    ],
+    [
+     "gil",
+     "Gil, the pensioners",
+     7,
+     "c"
+    ],
+    [
+     "likud",
+     "Likud",
+     12,
+     "o"
+    ],
+    [
+     "nu",
+     "National Union–NRP",
+     9,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     6,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     5,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     3,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     11,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2006b",
+   "d": "2006-11-01",
+   "pm": "Ehud Olmert",
+   "t": "Liberman joins Olmert",
+   "s": "Yisrael Beiteinu’s 11 seats make it 78.",
+   "co": 78,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2006",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2006/"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "31",
+     "url": "https://en.wikipedia.org/wiki/Thirty-first_government_of_Israel"
+    }
+   ],
+   "txt": [
+    "The total is our sum. He joined in November 2006 and left on January 16, 2008, over peace talks with the Palestinians."
+   ],
+   "month": true,
+   "parts": [
+    [
+     "kadima",
+     "Kadima",
+     29,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     19,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     12,
+     "c"
+    ],
+    [
+     "gil",
+     "Gil, the pensioners",
+     7,
+     "c"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     11,
+     "c"
+    ],
+    [
+     "likud",
+     "Likud",
+     12,
+     "o"
+    ],
+    [
+     "nu",
+     "National Union–NRP",
+     9,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     6,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     5,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     3,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2009",
+   "d": "2009-03-31",
+   "pm": "Benjamin Netanyahu",
+   "t": "Kadima wins the most seats, and Netanyahu governs",
+   "s": "Likud came second with 27. Its coalition reached 74.",
+   "co": 74,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2009",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2009/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "32",
+     "url": "https://en.wikipedia.org/wiki/Thirty-second_government_of_Israel"
+    }
+   ],
+   "txt": [
+    "United Torah Judaism joined the day after the swearing-in."
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     27,
+     "c"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     15,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     13,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     5,
+     "c"
+    ],
+    [
+     "nrp",
+     "The Jewish Home",
+     3,
+     "c"
+    ],
+    [
+     "kadima",
+     "Kadima",
+     28,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     3,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "nu",
+     "National Union",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     4,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2011",
+   "d": "2011-01-17",
+   "pm": "Benjamin Netanyahu",
+   "t": "Labor splits down the middle",
+   "s": "Barak and four others stay in the government. Labor’s other eight walk out. 66 seats remain.",
+   "co": 66,
+   "src": [
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "32",
+     "url": "https://en.wikipedia.org/wiki/Thirty-second_government_of_Israel"
+    },
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2009",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2009/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     27,
+     "c"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     15,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "indep",
+     "Independence",
+     5,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     5,
+     "c"
+    ],
+    [
+     "nrp",
+     "The Jewish Home",
+     3,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     8,
+     "o"
+    ],
+    [
+     "kadima",
+     "Kadima",
+     28,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     3,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "nu",
+     "National Union",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     4,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2012",
+   "d": "2012-05-08",
+   "pm": "Benjamin Netanyahu",
+   "t": "94 of 120 seats, for ten weeks",
+   "s": "Kadima joins, and almost the whole hall is in the government.",
+   "co": 94,
+   "src": [
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "32",
+     "url": "https://en.wikipedia.org/wiki/Thirty-second_government_of_Israel"
+    },
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2009",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2009/"
+    }
+   ],
+   "txt": [
+    "Kadima left on July 17, 2012, over the draft of Haredi men. That argument is also the one that hangs over the government now."
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     27,
+     "c"
+    ],
+    [
+     "kadima",
+     "Kadima",
+     28,
+     "c"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     15,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "indep",
+     "Independence",
+     5,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     5,
+     "c"
+    ],
+    [
+     "nrp",
+     "The Jewish Home",
+     3,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     8,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     3,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "nu",
+     "National Union",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     4,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2013",
+   "d": "2013-03-18",
+   "pm": "Benjamin Netanyahu",
+   "t": "A government without Haredi parties",
+   "s": "Likud, Lapid, Bennett and Livni: 68 seats.",
+   "co": 68,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2013",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2013/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "33",
+     "url": "https://en.wikipedia.org/wiki/Thirty-third_government_of_Israel"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud–Yisrael Beiteinu",
+     31,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     19,
+     "c"
+    ],
+    [
+     "nrp",
+     "The Jewish Home",
+     12,
+     "c"
+    ],
+    [
+     "hatnua",
+     "Hatnua",
+     6,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     15,
+     "o"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     4,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ],
+    [
+     "kadima",
+     "Kadima",
+     2,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2014",
+   "d": "2014-12-02",
+   "pm": "Benjamin Netanyahu",
+   "t": "He fires two partners, and the majority goes with them",
+   "s": "Lapid and Livni are dismissed. 43 seats are left, by our count.",
+   "co": 43,
+   "src": [
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "33",
+     "url": "https://en.wikipedia.org/wiki/Thirty-third_government_of_Israel"
+    },
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2013",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2013/"
+    }
+   ],
+   "txt": [
+    "An election followed in March 2015. The count takes the seats each party won in 2013."
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud–Yisrael Beiteinu",
+     31,
+     "c"
+    ],
+    [
+     "nrp",
+     "The Jewish Home",
+     12,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     19,
+     "o"
+    ],
+    [
+     "hatnua",
+     "Hatnua",
+     6,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     15,
+     "o"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am–Ta'al",
+     4,
+     "o"
+    ],
+    [
+     "hadash",
+     "Hadash",
+     4,
+     "o"
+    ],
+    [
+     "balad",
+     "Balad",
+     3,
+     "o"
+    ],
+    [
+     "kadima",
+     "Kadima",
+     2,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2015",
+   "d": "2015-05-14",
+   "pm": "Benjamin Netanyahu",
+   "t": "Exactly 61",
+   "s": "The smallest majority there can be.",
+   "co": 61,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2015",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2015/"
+    },
+    {
+     "name": "Israel Democracy Institute, coalition sizes",
+     "date": "2026-04-15",
+     "url": "https://en.idi.org.il/articles/63976"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "34",
+     "url": "https://en.wikipedia.org/wiki/Thirty-fourth_government_of_Israel"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     30,
+     "c"
+    ],
+    [
+     "kulanu",
+     "Kulanu",
+     10,
+     "c"
+    ],
+    [
+     "nrp",
+     "The Jewish Home",
+     8,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     6,
+     "c"
+    ],
+    [
+     "labor",
+     "Zionist Union",
+     24,
+     "o"
+    ],
+    [
+     "jl",
+     "Joint List",
+     13,
+     "o"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     11,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     5,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2020",
+   "d": "2020-05-17",
+   "pm": "Benjamin Netanyahu",
+   "t": "Two rivals share one government",
+   "s": "After three elections, Netanyahu’s bloc brings 54 seats and Gantz’s brings 19.",
+   "co": 73,
+   "src": [
+    {
+     "name": "Israel Democracy Institute, portrait of the 35th government",
+     "url": "https://en.idi.org.il/articles/31613"
+    },
+    {
+     "name": "Wikipedia, twenty-third Knesset",
+     "url": "https://en.wikipedia.org/wiki/Twenty-third_Knesset"
+    },
+    {
+     "name": "Times of Israel",
+     "date": "2020-05-17",
+     "url": "https://www.timesofisrael.com/liveblog_entry/new-government-officially-sworn-in-with-parliamentary-vote/"
+    }
+   ],
+   "txt": [
+    "The Israel Democracy Institute gives the two blocs as 54 and 19. Parties were splitting that spring, so some are grouped here. It fell when no budget passed in December 2020."
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     36,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     9,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "nrp",
+     "Gesher and The Jewish Home",
+     2,
+     "c"
+    ],
+    [
+     "bw",
+     "Blue and White, Labor and Derekh Eretz",
+     19,
+     "c"
+    ],
+    [
+     "jl",
+     "Joint List",
+     15,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     7,
+     "o"
+    ],
+    [
+     "yamina",
+     "Yamina",
+     5,
+     "o"
+    ],
+    [
+     "ya",
+     "Yesh Atid–Telem, Meretz and one of Labor",
+     20,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "v2021",
+   "d": "2021-06-13",
+   "t": "One vote ends twelve years",
+   "s": "60 for, 59 against, one abstention. Bennett and Lapid replace Netanyahu.",
+   "co": 61,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2021-06-13",
+     "url": "https://www.timesofisrael.com/liveblog_entry/bennett-lapid-government-wins-knesset-majority-netanyahu-is-out-after-12-years/"
+    },
+    {
+     "name": "Wikipedia, Israeli government no. {0}",
+     "of": "36",
+     "url": "https://en.wikipedia.org/wiki/Thirty-sixth_government_of_Israel"
+    },
+    {
+     "name": "Wikipedia, members of the 24th Knesset",
+     "url": "https://en.wikipedia.org/wiki/List_of_members_of_the_twenty-fourth_Knesset"
+    }
+   ],
+   "txt": [
+    "Amichai Chikli voted against his own party, Yamina. Said al-Harumi of Ra'am abstained. Had he voted against, it would have been a tie.",
+    "The faces are the real members, from the Knesset’s own record. We wrote the English names and matched members to parties by hand, then checked the party totals."
+   ],
+   "names": {
+    "ya": "Yesh Atid",
+    "bw": "Blue and White",
+    "yb": "Yisrael Beiteinu",
+    "labor": "Labor",
+    "meretz": "Meretz",
+    "nh": "New Hope",
+    "yamina": "Yamina",
+    "raam": "Ra'am",
+    "likud": "Likud",
+    "shas": "Shas",
+    "utj": "United Torah Judaism",
+    "rz": "Religious Zionist Party",
+    "jl": "Joint List"
+   },
+   "voteId": 35004,
+   "seats": [
+    [
+     23591,
+     "Elazar Stern",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23594,
+     "Yair Lapid",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23597,
+     "Meir Cohen",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23601,
+     "Yoel Razvozov",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23631,
+     "Karine Elharrar",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23632,
+     "Mickey Levy",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23639,
+     "Boaz Toporovsky",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30102,
+     "Merav Ben-Ari",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30681,
+     "Orna Barbivai",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30686,
+     "Meirav Cohen",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30691,
+     "Ram Ben Barak",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30695,
+     "Yoav Segalovitz",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30720,
+     "Yorai Lahav-Hertzanu",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30721,
+     "Idan Roll",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30776,
+     "Vladimir Beliak",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30780,
+     "Ron Katz",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     30781,
+     "Nira Shpak",
+     "ya",
+     "f",
+     0
+    ],
+    [
+     23635,
+     "Pnina Tamano-Shata",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30657,
+     "Benny Gantz",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30682,
+     "Michael Biton",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30683,
+     "Chili Tropper",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30685,
+     "Orit Farkash-Hacohen",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30693,
+     "Eitan Ginzburg",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30694,
+     "Alon Schuster",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     30775,
+     "Yael Ron Ben-Moshe",
+     "bw",
+     "f",
+     0
+    ],
+    [
+     427,
+     "Avigdor Liberman",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     12938,
+     "Hamad Amar",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     23560,
+     "Yulia Malinovsky",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     30121,
+     "Oded Forer",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     30722,
+     "Evgeny Sova",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     30723,
+     "Eli Avidar",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     30741,
+     "Alex Kushnir",
+     "yb",
+     "f",
+     0
+    ],
+    [
+     23565,
+     "Merav Michaeli",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     23673,
+     "Omer Bar-Lev",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     30696,
+     "Ram Shefa",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     30806,
+     "Emilie Moatti",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     30807,
+     "Gilad Kariv",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     30808,
+     "Efrat Rayten",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     30813,
+     "Ibtisam Mara'ana",
+     "labor",
+     "f",
+     0
+    ],
+    [
+     511,
+     "Mossi Raz",
+     "meretz",
+     "f",
+     0
+    ],
+    [
+     12947,
+     "Nitzan Horowitz",
+     "meretz",
+     "f",
+     0
+    ],
+    [
+     23651,
+     "Tamar Zandberg",
+     "meretz",
+     "f",
+     0
+    ],
+    [
+     23652,
+     "Issawi Frej",
+     "meretz",
+     "f",
+     0
+    ],
+    [
+     30743,
+     "Yair Golan",
+     "meretz",
+     "f",
+     0
+    ],
+    [
+     30805,
+     "Ghaida Rinawie Zoabi",
+     "meretz",
+     "f",
+     0
+    ],
+    [
+     1027,
+     "Gideon Sa'ar",
+     "nh",
+     "f",
+     0
+    ],
+    [
+     2178,
+     "Benny Begin",
+     "nh",
+     "f",
+     0
+    ],
+    [
+     4397,
+     "Ze'ev Elkin",
+     "nh",
+     "f",
+     0
+    ],
+    [
+     30082,
+     "Yifat Shasha-Biton",
+     "nh",
+     "f",
+     0
+    ],
+    [
+     30118,
+     "Sharren Haskel",
+     "nh",
+     "f",
+     0
+    ],
+    [
+     30680,
+     "Yoaz Hendel",
+     "nh",
+     "f",
+     0
+    ],
+    [
+     23511,
+     "Naftali Bennett",
+     "yamina",
+     "f",
+     0
+    ],
+    [
+     23512,
+     "Ayelet Shaked",
+     "yamina",
+     "f",
+     0
+    ],
+    [
+     30662,
+     "Matan Kahana",
+     "yamina",
+     "f",
+     0
+    ],
+    [
+     30718,
+     "Idit Silman",
+     "yamina",
+     "f",
+     0
+    ],
+    [
+     30787,
+     "Nir Orbach",
+     "yamina",
+     "f",
+     0
+    ],
+    [
+     30788,
+     "Abir Kara",
+     "yamina",
+     "f",
+     0
+    ],
+    [
+     30786,
+     "Amichai Chikli",
+     "yamina",
+     "a",
+     1
+    ],
+    [
+     30713,
+     "Mansour Abbas",
+     "raam",
+     "f",
+     0
+    ],
+    [
+     30752,
+     "Waleed Taha",
+     "raam",
+     "f",
+     0
+    ],
+    [
+     30803,
+     "Mazen Ghnaim",
+     "raam",
+     "f",
+     0
+    ],
+    [
+     0,
+     "Said al-Harumi",
+     "raam",
+     "b",
+     0
+    ],
+    [
+     467,
+     "Tzachi Hanegbi",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     468,
+     "Israel Katz",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     477,
+     "Yuval Steinitz",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     532,
+     "Yuli Edelstein",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     556,
+     "Haim Katz",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     965,
+     "Benjamin Netanyahu",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     1025,
+     "Gila Gamliel",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     4395,
+     "Avi Dichter",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     12937,
+     "Ofir Akunis",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     12951,
+     "Yariv Levin",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     12952,
+     "Orly Levy-Abekasis",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     12959,
+     "Miri Regev",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     23558,
+     "David Bitan",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     23564,
+     "Dudi Amsalem",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30057,
+     "Yoav Kisch",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30058,
+     "Miki Zohar",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30077,
+     "Yoav Gallant",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30083,
+     "Eli Cohen",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30300,
+     "Amir Ohana",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30700,
+     "Nir Barkat",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30701,
+     "Ofir Katz",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30702,
+     "Eti Atiya",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30703,
+     "Keren Barak",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30704,
+     "Shlomo Karhi",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30706,
+     "Keti Shitrit",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30707,
+     "Fateen Mulla",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30708,
+     "May Golan",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30724,
+     "Gadi Yevarkan",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     30809,
+     "Galit Distel-Atbaryan",
+     "likud",
+     "a",
+     0
+    ],
+    [
+     1056,
+     "Ya'akov Margi",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     2291,
+     "Aryeh Deri",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     28513,
+     "Yoav Ben-Tzur",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     30470,
+     "Michael Malchieli",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     30601,
+     "Yinon Azulai",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     30660,
+     "Moshe Arbel",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     30749,
+     "Moshe Abutbul",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     30765,
+     "Uriel Buso",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     30804,
+     "Haim Biton",
+     "shas",
+     "a",
+     0
+    ],
+    [
+     526,
+     "Moshe Gafni",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     528,
+     "Yaakov Litzman",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     563,
+     "Meir Porush",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     1057,
+     "Yisrael Eichler",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     11835,
+     "Uri Maklev",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     23641,
+     "Yaakov Asher",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     30672,
+     "Yitzhak Pindrus",
+     "utj",
+     "a",
+     0
+    ],
+    [
+     23551,
+     "Orit Strock",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     30055,
+     "Bezalel Smotrich",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     30717,
+     "Ofir Sofer",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     30810,
+     "Michal Waldiger",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     30811,
+     "Itamar Ben-Gvir",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     30812,
+     "Simcha Rothman",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     30814,
+     "Avi Maoz",
+     "rz",
+     "a",
+     0
+    ],
+    [
+     560,
+     "Ahmad Tibi",
+     "jl",
+     "a",
+     0
+    ],
+    [
+     30066,
+     "Ayman Odeh",
+     "jl",
+     "a",
+     0
+    ],
+    [
+     30067,
+     "Aida Touma-Suleiman",
+     "jl",
+     "a",
+     0
+    ],
+    [
+     30070,
+     "Osama Saadi",
+     "jl",
+     "a",
+     0
+    ],
+    [
+     30719,
+     "Ofer Cassif",
+     "jl",
+     "a",
+     0
+    ],
+    [
+     30751,
+     "Sami Abu Shehadeh",
+     "jl",
+     "a",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "g2022a",
+   "d": "2022-06-13",
+   "pm": "Naftali Bennett",
+   "t": "A year later, two of his own have gone",
+   "s": "Nir Orbach quits and 59 seats remain. The Knesset dissolves within three weeks.",
+   "co": 59,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2022-06-13",
+     "url": "https://www.timesofisrael.com/yamina-mk-nir-orbach-quits-coalition-dropping-ruling-bloc-into-minority/"
+    },
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2021",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2021/"
+    }
+   ],
+   "txt": [
+    "The third of the seven, Amichai Chikli, never supported the government."
+   ],
+   "parts": [
+    [
+     "ya",
+     "Yesh Atid",
+     17,
+     "c"
+    ],
+    [
+     "bw",
+     "Blue and White",
+     8,
+     "c"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     7,
+     "c"
+    ],
+    [
+     "labor",
+     "Labor",
+     7,
+     "c"
+    ],
+    [
+     "nh",
+     "New Hope",
+     6,
+     "c"
+    ],
+    [
+     "meretz",
+     "Meretz",
+     6,
+     "c"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     4,
+     "c"
+    ],
+    [
+     "yamina",
+     "Yamina",
+     4,
+     "c"
+    ],
+    [
+     "yamina",
+     "Left Yamina",
+     3,
+     "o"
+    ],
+    [
+     "likud",
+     "Likud",
+     30,
+     "o"
+    ],
+    [
+     "shas",
+     "Shas",
+     9,
+     "o"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "o"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     6,
+     "o"
+    ],
+    [
+     "jl",
+     "Joint List",
+     6,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2022-12-29",
+   "d": "2022-12-29",
+   "pm": "Benjamin Netanyahu",
+   "t": "Netanyahu returns",
+   "s": "Six parties of the right and the Haredi parties: 64 seats.",
+   "co": 64,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2022-12-29",
+     "url": "https://www.timesofisrael.com/netanyahu-resumes-role-as-pm-as-israels-most-hardline-government-ever-takes-office/"
+    },
+    {
+     "name": "Israel Democracy Institute, the {0} election",
+     "of": "2022",
+     "url": "https://en.idi.org.il/israeli-elections-and-parties/elections/2022/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "o"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2023-10-11",
+   "d": "2023-10-11",
+   "pm": "Benjamin Netanyahu",
+   "t": "War, and a wider government",
+   "s": "Four days after October 7, Gantz brings National Unity in. 76 seats.",
+   "co": 76,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2023-10-11",
+     "url": "https://www.timesofisrael.com/after-days-of-indecision-netanyahu-gantz-agree-to-establish-emergency-war-government/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2024-03-25",
+   "d": "2024-03-25",
+   "pm": "Benjamin Netanyahu",
+   "t": "Sa’ar walks out",
+   "s": "New Hope had split from Gantz. 72 seats.",
+   "co": 72,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2024-03-25",
+     "url": "https://www.timesofisrael.com/gideon-saar-quits-coalition-after-netanyahu-fails-to-appoint-him-to-war-cabinet/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2024-06-09",
+   "d": "2024-06-09",
+   "pm": "Benjamin Netanyahu",
+   "t": "Gantz walks out",
+   "s": "Back to the 64 it began with.",
+   "co": 64,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2024-06-09",
+     "url": "https://www.timesofisrael.com/urging-elections-gantz-quits-wartime-government-accuses-pm-of-botching-war-effort/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "o"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2024-09-30",
+   "d": "2024-09-30",
+   "pm": "Benjamin Netanyahu",
+   "t": "Sa’ar walks back in",
+   "s": "68 seats.",
+   "co": 68,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2024-09-30",
+     "url": "https://www.timesofisrael.com/as-he-officially-rejoins-government-saar-blasts-opposition-for-living-in-oct-6/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2025-01-19",
+   "d": "2025-01-19",
+   "pm": "Benjamin Netanyahu",
+   "t": "Ben-Gvir leaves over the ceasefire",
+   "s": "62 seats. Some reports counted 63.",
+   "co": 62,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2025-01-19",
+     "url": "https://www.timesofisrael.com/otzma-yehudit-exits-coalition-over-gaza-deal-blasting-it-as-victory-for-terrorism/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "o"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2025-03-19",
+   "d": "2025-03-19",
+   "pm": "Benjamin Netanyahu",
+   "t": "Ben-Gvir returns when the war resumes",
+   "s": "68 seats again.",
+   "co": 68,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2025-03-20",
+     "url": "https://www.timesofisrael.com/ben-gvir-reappointed-police-minister-as-knesset-okays-his-partys-return-to-government/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  },
+  {
+   "id": "g2025-07-14",
+   "d": "2025-07-14",
+   "pm": "Benjamin Netanyahu",
+   "t": "UTJ leaves over the draft",
+   "s": "61. Shas then quits its ministries too, but stays in the coalition.",
+   "co": 61,
+   "src": [
+    {
+     "name": "Times of Israel",
+     "date": "2025-07-15",
+     "url": "https://www.timesofisrael.com/united-torah-judaism-quits-govt-to-protest-new-proposal-on-army-enlistment-exemptions/"
+    }
+   ],
+   "parts": [
+    [
+     "likud",
+     "Likud",
+     32,
+     "c"
+    ],
+    [
+     "shas",
+     "Shas",
+     11,
+     "c"
+    ],
+    [
+     "rz",
+     "Religious Zionist Party",
+     7,
+     "c"
+    ],
+    [
+     "otzma",
+     "Otzma Yehudit",
+     6,
+     "c"
+    ],
+    [
+     "nh",
+     "New Hope",
+     4,
+     "c"
+    ],
+    [
+     "noam",
+     "Noam",
+     1,
+     "c"
+    ],
+    [
+     "utj",
+     "United Torah Judaism",
+     7,
+     "o"
+    ],
+    [
+     "ya",
+     "Yesh Atid",
+     24,
+     "o"
+    ],
+    [
+     "bw",
+     "National Unity",
+     8,
+     "o"
+    ],
+    [
+     "yb",
+     "Yisrael Beiteinu",
+     6,
+     "o"
+    ],
+    [
+     "raam",
+     "Ra'am",
+     5,
+     "o"
+    ],
+    [
+     "jl",
+     "Hadash–Ta'al",
+     5,
+     "o"
+    ],
+    [
+     "labor",
+     "Labor",
+     4,
+     "o"
+    ]
+   ]
+  }
+ ]
+}
