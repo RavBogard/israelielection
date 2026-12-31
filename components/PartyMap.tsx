@@ -1,5 +1,6 @@
 "use client";
 
+import { quietPush } from "@/lib/quiet-history";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./interactives.css";
 import "./map.css";
@@ -248,9 +249,7 @@ export default function PartyMap({ heading, house }: { heading?: string | null; 
   const select = (id: string) => {
     const next = current === id ? null : id;
     setCurrent(next);
-    history.pushState(
-      history.state,
-      "",
+    quietPush(
       editionPath(
         partyMapSelectionHref(
           new URLSearchParams(window.location.search),

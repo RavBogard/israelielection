@@ -1,5 +1,6 @@
 import Link from "next/link";
 import VoteMap from "@/components/VoteMap";
+import GoOn from "@/components/GoOn";
 import PageHead from "@/components/PageHead";
 import VoteMapGuide from "./VoteMapGuide";
 import VoteMapGuideHe from "./VoteMapGuideHe";
@@ -15,6 +16,7 @@ export default function VoteMapPage({ lang = "en" }: { lang?: Lang }) {
     <div className="wrap article-page vote-map-page">
       <PageHead title={t.title} standfirst={governmentMapText(lang).intro} />
       <VoteMap />
+      <GoOn lang={lang} />
       {lang === "en" ? (
         <VoteMapGuide />
       ) : lang === "he" ? (

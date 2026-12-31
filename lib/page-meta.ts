@@ -8,6 +8,8 @@ import { alternates, localizedAlternates } from "./canonical";
 import { editionPath, type Lang } from "./i18n";
 import chrome from "./i18n/chrome";
 import { pageText } from "./i18n/page-text";
+import { mapText } from "./i18n/vote-map";
+import { governmentMapText } from "./i18n/vote-map-government";
 
 /**
  * What a search result and a browser tab say for the main pages: the question the page answers, not its name in the
@@ -29,6 +31,11 @@ export const PAGE_META = {
 /** What a chat app or a social network prints under the home page's picture. The picture asks the question, so these say what a tap opens. */
 export const SENT_HOME = { title: "Israel’s new government, seat by seat", description: "See who holds the Knesset’s 120 seats, how they voted, and what could bring the government down. Every number dated and sourced." };
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", he: "he_IL", ar: "ar_AR", fa: "fa_IR", de: "de_DE", fr: "fr_FR", zh: "zh_CN" };
+/** How a page with a picture of its own shows in a chat app. */
+const sharedAs = (title: string, description: string, url: string, image: string, lang: Lang): Metadata => ({
+  openGraph: { type: "website", siteName: chrome[lang].siteName, locale: OG_LOCALE[lang], url, title, description, images: [{ url: image, width: 1200, height: 630, alt: title }] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
+});
 export type MetaPath = keyof typeof PAGE_META;
 
 export function pageMeta(path: MetaPath, lang: Lang = "en"): Metadata {
@@ -36,9 +43,14 @@ export function pageMeta(path: MetaPath, lang: Lang = "en"): Metadata {
   return {
     title: path === "/" ? { absolute: `${t(title)} | ${chrome[lang].siteName}` } : t(title), description: t(description),
     alternates: lang === "en" ? alternates(path) : localizedAlternates(own),
+    ...(path === "/coalition-builder" && sharedAs(t(title), t(description), own, `/api/card/builder?lang=${lang}`, lang)),
     ...(path === "/" && {
       openGraph: { type: "website", siteName: chrome[lang].siteName, locale: OG_LOCALE[lang], url: own, title: t(SENT_HOME.title), description: t(SENT_HOME.description) },
       twitter: { card: "summary_large_image", title: t(SENT_HOME.title), description: t(SENT_HOME.description) },
     }),
   };
+}
+export function voteMapMeta(lang: Lang): Metadata {
+  const { title, intro } = mapText(lang), own = editionPath("/vote-map", lang)!;
+  return { title, description: intro, alternates: lang === "en" ? alternates(own) : localizedAlternates(own), ...sharedAs(title, governmentMapText(lang).intro, own, `/api/card/vote-map?lang=${lang}`, lang) };
 }

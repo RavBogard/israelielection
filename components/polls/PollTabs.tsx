@@ -1,4 +1,5 @@
 "use client";
+import { quietReplace } from "@/lib/quiet-history";
 import { isRtl } from "@/lib/i18n";
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { type DeskTab, initialTab } from "@/lib/polls-desk";
@@ -38,7 +39,7 @@ export default function PollTabs({ tabs }: { tabs: { id: DeskTab; label: string;
     setActive(id);
     const q = new URLSearchParams(location.search);
     q.delete("tab");
-    history.replaceState(history.state, "", `${location.pathname}${q.size ? `?${q}` : ""}#${id}`);
+    quietReplace(`${location.pathname}${q.size ? `?${q}` : ""}#${id}`);
     if (focus) refs.current[id]?.focus();
   };
   const keys = (e: KeyboardEvent, i: number) => {

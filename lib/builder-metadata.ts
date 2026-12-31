@@ -1,4 +1,4 @@
-import { rosterOf } from "./sitting-house";
+import { rosterOf, SITTING_ID } from "./sitting-house";
 import { partyText } from "./i18n/overlays";
 import type { Lang } from "./i18n";
 import { resolveSeatSelection } from "./seat-selection";
@@ -31,5 +31,8 @@ export async function builderCardSelection(
     params.set("context", context.revision);
     params.set("poll", "current");
   }
-  return { ids: selected ? ids : [], names, card: `/api/card?${params}` };
+  // Today's parties are drawn as the 120 seats; a poll or a count keeps its own card.
+  const today = selected?.poll.id === SITTING_ID;
+  if (today) params.set("lang", lang);
+  return { ids: selected ? ids : [], names, card: `/api/card${today ? "/builder" : ""}?${params}` };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { quietPush } from "@/lib/quiet-history";
 import { countShare } from "@/lib/usage";
 import { currentElection } from "@/lib/political-record/elections";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -270,7 +271,7 @@ export default function VoteMap() {
   ) {
     const path = href(mapHref(id, name, code, nextMode));
     if (`${location.pathname}${location.search}` !== path)
-      history.pushState(history.state, "", path);
+      quietPush(path);
     setCopied(false);
   }
 

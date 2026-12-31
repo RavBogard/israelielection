@@ -6,6 +6,8 @@ import type { Lang } from "@/lib/i18n";
 import { mediumDate } from "@/lib/format";
 import { governmentInOffice as g0, seatsOf } from "@/lib/government-in-office";
 import { GOV_GRAPHICS } from "@/lib/i18n/gov-graphics";
+import { pageText } from "@/lib/i18n/page-text";
+import { PAGE_META } from "@/lib/page-meta";
 import { hallData, type HallData } from "./build";
 import { COLOR, mix, ORDER, ORDER_21 } from "./colors";
 import { momentWords, type Moment } from "./moments";
@@ -87,12 +89,12 @@ const DRAWN: readonly Lang[] = ["en", "he", "de", "fr"];
  */
 const COLUMN = 584;
 /** The largest type in which a title takes two short lines, or three small ones, broken evenly. Broken here and not by Satori, because each line of Hebrew has to be turned around on its own. */
-export function titleLines(text: string): { size: number; lines: string[] } {
+export function titleLines(text: string, /** One line, for a drawing that needs the height. */ single = false): { size: number; lines: string[] } {
   const words = text.split(" ");
   for (const size of [84, 78, 72, 66, 60, 54, 50, 46, 42, 38]) {
     const fits = (max: number) => { const out: string[] = []; for (const w of words) { const last = out.at(-1); if (last != null && last.length + 1 + w.length <= max) out[out.length - 1] = `${last} ${w}`; else out.push(w); } return out; };
     const most = Math.floor(COLUMN / (size * 0.53)), n = fits(most).length;
-    if (words.some((w) => w.length > most) || n > (size > 50 ? 2 : 3)) continue;
+    if (words.some((w) => w.length > most) || n > (single ? 1 : size > 50 ? 2 : 3)) continue;
     let even = most; while (even > 1 && fits(even - 1).length === n && fits(even - 1).every((l) => l.length <= even - 1)) even--;
     return { size, lines: fits(even) };
   }
@@ -103,9 +105,9 @@ export function titleLines(text: string): { size: number; lines: string[] } {
 export type Told = { when: string; title: string; under: string[]; /** Leaves out the mark at 61, for a vote that does not need 61. */ unmarked?: true };
 
 export async function momentPicture(D: HallData, m: Moment, lang: Lang, own?: Told) {
-  const g = GROUND[m.issue ? "now" : m.stop.era], S = seating(D, m), words = own ?? momentWords(D, m), he = lang === "he", told = DRAWN.includes(lang);
-  const sans = he ? "Frank Ruhl Libre" : "Public Sans", say = (s: string) => (he ? visualOrder(s) : s), title = titleLines(words.title);
-  const head = told ? 34 + Math.round(title.lines.length * title.size * 1.02) + 18 : 0, W = COLUMN, H = 630 - 60 - head, svg: ReactNode[] = [], notes: ReactNode[] = [];
+  const g = GROUND[m.issue ? "now" : m.stop.era], S = seating(D, m), words = own ?? momentWords(D, m), he = lang === "he", told = DRAWN.includes(lang), { width: W, height: H } = roomFor(lang, words.title);
+  const sans = he ? "Frank Ruhl Libre" : "Public Sans", say = (s: string) => (he ? visualOrder(s) : s);
+  const svg: ReactNode[] = [], notes: ReactNode[] = [];
   const note = (key: string, x: number, y: number, body: ReactNode, side: "start" | "middle" | "end" = "middle", size = 22) => notes.push(<div key={key} style={{ position: "absolute", top: y, ...(side === "start" ? { left: x } : side === "end" ? { right: W - x } : { left: x - 300, width: 600, justifyContent: "center" }), display: "flex", alignItems: "baseline", whiteSpace: "nowrap", fontFamily: sans, fontWeight: he ? 700 : 600, fontSize: size, lineHeight: 1, color: g.ink }}>{body}</div>);
   const label = (s: string) => (told ? say(s) : "");
   const big = (n: number, size: number) => <span style={{ fontFamily: "Frank Ruhl Libre", fontWeight: 700, fontSize: size, lineHeight: 0.8, margin: "0 10px" }}>{String(n)}</span>;
@@ -144,16 +146,29 @@ export async function momentPicture(D: HallData, m: Moment, lang: Lang, own?: To
       seats.forEach((p, i) => { const x = s * ((i % per) + 0.5); svg.push(...Person(`${k}-${i}`, p, he ? W - x : x, y + s * (Math.floor(i / per) + 0.5), s, g)); }); y += Math.ceil(seats.length / per) * s + 4;
     });
   }
-  const lines = told && (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", height: head }}>
-      <div style={{ display: "flex", whiteSpace: "nowrap", height: 34, fontFamily: sans, fontWeight: he ? 400 : 500, fontSize: 22, lineHeight: 1.1, color: g.soft }}>{say(words.when)}</div>
+  return frame({ lang, when: words.when, title: words.title, ground: g, width: W, height: H, body: <><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>{svg}</svg>{notes}</> });
+}
+
+/** How tall the words above a picture stand, and so how much of the 630 is left for it. */
+const headOf = (lang: Lang, title: string, single?: boolean) => { const t = titleLines(title, single); return DRAWN.includes(lang) ? 34 + Math.round(t.lines.length * t.size * 1.02) + 18 : 0; };
+export const roomFor = (lang: Lang, title: string, single?: boolean) => ({ width: COLUMN, height: 630 - 60 - headOf(lang, title, single) });
+/** Whether the card's typefaces can write this language. */
+export const canWrite = (lang: Lang) => DRAWN.includes(lang);
+/** Words as the card has to be given them: Hebrew is turned around by hand. */
+export const written = (lang: Lang, text: string) => (lang === "he" ? visualOrder(text) : text);
+/** What every preview picture shares: a line, a title, the drawing in the middle column, the nameplate and the address. */
+export async function frame({ lang, when, title: text, ground: g = GROUND.now, width: W, height: H, single, body }: { single?: boolean; lang: Lang; when: string; title: string; ground?: Ground; width: number; height: number; body: ReactNode }) {
+  const he = lang === "he", sans = he ? "Frank Ruhl Libre" : "Public Sans", say = (s: string) => (he ? visualOrder(s) : s), title = titleLines(text, single);
+  const lines = DRAWN.includes(lang) && (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", height: headOf(lang, text, single) }}>
+      <div style={{ display: "flex", whiteSpace: "nowrap", height: 34, fontFamily: sans, fontWeight: he ? 400 : 500, fontSize: 22, lineHeight: 1.1, color: g.soft }}>{say(when)}</div>
       {title.lines.map((l, i) => <div key={i} style={{ display: "flex", whiteSpace: "nowrap", fontWeight: 700, fontSize: title.size, lineHeight: 1.02, letterSpacing: he ? 0 : "-0.01em" }}>{say(l)}</div>)}
     </div>
   );
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", position: "relative", background: g.bg, color: g.ink, paddingTop: 32, fontFamily: "Frank Ruhl Libre" }}>
       {lines}
-      <div style={{ display: "flex", position: "relative", width: W, height: H }}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>{svg}</svg>{notes}</div>
+      <div style={{ display: "flex", position: "relative", width: W, height: H }}>{body}</div>
       <div style={{ display: "flex", position: "absolute", left: 40, bottom: 32, background: GROUND.now.bg }}><OgNameplate scale={0.8} /></div>
       <div style={{ display: "flex", position: "absolute", right: 40, bottom: 34, fontFamily: "Public Sans", fontWeight: 600, fontSize: 23 }}>israelvotes.org</div>
     </div>,
@@ -170,3 +185,13 @@ export function homePicture(lang: Lang, today: string) {
   const D = hallData(lang, today), stop = D.stops.find((s) => s.kind === "now")!, words = HOME[lang] ?? HOME.en!, roles = GOV_GRAPHICS[lang].roles;
   return momentPicture(D, { stop, issue: null, signed: false, branch: 0 }, lang, { title: words.title, when: words.when(mediumDate(g0.checked, lang)), under: (["coalition", "support"] as const).map((r) => `${roles[r]}: ${seatsOf(r)}`) });
 }
+
+/** The Coalition Builder's picture: the government's own seats against the line at 61, and the question. A line-up someone sends shows its own seats. */
+export function builderPicture(lang: Lang, today: string, sent?: { cabinet: string[]; support: string[] }) {
+  const D = hallData(lang, today), now = D.stops.find((s) => s.kind === "now")!, roles = GOV_GRAPHICS[lang].roles, [name, question] = pageText(lang)(PAGE_META["/coalition-builder"].title).split(/\s*[:：]\s*/);
+  const at = (id: string, r: string) => (sent ? (sent.cabinet.includes(id) ? "c" : sent.support.includes(id) ? "s" : "o") : r === "coalition" ? "c" : "o") as "c" | "s" | "o";
+  const parts = Object.entries(D.party).map(([id, p]) => [id, p.n, p.k, at(id, p.r)] as [string, string, number, "c" | "s" | "o"]);
+  const co = parts.filter((p) => p[3] === "c").reduce((n, p) => n + p[2], 0), more = parts.filter((p) => p[3] === "s").reduce((n, p) => n + p[2], 0);
+  return momentPicture(D, { stop: { ...now, kind: "gov", co, parts }, issue: null, signed: false, branch: 0 }, lang, { when: name, title: (sent && SENT_LINE_UP[lang]) || question[0].toUpperCase() + question.slice(1), under: [roles.coalition, ...(more ? [`${roles.support}: ${more}`] : [])] });
+}
+const SENT_LINE_UP: Partial<Record<Lang, string>> = { en: "Could these parties govern together?", he: "האם המפלגות האלה יכולות למשול יחד?", de: "Könnten diese Parteien zusammen regieren?", fr: "Ces partis pourraient-ils gouverner ensemble ?" };
