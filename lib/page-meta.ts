@@ -23,6 +23,17 @@ export const PAGE_META = {
   "/coalition-builder": { title: "Israel Coalition Builder: can you reach 61 seats?", description: "Start from today's Knesset, add or remove parties, and see whether they reach 61 of 120 seats and which campaign promises they would break." },
   "/widgets": { title: "Widgets on Israel's government for your site", description: "Knesset votes, parties, seats and a deadline countdown that keep themselves up to date. Copy the code to put them on your own page." },
 } as const;
+/** What a search result says in English where the words people type differ from the page's own title, which the translations are made from. */
+const EN_SEARCH: Partial<Record<MetaPath, string>> = { "/government": "Who is in Israel's government? Coalition, cabinet and seats" };
+/** The same for the section pages, in English only: the other editions use their own headings. */
+export const SECTION_SEARCH = {
+  "/results": { title: "Israel election results 2026: seats and votes by party", description: "The official result of Israel's October 27, 2026 election: Knesset seats and votes for every party, turnout, and how close the polls came." },
+  "/issues": { title: "Israeli politics: seven big issues and where each party stands", description: "The draft, the courts, the war, the West Bank, a Palestinian state, religion and the cost of living: where Israel's parties stand and what the government agreed." },
+  "/how-it-works": { title: "How Israel's government and elections work", description: "How votes become Knesset seats, how a government is formed, how a minority government rules, how Israelis cast their ballots, and who has no vote." },
+  "/american-lens": { title: "Israeli politics for Americans: what doesn't translate", description: "What Americans most often get wrong about Israeli politics: what left and right mean, which issues decided the 2026 vote, and what was largely absent from it." },
+  "/glossary": { title: "Israeli politics glossary: Knesset terms, parties and names", description: "Israeli political terms, parties and names in plain English, with Hebrew, pronunciation and alternate spellings, each with a dated source." },
+} as const satisfies Record<string, { title: string; description: string }>;
+export const sectionMeta = (path: keyof typeof SECTION_SEARCH): Metadata => ({ ...SECTION_SEARCH[path], alternates: alternates(path) });
 /** What a chat app or a social network prints under the home page's picture. The picture asks the question, so these say what a tap opens. */
 export const SENT_HOME = { title: "Israel’s new government, seat by seat", description: "See who holds the Knesset’s 120 seats, how they voted, and what could bring the government down. Every number dated and sourced." };
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", he: "he_IL", ar: "ar_AR", fa: "fa_IR", de: "de_DE", fr: "fr_FR", zh: "zh_CN" };
@@ -39,7 +50,7 @@ export const metaOn = (path: MetaPath, today: string): { title: string; descript
 export function pageMeta(path: MetaPath, lang: Lang = "en", today = israelDate(resultsNow())): Metadata {
   const t = pageText(lang), { title, description } = metaOn(path, today), own = editionPath(path, lang)!;
   return {
-    title: path === "/" ? { absolute: `${t(title)} | ${chrome[lang].siteName}` } : t(title), description: t(description),
+    title: lang === "en" && EN_SEARCH[path] ? EN_SEARCH[path] : path === "/" ? { absolute: `${t(title)} | ${chrome[lang].siteName}` } : t(title), description: t(description),
     alternates: lang === "en" ? alternates(path) : localizedAlternates(own),
     ...(path === "/coalition-builder" && sharedAs(t(title), t(description), own, `/api/card/builder?lang=${lang}`, lang)),
     ...(path === "/" && {
@@ -49,6 +60,6 @@ export function pageMeta(path: MetaPath, lang: Lang = "en", today = israelDate(r
   };
 }
 export function voteMapMeta(lang: Lang): Metadata {
-  const { intro } = mapText(lang), title = lang === "en" ? "How Israel voted: vote map by town" : `${pageText(lang)("How Israel voted")}: ${mapText(lang).title}`, own = editionPath("/vote-map", lang)!;
-  return { title, description: intro, alternates: lang === "en" ? alternates(own) : localizedAlternates(own), ...sharedAs(title, governmentMapText(lang).intro, own, `/api/card/vote-map?lang=${lang}`, lang) };
+  const { intro } = mapText(lang), title = lang === "en" ? "Israel election map 2026: how every town voted" : `${pageText(lang)("How Israel voted")}: ${mapText(lang).title}`, own = editionPath("/vote-map", lang)!;
+  return { title, description: lang === "en" ? governmentMapText(lang).intro : intro, alternates: lang === "en" ? alternates(own) : localizedAlternates(own), ...sharedAs(title, governmentMapText(lang).intro, own, `/api/card/vote-map?lang=${lang}`, lang) };
 }

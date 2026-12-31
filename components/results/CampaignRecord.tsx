@@ -1,4 +1,5 @@
 import BallotDirectory from "@/components/BallotDirectory";
+import Link from "next/link";
 import Fold from "@/components/Fold";
 import ForecastScorecard from "@/components/forecast/ForecastScorecard";
 import { ListSharesProvider } from "@/components/list-status/ListSharesProvider";
@@ -8,7 +9,8 @@ import { ballotLists } from "@/lib/ballot";
 import { ballotLabels } from "@/lib/ballot-locale";
 import { decidedSeats } from "@/lib/campaign-archive";
 import { allPolls, averagePoll, blocs, parties, pollsData } from "@/lib/data";
-import type { Lang } from "@/lib/i18n";
+import { editionPath, type Lang } from "@/lib/i18n";
+import { pageText } from "@/lib/i18n/page-text";
 import { ARCHIVE } from "@/lib/i18n/campaign-archive";
 import { fill } from "@/lib/i18n/post-count";
 import { POST_RECORDS } from "@/lib/i18n/post-records";
@@ -34,6 +36,7 @@ export default async function CampaignRecord({ lang }: { lang: Lang }) {
       <section id="polls" className="ix pl" aria-labelledby="polls-h">
         <h2 id="polls-h" className="sec-h">{title.polls}</h2>
         <p className="note">{fill(R.pollsStandfirstOfficial, { bn: label.net, bo: label.opp, n: seats.net, o: seats.opp, an: seatFigure(avg.net, lang), ao: seatFigure(avg.opp, lang) })}</p>
+        <p className="note"><Link href={editionPath("/polls-now", lang)!}>{pageText(lang)("If Israel voted today")}</Link></p>
         {accuracy && <PollsterAccuracy rows={accuracy} labels={label} official lang={lang} />}
       </section>
       <div id="forecast" className="forecast-page"><ForecastScorecard context={context} lang={lang} brief /></div>

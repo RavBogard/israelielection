@@ -1,0 +1,8 @@
+/* Quick answers: questions in two columns, one on a phone. */
+.qa { margin: 40px 0 44px; max-width: 960px; }
+.qa h2 { font: 700 var(--fs-sec)/1.1 var(--display); letter-spacing: -.01em; margin: 0 0 16px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.qa-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 40px; }
+.qa h3 { font: 700 var(--fs-sec3)/1.2 var(--display); margin: 0 0 5px; color: var(--ink); }
+.qa p { font-size: 15.5px; line-height: 1.5; margin: 0; color: var(--text); max-width: 60ch; }
+.qa .fig-src, .qa .fig-src a { font-size: 13px; color: var(--ink-2); }
+.qa .fig-src { margin-top: 5px; }

@@ -31,3 +31,5 @@
 .pn .pn-checked { margin: 18px 0 0; font-size: 13px; color: var(--ink-2); }
 .pn .pn-checked a { color: var(--ink); }
 @media (max-width: 760px) { .pn-top, .pn-pledges li { grid-template-columns: minmax(0, 1fr); } }
+.pn .pn-origin { font-size: 15.5px; line-height: 1.5; color: var(--text); margin: 14px 0 0; max-width: 62ch; }
+.pn-origin .s { font-size: 13px; color: var(--ink-2); }

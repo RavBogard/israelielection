@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { alternates } from "@/lib/canonical";
 import { ARTICLE_SEARCH_TITLES } from "@/lib/article-search";
 import { notFound } from "next/navigation";
+import Answers from "@/components/answers/Answers";
 import ArticleShell from "@/components/article/ArticleShell";
 import { governmentInOffice } from "@/lib/government-in-office";
 import { currentElection } from "@/lib/political-record/elections";
@@ -34,5 +35,5 @@ export default async function Page(props: PageProps<"/how-it-works/[slug]">) {
   const context=await seatContextForRender();
   // The line under the header already names the government in office; a saved count belongs here only before one.
   const governing = governmentInOffice.electionId === currentElection().id;
-  return <>{!governing&&context&&<aside className="wrap"><SeatBasis context={context} lang="en"/><p><Link href="/results">Current evidence</Link> · <Link href="/government">Coalition talks tracker</Link></p></aside>}<ArticleShell meta={meta} Body={Body} section={{ href: "/how-it-works", title: "How it works" }} siblings={siblings} current={`/how-it-works/${slug}`} /></>;
+  return <>{!governing&&context&&<aside className="wrap"><SeatBasis context={context} lang="en"/><p><Link href="/results">Current evidence</Link> · <Link href="/government">Coalition talks tracker</Link></p></aside>}<ArticleShell meta={meta} Body={Body} section={{ href: "/how-it-works", title: "How it works" }} siblings={siblings} current={`/how-it-works/${slug}`} foreword={slug === "who-votes" ? <Answers page="/how-it-works/who-votes" today={meta.checked} /> : undefined} /></>;
 }

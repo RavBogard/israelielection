@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { alternates } from "@/lib/canonical";
+import { sectionMeta } from "@/lib/page-meta";
 import PolicyRecords from "@/components/reference/PolicyRecords";
 import CompareSection from "@/components/compare/CompareSection";
 import SectionIndex from "@/components/article/SectionIndex";
@@ -13,7 +12,7 @@ import type { IssueSlug } from "@/lib/articles";
 import { clausesFor } from "@/lib/coalition-agreements";
 import { meta as lens } from "@/content/american-lens.mdx";
 
-export const metadata: Metadata = { title: "The issues", description: "Seven questions that divide Israel: where the lists in the Knesset stand on each, and what the governing parties agreed about it.", alternates: alternates("/issues") };
+export const metadata = sectionMeta("/issues");
 
 /** The page head says one thing; the rest of the intro is the American lens card below. */
 const lead = (basis: string) => `Seven questions that divide Israel. Under each: how the Knesset splits, by the lists' campaign answers and ${basis}, and what the governing parties agreed in December.`;

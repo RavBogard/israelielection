@@ -34,6 +34,9 @@ export const FOLDS: Readonly<Record<string, string>> = {
   "/corrections": "/widgets#corrections",
 };
 
+/** The campaign's pages, which come back for the next election: their redirects stay temporary, so nothing remembers them. */
+export const RETURNS: ReadonlySet<string> = new Set(["/polls", "/forecast", "/ballot"]);
+
 /** Pages whose own fragments moved with them, so a link to one still lands on it. */
 const KEEPS_FRAGMENTS: readonly string[] = ["/parliament", "/compare", "/abroad", "/corrections"];
 

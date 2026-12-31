@@ -40,6 +40,7 @@ import FinalResult, { finalStandfirst } from "@/components/results/FinalResult";
 import CampaignRecord from "@/components/results/CampaignRecord";
 import { isFinal } from "@/lib/final-result";
 import { PLATFORM_COPY } from "@/lib/i18n/platform-copy";
+import Answers from "@/components/answers/Answers";
 import CountLog from "./CountLog";
 import { israelDate } from "@/lib/home-since";
 import ElectionNight from "@/components/ElectionNight";
@@ -394,6 +395,7 @@ export default async function ResultsPage({ lang, revalidate }: { lang: Lang; re
       <div className="wrap">
         <PageHead title={t.title} standfirst={finalStandfirst(lang)} />
         <FinalResult lang={lang} />
+        <Answers page="/results" today={israelDate(now)} lang={lang} />
         {await CampaignRecord({ lang })}
         {exitPolls.length > 0 && (
           <details className="rs-exit-record" id="exit-record" data-testid="exit-record">

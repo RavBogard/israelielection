@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { alternates } from "@/lib/canonical";
 import ProfilePage from "@/components/pages/ProfilePage";
-import { blocLabel, parties } from "@/lib/data";
-import profileText from "@/lib/i18n/profile";
+import { parties } from "@/lib/data";
+import { partySearch } from "@/lib/party-search";
 
 // Hourly, so the election countdown in the masthead stays current.
 export const revalidate = 3600;
@@ -18,7 +18,7 @@ export async function generateMetadata(props: PageProps<"/parties/[id]">): Promi
   const { id } = await props.params;
   const p = parties.find((x) => x.id === id);
   if (!p) return {};
-  return { title: p.name, alternates: alternates(`/parties/${p.id}`), description: profileText.en.meta.description(p.name, blocLabel[p.bloc], p.leader) };
+  return { ...partySearch(p), alternates: alternates(`/parties/${p.id}`) };
 }
 
 export default async function Page(props: PageProps<"/parties/[id]">) {

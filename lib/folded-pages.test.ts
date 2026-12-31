@@ -3,7 +3,7 @@ import nextConfig from "../next.config";
 import { finalResult } from "./final-result";
 import { campaignArchived, decidedSeats } from "./campaign-archive";
 import { existsSync } from "node:fs";
-import { FOLDS } from "./folds";
+import { FOLDS, RETURNS } from "./folds";
 import { editionPath, LANGS } from "./i18n";
 import { NAV } from "./site";
 import { scorecardFor } from "@/components/forecast/ForecastScorecard";
@@ -16,16 +16,16 @@ describe("pages folded or archived (Daniel, 2026-12-30)", () => {
     const config = typeof raw === "function" ? await raw("phase-production-build", { defaultConfig: {} }) : raw;
     const rules = (await config.redirects?.()) ?? [];
     for (const [from, to] of [["/policies", "/issues"], ["/policies/:id", "/issues/:id"], ["/changes", "/government"], ["/reference", "/search#pages"], ["/elections", "/results"]]) {
-      expect(rules).toContainEqual({ source: from, destination: to, permanent: false });
-      expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to}`, permanent: false });
+      expect(rules).toContainEqual({ source: from, destination: to, permanent: true });
+      expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to}`, permanent: true });
       expect(NAV.map((n) => n.href)).not.toContain(from);
     }
   });
   it("sends every folded page, in every language, to a page that exists and never to another folded one", async () => {
     const rules = await (nextConfig as unknown as { redirects: () => Promise<{ source: string; destination: string; permanent?: boolean }[]> }).redirects();
     for (const [from, to] of Object.entries(FOLDS)) {
-      expect(rules).toContainEqual({ source: from, destination: to, permanent: false });
-      expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to === "/" ? "" : to}`, permanent: false });
+      expect(rules).toContainEqual({ source: from, destination: to, permanent: !RETURNS.has(from) });
+      expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to === "/" ? "" : to}`, permanent: !RETURNS.has(from) });
       const page = to.split("#")[0];
       expect(FOLDS[page], to).toBeUndefined();
       for (const lang of LANGS) {
