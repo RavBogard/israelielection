@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "electionId": "il-knesset-26",
   "government": 38,
   "people": [
@@ -95,7 +95,7 @@
   "committees": [
     {"id":4289,"he":"ועדת החוץ והביטחון","kind":"main","parent":null},
     {"id":4290,"he":"ועדת הכספים","kind":"main","parent":null},
-    {"id":4291,"he":"הוועדה המשותפת לתקציב הביטחון","kind":"joint","parent":null},
+    {"id":4291,"he":"הוועדה המשותפת של ועדת הכספים ושל ועדת החוץ והביטחון לתקציב הביטחון","kind":"joint","parent":null},
     {"id":4292,"he":"ועדת המשנה למודיעין, שירותים חשאיים ושו\"ן","kind":"sub","parent":4289},
     {"id":4296,"he":"ועדת הכלכלה","kind":"main","parent":null},
     {"id":4304,"he":"ועדת הבריאות","kind":"main","parent":null},
@@ -110,7 +110,6 @@
     {"id":4319,"he":"הוועדה לענייני ביקורת המדינה","kind":"main","parent":null},
     {"id":4320,"he":"הוועדה לפיקוח על הקרן לאזרחי ישראל","kind":"main","parent":null},
     {"id":4321,"he":"הוועדה לקידום מעמד האישה ולשוויון מגדרי","kind":"main","parent":null},
-    {"id":4324,"he":"הוועדה המשותפת של ועדת הכספים ושל ועדת החוץ והביטחון לתקציב הביטחון","kind":"joint","parent":null},
     {"id":4325,"he":"הוועדה המשותפת של ועדת הכנסת ושל ועדת הכספים לתקציב הכנסת","kind":"joint","parent":null}
   ],
   "seats": [
@@ -297,18 +296,6 @@
     {"member":30849,"committee":4304,"role":"member","from":"2026-12-23"},
     {"member":30765,"committee":4304,"role":"member","from":"2026-12-23"},
     {"member":23558,"committee":4320,"role":"member","from":"2026-12-23"},
-    {"member":30691,"committee":4324,"role":"chair","from":"2026-12-28"},
-    {"member":30055,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30811,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30963,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30974,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":23653,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30672,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30776,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30601,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30704,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":30941,"committee":4324,"role":"member","from":"2026-12-28"},
-    {"member":31004,"committee":4324,"role":"member","from":"2026-12-28"},
     {"member":30084,"committee":4325,"role":"chair","from":"2026-12-28"},
     {"member":560,"committee":4325,"role":"member","from":"2026-12-28"},
     {"member":30701,"committee":4325,"role":"member","from":"2026-12-28"},
@@ -380,7 +367,6 @@
     {"member":23653,"committee":4292,"role":"member","from":"2026-12-30"},
     {"member":30702,"committee":4291,"role":"member","from":"2026-12-30"},
     {"member":31004,"committee":4320,"role":"substitute","from":"2026-12-29"},
-    {"member":30055,"committee":4290,"role":"member","from":"2026-12-29"},
     {"member":30969,"committee":4290,"role":"member","from":"2026-12-29"},
     {"member":30991,"committee":4290,"role":"member","from":"2026-12-29"},
     {"member":30853,"committee":4317,"role":"substitute","from":"2026-12-29"},
@@ -390,6 +376,10 @@
     {"member":30558,"committee":4316,"role":"member","from":"2026-12-22"},
     {"member":30993,"committee":4296,"role":"member","from":"2026-12-23"},
     {"member":31000,"committee":4296,"role":"substitute","from":"2026-12-23"},
-    {"member":30981,"committee":4317,"role":"substitute","from":"2026-12-30"}
+    {"member":30981,"committee":4317,"role":"substitute","from":"2026-12-30"},
+    {"member":31007,"committee":4317,"role":"member","from":"2026-12-30"},
+    {"member":31007,"committee":4315,"role":"member","from":"2026-12-30"},
+    {"member":31007,"committee":4296,"role":"member","from":"2026-12-30"},
+    {"member":30055,"committee":4290,"role":"substitute","from":"2026-12-29"}
   ]
 }
