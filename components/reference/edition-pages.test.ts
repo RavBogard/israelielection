@@ -74,7 +74,7 @@ describe("edition pages", () => {
       const html = await render(ELECTIONS[0].id, lang), prefix = lang === "en" ? "" : "/he";
       expect(html).toContain('data-testid="edition-frozen"');
       expect(html).toContain('data-testid="campaign-archive"');
-      for (const p of ["/polls", "/forecast", "/ballot"]) expect(html).toContain(`href="${prefix}${p}"`);
+      for (const p of ["/results#polls", "/results#forecast", "/results#ballot"]) expect(html).toContain(`href="${prefix}${p}"`);
     }
   });
   it("localizes the election date", async () => {

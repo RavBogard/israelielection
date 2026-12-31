@@ -1,0 +1,14 @@
+/* A part of a page that is shut until it is opened: a heading on the section rule, with a plus that turns into a minus. */
+.fold { margin: 44px 0 0; border-top: 1px solid var(--ink); scroll-margin-top: 80px; }
+.fold + .fold { margin-top: 0; }
+.fold:last-child { border-bottom: 1px solid var(--line-2); }
+.fold > summary { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; padding: 14px 0; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { font-family: var(--display); font-weight: 700; font-size: var(--fs-sec); line-height: 1.1; letter-spacing: -.01em; margin: 0; padding: 0; border: 0; }
+.fold > summary::after { content: "+"; grid-row: 1; grid-column: 2; font-family: var(--body); font-size: 26px; line-height: 1; color: var(--ink-2); }
+.fold[open] > summary::after { content: "\2212"; }
+.fold > summary > span { grid-column: 1; font-family: var(--body); font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 65ch; }
+.fold > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fold-in { padding-bottom: 32px; }
+.fold-in > :first-child { margin-top: 0; }

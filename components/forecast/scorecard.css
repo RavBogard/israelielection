@@ -18,3 +18,4 @@
 .scorecard .sc-fig { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scorecard .sc-apart tr:first-child th, .scorecard .sc-apart tr:first-child td { border-top: 2px solid var(--line-2); }
 @media (max-width: 420px) { .scorecard .sc-ranges li { grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr) 4em; gap: 6px; } }
+@media (max-width: 640px) { .forecast-page .scorecard [data-testid="scorecard-compare"] :is(th, td):is(:nth-child(2), :nth-child(n+6)) { display: none; } .forecast-page .scorecard [data-testid="scorecard-compare"] :is(th[scope="row"], thead th) { white-space: normal; } }

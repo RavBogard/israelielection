@@ -20,7 +20,7 @@ describe("menu facts", () => {
 
 describe("masthead seat meter", () => {
   it("reads the average, dated, until polls close", () => {
-    expect(averageMeter(seats, "2026-10-05")).toMatchObject({ href: "/polls", value: "54.6", text: "Netanyahu bloc, average Oct 5" });
+    expect(averageMeter(seats, "2026-10-05")).toMatchObject({ href: "/results#polls", value: "54.6", text: "Netanyahu bloc, average Oct 5" });
     expect(nightMeter(false, open("count"), null)).toBeNull();
   });
   it("follows the night in the strip's words: closed, exit poll, early count, count, stale", () => {
@@ -45,7 +45,7 @@ describe("the Hebrew masthead", () => {
     expect(navFacts({ newestSummary: "2026-10-05" }, "he")).toEqual({ government: "סיכום 5.10" });
   });
   it("reads the meter in Hebrew and links to the Hebrew pages", () => {
-    expect(averageMeter(seats, "2026-10-05", "he")).toMatchObject({ href: "/he/polls", value: "54.6", text: "גוש נתניהו, ממוצע 5.10" });
+    expect(averageMeter(seats, "2026-10-05", "he")).toMatchObject({ href: "/he/results#polls", value: "54.6", text: "גוש נתניהו, ממוצע 5.10" });
     expect(nightMeter(false, open("count"), null, "he")).toBeNull();
     const exit = { pollster: "Kan 11", seats: { net: 59, opp: 49, mid: 2, arab: 10 } };
     expect(nightMeter(true, null, null, "he")).toMatchObject({ href: "/he/results", value: null, text: "הקלפיות נסגרו", seats: null });

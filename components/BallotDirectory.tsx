@@ -1,4 +1,5 @@
 "use client";
+import type { SharedSeatContext } from "@/lib/election-lifecycle/types";
 import { isCurrentElectionRef } from "@/lib/political-record/elections";
 
 import { useSeatContext } from "./seat-context/SeatContextProvider";
@@ -52,9 +53,12 @@ const slipName = (name: string) => {
 export default function BallotDirectory({
   lang = "en",
   labels = {},
+  decided,
 }: {
   lang?: Lang;
   labels?: Record<string, BallotLabel>;
+  /** The final result's seats, where the page already shows the result: nothing is live, so no basis line is needed. */
+  decided?: SharedSeatContext;
 }) {
   const t = partyDirectoryText(lang),
     R = POST_RECORDS[lang],
@@ -64,11 +68,11 @@ export default function BallotDirectory({
   const { context: currentContext } = useSeatContext();
   const shares = useListShares();
   // This immutable roster belongs to the 26th election, even when another term is active.
-  const context =
-    currentContext &&
+  const context = decided ??
+    (currentContext &&
     isCurrentElectionRef(currentContext.election)
       ? currentContext
-      : null;
+      : null);
   const seatsOf = (list: (typeof ballotLists)[number]) =>
     ballotSeat(context, list);
   const [query, setQuery] = useState("");
@@ -85,7 +89,7 @@ export default function BallotDirectory({
   const polled = ballotLists.filter((l) => (seatsOf(l) ?? 0) > 0).length;
   return (
     <section className="ballot-directory">
-      {context ? (
+      {decided ? null : context ? (
         <SeatBasis context={context} lang={lang} share />
       ) : (
         <p className="bd-snapshot-note" role="note">
@@ -100,7 +104,7 @@ export default function BallotDirectory({
       {lang !== "en" && (
         <p>
           {t.sourceNotice}{" "}
-          <Link href="/ballot?original=en" hrefLang="en">
+          <Link href="/results?original=en#ballot" hrefLang="en">
             {t.original}
           </Link>
           .
@@ -252,7 +256,7 @@ export default function BallotDirectory({
                     <Link href={href(`/parties/${l.profile}`)}>
                       {t.profile}
                     </Link>{" "}
-                    <Link href={`/party-history#${l.profile}`} hrefLang="en">
+                    <Link href={href(`/party-history#${l.profile}`)}>
                       {t.history}
                       {lang !== "en" && ` ${chrome[lang].inEnglish}`}
                     </Link>
@@ -287,7 +291,7 @@ export default function BallotDirectory({
             {lang !== "en" && ` ${chrome[lang].inEnglish}`}
           </a>
           .<Link href={href("/parties")}>{t.map}</Link>,{" "}
-          <Link href="/party-history" hrefLang="en">
+          <Link href={href("/party-history")}>
             {t.familyTree}
             {lang !== "en" && ` ${chrome[lang].inEnglish}`}
           </Link>

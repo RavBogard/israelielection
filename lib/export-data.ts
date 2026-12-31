@@ -420,9 +420,9 @@ async function buildSourceExport(
         headers: ["List", "Forecast seats", "Range low", "Range high", "Chance of passing the threshold (%)", "Source", "Source link", "Retrieved at", "Licence"],
         rows: Object.entries(forecast.lists)
           .sort(([, a], [, b]) => b.point - a.point)
-          .map(([id, l]) => [name(id, id), l.point, l.lo, l.hi, l.passes, "Israel Votes forecast", "https://www.israelvotes.org/forecast", forecast.generatedAt ?? forecast.generated, cells.licence]),
-        sources: [{ label: forecast.method, url: "https://www.israelvotes.org/forecast" }],
-        view: "/forecast",
+          .map(([id, l]) => [name(id, id), l.point, l.lo, l.hi, l.passes, "Israel Votes forecast", "https://www.israelvotes.org/results#forecast", forecast.generatedAt ?? forecast.generated, cells.licence]),
+        sources: [{ label: forecast.method, url: "https://www.israelvotes.org/results#forecast" }],
+        view: "/results#forecast",
       };
     if (kind === "polls") {
       const noAverage = new Set(pollsData.config.withoutVariant?.pollsters ?? []);
@@ -446,8 +446,8 @@ async function buildSourceExport(
             cells.licence,
           ]),
         ),
-        sources: [{ label: "Poll file", url: "https://www.israelvotes.org/polls" }],
-        view: "/polls",
+        sources: [{ label: "Poll file", url: "https://www.israelvotes.org/results#polls" }],
+        view: "/results#polls",
       };
     }
     const [live, seat] = await Promise.all([fetchCount(), getSharedSeatContext()]);

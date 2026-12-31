@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import agreementsJson from "@/data/coalition-agreements.json";
-import ballotJson from "@/data/ballot-directory.json";
 import agendaJson from "@/data/knesset-agenda.json";
 import briefingsJson from "@/data/briefings/_index.json";
 import comparisonJson from "@/data/comparison-questions.json";
@@ -22,7 +21,6 @@ import nextPollsJson from "@/data/next-election-polls.json";
 import governmentJson from "@/data/government-in-office.json";
 import may9Json from "@/data/may-9-game.json";
 import endingsJson from "@/data/government-endings.json";
-import forecastJson from "@/data/forecast.json";
 import resultsJson from "@/data/results.json";
 import votersJson from "@/data/voters-2026.json";
 import timelineJson from "@/data/timeline.json";
@@ -57,10 +55,10 @@ const profiles = latest(partiesJson.updated, polls, partyRolesJson.checked);
 
 /** Each page's date from the data it shows: the polls, the newest briefing, an MDX page's checked date, a data file's checked or updated date. */
 const DATED: Record<string, string | undefined> = {
-  "/": governmentJson.checked, "/polls": polls, "/polls-now": nextPollsJson.updated, "/forecast": forecastJson.generated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
+  "/": governmentJson.checked, "/polls-now": nextPollsJson.updated, "/parties": profiles, "/coalition-builder": governmentJson.checked,
   "/news": latest(weeklies[0]?.date, briefingDates.at(-1)), "/this-week": agendaJson.checked,
   "/compare": latest(comparisonJson.updated, partiesJson.updated),
-  "/ballot": ballotJson.checked, "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/abroad": abroadJson.checked, "/bills": billsJson.checked, "/glossary": glossaryJson.checked,
+  "/party-history": historyJson.checked, "/timeline": latest(timelineJson.checked, recentJson.checked), "/opposition": oppositionJson.checked, "/abroad": abroadJson.checked, "/bills": billsJson.checked, "/glossary": glossaryJson.checked,
   "/start": journeysJson.checked, "/results": resultsJson.updated, "/government": latest(formationJson.checked, governmentJson.checked), "/government/how-it-could-end": endingsJson.checked, "/coalition-builder/get-to-may-9": may9Json.checked, "/government/agreements": agreementsJson.checked,
   "/corrections": latest(...(correctionsJson as { entries: { date: string }[] }).entries.map((e) => e.date)),
   "/results/voters": votersJson.checked,
@@ -81,7 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const statics = [
     "/",
     ...NAV.map((n) => canonicalNavPath(n.href)),
-    "/polls",
     "/parties",
     "/news",
     "/results",

@@ -75,7 +75,7 @@ describe("forecast scorecard", () => {
       expect(html).toContain('id="scorecard"');
       const note = render(createElement(ForecastScoreNoteView, { context: context(), lang }));
       expect(note).toContain('data-testid="about-forecast-note"');
-      expect(note).toContain("#scorecard");
+      expect(note).toContain("/results#forecast");
     }
   });
 

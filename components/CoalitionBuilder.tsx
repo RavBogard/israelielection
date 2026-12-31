@@ -90,12 +90,12 @@ function PollNote({ poll, lang, dict }: { poll: Poll; lang: Lang; dict: PageDict
       ) : poll.id === AVERAGE_ID ? (
         <>
           {rich(T.noteAverage(mainPolls.length, mainPolls.map((p) => `${pollsterText(p.pollster, lang).text} ${shortDate(p.published, lang)}`).join(", ")))}
-          <Link href={lang !== "en" ? `/${lang}/polls#method` : "/polls#method"}>{T.noteMethod}</Link>. {T.noteByBloc}
+          <Link href={editionPath("/polls", lang)!}>{T.noteMethod}</Link>. {T.noteByBloc}
         </>
       ) : poll.id === FORECAST_ID ? (
         <>
           {rich(T.noteForecast(mediumDate(poll.published, lang), forecast.majority.net))}
-          <Link href={lang !== "en" ? `/${lang}/forecast` : "/forecast"}>{T.noteForecastMethod}</Link>. {T.noteByBloc}
+          <Link href={editionPath("/forecast", lang)!}>{T.noteForecastMethod}</Link>. {T.noteByBloc}
         </>
       ) : (
         <>{rich(T.notePoll(pollLabel(poll, lang), mediumDate(poll.published, lang)))}{T.noteByBloc}</>

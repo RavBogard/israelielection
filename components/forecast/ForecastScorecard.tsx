@@ -31,7 +31,7 @@ export function scorecardFor(context: SharedSeatContext | null): Scorecard | nul
  * /forecast#scorecard: the locked forecast against the official seats (Daniel, 2026-10-28). Renders nothing until the
  * shared seat context is official, so it publishes itself the moment the certified allocation arrives.
  */
-export default function ForecastScorecard({ context, lang }: { context: SharedSeatContext | null; lang: Lang }) {
+export default function ForecastScorecard({ context, lang, brief }: { context: SharedSeatContext | null; lang: Lang; /** Leaves out the official grid, which /results already leads with, and the tables behind the drawings. */ brief?: boolean }) {
   const s = scorecardFor(context);
   if (!s || !context) return null;
   const t = SCORECARD[lang], rtl = isRtl(lang);
@@ -80,7 +80,7 @@ export default function ForecastScorecard({ context, lang }: { context: SharedSe
     <section id="scorecard" className="scorecard" aria-labelledby="sc-h" data-testid="forecast-scorecard" data-seat-revision={s.officialRevision}>
       <h2 id="sc-h" className="sec-h">{t.h}</h2>
       <div className="sc-grids">
-        {([[t.gridForecast, forecastBloc, "forecast"], [t.gridOfficial, officialBloc, "official"]] as const).map(([title, seats, key]) => (
+        {([[t.gridForecast, forecastBloc, "forecast"], [t.gridOfficial, officialBloc, "official"]] as const).slice(0, brief ? 1 : 2).map(([title, seats, key]) => (
           <figure key={key} data-testid={`scorecard-grid-${key}`}>
             <figcaption className="pn-lbl">{title}</figcaption>
             <SeatGrid segments={blocSegments(seats)} labelRule rtl={rtl} lang={lang} title={title} />
@@ -119,6 +119,7 @@ export default function ForecastScorecard({ context, lang }: { context: SharedSe
         </ul>
       </figure>
 
+      {!brief && <>
       <div className="table-scroll">
         <table className="data-table fc-table" data-testid="scorecard-lists">
           <thead><tr><th scope="col">{t.cols.list}</th><th scope="col" className="num">{t.cols.forecast}</th><th scope="col" className="num">{t.cols.range}</th><th scope="col" className="num">{t.cols.official}</th><th scope="col" className="num">{t.cols.miss}</th><th scope="col">{t.cols.inside}</th><th scope="col">{t.cols.threshold}</th></tr></thead>
@@ -154,6 +155,7 @@ export default function ForecastScorecard({ context, lang }: { context: SharedSe
           </tbody>
         </table>
       </div>
+      </>}
 
       <h3 className="sec-h3 fc-sub">{t.compareH}</h3>
       <div className="table-scroll">

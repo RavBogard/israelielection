@@ -199,7 +199,7 @@ export default async function EmbedPage({
       </p>
       <EmbedFooter
         lang={lang}
-        path={kind === "average" ? "/polls" : "/results"}
+        path={kind === "average" ? "/results#polls" : "/results"}
         asOf={kind === "average" ? poll.published : context ? (context.countSourceUpdatedAt ?? context.updatedAt) : poll.published}
         dateLine={
           kind === "average"

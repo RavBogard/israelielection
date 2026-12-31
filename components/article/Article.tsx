@@ -340,7 +340,7 @@ export function Chart({
       )}
       {vm && (
         <p className="fig-src cs vm-link">
-          <a href={vm.href} hrefLang="en">
+          <a href={editionPath(vm.href, lang) ?? vm.href}>
             {lang === "en" ? vm.text : words.mapLink}
           </a>
         </p>

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
 import { finalResult } from "./final-result";
 import { campaignArchived, decidedSeats } from "./campaign-archive";
+import { existsSync } from "node:fs";
+import { FOLDS } from "./folds";
+import { editionPath, LANGS } from "./i18n";
 import { NAV } from "./site";
 import { scorecardFor } from "@/components/forecast/ForecastScorecard";
 import type { SharedSeatContext } from "./election-lifecycle/types";
@@ -17,8 +20,23 @@ describe("pages folded or archived (Daniel, 2026-12-30)", () => {
       expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to}`, permanent: false });
       expect(NAV.map((n) => n.href)).not.toContain(from);
     }
-    // The archived pages keep their own addresses.
-    for (const p of ["/polls", "/forecast", "/ballot"]) expect(rules.map((r) => r.source)).not.toContain(p);
+  });
+  it("sends every folded page, in every language, to a page that exists and never to another folded one", async () => {
+    const rules = await (nextConfig as unknown as { redirects: () => Promise<{ source: string; destination: string; permanent?: boolean }[]> }).redirects();
+    for (const [from, to] of Object.entries(FOLDS)) {
+      expect(rules).toContainEqual({ source: from, destination: to, permanent: false });
+      expect(rules).toContainEqual({ source: `/:lang(he|ar|fa|de|fr|zh)${from}`, destination: `/:lang${to === "/" ? "" : to}`, permanent: false });
+      const page = to.split("#")[0];
+      expect(FOLDS[page], to).toBeUndefined();
+      for (const lang of LANGS) {
+        const root = lang === "en" ? "app/(en)" : `app/(${lang})/${lang}`;
+        expect(existsSync(`${root}${page}/page.tsx`), `${lang}${page}`).toBe(true);
+        expect(existsSync(`${root}${from}/page.tsx`), `${lang}${from}`).toBe(false);
+        expect(editionPath(from, lang)).toBe(lang === "en" ? to : `/${lang}${to === "/" ? "" : to}`);
+      }
+      expect(NAV.map((n) => n.href)).not.toContain(from);
+    }
+    expect(editionPath("/polls?poll=x#browser", "de")).toBe("/de/results?poll=x#polls");
   });
   it("scores the forecast against the final result when the automatic record missed it, and not before", () => {
     const before = Date.parse("2026-11-03T12:00:00Z"), after = Date.parse("2026-12-30T12:00:00Z");

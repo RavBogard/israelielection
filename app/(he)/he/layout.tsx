@@ -105,7 +105,7 @@ export default async function HebrewLayout({ children }: { children: ReactNode }
             {children}
           </main>
           <ChromeGate>
-          <SiteFooter lang="he" description={t.description} groups={GROUPS} utilities={FOOT_UTILITIES} closed={closedBy(pollsClose)} governing={!!government} />
+          <SiteFooter lang="he" description={t.description} groups={GROUPS} utilities={FOOT_UTILITIES} closed={closedBy(pollsClose)} />
           </ChromeGate>
         </SeatContextProvider></HebrewProvider>
       </body>

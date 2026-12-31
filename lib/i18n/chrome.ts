@@ -4,7 +4,6 @@
  * Hebrew is written fresh in Israeli political-media Hebrew (STYLE.md; Daniel, 2026-10-06), doing each English
  * element's job. Daniel reviews it here, in one place. `he` is typed as `typeof en`, so both carry the same keys.
  */
-import { currentElection } from "@/lib/political-record/elections";
 import type { Lang } from "./index";
 import { editionText } from "./edition-text";
 import { heText } from "./he-text";
@@ -95,7 +94,7 @@ export type Chrome = typeof en;
  * step), plus the parties by name (filled in by the layout from the party data). Results joins once polls close, as
  * in English.
  */
-type HeItem = { href: string; label: string; description: string; short?: string; hrefLang?: Lang; afterClose?: true; menu?: "campaign" | "governing" };
+type HeItem = { href: string; label: string; description: string; short?: string; hrefLang?: Lang; afterClose?: true };
 export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
   {
     id: "government",
@@ -142,10 +141,6 @@ export const HE_NAV_GROUPS: { id: string; label: string; items: HeItem[] }[] = [
     items: [
       { href: "/he/results", label: "תוצאות", afterClose: true, description: "ספירת הקולות בליל הבחירות, עם המקור ושעת העדכון." },
       { href: "/he/polls-now", label: "אילו הבחירות נערכו היום", afterClose: true, description: "סקרי מנדטים מאז הבחירות, לצד התוצאות האמיתיות." },
-      { href: `/he/elections/${currentElection().id}`, label: "ארכיון בחירות 2026", menu: "governing", description: "סקרי מערכת הבחירות, התחזית שלנו וכל הרשימות." },
-      { href: "/he/polls", label: "סקרים", menu: "campaign", description: "כל סקרי המנדטים של מערכת הבחירות וממוצע הסקרים העדכני." },
-      { href: "/he/forecast", label: "התחזית", menu: "campaign", description: "תחזית המנדטים של האתר, איך חישבנו אותה ואיך היא תיבחן." },
-      { href: "/he/ballot", label: "כל הרשימות שהוגשו", menu: "campaign", description: "כל הרשימות שהגישו מועמדות, גם הקטנות, ומצב כל אחת." },
     ],
   },
   {

@@ -1,6 +1,7 @@
 import path from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { FOLDS } from "./lib/folds";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
@@ -75,6 +76,11 @@ const nextConfig: NextConfig = {
       ...[["/coalition", "/coalition-builder"], ["/coalitionbuilder", "/coalition-builder"], ["/coalition_builder", "/coalition-builder"], ["/votemap", "/vote-map"], ["/vote_map", "/vote-map"]].flatMap(([source, destination]) => [
         { source, destination, permanent: true },
         { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination}`, permanent: true },
+      ]),
+      // Pages folded into fuller ones, in every language (Daniel, 2026-12-31): lib/folds.ts.
+      ...Object.entries(FOLDS).flatMap(([source, destination]) => [
+        { source, destination, permanent: false },
+        { source: `/:lang(he|ar|fa|de|fr|zh)${source}`, destination: `/:lang${destination === "/" ? "" : destination}`, permanent: false },
       ]),
       {
         source: "/issues/not-on-ballot",

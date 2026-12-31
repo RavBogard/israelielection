@@ -92,7 +92,7 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
   const one=context ? (n:number)=>String(n) : (n:number)=>seatFigure(n, lang);
   const P = profileText[lang];
   const he = lang !== "en";
-  const href = (en: string) => (he ? editionPath(en, lang) ?? en : en);
+  const href = (en: string) => editionPath(en, lang) ?? en;
   /** A party field in the page's edition: the English string as is, or the Hebrew overlay's Localized. */
   const pt = (field: string, english: string): Txt => (he ? partyText(p, field, lang) : english);
   const color = partyColor(p.id);
@@ -377,9 +377,9 @@ export default function PartyProfile({ party: p, lang = "en", context: selected,
                 </>
               )}
               <p className="pp-links">
-                <Link href={`/parties#${p.id}`}>{P.links.map}</Link>
-                <Link href={`/party-history#${p.id}`}>{P.links.tree}</Link>
-                <Link href={`/ballot#${p.id}`}>{P.links.ballot}</Link>
+                <Link href={href(`/parties#${p.id}`)}>{P.links.map}</Link>
+                <Link href={href(`/party-history#${p.id}`)}>{P.links.tree}</Link>
+                <Link href={href("/ballot")}>{P.links.ballot}</Link>
                 <Link href={href("/coalition-builder")}>{P.links.builder}</Link>
               </p>
             </section>

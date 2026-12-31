@@ -19,7 +19,7 @@ import { Chart, Positions, positionsTranslated } from "../article/Article";
 import WhatIf from "../article/WhatIf";
 import BallotLead from "../article/BallotLead";
 /** A small text renderer, never MDX/eval. Links must already match the source invariants. */
-function inline(text: string): ReactNode[] {
+function inline(text: string, lang: Lang): ReactNode[] {
   const result: ReactNode[] = [];
   const re =
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)|\*\*((?:[^*]|\*(?!\*))+)\*\*|(?<![\w*])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?![\w*])/g;
@@ -28,11 +28,11 @@ function inline(text: string): ReactNode[] {
     result.push(text.slice(cursor, m.index));
     result.push(
       m[1] ? (
-        <a key={m.index} href={m[2]}>
-          {inline(m[1])}
+        <a key={m.index} href={editionPath(m[2], lang) ?? m[2]}>
+          {inline(m[1], lang)}
         </a>
       ) : m[3] ? (
-        <strong key={m.index}>{inline(m[3])}</strong>
+        <strong key={m.index}>{inline(m[3], lang)}</strong>
       ) : (
         <em key={m.index}>{m[4]}</em>
       ),
@@ -43,7 +43,7 @@ function inline(text: string): ReactNode[] {
   return result;
 }
 /** A paragraph, or a list when every line of the block is a list item, as in the English source. */
-function Prose({ text }: { text: string }) {
+function Prose({ text, lang }: { text: string; lang: Lang }) {
   const lines = text.split("\n").filter((l) => l.trim());
   for (const [Tag, mark] of [
     ["ul", /^- /],
@@ -53,16 +53,16 @@ function Prose({ text }: { text: string }) {
       return (
         <Tag>
           {lines.map((l) => (
-            <li key={l}>{inline(l.replace(mark, ""))}</li>
+            <li key={l}>{inline(l.replace(mark, ""), lang)}</li>
           ))}
         </Tag>
       );
-  return <p style={{ whiteSpace: "pre-line" }}>{inline(text)}</p>;
+  return <p style={{ whiteSpace: "pre-line" }}>{inline(text, lang)}</p>;
 }
 /** "Name. Role. Outlet. https://… . Date", as the source blocks join a quotation's credit, with the outlet as the link. */
 function Credit({ text, lang }: { text: string; lang: Lang }) {
   const m = /^(.+)\. (https?:\/\/\S+)\. (.+)$/.exec(text);
-  if (!m) return <>{inline(text)}</>;
+  if (!m) return <>{inline(text, lang)}</>;
   const cut = m[1].lastIndexOf(". ") + 2;
   const iso = /^\d{4}-\d\d-\d\d$/.test(m[3]);
   return (
@@ -100,7 +100,7 @@ export default function TranslatedBody({
           <h1>{title ?? translation.blocks[heading].text}</h1>
         )}
         {summary >= 0 && (
-          <p className="dek">{inline(translation.blocks[summary].text)}</p>
+          <p className="dek">{inline(translation.blocks[summary].text, lang)}</p>
         )}
         <p className="checked">
           {sourceCheckedText(lang)}{" "}
@@ -128,13 +128,13 @@ export default function TranslatedBody({
             if (block.kind === "heading")
               return (
                 <h2 key={block.id} id={block.anchor}>
-                  {inline(text)}
+                  {inline(text, lang)}
                 </h2>
               );
             if (block.kind === "quote")
               return (
                 <figure className="quote" key={block.id}>
-                  <blockquote>{inline(text)}</blockquote>
+                  <blockquote>{inline(text, lang)}</blockquote>
                   <figcaption>
                     {source.blocks[i - 1]?.kind === "attribution" && (
                       <Credit text={translation.blocks[i - 1].text} lang={lang} />
@@ -189,7 +189,7 @@ export default function TranslatedBody({
               );
             }
             return (
-              <Prose key={block.id} text={text} />
+              <Prose key={block.id} text={text} lang={lang} />
             );
           })}
         </div>

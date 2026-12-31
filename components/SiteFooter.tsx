@@ -13,9 +13,9 @@ import { FootSupport } from "./Support";
  * What the footer links to. It is short on purpose (Daniel, 2026-12-31): Start here and the first page of each menu group,
  * then the utilities. The menus and All resources list every page. Labels arrive already in the reader's language.
  */
-export function footerLinks(groups: readonly NavGroup[], utilities: readonly NavItem[], closed: boolean, governing: boolean) {
+export function footerLinks(groups: readonly NavGroup[], utilities: readonly NavItem[], closed: boolean) {
   const is = (n: NavItem, path: string) => n.href.endsWith(path);
-  const hubs = groups.filter((g) => g.id !== "lists").flatMap((g) => visibleNavItems(g.items, closed, "", governing).slice(0, 1));
+  const hubs = groups.filter((g) => g.id !== "lists").flatMap((g) => visibleNavItems(g.items, closed, "").slice(0, 1));
   return {
     sections: [...utilities.filter((n) => is(n, "/start")), ...hubs],
     // The nameplate above already links home.
@@ -24,9 +24,9 @@ export function footerLinks(groups: readonly NavGroup[], utilities: readonly Nav
 }
 
 /** Every edition's footer. `note` is an extra line an edition must carry, such as the machine-translation notice. */
-export default function SiteFooter({ lang = "en", description, groups, utilities, closed, governing, note }: { lang?: Lang; description: string; groups: readonly NavGroup[]; utilities: readonly NavItem[]; closed: boolean; governing: boolean; note?: ReactNode }) {
+export default function SiteFooter({ lang = "en", description, groups, utilities, closed, note }: { lang?: Lang; description: string; groups: readonly NavGroup[]; utilities: readonly NavItem[]; closed: boolean; note?: ReactNode }) {
   const t = chrome[lang];
-  const { sections, site } = footerLinks(groups, utilities, closed, governing);
+  const { sections, site } = footerLinks(groups, utilities, closed);
   const list = (items: readonly NavItem[]) => (
     <ul>
       {items.map((n) => (

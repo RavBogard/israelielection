@@ -70,7 +70,7 @@ export function newsData(date: string, title: string, description: string, publi
 /** The tables a page offers as a CSV download, for data search engines. */
 export const DATASETS = {
   results: { path: "/results", name: "Israel's 2026 Knesset election: votes and seats by list", description: "Votes and Knesset seats for every list in Israel's October 27, 2026 election, from the Central Elections Committee's official results, with the source and retrieval date in each row.", covers: ELECTION_DAY },
-  polls: { path: "/polls", name: "Polls of Israel's 2026 Knesset election: seats by list and pollster", description: "Published seat polls before Israel's October 27, 2026 election: pollster, publication date, fieldwork, list and projected seats, with a link to the source of each poll.", covers: "2026" },
+  polls: { path: "/results#polls", name: "Polls of Israel's 2026 Knesset election: seats by list and pollster", description: "Published seat polls before Israel's October 27, 2026 election: pollster, publication date, fieldwork, list and projected seats, with a link to the source of each poll.", covers: "2026" },
 } as const;
 export function datasetData(kind: keyof typeof DATASETS): string {
   const { path, name, description, covers } = DATASETS[kind];

@@ -8,7 +8,7 @@ const req = (path: string, headers: Record<string, string> = {}) => new NextRequ
 describe("proxy", () => {
   it("redirects to Arabic or Persian with the query intact", () => {
     for (const lang of ["ar", "fa"]) {
-      expect(proxy(req("/polls?poll=latest", { "accept-language": `${lang}-XX` }))?.headers.get("location")).toBe(`https://www.israelielection.org/${lang}/polls?poll=latest`);
+      expect(proxy(req("/vote-map?poll=latest", { "accept-language": `${lang}-XX` }))?.headers.get("location")).toBe(`https://www.israelielection.org/${lang}/vote-map?poll=latest`);
       expect(proxy(req("/", { cookie: `lang=${lang}`, "x-vercel-ip-country": "IL" }))?.headers.get("location")).toBe(`https://www.israelielection.org/${lang}`);
     }
   });
@@ -23,9 +23,9 @@ describe("proxy", () => {
     expect(proxy(req("/parties/likud", { "x-vercel-ip-country": "IL" }))?.headers.get("location")).toBe("https://www.israelielection.org/he/parties/likud");
   });
   it("passes the router's fetches and an English choice through", () => {
-    expect(proxy(req("/polls", { "x-vercel-ip-country": "IL", rsc: "1" }))).toBeUndefined();
-    expect(proxy(req("/polls", { "x-vercel-ip-country": "IL", "sec-fetch-dest": "empty" }))).toBeUndefined();
-    expect(proxy(req("/polls", { "x-vercel-ip-country": "IL", cookie: "lang=en" }))).toBeUndefined();
-    expect(proxy(req("/polls", { "x-vercel-ip-country": "US" }))).toBeUndefined();
+    expect(proxy(req("/vote-map", { "x-vercel-ip-country": "IL", rsc: "1" }))).toBeUndefined();
+    expect(proxy(req("/vote-map", { "x-vercel-ip-country": "IL", "sec-fetch-dest": "empty" }))).toBeUndefined();
+    expect(proxy(req("/vote-map", { "x-vercel-ip-country": "IL", cookie: "lang=en" }))).toBeUndefined();
+    expect(proxy(req("/vote-map", { "x-vercel-ip-country": "US" }))).toBeUndefined();
   });
 });
