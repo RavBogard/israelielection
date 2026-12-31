@@ -100,7 +100,7 @@ export function titleLines(text: string): { size: number; lines: string[] } {
 }
 
 /** What the home page's own picture says in place of a moment's words. */
-export type Told = { when: string; title: string; under: string[] };
+export type Told = { when: string; title: string; under: string[]; /** Leaves out the mark at 61, for a vote that does not need 61. */ unmarked?: true };
 
 export async function momentPicture(D: HallData, m: Moment, lang: Lang, own?: Told) {
   const g = GROUND[m.issue ? "now" : m.stop.era], S = seating(D, m), words = own ?? momentWords(D, m), he = lang === "he", told = DRAWN.includes(lang);
@@ -116,7 +116,7 @@ export async function momentPicture(D: HallData, m: Moment, lang: Lang, own?: To
     if (S.seats.length) S.seats.forEach((p, i) => svg.push(...Person(i, p, h.places[i].x, h.places[i].y, h.size, g)));
     else h.places.forEach((q, i) => svg.push(<ellipse key={i} cx={q.x} cy={q.y} rx={h.size * 0.36} ry={h.size * 0.14} fill={g.ink} fillOpacity={0.3} />));
     const y = h.inner + h.size * 0.75;
-    if (S.line) { svg.push(<line key="l" x1={W / 2} x2={W / 2} y1={0} y2={y} stroke={g.ink} strokeWidth={3} />); note("61", W / 2, y + 6, "61", "middle", 24); }
+    if (S.line && !own?.unmarked) { svg.push(<line key="l" x1={W / 2} x2={W / 2} y1={0} y2={y} stroke={g.ink} strokeWidth={3} />); note("61", W / 2, y + 6, "61", "middle", 24); }
     if (S.count != null) {
       const under = !told ? [] : own ? own.under : S.count ? [D.words.inGov] : [], from = y + 38, room = H - from - 6, size = Math.min(150, h.r * 1.05, (room - under.length * 27) / 0.8), top = from + Math.max(0, (room - size * 0.8 - under.length * 27) * 0.4);
       note("n", W / 2, top, <span style={{ fontFamily: "Frank Ruhl Libre", fontWeight: 700, fontSize: size, lineHeight: 0.8 }}>{String(S.count)}</span>);

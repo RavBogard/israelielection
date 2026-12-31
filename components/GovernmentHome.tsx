@@ -5,6 +5,7 @@ import { factionName } from "@/components/gov-graphics/names";
 import { factionsByRole, paint } from "@/components/gov-graphics/paint";
 import Src from "@/components/gov-graphics/Src";
 import EmailSignup from "@/components/weekly/EmailSignup";
+import { calls, callView } from "@/lib/calls";
 import { weeklies } from "@/lib/weekly";
 import WhatChanged from "@/components/WhatChanged";
 import opposition from "@/data/opposition.json";
@@ -71,6 +72,8 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
   const living = hallLangs.includes(lang) ? hallFrame(lang, today, moment) : null;
   const side = (
     <>
+      {/* First under the 120 seats, and only when there is an edition to open. Editions are in English. */}
+      {lang === "en" && weeklies[0]?.seats && <p className="gh-week"><Link href={`/news/${weeklies[0].date}`}><span>This week in 120 seats</span> {weeklies[0].title}</Link></p>}
       <ul className="gh-roles">{ROLES.filter((r) => seatsOf(r) > 0).map((r) => <li key={r} className={`gh-r-${r}`}><i aria-hidden="true" /><b>{n(seatsOf(r))}</b> <span>{gg.roles[r]}</span></li>)}</ul>
       <ul className="gh-links"><To lang={lang} path="/government#gio-who">{t.links.who}</To><To lang={lang} path="/opposition">{t.links.opposition}</To></ul>
       <Src lang={lang} list={[g.vote.source]} />
@@ -99,13 +102,10 @@ export default function GovernmentHome({ lang, today, news, moment }: { lang: La
       )}
       <div className="wrap">
 
-      {/* One line, and only when there is an edition to open. Editions are in English. */}
-      {lang === "en" && weeklies[0]?.seats && <p className="gh-week"><Link href={`/news/${weeklies[0].date}`}><span>This week in 120 seats</span> {weeklies[0].title}</Link></p>}
-
       <section className="gh-dates" aria-labelledby="gh-dates" data-testid="gh-lasts">
         <h2 id="gh-dates">{pageText(lang)("The dates that could end it")}</h2>
         <DeadlineBoard lang={lang} today={today} sources={false} compact />
-        <ul className="gh-links"><To lang={lang} path="/government/how-it-could-end">{t.lasts.link}</To><To lang={lang} path="/this-week">{pageText(lang)("This week in the Knesset")}</To></ul>
+        <ul className="gh-links"><To lang={lang} path="/government/how-it-could-end">{t.lasts.link}</To><To lang={lang} path="/this-week">{pageText(lang)("This week in the Knesset")}</To>{lang === "en" && calls.filter((c) => !callView(c.id, today)!.closed).slice(0, 1).map((c) => <li key={c.id}><Link href={`/call/${c.id}`}>Call the vote: {c.title}</Link></li>)}</ul>
       </section>
 
       <ul className="gh-tiles gh-questions">

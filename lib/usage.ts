@@ -5,7 +5,7 @@ import { GA_ID } from "./analytics";
  * pages, shares or signs up, or has been here before; useful_visit is sent once per visit, with the first reason met.
  * Only the kind of action is sent: never what the reader chose, typed or searched for.
  */
-export const TOOLS = ["builder", "vote_map", "compare", "members", "vote_test", "threshold", "search", "may_9"] as const;
+export const TOOLS = ["builder", "vote_map", "compare", "members", "vote_test", "threshold", "search", "may_9", "call_vote"] as const;
 export type Tool = (typeof TOOLS)[number];
 export type Share = "link" | "citation" | "embed";
 export type UsefulReason = "tool" | "pages" | "share" | "signup" | "returned";

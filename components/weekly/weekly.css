@@ -20,17 +20,6 @@
 .wk-steps button { font: 600 15px/1.25 var(--body); text-align: start; padding: 9px 12px; min-height: 48px; border: 1px solid var(--line-2); border-radius: var(--r); background: none; color: var(--text); cursor: pointer; }
 .wk-steps button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); background: var(--sheet); }
 .wk-steps small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-2); }
-.wk-seats svg { display: block; inline-size: 100%; max-inline-size: 520px; block-size: auto; margin-inline: auto; }
-.wk-seats text { fill: var(--ink); font-family: var(--body); }
-.wk-out { font-size: 12.5px; }
-.wk-n { font: 700 34px/1 var(--display) !important; }
-.wk-l { font: 600 14px/1 var(--body); }
-.wk-mid { stroke: var(--line-2); }
-.wk-p { transition: transform .75s cubic-bezier(.3,.75,.25,1), opacity .5s; }
-.wk-p path, .wk-p circle { fill: currentColor; stroke: color-mix(in srgb, currentColor 75%, #000); stroke-width: .9; }
-.wk-p circle { fill: color-mix(in srgb, currentColor 70%, #fff); }
-.wk-p.out { opacity: .42; }
-.wk-p .wk-ring { fill: none; stroke: var(--ink); stroke-width: 1.8; }
 .wk-issue .wk-say { margin: 14px 0 0; font-size: 17px; line-height: 1.55; }
 .wk-seats details { margin-top: 10px; }
 .wk-seats summary { cursor: pointer; font-weight: 600; font-size: 15px; min-height: 32px; }
@@ -43,7 +32,6 @@
 .wk-send { margin: 28px 0 0; }
 .wk-send .btn { background: var(--ink); color: var(--bg); padding: 11px 20px; }
 .wk-send span { margin-inline-start: 10px; font-weight: 600; overflow-wrap: anywhere; }
-@media (prefers-reduced-motion: reduce) { .wk-p { transition: none; } }
 
 .wk-signup { margin: 52px 0 0; padding: 22px 0 6px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 48px; }
 .wk-signup h2 { margin: 0 0 6px; font: 700 var(--fs-sec)/1.1 var(--display); color: var(--ink); }

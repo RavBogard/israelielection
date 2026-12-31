@@ -1,0 +1,13 @@
+/* 120 people on two sides (SeatSides.tsx): the weekly edition and Call the vote. */
+.seat-sides { display: block; inline-size: 100%; max-inline-size: 520px; block-size: auto; margin-inline: auto; }
+.seat-sides text { fill: var(--ink); font-family: var(--body); }
+.ss-out { font-size: 12.5px; }
+.ss-n { font: 700 34px/1 var(--display) !important; }
+.ss-l { font: 600 14px/1 var(--body); }
+.ss-mid { stroke: var(--line-2); }
+.ss-p { transition: transform .75s cubic-bezier(.3,.75,.25,1), opacity .5s; }
+.ss-p path, .ss-p circle { fill: currentColor; stroke: color-mix(in srgb, currentColor 75%, #000); stroke-width: .9; }
+.ss-p circle { fill: color-mix(in srgb, currentColor 70%, #fff); }
+.ss-p.out { opacity: .42; }
+.ss-p .ss-ring { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+@media (prefers-reduced-motion: reduce) { .ss-p { transition: none; } }

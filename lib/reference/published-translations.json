@@ -56144,7 +56144,7 @@
     {
       "id": "about",
       "lang": "he",
-      "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -56207,8 +56207,8 @@
           "text": "הכותרות נאספות אוטומטית מהפידים של כלי התקשורת. Claude כותב את הסיכום השבועי מתוך הרשומות של האתר עצמו ומתוך הדיווחים שמקושרים מתחת לכל פריט. הסיכום החליף תדריך יומי שכתב Gemini Flash 3.8. התדריך הסתיים בסוף דצמבר 2026 ונשאר בארכיון."
         },
         {
-          "id": "block-15-45d3c5cbacf7",
-          "text": "אני מאשר כל סיכום שבועי לפני שהוא מתפרסם, ומתקן אותו אם מתגלה בו טעות. התדריכים היומיים התפרסמו אוטומטית, ללא בדיקה אנושית שגרתית."
+          "id": "block-15-6e9dc48a197a",
+          "text": "כל סיכום שבועי מתפרסם אוטומטית, ואף אדם אינו קורא אותו קודם. Claude בודק כל עובדה מול המקורות המקושרים, ומעכב את הסיכום אם אי אפשר לאמת עובדה כלשהי. אני מתקן אותו אם מתגלה בו טעות. גם התדריכים היומיים התפרסמו אוטומטית, ללא בדיקה אנושית שגרתית."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -56248,10 +56248,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T17:47:44.608Z",
+      "publishedAt": "2026-12-31T08:53:49.144Z",
       "review": {
-        "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
-        "contentHash": "2c7e47b0b215376603b0ccb18fc9b62ed68a74700c1aec8954323b6614704dc7",
+        "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
+        "contentHash": "71036b534daac5cba2b2d2ddf08d22af8178e326799bcedd782a5c836db9b489",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -56376,7 +56376,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-45d3c5cbacf7",
+            "id": "block-15-6e9dc48a197a",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -56461,7 +56461,7 @@
     {
       "id": "about",
       "lang": "ar",
-      "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -56524,8 +56524,8 @@
           "text": "تُجلب العناوين آليًا من خلاصات وسائل الإعلام. يكتب Claude الملخص الأسبوعي من سجلات الموقع نفسه ومن التقارير المرتبطة أسفل كل بند. وقد حلّ محل ملخص يومي كان يكتبه Gemini Flash 3.8 وانتهى في أواخر ديسمبر 2026 وبقي في الأرشيف."
         },
         {
-          "id": "block-15-45d3c5cbacf7",
-          "text": "أوافق على كل ملخص أسبوعي قبل نشره، وأصححه إذا تبيّن فيه خطأ. أما الملخصات اليومية فكانت تُنشر آليًا دون مراجعة بشرية معتادة."
+          "id": "block-15-6e9dc48a197a",
+          "text": "يُنشر كل ملخص أسبوعي آليًا، ولا يقرؤه أحد قبل نشره. يراجع Claude كل معلومة في ضوء المصادر المرتبطة، ويوقف نشر الملخص إذا تعذّر التحقق من إحدى المعلومات. وأصححه إذا تبيّن فيه خطأ. وكانت الملخصات اليومية تُنشر آليًا أيضًا دون مراجعة بشرية معتادة."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -56565,10 +56565,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T17:47:44.620Z",
+      "publishedAt": "2026-12-31T08:53:49.154Z",
       "review": {
-        "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
-        "contentHash": "c1f556d13d76fbc7f4044c972a7349d558ca3004be7ef24014cdd245401d78cb",
+        "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
+        "contentHash": "62a2dcc645912fda730fa251ee438748f4407e44715a59d4842704c7c2fea728",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -56693,7 +56693,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-45d3c5cbacf7",
+            "id": "block-15-6e9dc48a197a",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -56778,7 +56778,7 @@
     {
       "id": "about",
       "lang": "fa",
-      "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -56841,8 +56841,8 @@
           "text": "عنوان‌ها خودکار از خوراک‌های رسانه‌ها گرفته می‌شوند. Claude خلاصهٔ هفتگی را از داده‌های خود سایت و گزارش‌هایی که زیر هر مورد پیوند شده‌اند می‌نویسد. این خلاصه جای خلاصهٔ روزانه‌ای را گرفت که Gemini Flash 3.8 می‌نوشت، در اواخر دسامبر 2026 پایان یافت و در بایگانی مانده است."
         },
         {
-          "id": "block-15-45d3c5cbacf7",
-          "text": "من هر خلاصهٔ هفتگی را پیش از انتشار تأیید می‌کنم و اگر چیزی در آن نادرست باشد اصلاحش می‌کنم. خلاصه‌های روزانه خودکار و بدون بازبینی انسانی معمول منتشر می‌شدند."
+          "id": "block-15-6e9dc48a197a",
+          "text": "هر خلاصهٔ هفتگی خودکار منتشر می‌شود و کسی پیش از انتشار آن را نمی‌خواند. Claude هر واقعیت را با منابع پیوندشده می‌سنجد و اگر واقعیتی را نتوان تأیید کرد، خلاصه را منتشر نمی‌کند. اگر چیزی در آن نادرست باشد اصلاحش می‌کنم. خلاصه‌های روزانه هم خودکار و بدون بازبینی انسانی معمول منتشر می‌شدند."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -56882,10 +56882,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T17:47:44.621Z",
+      "publishedAt": "2026-12-31T08:53:49.155Z",
       "review": {
-        "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
-        "contentHash": "4e47caef5bc2d06441ea35230291c993be585945dcde2a0ab0960b8f58f81753",
+        "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
+        "contentHash": "6100f28a020598a302f9ff79a8c2d936e00daacec5a2c6ceb07c9635debf9f60",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57010,7 +57010,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-45d3c5cbacf7",
+            "id": "block-15-6e9dc48a197a",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57095,7 +57095,7 @@
     {
       "id": "about",
       "lang": "de",
-      "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -57158,8 +57158,8 @@
           "text": "Schlagzeilen werden automatisch aus den Feeds der Nachrichtenmedien abgerufen. Claude schreibt die Wochenübersicht aus den eigenen Daten der Website und den Berichten, die unter jedem Punkt verlinkt sind. Sie ersetzt ein tägliches Briefing von Gemini Flash 3.8, das Ende Dezember 2026 endete und im Archiv bleibt."
         },
         {
-          "id": "block-15-45d3c5cbacf7",
-          "text": "Ich gebe jede Wochenübersicht frei, bevor sie erscheint, und berichtige sie, wenn sich etwas als falsch erweist. Die täglichen Briefings erschienen automatisch, ohne regelmäßige Prüfung durch einen Menschen."
+          "id": "block-15-6e9dc48a197a",
+          "text": "Jede Wochenübersicht erscheint automatisch, und kein Mensch liest sie vorher. Claude prüft jede Tatsache anhand der verlinkten Quellen und hält die Übersicht zurück, wenn sich eine Tatsache nicht bestätigen lässt. Ich berichtige sie, wenn sich etwas als falsch erweist. Auch die täglichen Briefings erschienen automatisch, ohne regelmäßige Prüfung durch einen Menschen."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -57199,10 +57199,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T17:47:44.627Z",
+      "publishedAt": "2026-12-31T08:53:49.156Z",
       "review": {
-        "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
-        "contentHash": "6161888a93b1a027300ef120d9ed53cd6cae6dedfa1ac29c9cd36c9e753013e4",
+        "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
+        "contentHash": "f6a0163e8732a7f3c1383f934a2d5ccb96761c189d86e96332f1b846452f4aea",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57327,7 +57327,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-45d3c5cbacf7",
+            "id": "block-15-6e9dc48a197a",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57412,7 +57412,7 @@
     {
       "id": "about",
       "lang": "fr",
-      "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -57475,8 +57475,8 @@
           "text": "Les titres sont récupérés automatiquement dans les flux des médias. Claude rédige le résumé de la semaine à partir des données du site et des articles liés sous chaque point. Il a remplacé un résumé quotidien rédigé par Gemini Flash 3.8, arrêté à la fin de décembre 2026, et qui reste dans les archives."
         },
         {
-          "id": "block-15-45d3c5cbacf7",
-          "text": "J'approuve chaque résumé hebdomadaire avant sa publication et je le corrige si quelque chose se révèle faux. Les résumés quotidiens étaient publiés automatiquement, sans relecture humaine systématique."
+          "id": "block-15-6e9dc48a197a",
+          "text": "Chaque résumé hebdomadaire est publié automatiquement, sans que personne ne le lise auparavant. Claude vérifie chaque fait à partir des sources en lien et retient le résumé si un fait ne peut pas être confirmé. Je le corrige si quelque chose se révèle faux. Les résumés quotidiens étaient eux aussi publiés automatiquement, sans relecture humaine systématique."
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -57516,10 +57516,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T17:47:44.629Z",
+      "publishedAt": "2026-12-31T08:53:49.158Z",
       "review": {
-        "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
-        "contentHash": "421c8b2c81cc8ce2ec53ec6339ac8b0de8408f5ca65a9344b2ab45dc5bb3d2d1",
+        "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
+        "contentHash": "19b720b7dcbb16d679422d78c39522579f792bfc39c9feeb784276c7a7edf9ae",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57644,7 +57644,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-45d3c5cbacf7",
+            "id": "block-15-6e9dc48a197a",
             "supported": true,
             "complete": true,
             "negationPreserved": true,
@@ -57729,7 +57729,7 @@
     {
       "id": "about",
       "lang": "zh",
-      "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
+      "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
       "blocks": [
         {
           "id": "block-0-37150c3a9233",
@@ -57792,8 +57792,8 @@
           "text": "新闻标题自动取自各新闻媒体的订阅源。Claude 根据本站自己的记录和每项内容下方链接的报道撰写每周摘要。它取代了由 Gemini Flash 3.8 撰写的每日摘要；每日摘要已于2026年12月底停止，仍保留在存档中。"
         },
         {
-          "id": "block-15-45d3c5cbacf7",
-          "text": "每期每周摘要都经我批准后才发布，如发现有误，我会更正。每日摘要当时是自动发布的，没有例行的人工审核。"
+          "id": "block-15-6e9dc48a197a",
+          "text": "每期每周摘要都自动发布，发布前没有人工审阅。Claude会对照所链接的来源核查每一项事实；如有事实无法核实，摘要就不会发布。如发现有误，我会更正。每日摘要当时也是自动发布的，没有例行的人工审核。"
         },
         {
           "id": "block-16-8e6b3a42d606",
@@ -57833,10 +57833,10 @@
         }
       ],
       "status": "published",
-      "publishedAt": "2026-12-30T17:47:44.631Z",
+      "publishedAt": "2026-12-31T08:53:49.159Z",
       "review": {
-        "sourceRevision": "a7c92da71313b451fe0364623e37d9625bbd0a45f4d68c1ae4a10e2c36417151",
-        "contentHash": "db86ca1ee768c5dac391933b07a6479309e80064c237e9dc347c649f583b9b3f",
+        "sourceRevision": "ba97e400708c56b2ccfa4b9be9fd197f04233356bd8ffbe794619e4c40400f9c",
+        "contentHash": "2e2aa06801dce96bf9e6ebf7373a7c2d127eeeb0144356713edb645901657cb0",
         "model": "claude-opus-5-6",
         "verdict": "supported",
         "blocks": [
@@ -57961,7 +57961,7 @@
             "reasonCode": "none"
           },
           {
-            "id": "block-15-45d3c5cbacf7",
+            "id": "block-15-6e9dc48a197a",
             "supported": true,
             "complete": true,
             "negationPreserved": true,

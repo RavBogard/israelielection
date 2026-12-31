@@ -30,6 +30,7 @@ import { COMMUNITIES, GUIDES, ISSUES } from "@/lib/articles";
 import {canonicalNavPath,canonicalNavPaths} from "@/lib/navigation";
 import { NAV } from "@/lib/site";
 import { languages } from "@/lib/canonical";
+import { calls } from "@/lib/calls";
 import { weeklies, weeklyOn } from "@/lib/weekly";
 import { ELECTIONS } from "@/lib/political-record/elections";
 import { members } from "@/lib/knesset";
@@ -98,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const dynamic = [
     ...weeklies.map((w) => `/news/${w.date}`),
+    ...calls.map((c) => `/call/${c.id}`),
     ...briefingDates.map(date=>`/news/${date}`),
     ...partiesJson.parties.map((p) => `/parties/${p.id}`),
     ...members.map(memberPath),
@@ -112,8 +114,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) => {
     const modified = lastModified(path);
     // The editions the page itself links to with hreflang, so one still waiting for its translation is left out.
-    // A weekly summary is in English only, whichever edition it is opened from.
-    const editions = weeklyOn(path.replace("/news/", "")) ? null : languages(path);
+    // A weekly summary and a vote to call are in English only.
+    const editions = weeklyOn(path.replace("/news/", "")) || path.startsWith("/call/") ? null : languages(path);
     if (!editions) return [{ url: url(path), lastModified: modified }];
     const alternates = { languages: Object.fromEntries(Object.entries(editions).map(([lang, p]) => [lang, url(p)])) };
     return Object.entries(editions).filter(([lang]) => lang !== "x-default").map(([, p]) => ({ url: url(p), lastModified: modified, alternates }));

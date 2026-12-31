@@ -29,7 +29,7 @@ export const weeklies = indexJson as Weekly[];
 export const weeklyOn = (date: string) => weeklies.find((w) => w.date === date);
 export const weeklyUrl = (w: Pick<Weekly, "date">) => `${SITE}/news/${w.date}`;
 export const weeklySpan = (w: Weekly) => (w.note ? longDate(w.date) : `${longDate(w.from).replace(/, \d{4}$/, w.from.slice(0, 4) === w.to.slice(0, 4) ? "" : "$&")} to ${longDate(w.to)}`);
-export const CHECKED = "Written by Claude from the site's own records and the linked reports, and read by Rabbi Daniel Bogard before it goes out. If something is wrong, please use the corrections page.";
+export const CHECKED = "Written by Claude from the site's own records and the linked reports, and checked against them before it is published. If something is wrong, please use the corrections page.";
 
 /** The week's votes as bars, for the email and plain text, where the seats cannot move. */
 const barsOf = (w: Weekly): WeeklyFigure | undefined => w.figure ?? (w.seats && { title: "The week in the Knesset’s 120 seats", rows: w.seats.flatMap((s) => { const v = votes.find((x) => x.id === s.vote); return v ? [{ label: `${s.title}. ${s.text}`, for: v.for.length, against: v.against.length }] : []; }) });

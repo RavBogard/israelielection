@@ -6,7 +6,7 @@ import { hallData } from "@/lib/hall/build";
 import { israelDate } from "@/lib/home-since";
 import { resultsNow } from "@/lib/results-live";
 import { CHECKED, type Weekly } from "@/lib/weekly";
-import { BOX, weekSteps } from "@/lib/weekly-seats";
+import { weekSteps } from "@/lib/weekly-seats";
 import SendThis from "./SendThis";
 import WeekSeats from "./WeekSeats";
 import "./weekly.css";
@@ -19,7 +19,7 @@ export default function WeeklyIssue({ w, level = 2 }: { w: Weekly; level?: 2 | 3
   const ahead = next?.moment && findMoment(hallData("en", israelDate(resultsNow())), next.moment);
   return (
     <div className="wk-issue" lang="en" dir="ltr">
-      {week && <WeekSeats steps={week.steps} colors={week.colors} box={BOX} />}
+      {week && <WeekSeats steps={week.steps} colors={week.colors} />}
       {w.figure && (
         <figure>
           <figcaption>{w.figure.title}</figcaption>
