@@ -1,6 +1,6 @@
 name: Next-election polls
 
-# Seat polls taken since the October 27, 2026 election, for /polls-now. Reads Wikipedia's table once a day into
+# Seat polls taken since the October 27, 2026 election, for /government/how-it-could-end#polls. Reads Wikipedia's table once a day into
 # data/next-election-polls.json. Polls that pass the validator are committed to main (Vercel redeploys); polls that
 # fail it go to one rolling review PR. The campaign's importer (polls.yml) stays manual, and data/polls.json stays frozen.
 on:

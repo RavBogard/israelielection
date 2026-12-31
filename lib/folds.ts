@@ -16,6 +16,9 @@ export const FOLDS: Readonly<Record<string, string>> = {
   "/opposition": "/parties#opposition",
   "/party-history": "/parties#family-tree",
   "/parliament": "/parties#members",
+  // The government: each dated promise under the government in office, and the polls under whether it lasts.
+  "/government/agreements": "/government#agreements",
+  "/polls-now": "/government/how-it-could-end#polls",
 };
 
 /** Pages whose own fragments moved with them, so a link to one still lands on it. */
@@ -36,5 +39,7 @@ export const FOLD_TITLES: Readonly<Record<string, { en: string; he: string }>> =
   "/results/voters": { en: "How Israel voted", he: "איך הצביעה ישראל" },
   "/opposition": { en: "The opposition", he: "האופוזיציה" },
   "/party-history": { en: "Party family tree", he: "אילן היוחסין של המפלגות" },
+  "/government/agreements": { en: "The coalition agreements", he: "ההסכמים הקואליציוניים" },
+  "/polls-now": { en: "If Israel voted today", he: "אילו הבחירות נערכו היום" },
   "/parliament": { en: "Members and votes", he: "חברי הכנסת והצבעותיהם" },
 };

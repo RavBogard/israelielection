@@ -25,7 +25,7 @@ const Figure = ({ issue }: { issue: IssueSlug }) => {
       {clauses.length > 0 && (
         <div className="ix-agreed">
           <h3>What the government agreed</h3>
-          <ul>{clauses.map((c) => <li key={c.id}><Link href={`/government/agreements#c-${c.id}`}>{c.title}</Link></li>)}</ul>
+          <ul>{clauses.map((c) => <li key={c.id}><Link href={`/issues/${issue}`}>{c.title}</Link></li>)}</ul>
         </div>
       )}
     </>

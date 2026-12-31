@@ -23,7 +23,7 @@ describe.each(LANGS)("%s government home", (lang) => {
     for (const id of ["gh-who", hallLangs.includes(lang) ? "living-hall" : "government-chamber", "gh-lasts", "deadline-board", "gh-holds", "gh-strains", "gh-next", "gh-ends", "what-changed"]) expect(html).toContain(`data-testid="${id}"`);
     expect(html.match(/<h1/g)).toHaveLength(1);
     const edition = lang === "en" ? "" : `/${lang}`;
-    for (const page of ["/government/agreements", "/government/how-it-could-end", "/parties#opposition", "/government#gio-tensions", "/government#gio-dates", "/coalition-builder", "/coalition-builder/get-to-may-9"]) expect(html).toContain(`href="${edition}${page}"`);
+    for (const page of ["/government#agreements", "/government/how-it-could-end", "/parties#opposition", "/government#gio-tensions", "/government#gio-dates", "/coalition-builder", "/coalition-builder/get-to-may-9"]) expect(html).toContain(`href="${edition}${page}"`);
     expect(html).not.toMatch(/undefined|NaN/);
   });
   it("puts today's question and answer in the page itself, so the words never wait for the hall's record", () => {
