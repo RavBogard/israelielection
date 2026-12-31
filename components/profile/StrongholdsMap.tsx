@@ -1,4 +1,5 @@
 import context from "@/public/vote-map/context.json";
+import { localFigure } from "@/lib/i18n/figures";
 import { project } from "@/lib/votemap";
 import type { Lang } from "@/lib/i18n";
 import profileText from "@/lib/i18n/profile";
@@ -38,7 +39,7 @@ export default function StrongholdsMap({ data, color, name, lang = "en" }: { dat
   };
   const named = data.dots
     .filter((d) => d.labelled)
-    .map((d) => ({ d, cx: px(d.x), cy: py(d.y), text: `${d.name} ${(d.share * 100).toFixed(1)}%` }))
+    .map((d) => ({ d, cx: px(d.x), cy: py(d.y), text: `${d.name} ${localFigure(`${(d.share * 100).toFixed(1)}%`, lang)}` }))
     .sort((a, b) => a.cy - b.cy)
     .map((n) => ({ ...n, left: n.cx < mid, ly: n.cy, lx: 0 }));
   for (const left of [true, false]) {
@@ -52,7 +53,7 @@ export default function StrongholdsMap({ data, color, name, lang = "en" }: { dat
   }
   return (
     <div className="pp-mapwrap">
-      <svg className="pp-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={P.aria(name, data.table.filter((t) => t.kind === "top").map((t) => `${t.name} ${(t.share * 100).toFixed(1)}%`).join(", "))}>
+      <svg className="pp-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={P.aria(name, data.table.filter((t) => t.kind === "top").map((t) => `${t.name} ${localFigure(`${(t.share * 100).toFixed(1)}%`, lang)}`).join(", "))}>
         <path className="wb" d={ring(ctx.westBank)} />
         <path className="gaza" d={ring(ctx.gaza)} />
         {plain.map((d) => (
@@ -76,7 +77,7 @@ export default function StrongholdsMap({ data, color, name, lang = "en" }: { dat
           {data.table.map((t) => (
             <tr key={t.name} className={t.kind}>
               <th scope="row">{t.kind === "national" ? P.national : he ? <span lang="en" dir="ltr">{t.name}</span> : t.name}</th>
-              <td>{(t.share * 100).toFixed(1)}%</td>
+              <td>{localFigure(`${(t.share * 100).toFixed(1)}%`, lang)}</td>
             </tr>
           ))}
         </tbody>

@@ -1,4 +1,5 @@
 import { partiesData, pollsData } from "@/lib/data";
+import { localFigure } from "@/lib/i18n/figures";
 import { httpUrl, mediumDate } from "@/lib/format";
 import { pollLabel } from "@/lib/polls";
 import type { Lang } from "@/lib/i18n";
@@ -16,7 +17,7 @@ export function PollSources({ lang = "en" }: { lang?: Lang }) {
     <b>{pollLabel(p, lang)}</b>{" "}{ui(lang, "Published {0}", mediumDate(p.published, lang))}
     {p.fieldwork && <>, {ui(lang, "Fieldwork")}: <En>{p.fieldwork}</En></>}
     {p.n && <>; {ui(lang, "Sample: {0}", p.n)}</>}
-    {p.margin && <>; {ui(lang, "Margin of error")}: <bdi dir="ltr">{p.margin}</bdi></>}
+    {p.margin && <>; {ui(lang, "Margin of error")}: <bdi dir="ltr">{localFigure(p.margin, lang)}</bdi></>}
     {p.via && <>, <En>{p.via}</En></>}
     {httpUrl(p.url) && <>: <a href={httpUrl(p.url)!} target="_blank" rel="noopener" lang="en" dir="ltr">{p.url!.replace(/^https?:\/\/(www\.)?/, "")}</a></>}
     {p.note && <>. <En>{p.note}</En></>}

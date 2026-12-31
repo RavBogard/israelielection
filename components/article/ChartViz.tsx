@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import { localFigure } from "@/lib/i18n/figures";
 import { widgetText } from "@/lib/i18n/widgets";
 
 import type { Chart, ChartRow } from "@/lib/articles";
@@ -20,8 +21,11 @@ export type LabeledChart = Chart & {
   labels?: Record<string, string>;
   lang?: Lang;
 };
-export const chartText = (c: LabeledChart, text: string) =>
-  c.labels?.[text] ?? text;
+export const chartText = (c: LabeledChart, text: string) => {
+  const shown = c.labels?.[text] ?? text;
+  // A bare figure ("3.75%") has no translation; it only needs the reader's decimal and thousands marks.
+  return shown === text && /^[\d.,%+−\-\s]+$/.test(text) ? localFigure(text, c.lang) : shown;
+};
 
 /*
  * Visual forms for a data/charts table; lib/chart-form.ts decides which one a table takes. The

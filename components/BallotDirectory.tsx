@@ -151,7 +151,7 @@ export default function BallotDirectory({
                         }
                       : undefined
                   }
-                  title={`${name(l).text}${s > 0 ? `: ${seatFigure(s)} ${t.seats}` : ""}`}
+                  title={`${name(l).text}${s > 0 ? `: ${seatFigure(s, lang)} ${t.seats}` : ""}`}
                 >
                   <span className="bd-letters" lang="he" dir="rtl">
                     {l.letters}
@@ -159,7 +159,7 @@ export default function BallotDirectory({
                   <span className="bd-name" lang={name(l).lang} dir="auto">
                     {slipName(name(l).text)}
                   </span>
-                  {s > 0 && <span className="bd-seats">{seatFigure(s)}</span>}
+                  {s > 0 && <span className="bd-seats">{seatFigure(s, lang)}</span>}
                 </a>
               </li>
             );

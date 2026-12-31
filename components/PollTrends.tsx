@@ -12,9 +12,9 @@ import {pollsterName} from "./polls/names";
 import {alignTrend,lineSegments,nearestDateIndex,seatTicks,trendSummary,zoomSeatDomain} from "@/lib/poll-chart";
 export type TrendPanel={id:string;name:string;short?:string;bloc:BlocId;trend:{date:string;avg:number;n:number}[];dots:{date:string;seats:number;pollster:string;ref:boolean;dateUncertain?:boolean}[]};
 const H=176,PAD={l:34,r:12,t:14,b:26},DAY=86400_000;
-const value=(n:number,below="below")=>n===0?below:seatFigure(n);
+const value=(n:number,below="below",lang:Lang="en")=>n===0?below:seatFigure(n,lang);
 function Panel({p,dates,from,to,yMax,zoomed,lang}:{p:TrendPanel;dates:string[];from:string;to:string;yMax:number;zoomed:boolean;lang:Lang}){
- const he=lang!=="en",T=POLLS[lang],t=T.trends,v=(n:number)=>value(n,T.common.below),sd=(d:string)=>shortDate(d,lang);
+ const he=lang!=="en",T=POLLS[lang],t=T.trends,v=(n:number)=>value(n,T.common.below,lang),sd=(d:string)=>shortDate(d,lang);
  const ref=useRef<HTMLDivElement>(null);const [w,setW]=useState(0);const [inspection,setInspection]=useState(dates.length-1);
  useLayoutEffect(()=>{const el=ref.current;if(!el)return;const ro=new ResizeObserver(()=>setW(el.clientWidth));ro.observe(el);return()=>ro.disconnect();},[]);
  const points=alignTrend(p.trend,dates);const summary=trendSummary(points);const shown=points[Math.min(inspection,points.length-1)];
@@ -22,7 +22,7 @@ function Panel({p,dates,from,to,yMax,zoomed,lang}:{p:TrendPanel;dates:string[];f
  const t0=Date.parse(from),t1=Date.parse(to);const x=(date:string)=>PAD.l+(Date.parse(date)-t0)/Math.max(DAY,t1-t0)*(w-PAD.l-PAD.r);const y=(n:number)=>PAD.t+(high-n)/(high-low)*(H-PAD.t-PAD.b);const color=partyColor(p.id);
  const inspect=(px:number)=>setInspection(nearestDateIndex(dates,t0+(px-PAD.l)/Math.max(1,w-PAD.l-PAD.r)*(t1-t0)));
  return <figure className="pt-panel"><figcaption><span className="pt-name"><span className="sw" style={{background:color}}/>{p.name}</span></figcaption>
- <p className="pt-context">{summary.first&&summary.last?(he?<>{t.context.start}<b>{v(summary.first.avg!)} </b>({sd(summary.first.date)}{t.context.to}<b>{v(summary.last.avg!)}</b> ({sd(summary.last.date)}){t.context.change}<b><bdi dir="ltr">{summary.change!>0?"+":summary.change!<0?"−":""}{seatFigure(Math.abs(summary.change!))}</bdi>{t.context.seats}</b>.</>:<>Start <b>{value(summary.first.avg!)} </b>({shortDate(summary.first.date)}) to latest <b>{value(summary.last.avg!)}</b> ({shortDate(summary.last.date)}); change <b>{summary.change!>0?"+":summary.change!<0?"−":""}{seatFigure(Math.abs(summary.change!))} seats</b>.</>):t.noAverage}</p>
+ <p className="pt-context">{summary.first&&summary.last?(he?<>{t.context.start}<b>{v(summary.first.avg!)} </b>({sd(summary.first.date)}{t.context.to}<b>{v(summary.last.avg!)}</b> ({sd(summary.last.date)}){t.context.change}<b><bdi dir="ltr">{summary.change!>0?"+":summary.change!<0?"−":""}{seatFigure(Math.abs(summary.change!),lang)}</bdi>{t.context.seats}</b>.</>:<>Start <b>{value(summary.first.avg!)} </b>({shortDate(summary.first.date)}) to latest <b>{value(summary.last.avg!)}</b> ({shortDate(summary.last.date)}); change <b>{summary.change!>0?"+":summary.change!<0?"−":""}{seatFigure(Math.abs(summary.change!))} seats</b>.</>):t.noAverage}</p>
  <p className="pt-domain">{zoomed?t.zoomed(low,high):t.shared(yMax)}</p>
  {p.dots.some(d=>d.dateUncertain)&&<p className="pt-date-note">{t.dateNote}</p>}
  <div ref={ref} className="pt-plot">{w>0&&<svg className="pstroke" style={strokeVars(p.id)} width={w} height={H} role="img" aria-label={t.aria(p.name,zoomed,low,high)} tabIndex={points.length?0:-1} onPointerMove={(e)=>inspect(e.clientX-e.currentTarget.getBoundingClientRect().left)} onPointerDown={(e)=>inspect(e.clientX-e.currentTarget.getBoundingClientRect().left)} onKeyDown={(e)=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();setInspection((i)=>Math.max(0,Math.min(points.length-1,i+(e.key==="ArrowRight"?1:-1))));}if(e.key==="Home"||e.key==="End"){e.preventDefault();setInspection(e.key==="Home"?0:points.length-1);}}}>
