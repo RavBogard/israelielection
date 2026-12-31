@@ -33,3 +33,9 @@ describe("pages folded or archived (Daniel, 2026-12-30)", () => {
     expect(decidedSeats(official, after)).toBe(official);
   });
 });
+
+it("takes the addresses people type without a hyphen to the tool, in every language", async () => {
+  const { redirects } = nextConfig as unknown as { redirects: () => Promise<{ source: string; destination: string }[]> }, list = await redirects();
+  for (const [from, to] of [["/coalitionbuilder", "/coalition-builder"], ["/coalition", "/coalition-builder"], ["/votemap", "/vote-map"]])
+    for (const at of ["", "/:lang"]) expect(list.some((r) => r.source.replace(/\(.*?\)/, "") === `${at}${from}` && r.destination === `${at}${to}`), `${at}${from}`).toBe(true);
+});
