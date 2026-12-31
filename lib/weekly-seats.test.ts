@@ -33,9 +33,9 @@ describe("the week in 120 seats", () => {
 it("every edition on file keeps to its shape", () => {
   for (const f of readdirSync("data/weekly").filter((x) => /^\d{4}-\d\d-\d\d\.json$/.test(x))) {
     const e = JSON.parse(readFileSync(`data/weekly/${f}`, "utf8")) as Weekly;
-    if (!e.seats) continue;
-    expect(weekSteps(e)?.steps, f).toHaveLength(e.seats.length);
-    for (const s of e.seats) { const day = votes.find((v) => v.id === s.vote)!.at.slice(0, 10); expect(day >= e.from && day <= e.to, `${f}: ${s.vote}`).toBe(true); }
+    if (e.note || e.figure) continue;
+    expect(weekSteps(e)?.steps ?? [], f).toHaveLength(e.seats?.length ?? 0);
+    for (const s of e.seats ?? []) { const day = votes.find((v) => v.id === s.vote)!.at.slice(0, 10); expect(day >= e.from && day <= e.to, `${f}: ${s.vote}`).toBe(true); }
     expect(e.sections.flatMap((s) => s.items).length, f).toBeLessThanOrEqual(3);
     expect(e.next && e.question, f).toBeTruthy(); expect(e.next!.date > e.to).toBe(true); expect(e.next!.sources.length).toBeGreaterThan(0);
     if (e.next!.moment) expect(findMoment(hallData("en", e.date), e.next!.moment), f).toBeTruthy();

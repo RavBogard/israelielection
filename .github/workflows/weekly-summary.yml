@@ -1,7 +1,7 @@
 name: Weekly summary
 
-# Emails a weekly summary once it is on the site. An issue reaches main with an `approved` date only after Daniel has
-# approved it; the site itself refuses anything else, and sends each issue once (lib/weekly-email.ts).
+# Emails a weekly summary once it is on the site. Only an issue with an `approved` date, set by a person, is ever sent:
+# automatic ones (docs/weekly-edition.md) have none. The site refuses anything else, and sends once (lib/weekly-email.ts).
 on:
   push:
     branches: [main]

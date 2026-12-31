@@ -1,22 +1,29 @@
 /**
  * The weekly summary: one issue a week, published on /news and sent by email with the same text. An issue is a file in
- * data/weekly/. It reaches the site and the email only once `approved` holds the day Daniel approved it:
- * scripts/build-briefings-index.mjs leaves every other file out of the index.
+ * data/weekly/. Most are automatic: `checked` holds the day the facts were read again, and scripts/weekly-gate.mjs has to
+ * pass them (docs/weekly-edition.md). `approved` is the day a person approved an issue by hand. The email goes out only
+ * for an approved one. scripts/build-briefings-index.mjs leaves every other file out of the index.
  */
 import indexJson from "@/data/weekly/_index.json";
 import { longDate, mediumDate } from "./format";
 import { votes } from "./knesset";
 
-export type WeeklySource = { name: string; date?: string; url: string };
+export type WeeklySource = {
+  name: string; date?: string; url: string;
+  /** For the check: the words that say it, and the day they were last read there. */
+  says?: string; read?: string;
+};
 export type WeeklyItem = { text: string; sources?: WeeklySource[] };
 export type WeeklyFigure = { title: string; rows: { label: string; for: number; against: number }[]; note?: string };
 export type Weekly = {
-  date: string; from: string; to: string; approved: string | null;
+  date: string; from: string; to: string; approved: string | null; checked?: string;
   /** A short note on one big event, sent between weekly issues. */
   note?: true;
   title: string; lede: string; figure?: WeeklyFigure;
   /** The week told by the 120 seats: each step is a recorded vote (its id in data/knesset-votes.json), with its own words. lib/weekly-seats.ts draws it. */
-  seats?: { vote: number; title: string; text: string }[];
+  seats?: { vote: number; title: string; text: string;
+    /** For the check: any count in the words besides the vote's own totals, by party ids or from another vote of the week. */
+    counts?: { side: "for" | "against" | "abstained" | "present"; n: number; parties?: string[]; vote?: number }[] }[];
   /** The next date that matters, and the moment of the 120 seats that shows it (lib/hall/moments.ts). */
   next?: { date: string; /** The day is an estimate. */ about?: true; title: string; text: string; moment?: string; sources: WeeklySource[] };
   /** One question to talk about. It takes no side. */
